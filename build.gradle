@@ -81,7 +81,10 @@ tasks.register('runClient', JavaExec) {
     workingDir = gameDir
     mainClass = 'net.fabricmc.loader.impl.launch.knot.KnotClient'
     classpath = files(mcJar, exactLibs)
-    jvmArgs "--enable-native-access=ALL-UNNAMED",
+    jvmArgs "-Xms512M",
+            "-Xmx2G",
+            "-XX:ErrorFile=${gameDir.absolutePath}/hs_err_pid%p.log",
+            "--enable-native-access=ALL-UNNAMED",
             "--add-exports=java.base/jdk.internal.misc=ALL-UNNAMED",
             "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
             "-Djava.library.path=${modrinthMeta}/natives/26.3-0.20.1",
