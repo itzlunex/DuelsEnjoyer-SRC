@@ -119,7 +119,7 @@ public final class PacketQueueUtil {
                PacketQueueUtil.I_a var10 = f_f.peekLast();
                long var11 = Math.max(var2 + Math.max(0L, var5), var10 != null ? var10.d : 0L);
                f_f.addLast(new PacketQueueUtil.I_a(var1, var0.f_b, var2, var11));
-               var0.a();
+               var0.cancel();
                if (var19 || f_f.size() >= 4000) {
                   f_h = true;
                   var21 = true;
@@ -137,7 +137,7 @@ public final class PacketQueueUtil {
       if (var0.f_a instanceof ClientboundSetEntityMotionPacket var1 && var1.id() == f_j) {
          ClientboundSetEntityMotionPacket var3 = com.duelsenjoyer.client.module.movement.Velocity.a(var1);
          if (var3 != var1) {
-            var0.a();
+            var0.cancel();
             f_b.packetProcessor().scheduleIfPossible((ClientGamePacketListener)var0.f_b, com.duelsenjoyer.client.module.movement.NoPush.a(var3, f_j));
          }
       }
@@ -270,20 +270,20 @@ public final class PacketQueueUtil {
    }
 
    static {
-      com.duelsenjoyer.client.event.EventBus.a(f_p);
+      com.duelsenjoyer.client.event.EventBus.subscribe(f_p);
    }
 
    private record I_a(Packet<?> a, PacketListener b, long c, long d) {
    }
 
    private static final class I_b {
-      @com.duelsenjoyer.client.event.EventHandler(a = -1000)
+      @com.duelsenjoyer.client.event.EventHandler(priority = -1000)
       private void a(com.duelsenjoyer.client.event.PacketReceiveEvent.I_a var1) {
          PacketQueueUtil.a(var1);
       }
 
       @com.duelsenjoyer.client.event.EventHandler
-      private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+      private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
          PacketQueueUtil.e();
       }
 

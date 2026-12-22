@@ -18,7 +18,7 @@ import java.util.concurrent.Executors;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 
-final class ClassAK {
+final class SkyLabelRenderer {
    private static final float f_i = 100.0F;
    private static final float f_j = 96.0F;
    private static final int f_k = 26;
@@ -31,7 +31,7 @@ final class ClassAK {
       var1.setPriority(5);
       return var1;
    });
-   private static final Map<String, ClassAK.I_b> f_p = new HashMap<>();
+   private static final Map<String, SkyLabelRenderer.I_b> f_p = new HashMap<>();
    private static int f_q;
    private static final Font[] f_r = new Font[2];
    private static final boolean[] f_s = new boolean[2];
@@ -44,7 +44,7 @@ final class ClassAK {
    static final int f_f = 5;
    static final int f_g = 6;
    static final int f_h = 7;
-   private static final ClassAK.I_d f_u = new ClassAK.I_d();
+   private static final SkyLabelRenderer.I_d f_u = new SkyLabelRenderer.I_d();
    private static final long f_v = 280L;
    private static final int f_w = 3;
    private static final float f_x = 80.0F;
@@ -81,28 +81,28 @@ final class ClassAK {
    private static float f_ac;
    private static float f_ad;
    private static final float f_ae = 1700.0F;
-   private static final ClassAK.I_a f_af = new ClassAK.I_a();
+   private static final SkyLabelRenderer.I_a f_af = new SkyLabelRenderer.I_a();
 
-   private ClassAK() {
+   private SkyLabelRenderer() {
    }
 
    static void a() {
       f_u.a();
    }
 
-   static void a(ClassAK.I_c var0) {
+   static void a(SkyLabelRenderer.I_c var0) {
       if (var0.f_a != null && !var0.f_a.isEmpty() && !(var0.f_f < 0.01F)) {
          f_t = var0.f_o == 1 ? 1 : 0;
          long var1 = System.currentTimeMillis();
-         ClassAK.I_d var3 = f_u;
+         SkyLabelRenderer.I_d var3 = f_u;
          var3.a(var0.f_a, var0.f_b, var1);
          int var4 = var3.f_b;
          String var5 = a(var0.f_a, var4);
          String var6 = var3.b(var1) ? a(var0.f_a, var3.f_c) : "";
          String var7 = var0.f_m ? a(var0.f_a, var4 + 1) : "";
-         ClassAK.I_b var8 = var5.isEmpty() ? null : b(var5);
-         ClassAK.I_b var9 = var6.isEmpty() ? null : b(var6);
-         ClassAK.I_b var10 = var7.isEmpty() ? null : b(var7);
+         SkyLabelRenderer.I_b var8 = var5.isEmpty() ? null : b(var5);
+         SkyLabelRenderer.I_b var9 = var6.isEmpty() ? null : b(var6);
+         SkyLabelRenderer.I_b var10 = var7.isEmpty() ? null : b(var7);
 
          for (int var11 = 1; var11 <= 3; var11++) {
             String var12 = a(var0.f_a, var4 + var11);
@@ -118,12 +118,12 @@ final class ClassAK {
          f_H = var1;
          b(var0);
          long[] var17 = var8 != null && var8.f_a != null && var4 >= 0 ? a(var0.f_a.get(var4), var8, var24, var13) : null;
-         ClassAK.I_a var18 = f_af;
+         SkyLabelRenderer.I_a var18 = f_af;
          var18.a(var0.f_c, var0.f_d);
 
          for (int var19 = 0; var19 < 3; var19++) {
             for (int var20 = 0; var20 < 3; var20++) {
-               ClassAK.I_b var21 = var20 == 0 ? var9 : (var20 == 1 ? var8 : var10);
+               SkyLabelRenderer.I_b var21 = var20 == 0 ? var9 : (var20 == 1 ? var8 : var10);
                if (var21 != null && var21.f_a != null) {
                   com.duelsenjoyer.client.util.FxTextureRenderer.a();
                   if (var20 == 0) {
@@ -152,7 +152,7 @@ final class ClassAK {
       }
    }
 
-   private static int a(ClassAK.I_b var0, float var1) {
+   private static int a(SkyLabelRenderer.I_b var0, float var1) {
       if (var0 != null && var0.f_a != null) {
          float var2 = (var0.f_e[var0.f_e.length - 1] - var0.f_d[0]) * var1 / 96.0F;
          return var2 > 80.0F ? 2 : 1;
@@ -161,11 +161,11 @@ final class ClassAK {
       }
    }
 
-   private static float b(ClassAK.I_b var0, float var1) {
+   private static float b(SkyLabelRenderer.I_b var0, float var1) {
       return a(var0, var1) * var1 * 1.25F;
    }
 
-   private static void a(ClassAK.I_a var0, ClassAK.I_c var1, ClassAK.I_b var2, int var3, float var4, float var5, float var6) {
+   private static void a(SkyLabelRenderer.I_a var0, SkyLabelRenderer.I_c var1, SkyLabelRenderer.I_b var2, int var3, float var4, float var5, float var6) {
       float var7 = var6 * var1.f_f;
       if (!(var7 < 0.01F) && (var3 != 1 || var1.f_k)) {
          int var8 = var2.f_d.length;
@@ -225,7 +225,7 @@ final class ClassAK {
       }
    }
 
-   private static void a(ClassAK.I_a var0, float var1, float var2, float var3, float var4, float var5, float var6, float var7, float var8, int var9, int var10) {
+   private static void a(SkyLabelRenderer.I_a var0, float var1, float var2, float var3, float var4, float var5, float var6, float var7, float var8, int var9, int var10) {
       int var11 = Math.max(2, (int)Math.ceil(var3 / 1.2F));
       float var12 = var4 * 0.5F;
       float var13 = 0.0F;
@@ -292,7 +292,7 @@ final class ClassAK {
       }
    }
 
-   private static void b(ClassAK.I_c var0) {
+   private static void b(SkyLabelRenderer.I_c var0) {
       int var1 = var0.f_g | 0xFF000000;
       if (var1 != f_E || var0.f_h != f_F || var0.f_i != f_G) {
          f_E = var1;
@@ -326,7 +326,7 @@ final class ClassAK {
       return 1.0F + 2.70158F * var1 * var1 * var1 + 1.70158F * var1 * var1;
    }
 
-   private static int a(ClassAK.I_b var0, int var1) {
+   private static int a(SkyLabelRenderer.I_b var0, int var1) {
       return var0.f_o[var1 + 1] - var0.f_o[var1] - 1;
    }
 
@@ -345,7 +345,7 @@ final class ClassAK {
       }
    }
 
-   private static int b(ClassAK.I_b var0, int var1) {
+   private static int b(SkyLabelRenderer.I_b var0, int var1) {
       int var2 = var0.f_d.length;
       int var3 = var2;
       if (var1 == 2) {
@@ -371,7 +371,7 @@ final class ClassAK {
       f_J = var1;
    }
 
-   private static void a(ClassAK.I_c var0, int var1, float var2, float var3, float var4, int var5) {
+   private static void a(SkyLabelRenderer.I_c var0, int var1, float var2, float var3, float var4, int var5) {
       float var6 = var0.f_j ? 0.14F : 0.0F;
       int var7 = var0.f_j ? com.duelsenjoyer.client.util.FxTextureRenderer.a(var1, f_C, 0.45F) : var1;
       a(
@@ -390,7 +390,7 @@ final class ClassAK {
       f_V = 1.0F;
    }
 
-   private static void a(ClassAK.I_a var0, int var1, float var2, float var3, float var4, float var5, float var6, float var7, float var8, float var9) {
+   private static void a(SkyLabelRenderer.I_a var0, int var1, float var2, float var3, float var4, float var5, float var6, float var7, float var8, float var9) {
       switch (var1) {
          case 0:
             if (f_N >>> 24 != 0) {
@@ -413,7 +413,7 @@ final class ClassAK {
    }
 
    private static void a(
-      ClassAK.I_a var0,
+      SkyLabelRenderer.I_a var0,
       float var1,
       float var2,
       float var3,
@@ -509,7 +509,7 @@ final class ClassAK {
       }
    }
 
-   private static float a(ClassAK.I_b var0, ClassAK.I_c var1) {
+   private static float a(SkyLabelRenderer.I_b var0, SkyLabelRenderer.I_c var1) {
       if (var0 != null && var0.f_a != null && var0.f_p != null) {
          a(var0);
          return var0.f_v * a(var1.f_n) * var1.f_e + var1.f_e * (var1.f_n == 6 ? 0.9F : 0.35F);
@@ -518,7 +518,7 @@ final class ClassAK {
       }
    }
 
-   private static void a(ClassAK.I_a var0, ClassAK.I_c var1, ClassAK.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
+   private static void a(SkyLabelRenderer.I_a var0, SkyLabelRenderer.I_c var1, SkyLabelRenderer.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
       if (var2.f_p != null) {
          if (var4 != null && var4.length != var2.f_d.length) {
             var4 = null;
@@ -553,7 +553,7 @@ final class ClassAK {
       }
    }
 
-   private static void a(ClassAK.I_b var0, int var1, int var2) {
+   private static void a(SkyLabelRenderer.I_b var0, int var1, int var2) {
       float var3 = var0.f_q[var1];
       float var4 = var0.f_r[var1];
       float var5 = var0.f_s[var1];
@@ -596,15 +596,15 @@ final class ClassAK {
       };
    }
 
-   private static float c(ClassAK.I_b var0, int var1) {
+   private static float c(SkyLabelRenderer.I_b var0, int var1) {
       return com.duelsenjoyer.client.util.FxTextureRenderer.a(var0.f_n + var1 * 211);
    }
 
-   private static float d(ClassAK.I_b var0, int var1) {
+   private static float d(SkyLabelRenderer.I_b var0, int var1) {
       return Math.max(0.2F, (var0.f_e[var1] - var0.f_d[var1] - 52.0F) / 96.0F);
    }
 
-   private static void a(ClassAK.I_a var0, int var1, ClassAK.I_b var2, int var3, float var4, float var5, float var6, float var7, float var8, float var9) {
+   private static void a(SkyLabelRenderer.I_a var0, int var1, SkyLabelRenderer.I_b var2, int var3, float var4, float var5, float var6, float var7, float var8, float var9) {
       float var10 = var4 / 96.0F;
       a(
          var0,
@@ -620,7 +620,7 @@ final class ClassAK {
       );
    }
 
-   private static void a(ClassAK.I_a var0, ClassAK.I_b var1, float var2, float var3, float var4, float var5, float var6, int var7) {
+   private static void a(SkyLabelRenderer.I_a var0, SkyLabelRenderer.I_b var1, float var2, float var3, float var4, float var5, float var6, int var7) {
       if (var7 >>> 24 != 0 && !(var4 <= 0.0F) && !(var5 <= 0.0F)) {
          float var8 = (float)Math.cos(var6);
          float var9 = (float)Math.sin(var6);
@@ -670,7 +670,7 @@ final class ClassAK {
       }
    }
 
-   private static void a(ClassAK.I_a var0, ClassAK.I_b var1, float var2, float var3, float var4, float var5, float var6, int var7, int var8) {
+   private static void a(SkyLabelRenderer.I_a var0, SkyLabelRenderer.I_b var1, float var2, float var3, float var4, float var5, float var6, int var7, int var8) {
       float var9 = var4 - var2;
       float var10 = var5 - var3;
       float var11 = (float)Math.sqrt(var9 * var9 + var10 * var10);
@@ -721,15 +721,15 @@ final class ClassAK {
       }
    }
 
-   private static float a(ClassAK.I_c var0, int var1) {
+   private static float a(SkyLabelRenderer.I_c var0, int var1) {
       return (float)Math.sin(var0.f_b * 0.0018 + var1 * 1.9) * 0.07F;
    }
 
-   private static float b(ClassAK.I_c var0, int var1) {
+   private static float b(SkyLabelRenderer.I_c var0, int var1) {
       return (float)Math.sin(var0.f_b * 0.0011 + var1 * 2.3) * 0.03F;
    }
 
-   private static void a(ClassAK.I_b var0) {
+   private static void a(SkyLabelRenderer.I_b var0) {
       if (var0.f_q == null) {
          int var1 = var0.f_d.length;
          float[] var2 = new float[var1];
@@ -836,11 +836,11 @@ final class ClassAK {
       }
    }
 
-   private static float a(ClassAK.I_b var0, int var1, float var2) {
+   private static float a(SkyLabelRenderer.I_b var0, int var1, float var2) {
       return (0.42F + 0.3F * com.duelsenjoyer.client.util.FxTextureRenderer.a(var0.f_n + var1 * 17)) * var2;
    }
 
-   private static void b(ClassAK.I_a var0, ClassAK.I_c var1, ClassAK.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
+   private static void b(SkyLabelRenderer.I_a var0, SkyLabelRenderer.I_c var1, SkyLabelRenderer.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
       a(var2);
       int var9 = var2.f_d.length;
       float var10 = var1.f_e;
@@ -871,7 +871,7 @@ final class ClassAK {
             var25 *= 1.0F - 0.45F * var29;
             var26 = (1.0F - var28) * (1.0F - var28);
          } else if (var4 != null) {
-            float var35 = ClassAK.I_d.a(var1.f_b, var4[var14]);
+            float var35 = SkyLabelRenderer.I_d.a(var1.f_b, var4[var14]);
             if (var35 <= 0.0F) {
                continue;
             }
@@ -910,7 +910,7 @@ final class ClassAK {
       }
    }
 
-   private static void c(ClassAK.I_a var0, ClassAK.I_c var1, ClassAK.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
+   private static void c(SkyLabelRenderer.I_a var0, SkyLabelRenderer.I_c var1, SkyLabelRenderer.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
       int var9 = var2.f_d.length;
       float var10 = var1.f_e;
       float var11 = Math.max(1.0F, var2.f_u * 1.3F);
@@ -947,7 +947,7 @@ final class ClassAK {
             var30 = 1.0F - b((var5 - 0.35F) / 0.65F);
             var31 = var12;
          } else if (var4 != null) {
-            float var39 = ClassAK.I_d.a(var1.f_b, var4[var16]);
+            float var39 = SkyLabelRenderer.I_d.a(var1.f_b, var4[var16]);
             if (var39 <= 0.0F) {
                var13 = var22;
                var14 = var23;
@@ -1030,7 +1030,7 @@ final class ClassAK {
       f_ad = 1.0F - 0.4F * var4 * b(0.5F + 0.5F * var8 / Math.max(0.5F, var6));
    }
 
-   private static void d(ClassAK.I_a var0, ClassAK.I_c var1, ClassAK.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
+   private static void d(SkyLabelRenderer.I_a var0, SkyLabelRenderer.I_c var1, SkyLabelRenderer.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
       int var9 = var2.f_d.length;
       float var10 = var1.f_e;
       float var11 = Math.max(1.0F, var2.f_u);
@@ -1060,7 +1060,7 @@ final class ClassAK {
             var20 = (1.0F - var23) * (1.0F - var23);
             var12 = Math.max(var12, (1.0F - var23) * Math.min(1.0F, var23 * 4.0F));
          } else if (var4 != null) {
-            var22 = ClassAK.I_d.a(var1.f_b, var4[var13]);
+            var22 = SkyLabelRenderer.I_d.a(var1.f_b, var4[var13]);
             if (var22 <= 0.0F) {
                continue;
             }
@@ -1116,7 +1116,7 @@ final class ClassAK {
       }
    }
 
-   private static void e(ClassAK.I_a var0, ClassAK.I_c var1, ClassAK.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
+   private static void e(SkyLabelRenderer.I_a var0, SkyLabelRenderer.I_c var1, SkyLabelRenderer.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
       int var9 = var2.f_d.length;
       float var10 = var1.f_e;
       float var11 = Math.max(1.0F, var2.f_u);
@@ -1141,7 +1141,7 @@ final class ClassAK {
             var17 += (var14 - 0.5F) * 1.4F * var24;
             var19 = (1.0F - var23) * (1.0F - var23);
          } else if (var4 != null) {
-            float var30 = ClassAK.I_d.a(var1.f_b, var4[var12]);
+            float var30 = SkyLabelRenderer.I_d.a(var1.f_b, var4[var12]);
             if (var30 <= 0.0F) {
                continue;
             }
@@ -1179,7 +1179,7 @@ final class ClassAK {
       }
    }
 
-   private static void f(ClassAK.I_a var0, ClassAK.I_c var1, ClassAK.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
+   private static void f(SkyLabelRenderer.I_a var0, SkyLabelRenderer.I_c var1, SkyLabelRenderer.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
       int var9 = var2.f_d.length;
       float var10 = var1.f_e;
       float var11 = var10 / 96.0F;
@@ -1207,7 +1207,7 @@ final class ClassAK {
             var23 = var26;
             var20 = 1.0F - var25;
          } else if (var4 != null) {
-            float var33 = ClassAK.I_d.a(var1.f_b, var4[var14]);
+            float var33 = SkyLabelRenderer.I_d.a(var1.f_b, var4[var14]);
             if (var33 <= 0.0F) {
                continue;
             }
@@ -1253,7 +1253,7 @@ final class ClassAK {
       }
    }
 
-   private static void g(ClassAK.I_a var0, ClassAK.I_c var1, ClassAK.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
+   private static void g(SkyLabelRenderer.I_a var0, SkyLabelRenderer.I_c var1, SkyLabelRenderer.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
       int var9 = var2.f_d.length;
       float var10 = var1.f_e;
       float var11 = Math.max(1.0F, var2.f_u);
@@ -1271,7 +1271,7 @@ final class ClassAK {
             var14 = 1.0F + 3.0F * var19 * var19;
             var16 = (1.0F - var19) * (1.0F - var19);
          } else if (var4 != null) {
-            var15 = ClassAK.I_d.a(var1.f_b, var4[var12]);
+            var15 = SkyLabelRenderer.I_d.a(var1.f_b, var4[var12]);
             if (var15 <= 0.0F) {
                continue;
             }
@@ -1313,7 +1313,7 @@ final class ClassAK {
       }
    }
 
-   private static void h(ClassAK.I_a var0, ClassAK.I_c var1, ClassAK.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
+   private static void h(SkyLabelRenderer.I_a var0, SkyLabelRenderer.I_c var1, SkyLabelRenderer.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
       int var9 = var2.f_d.length;
       float var10 = var1.f_e;
       float var11 = Math.max(1.0F, var2.f_u);
@@ -1358,7 +1358,7 @@ final class ClassAK {
             var29 -= var41 * 0.5F * f_Z;
             var34 = 1.0F - var38;
          } else if (var4 != null) {
-            float var39 = ClassAK.I_d.a(var1.f_b, var4[var27]);
+            float var39 = SkyLabelRenderer.I_d.a(var1.f_b, var4[var27]);
             if (var39 <= 0.0F) {
                continue;
             }
@@ -1420,7 +1420,7 @@ final class ClassAK {
       }
    }
 
-   private static void i(ClassAK.I_a var0, ClassAK.I_c var1, ClassAK.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
+   private static void i(SkyLabelRenderer.I_a var0, SkyLabelRenderer.I_c var1, SkyLabelRenderer.I_b var2, int var3, long[] var4, float var5, boolean var6, long var7) {
       int var9 = var2.f_d.length;
       float var10 = var1.f_e;
       float var11 = Math.max(1.0F, var2.f_u);
@@ -1459,7 +1459,7 @@ final class ClassAK {
             var21 = 0.4F + 0.6F * Math.abs((float)Math.cos(var23 * 3.141592653589793 * 2.0 + var28));
             var34 = (1.0F - var22) * (1.0F - var22);
          } else if (var4 != null) {
-            float var36 = ClassAK.I_d.a(var1.f_b, var4[var26]);
+            float var36 = SkyLabelRenderer.I_d.a(var1.f_b, var4[var26]);
             if (var36 <= 0.0F) {
                continue;
             }
@@ -1488,11 +1488,11 @@ final class ClassAK {
       }
    }
 
-   private static ClassAK.I_b b(String var0) {
+   private static SkyLabelRenderer.I_b b(String var0) {
       long var1 = System.currentTimeMillis();
       int var3 = f_t;
       String var4 = (char)(48 + var3) + var0;
-      ClassAK.I_b var5 = f_p.get(var4);
+      SkyLabelRenderer.I_b var5 = f_p.get(var4);
       if (var5 != null && var5.f_i != 0L && var1 - var5.f_i > 3000L) {
          f_p.remove(var4);
          var5 = null;
@@ -1503,10 +1503,10 @@ final class ClassAK {
             d();
          }
 
-         var5 = new ClassAK.I_b();
+         var5 = new SkyLabelRenderer.I_b();
          var5.f_n = var0.hashCode();
          f_p.put(var4, var5);
-         ClassAK.I_b var6 = var5;
+         SkyLabelRenderer.I_b var6 = var5;
          f_o.execute(() -> a(var0, var6, var3));
       }
 
@@ -1540,7 +1540,7 @@ final class ClassAK {
          int var1 = (f_q + var0) % 10;
          boolean var2 = false;
 
-         for (ClassAK.I_b var4 : f_p.values()) {
+         for (SkyLabelRenderer.I_b var4 : f_p.values()) {
             if (var4.f_j == var1) {
                var2 = true;
                break;
@@ -1562,8 +1562,8 @@ final class ClassAK {
       long var1 = 9223372036854775807L;
 
       for (Entry var4 : f_p.entrySet()) {
-         if (((ClassAK.I_b)var4.getValue()).f_k < var1) {
-            var1 = ((ClassAK.I_b)var4.getValue()).f_k;
+         if (((SkyLabelRenderer.I_b)var4.getValue()).f_k < var1) {
+            var1 = ((SkyLabelRenderer.I_b)var4.getValue()).f_k;
             var0 = (String)var4.getKey();
          }
       }
@@ -1573,7 +1573,7 @@ final class ClassAK {
       }
    }
 
-   private static void b(ClassAK.I_b var0) {
+   private static void b(SkyLabelRenderer.I_b var0) {
       NativeImage var1;
       synchronized (var0) {
          var0.f_h = true;
@@ -1595,7 +1595,7 @@ final class ClassAK {
 
    static void b() {
       if (!f_p.isEmpty()) {
-         for (ClassAK.I_b var1 : f_p.values()) {
+         for (SkyLabelRenderer.I_b var1 : f_p.values()) {
             b(var1);
          }
 
@@ -1604,7 +1604,7 @@ final class ClassAK {
       }
    }
 
-   private static long[] a(com.duelsenjoyer.client.util.LyricsUtil.I_b var0, ClassAK.I_b var1, long var2, long var4) {
+   private static long[] a(com.duelsenjoyer.client.util.LyricsUtil.I_b var0, SkyLabelRenderer.I_b var1, long var2, long var4) {
       int var6 = var1.f_d.length;
       if (var0.c() != null && var0.c().length == var6) {
          return var0.c();
@@ -1678,7 +1678,7 @@ final class ClassAK {
       if (f_r[var1] == null && !f_s[var1]) {
          String var2 = var1 == 1 ? "uibold.ttf" : "ui.ttf";
 
-         try (InputStream var3 = ClassAK.class.getResourceAsStream("/assets/duelsenjoyer/font/" + var2)) {
+         try (InputStream var3 = SkyLabelRenderer.class.getResourceAsStream("/assets/duelsenjoyer/font/" + var2)) {
             f_r[var1] = Font.createFont(0, var3).deriveFont(96.0F);
          } catch (Throwable var8) {
             f_s[var1] = true;
@@ -1690,7 +1690,7 @@ final class ClassAK {
       return var9 != null && var9.canDisplayUpTo(var0) == -1 ? var9 : new Font("SansSerif", 1, Math.round(96.0F));
    }
 
-   private static void a(String var0, ClassAK.I_b var1, int var2) {
+   private static void a(String var0, SkyLabelRenderer.I_b var1, int var2) {
       try {
          String[] var3 = var0.split("\\s+");
          Font var4 = a(var0, var2);

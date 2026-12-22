@@ -13,69 +13,69 @@ public final class KeyPearl extends com.duelsenjoyer.client.module.Module {
 
    public KeyPearl() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "key-pearl",
          "Key Pearl",
          "Bind a key: one press throws an ender pearl (from hotbar, offhand or inventory) and switches back. Your camera does not move."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_m = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("direction"))
-                     .c("Throw Direction"))
-                  .d("Crosshair = where you look. Down = straight down at your feet. Escape = away from the closest enemy, upward for distance."))
-               .a(KeyPearl.I_a.Crosshair))
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_m = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("direction"))
+                     .title("Throw Direction"))
+                  .description("Crosshair = where you look. Down = straight down at your feet. Escape = away from the closest enemy, upward for distance."))
+               .defaultValue(KeyPearl.I_a.Crosshair))
+            .build()
       );
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("escape-angle")
-            .c("Escape Angle")
-            .d("Escape: how steep upward the pearl is thrown in degrees (about 30-40 = farthest).")
-            .a(Double.valueOf(35.0))
-            .a(0.0, 80.0)
-            .b(0.0, 80.0)
-            .a(0)
-            .a(() -> this.f_m.get() == KeyPearl.I_a.Escape)
-            .c()
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("escape-angle")
+            .title("Escape Angle")
+            .description("Escape: how steep upward the pearl is thrown in degrees (about 30-40 = farthest).")
+            .defaultValue(Double.valueOf(35.0))
+            .range(0.0, 80.0)
+            .sliderRange(0.0, 80.0)
+            .decimalPlaces(0)
+            .visible(() -> this.f_m.get() == KeyPearl.I_a.Escape)
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("from-inventory")
-            .c("Pearls From Inventory")
-            .d("Also uses pearls from your main inventory when there are none in the hotbar (swapped in and back).")
-            .a(true)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("from-inventory")
+            .title("Pearls From Inventory")
+            .description("Also uses pearls from your main inventory when there are none in the hotbar (swapped in and back).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       try {
          this.a();
       } finally {
-         this.m();
+         this.disable();
       }
    }
 
    private void a() {
-      LocalPlayer var1 = this.f_a.player;
-      if (var1 != null && this.f_a.gameMode != null && !var1.isSpectator()) {
+      LocalPlayer var1 = this.mc.player;
+      if (var1 != null && this.mc.gameMode != null && !var1.isSpectator()) {
          com.duelsenjoyer.client.util.SlotRef var2 = this.b();
          if (!var2.a()) {
-            this.c("No ender pearls" + (this.f_o.get() ? "." : " in your hotbar."));
+            this.error("No ender pearls" + (this.f_o.get() ? "." : " in your hotbar."));
          } else {
             ItemStack var3 = var1.getInventory().getItem(var2.h());
             if (!var1.getCooldowns().isOnCooldown(var3)) {
                float[] var4 = this.a(var1);
                com.duelsenjoyer.client.util.RotationUtil.a(var4[0], var4[1], () -> {
-                  LocalPlayer var1x = this.f_a.player;
-                  if (var1x != null && this.f_a.gameMode != null) {
+                  LocalPlayer var1x = this.mc.player;
+                  if (var1x != null && this.mc.gameMode != null) {
                      com.duelsenjoyer.client.util.SlotRef var2x = this.b();
                      if (var2x.a() && !var1x.getCooldowns().isOnCooldown(var1x.getInventory().getItem(var2x.h()))) {
                         com.duelsenjoyer.client.util.InventoryUtil.b(var2x.h(), var2xx -> {
-                           this.f_a.gameMode.useItem(var1x, var2xx);
+                           this.mc.gameMode.useItem(var1x, var2xx);
                            com.duelsenjoyer.client.util.EntityUtil.a(var1x, var2xx);
                         });
                      }
@@ -103,7 +103,7 @@ public final class KeyPearl extends com.duelsenjoyer.client.module.Module {
             Player var2 = null;
             double var3 = 1.7976931348623157E308;
 
-            for (Entity var6 : this.f_a.level.entitiesForRendering()) {
+            for (Entity var6 : this.mc.level.entitiesForRendering()) {
                if (var6 instanceof Player var7 && CrystalHelper.a(var7, com.duelsenjoyer.client.util.FriendsManager.I_a.PROJECTILES, true, false, false, true)) {
                   double var8 = var7.distanceToSqr(var1);
                   if (var8 < var3) {

@@ -9,32 +9,32 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public final class SafeWalk extends com.duelsenjoyer.client.module.Module {
-   private final SettingGroup f_m = this.f_f.a();
+   private final SettingGroup f_m = this.settings.getDefaultGroup();
    private final Setting<Integer> f_n = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("min-drop")
-            .d("Only guards edges with a drop of at least this many blocks. 1 = every edge; 3+ lets you walk down stairs and small steps.")
-            .a(Integer.valueOf(1))
-            .a(1, 64)
-            .b(1, 10)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("min-drop")
+            .description("Only guards edges with a drop of at least this many blocks. 1 = every edge; 3+ lets you walk down stairs and small steps.")
+            .defaultValue(Integer.valueOf(1))
+            .range(1, 64)
+            .sliderRange(1, 10)
+            .build()
       );
    private boolean f_o;
 
    public SafeWalk() {
-      super(com.duelsenjoyer.client.module.Category.f_d, "safe-walk", "Sneaks for you right before an edge so you do not walk off (optionally only above deeper drops).");
-      this.f_j = false;
+      super(com.duelsenjoyer.client.module.Category.MOVEMENT, "safe-walk", "Sneaks for you right before an edge so you do not walk off (optionally only above deeper drops).");
+      this.chatFeedback = false;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a();
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null) {
          boolean var3 = false;
          if (var2.onGround() && !var2.getAbilities().flying) {
@@ -43,7 +43,7 @@ public final class SafeWalk extends com.duelsenjoyer.client.module.Module {
             double var7 = var4.z * 2.0;
             var3 = (Math.abs(var5) > 0.001 || Math.abs(var7) > 0.001) && a(var2, var5, var7, this.f_n.get());
             if (!var3) {
-               Options var9 = this.f_a.options;
+               Options var9 = this.mc.options;
                double var10 = (var9.keyUp.isDown() ? 1 : 0) - (var9.keyDown.isDown() ? 1 : 0);
                double var12 = (var9.keyLeft.isDown() ? 1 : 0) - (var9.keyRight.isDown() ? 1 : 0);
                double var14 = Math.sqrt(var10 * var10 + var12 * var12);
@@ -57,8 +57,8 @@ public final class SafeWalk extends com.duelsenjoyer.client.module.Module {
          }
 
          if (var3) {
-            if (!this.f_a.options.keyShift.isDown()) {
-               com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyShift, true);
+            if (!this.mc.options.keyShift.isDown()) {
+               com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyShift, true);
                this.f_o = true;
             }
          } else {
@@ -70,7 +70,7 @@ public final class SafeWalk extends com.duelsenjoyer.client.module.Module {
    private void a() {
       if (this.f_o) {
          this.f_o = false;
-         ClassF.b(this.f_a.options.keyShift);
+         MovementKeyHelper.b(this.mc.options.keyShift);
       }
    }
 

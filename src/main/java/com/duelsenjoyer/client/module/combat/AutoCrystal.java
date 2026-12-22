@@ -32,177 +32,177 @@ import net.minecraft.world.phys.HitResult.Type;
 public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
    private static AutoCrystal f_m;
    private static final com.duelsenjoyer.client.util.RotationUtil.I_f f_n = com.duelsenjoyer.client.util.RotationUtil.I_f.f_a.a(true).b(true);
-   private final com.duelsenjoyer.client.setting.SettingGroup f_o = this.f_f.a();
-   private final com.duelsenjoyer.client.setting.SettingGroup f_p = this.f_f.a("Target");
-   private final com.duelsenjoyer.client.setting.SettingGroup f_q = this.f_f.a("Safety");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_o = this.settings.getDefaultGroup();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_p = this.settings.createGroup("Target");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_q = this.settings.createGroup("Safety");
    private final com.duelsenjoyer.client.setting.Setting<AutoCrystal.I_a> f_r = this.f_o
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("activation"))
-                     .c("Activation"))
-                  .d("Click Or Hold = one right click places a crystal and blows it up, holding keeps going. Always = whenever you hold crystals."))
-               .a(AutoCrystal.I_a.ClickOrHold))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("activation"))
+                     .title("Activation"))
+                  .description("Click Or Hold = one right click places a crystal and blows it up, holding keeps going. Always = whenever you hold crystals."))
+               .defaultValue(AutoCrystal.I_a.ClickOrHold))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<AutoCrystal.I_b> f_s = this.f_o
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("speed"))
-                     .c("Speed"))
-                  .d("Fast = hits a crystal the moment it appears and places the next one in the same tick. Custom = your own delays."))
-               .a(AutoCrystal.I_b.Fast))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("speed"))
+                     .title("Speed"))
+                  .description("Fast = hits a crystal the moment it appears and places the next one in the same tick. Custom = your own delays."))
+               .defaultValue(AutoCrystal.I_b.Fast))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_t = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("silent-aim")
-            .c("Silent Aim")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("silent-aim")
+            .title("Silent Aim")
+            .description(
                "Turns your head on the server when your crosshair would miss the crystal (for example when you look at the side of the obsidian). Your camera does not move."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<AutoCrystal.I_c> f_u = this.f_o
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("place-spot"))
-                     .c("Place Spot"))
-                  .d(
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("place-spot"))
+                     .title("Place Spot"))
+                  .description(
                      "Crosshair = the obsidian/bedrock you aim at. Best Near Target = the spot that hurts the closest enemy most (your server-side head turns there first)."
                   ))
-               .a(AutoCrystal.I_c.Crosshair))
-            .a()
+               .defaultValue(AutoCrystal.I_c.Crosshair))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_v = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("place-delay")
-            .c("Place Delay")
-            .d("Ticks after hitting a crystal before the next one is placed (random inside the span, 20 ticks = 1 second). 0 = the next tick.")
-            .a(0.0, 1.0)
-            .b(0.0, 20.0)
-            .c(0.0, 10.0)
-            .a("ticks")
-            .a(() -> this.f_s.get() == AutoCrystal.I_b.Custom)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("place-delay")
+            .title("Place Delay")
+            .description("Ticks after hitting a crystal before the next one is placed (random inside the span, 20 ticks = 1 second). 0 = the next tick.")
+            .defaultValue(0.0, 1.0)
+            .range(0.0, 20.0)
+            .sliderRange(0.0, 10.0)
+            .unit("ticks")
+            .visible(() -> this.f_s.get() == AutoCrystal.I_b.Custom)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_w = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("break-delay")
-            .c("Break Delay")
-            .d("Ticks between a crystal appearing and hitting it (random inside the span, 20 ticks = 1 second). 0 = the first tick it is there.")
-            .a(1.0, 2.0)
-            .b(0.0, 20.0)
-            .c(0.0, 10.0)
-            .a("ticks")
-            .a(() -> this.f_s.get() == AutoCrystal.I_b.Custom)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("break-delay")
+            .title("Break Delay")
+            .description("Ticks between a crystal appearing and hitting it (random inside the span, 20 ticks = 1 second). 0 = the first tick it is there.")
+            .defaultValue(1.0, 2.0)
+            .range(0.0, 20.0)
+            .sliderRange(0.0, 10.0)
+            .unit("ticks")
+            .visible(() -> this.f_s.get() == AutoCrystal.I_b.Custom)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_x = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("anti-weakness")
-            .c("Anti Weakness")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("anti-weakness")
+            .title("Anti Weakness")
+            .description(
                "With Weakness your hand does no damage to crystals: switches to your best weapon, hits a tick later and switches back to crystals to place. (Crystal Optimizer's anti weakness is used instead when it is on.)"
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_y = this.f_p
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("target-range")
-            .c("Target Range")
-            .d("Best Near Target: how far away (blocks) the enemy may be.")
-            .a(Double.valueOf(10.0))
-            .a(3.0, 16.0)
-            .b(3.0, 16.0)
-            .a(0)
-            .a(() -> this.f_u.get() == AutoCrystal.I_c.BestNearTarget)
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("target-range")
+            .title("Target Range")
+            .description("Best Near Target: how far away (blocks) the enemy may be.")
+            .defaultValue(Double.valueOf(10.0))
+            .range(3.0, 16.0)
+            .sliderRange(3.0, 16.0)
+            .decimalPlaces(0)
+            .visible(() -> this.f_u.get() == AutoCrystal.I_c.BestNearTarget)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_z = this.f_p
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("min-damage")
-            .c("Min Damage To Target")
-            .d("Best Near Target: a spot must deal at least this much damage (health points, 2 = one heart) to the enemy.")
-            .a(Double.valueOf(4.0))
-            .a(0.0, 36.0)
-            .b(0.0, 20.0)
-            .a(1)
-            .a(() -> this.f_u.get() == AutoCrystal.I_c.BestNearTarget)
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("min-damage")
+            .title("Min Damage To Target")
+            .description("Best Near Target: a spot must deal at least this much damage (health points, 2 = one heart) to the enemy.")
+            .defaultValue(Double.valueOf(4.0))
+            .range(0.0, 36.0)
+            .sliderRange(0.0, 20.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_u.get() == AutoCrystal.I_c.BestNearTarget)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_A = this.f_p
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hostiles")
-            .c("Also Mobs")
-            .d("Best Near Target: hostile mobs count as targets too (players always do, never friends).")
-            .a(false)
-            .a(() -> this.f_u.get() == AutoCrystal.I_c.BestNearTarget)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hostiles")
+            .title("Also Mobs")
+            .description("Best Near Target: hostile mobs count as targets too (players always do, never friends).")
+            .defaultValue(false)
+            .visible(() -> this.f_u.get() == AutoCrystal.I_c.BestNearTarget)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_B = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("self-damage-safety")
-            .c("Self-Damage Safety")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("self-damage-safety")
+            .title("Self-Damage Safety")
+            .description(
                "Never places or hits a crystal whose blast would hurt you more than the limits below (vanilla damage formula incl. armor, Blast Protection, Resistance and blocks in between)."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_C = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("max-self-damage")
-            .c("Max Self Damage")
-            .d("Most damage (health points, 2 = one heart) one crystal may do to you.")
-            .a(Double.valueOf(10.0))
-            .a(0.0, 40.0)
-            .b(0.0, 20.0)
-            .a(1)
-            .a(() -> this.f_B.get())
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("max-self-damage")
+            .title("Max Self Damage")
+            .description("Most damage (health points, 2 = one heart) one crystal may do to you.")
+            .defaultValue(Double.valueOf(10.0))
+            .range(0.0, 40.0)
+            .sliderRange(0.0, 20.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_B.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_D = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("keep-health")
-            .c("Keep Health Above")
-            .d("Health (incl. absorption) you must have left after the blast. A totem pop counts as a loss.")
-            .a(Double.valueOf(4.0))
-            .a(0.0, 36.0)
-            .b(0.0, 20.0)
-            .a(1)
-            .a(() -> this.f_B.get())
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("keep-health")
+            .title("Keep Health Above")
+            .description("Health (incl. absorption) you must have left after the blast. A totem pop counts as a loss.")
+            .defaultValue(Double.valueOf(4.0))
+            .range(0.0, 36.0)
+            .sliderRange(0.0, 20.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_B.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_E = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("ignore-with-totem")
-            .c("Ignore With Totem")
-            .d("With a totem in one of your hands the limits above do not stop a crystal (you may pop).")
-            .a(true)
-            .a(() -> this.f_B.get())
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("ignore-with-totem")
+            .title("Ignore With Totem")
+            .description("With a totem in one of your hands the limits above do not stop a crystal (you may pop).")
+            .defaultValue(true)
+            .visible(() -> this.f_B.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_F = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("protect-friends")
-            .c("Protect Friends")
-            .d("No crystals within 6 blocks of a friend (needs the friends option 'No projectiles at friends').")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("protect-friends")
+            .title("Protect Friends")
+            .description("No crystals within 6 blocks of a friend (needs the friends option 'No projectiles at friends').")
+            .defaultValue(true)
+            .build()
       );
    private int f_G;
    private BlockPos f_H;
@@ -237,22 +237,22 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
 
    public AutoCrystal() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "auto-crystal",
          "Auto Crystal",
          "One right click on obsidian or bedrock places a crystal and blows it up by itself. Hold right click to keep going. With self-damage safety."
       );
       f_m = this;
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.a();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a();
       this.c();
       com.duelsenjoyer.client.util.RotationUtil.a(this);
@@ -272,9 +272,9 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
 
    public static boolean a(HitResult var0) {
       AutoCrystal var1 = f_m;
-      if (var1 != null && var1.i() && !var1.f_S) {
-         LocalPlayer var2 = var1.f_a.player;
-         if (var2 != null && var1.f_a.level != null && var1.f_a.gameMode != null && var1.a(var2) && var1.b(var2)) {
+      if (var1 != null && var1.isActive() && !var1.f_S) {
+         LocalPlayer var2 = var1.mc.player;
+         if (var2 != null && var1.mc.level != null && var1.mc.gameMode != null && var1.a(var2) && var1.b(var2)) {
             BlockPos var3 = var1.f_u.get() == AutoCrystal.I_c.BestNearTarget ? var1.m(var2) : null;
             if (var3 == null) {
                var3 = var1.b(var0);
@@ -299,8 +299,8 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       if (this.f_G > 0) {
          this.f_G--;
       }
@@ -314,7 +314,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
          this.f_K.clear();
       }
 
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null) {
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null) {
          long var5 = (long)Math.ceil(com.duelsenjoyer.client.util.RotationUtil.v()) + 30L;
          this.f_L.values().removeIf(var4 -> var3 - var4 > var5);
          if (this.f_T >= 0 && var2.getInventory().getSelectedSlot() != this.f_U) {
@@ -325,7 +325,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
             this.f_M = null;
             this.c();
          } else {
-            if ((this.f_r.get() == AutoCrystal.I_a.Always || this.f_a.options.keyUse.isDown()) && this.b(var2)) {
+            if ((this.f_r.get() == AutoCrystal.I_a.Always || this.mc.options.keyUse.isDown()) && this.b(var2)) {
                BlockPos var7 = this.f_u.get() == AutoCrystal.I_c.BestNearTarget ? this.m(var2) : this.b(this.j(var2));
                if (var7 != null) {
                   this.a(var7);
@@ -356,7 +356,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean a(LocalPlayer var1) {
-      return var1.isAlive() && !var1.isSpectator() && !var1.isUsingItem() && this.f_a.gui.screen() == null;
+      return var1.isAlive() && !var1.isSpectator() && !var1.isUsingItem() && this.mc.gui.screen() == null;
    }
 
    private boolean b(LocalPlayer var1) {
@@ -367,10 +367,10 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
 
    private void c(LocalPlayer var1) {
       this.f_Q = com.duelsenjoyer.client.util.InventoryUtil.b();
-      if (!CrystalOptimizer.b() && !this.f_a.gameMode.isDestroying()) {
+      if (!CrystalOptimizer.b() && !this.mc.gameMode.isDestroying()) {
          EndCrystal var2 = this.d(var1);
          if (var2 != null) {
-            int var3 = this.f_s.get() == AutoCrystal.I_b.Fast ? 0 : this.f_K.computeIfAbsent(var2.getId(), var1x -> this.f_w.e());
+            int var3 = this.f_s.get() == AutoCrystal.I_b.Fast ? 0 : this.f_K.computeIfAbsent(var2.getId(), var1x -> this.f_w.randomInt());
             if (!this.c(var1, var2)) {
                this.h(var1);
                return;
@@ -412,7 +412,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
       Vec3 var5 = var1.getEyePosition();
       double var6 = var1.entityInteractionRange();
 
-      for (EndCrystal var9 : this.f_a.level.getEntitiesOfClass(EndCrystal.class, var1.getBoundingBox().inflate(var6 + 1.0), Entity::isAlive)) {
+      for (EndCrystal var9 : this.mc.level.getEntitiesOfClass(EndCrystal.class, var1.getBoundingBox().inflate(var6 + 1.0), Entity::isAlive)) {
          double var10 = var9.getBoundingBox().distanceToSqr(var5);
          if (!var9.isRemoved() && !this.b(var9) && !(var10 > var6 * var6) && (this.a(var9) || this.f_M != null && this.a(var9, this.f_M)) && var10 < var3) {
             var3 = var10;
@@ -510,7 +510,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
       for (int var4 = 0; var4 < f_X.length; var4++) {
          Vec3 var5 = new Vec3(var2.getX() + f_X[var4][0], var2.getY() + f_X[var4][1], var2.getZ() + f_X[var4][2]);
          if (!(var5.distanceToSqr(var3) > var1.blockInteractionRange() * var1.blockInteractionRange())) {
-            BlockHitResult var6 = this.f_a
+            BlockHitResult var6 = this.mc
                .level
                .clip(new ClipContext(var3, var5.add(var5.subtract(var3).normalize().scale(0.02)), Block.OUTLINE, Fluid.NONE, var1));
             if (var6.getType() == Type.BLOCK && var6.getBlockPos().equals(var2)) {
@@ -551,7 +551,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
       CrystalHelper.b(var1, var2);
       this.f_L.remove(var3);
       this.f_J.put(var2.getId(), com.duelsenjoyer.client.util.InventoryUtil.b());
-      this.f_G = this.f_s.get() == AutoCrystal.I_b.Fast ? 0 : 1 + this.f_v.e();
+      this.f_G = this.f_s.get() == AutoCrystal.I_b.Fast ? 0 : 1 + this.f_v.randomInt();
       return true;
    }
 
@@ -568,18 +568,18 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
       }
 
       if (!var1.getCooldowns().isOnCooldown(Items.END_CRYSTAL.getDefaultInstance())) {
-         HitResult var10 = this.f_a.hitResult;
-         Entity var6 = this.f_a.crosshairPickEntity;
-         this.f_a.hitResult = var2;
-         this.f_a.crosshairPickEntity = null;
+         HitResult var10 = this.mc.hitResult;
+         Entity var6 = this.mc.crosshairPickEntity;
+         this.mc.hitResult = var2;
+         this.mc.crosshairPickEntity = null;
          this.f_S = true;
 
          try {
-            ((MinecraftClientAccessor)this.f_a).ismet$doItemUse();
+            ((MinecraftClientAccessor)this.mc).ismet$doItemUse();
          } finally {
             this.f_S = false;
-            this.f_a.hitResult = var10;
-            this.f_a.crosshairPickEntity = var6;
+            this.mc.hitResult = var10;
+            this.mc.crosshairPickEntity = var6;
          }
 
          BlockPos var7 = var2.getBlockPos().immutable();
@@ -594,7 +594,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
       long var2 = com.duelsenjoyer.client.util.InventoryUtil.b();
       if (var2 - this.f_R > 60L) {
          this.f_R = var2;
-         com.duelsenjoyer.client.module.social.ClassV.a(
+         com.duelsenjoyer.client.module.social.NotificationToastRenderer.a(
             com.duelsenjoyer.client.Lang.a("Auto Crystal"), com.duelsenjoyer.client.Lang.a("Too dangerous here (Safety settings)"), -495247
          );
       }
@@ -616,7 +616,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
       if (this.f_T >= 0) {
          int var1 = this.f_T;
          this.f_T = -1;
-         if (this.f_a.player != null && this.f_a.player.getInventory().getSelectedSlot() == this.f_U && this.f_U != var1) {
+         if (this.mc.player != null && this.mc.player.getInventory().getSelectedSlot() == this.f_U && this.f_U != var1) {
             com.duelsenjoyer.client.util.InventoryUtil.a(var1);
          }
       }
@@ -627,7 +627,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
    }
 
    private HitResult j(LocalPlayer var1) {
-      for (EndCrystal var3 : this.f_a
+      for (EndCrystal var3 : this.mc
          .level
          .getEntitiesOfClass(EndCrystal.class, var1.getBoundingBox().inflate(var1.entityInteractionRange() + 1.0), Entity::isAlive)) {
          if (!this.b(var3) && CrystalOptimizer.a(var1, var1.getYRot(), var1.getXRot(), var3)) {
@@ -642,7 +642,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
    private BlockHitResult a(LocalPlayer var1, float var2, float var3) {
       Vec3 var4 = var1.getEyePosition();
       Vec3 var5 = var4.add(com.duelsenjoyer.client.util.RotationUtil.d(var2, var3).scale(var1.blockInteractionRange()));
-      BlockHitResult var6 = this.f_a.level.clip(new ClipContext(var4, var5, Block.OUTLINE, Fluid.NONE, var1));
+      BlockHitResult var6 = this.mc.level.clip(new ClipContext(var4, var5, Block.OUTLINE, Fluid.NONE, var1));
       return var6.getType() == Type.BLOCK ? var6 : null;
    }
 
@@ -652,7 +652,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
    }
 
    private BlockPos b(HitResult var1) {
-      if (this.f_a.level == null) {
+      if (this.mc.level == null) {
          return null;
       } else if (var1 instanceof BlockHitResult var2 && var2.getType() == Type.BLOCK && this.d(var2.getBlockPos())) {
          return var2.getBlockPos();
@@ -665,7 +665,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean d(BlockPos var1) {
-      BlockState var2 = this.f_a.level.getBlockState(var1);
+      BlockState var2 = this.mc.level.getBlockState(var1);
       return var2.is(Blocks.OBSIDIAN) || var2.is(Blocks.BEDROCK);
    }
 
@@ -680,12 +680,12 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
 
    private boolean a(LocalPlayer var1, Vec3 var2) {
       return this.f_B.get() && (!this.f_E.get() || !var1.getMainHandItem().is(Items.TOTEM_OF_UNDYING) && !var1.getOffhandItem().is(Items.TOTEM_OF_UNDYING))
-         ? ClassR.a(ClassR.a(var1, var2, 6.0F, null), this.f_C.get(), this.f_D.get())
+         ? ExplosionDamageUtil.a(ExplosionDamageUtil.a(var1, var2, 6.0F, null), this.f_C.get(), this.f_D.get())
          : true;
    }
 
    private boolean c(LocalPlayer var1, BlockPos var2) {
-      if (this.d(var2) && this.f_a.level.getBlockState(var2.above()).isAir()) {
+      if (this.d(var2) && this.mc.level.getBlockState(var2.above()).isAir()) {
          if (var2.equals(this.f_H) && com.duelsenjoyer.client.util.InventoryUtil.b() - this.f_I <= (long)Math.ceil(com.duelsenjoyer.client.util.RotationUtil.v()) + 3L) {
             return false;
          }
@@ -699,7 +699,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
          BlockPos var3 = var2.above();
          AABB var4 = new AABB(var3.getX(), var3.getY(), var3.getZ(), var3.getX() + 1, var3.getY() + 2, var3.getZ() + 1);
 
-         for (Entity var6 : this.f_a.level.getEntities(null, var4)) {
+         for (Entity var6 : this.mc.level.getEntities(null, var4)) {
             if (!(var6 instanceof EndCrystal var7) || !this.f_J.containsKey(var7.getId())) {
                return false;
             }
@@ -724,7 +724,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
       LivingEntity var2 = null;
       double var3 = this.f_y.get() * this.f_y.get();
 
-      for (Entity var6 : this.f_a.level.entitiesForRendering()) {
+      for (Entity var6 : this.mc.level.entitiesForRendering()) {
          if (var6 instanceof LivingEntity var7
             && var6 != var1
             && CrystalHelper.a(var6, com.duelsenjoyer.client.util.FriendsManager.I_a.PROJECTILES, true, this.f_A.get(), false, true)) {
@@ -749,8 +749,8 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
       Vec3 var5 = var1.getEyePosition();
       AABB var6 = var1.getBoundingBox().inflate(var3 + 1.0);
 
-      for (EndCrystal var8 : this.f_a.level.getEntitiesOfClass(EndCrystal.class, var6, Entity::isAlive)) {
-         if (var8.getBoundingBox().distanceToSqr(var5) <= var3 * var3 && this.c(var1, var8) && ClassR.a(var2, var8.position(), 6.0F, null) >= this.f_z.get()) {
+      for (EndCrystal var8 : this.mc.level.getEntitiesOfClass(EndCrystal.class, var6, Entity::isAlive)) {
+         if (var8.getBoundingBox().distanceToSqr(var5) <= var3 * var3 && this.c(var1, var8) && ExplosionDamageUtil.a(var2, var8.position(), 6.0F, null) >= this.f_z.get()) {
             return var8;
          }
       }
@@ -786,7 +786,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
             for (int var11 = -var6; var11 <= var6; var11++) {
                var8.set(var7.getX() + var9, var7.getY() + var10, var7.getZ() + var11);
                if (this.d(var8)
-                  && this.f_a.level.getBlockState(var8.above()).isAir()
+                  && this.mc.level.getBlockState(var8.above()).isAir()
                   && !(var3.distanceToSqr(var8.getX() + 0.5, var8.getY() + 1.0, var8.getZ() + 0.5) > var4 * var4)
                   && !(var2.distanceToSqr(var8.getX() + 0.5, var8.getY() + 1.0, var8.getZ() + 0.5) > 64.0)) {
                   this.f_Y.add(var8.immutable());
@@ -813,7 +813,7 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
          AABB var16 = new AABB(var15.getX(), var15.getY(), var15.getZ(), var15.getX() + 1, var15.getY() + 2, var15.getZ() + 1);
          boolean var17 = false;
 
-         for (Entity var19 : this.f_a.level.getEntities(null, var16)) {
+         for (Entity var19 : this.mc.level.getEntities(null, var16)) {
             if (!(var19 instanceof EndCrystal)) {
                var17 = true;
                break;
@@ -822,9 +822,9 @@ public final class AutoCrystal extends com.duelsenjoyer.client.module.Module {
 
          if (!var17) {
             Vec3 var24 = e(var14);
-            BlockHitResult var25 = this.f_a.level.clip(new ClipContext(var3, var24.add(0.0, -0.01, 0.0), Block.OUTLINE, Fluid.NONE, var1));
+            BlockHitResult var25 = this.mc.level.clip(new ClipContext(var3, var24.add(0.0, -0.01, 0.0), Block.OUTLINE, Fluid.NONE, var1));
             if (var25.getType() != Type.BLOCK || var25.getBlockPos().equals(var14)) {
-               float var20 = ClassR.a(var2, var24, 6.0F, null);
+               float var20 = ExplosionDamageUtil.a(var2, var24, 6.0F, null);
                if (!(var20 < var23) && this.b(var1, var14)) {
                   var23 = var20;
                   var22 = var14;

@@ -45,7 +45,7 @@ public final class HubE {
    public boolean f_t;
    public long f_u;
    public String f_v;
-   public final StringSetting f_w = new StringSetting.I_a().b("hub-password").c("Password").d("This config is locked. Enter its password to load it.").c();
+   public final StringSetting f_w = new StringSetting.Builder().name("hub-password").title("Password").description("This config is locked. Enter its password to load it.").build();
    public final List<HubB> f_x = new ArrayList<>();
    public boolean f_y;
    public String f_z;
@@ -59,28 +59,28 @@ public final class HubE {
    public String f_G;
    public boolean f_H;
    public boolean f_I;
-   public final StringSetting f_J = new StringSetting.I_a().b("hub-name").c("Name").d("Shown on the card (max 40 characters).").c();
-   public final StringSetting f_K = new StringSetting.I_a().b("hub-description").c("Description").d("What is this config for? (max 500 characters)").c();
-   public final StringSetting f_L = new StringSetting.I_a().b("hub-tags").c("Tags").d("Comma separated, e.g. pvp, crystal, legit (max 8).").c();
-   public final com.duelsenjoyer.client.setting.BoolSetting f_M = new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-      .b("hub-public")
-      .c("Public")
-      .d("Public configs appear in the Community list. Private ones only in your uploads.")
-      .a(true)
-      .a();
-   public final com.duelsenjoyer.client.setting.BoolSetting f_N = new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-      .b("hub-anonymous")
-      .c("Anonymous")
-      .d("On: no name is sent. Off: your Minecraft name is shown as the author.")
-      .a(true)
-      .a();
-   public final com.duelsenjoyer.client.setting.BoolSetting f_O = new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-      .b("hub-lock")
-      .c("Password")
-      .d("Only people with the password can load it.")
-      .a(false)
-      .a();
-   public final StringSetting f_P = new StringSetting.I_a().b("hub-password").c("Password").d("Leave empty to keep the current password when editing.").a(() -> this.f_O.get()).c();
+   public final StringSetting f_J = new StringSetting.Builder().name("hub-name").title("Name").description("Shown on the card (max 40 characters).").build();
+   public final StringSetting f_K = new StringSetting.Builder().name("hub-description").title("Description").description("What is this config for? (max 500 characters)").build();
+   public final StringSetting f_L = new StringSetting.Builder().name("hub-tags").title("Tags").description("Comma separated, e.g. pvp, crystal, legit (max 8).").build();
+   public final com.duelsenjoyer.client.setting.BoolSetting f_M = new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+      .name("hub-public")
+      .title("Public")
+      .description("Public configs appear in the Community list. Private ones only in your uploads.")
+      .defaultValue(true)
+      .build();
+   public final com.duelsenjoyer.client.setting.BoolSetting f_N = new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+      .name("hub-anonymous")
+      .title("Anonymous")
+      .description("On: no name is sent. Off: your Minecraft name is shown as the author.")
+      .defaultValue(true)
+      .build();
+   public final com.duelsenjoyer.client.setting.BoolSetting f_O = new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+      .name("hub-lock")
+      .title("Password")
+      .description("Only people with the password can load it.")
+      .defaultValue(false)
+      .build();
+   public final StringSetting f_P = new StringSetting.Builder().name("hub-password").title("Password").description("Leave empty to keep the current password when editing.").visible(() -> this.f_O.get()).build();
    public final List<Setting<?>> f_Q = List.of(this.f_J, this.f_K, this.f_L, this.f_M, this.f_N, this.f_O, this.f_P);
    public String f_R;
    public String f_S;
@@ -230,7 +230,7 @@ public final class HubE {
       this.f_q = null;
       this.f_r = var1.f_l;
       this.f_t = false;
-      this.f_w.e("");
+      this.f_w.set("");
       HubA.e(var1.f_a).whenComplete((var2, var3) -> b(() -> {
          if (this.f_n == var1) {
             this.f_p = false;
@@ -380,7 +380,7 @@ public final class HubE {
       this.l();
       this.f_C = var1;
       this.f_G = null;
-      this.f_J.e(var1.length() > 40 ? var1.substring(0, 40) : var1);
+      this.f_J.set(var1.length() > 40 ? var1.substring(0, 40) : var1);
       this.f_D = a(com.duelsenjoyer.client.ProfileManager.a(var1));
    }
 
@@ -447,12 +447,12 @@ public final class HubE {
       this.f_G = var1.f_a;
       this.f_C = null;
       this.f_H = var1.f_g;
-      this.f_J.e(var1.f_b);
-      this.f_K.e(var1.f_c);
-      this.f_L.e(String.join(", ", var1.f_d));
-      this.f_M.e(var1.f_f);
-      this.f_N.e(var1.f_e == null);
-      this.f_O.e(var1.f_g);
+      this.f_J.set(var1.f_b);
+      this.f_K.set(var1.f_c);
+      this.f_L.set(String.join(", ", var1.f_d));
+      this.f_M.set(var1.f_f);
+      this.f_N.set(var1.f_e == null);
+      this.f_O.set(var1.f_g);
       this.f_S = var1.f_n;
       this.f_D = var1.f_o;
    }
@@ -469,7 +469,7 @@ public final class HubE {
       this.f_D = List.of();
 
       for (Setting var2 : this.f_Q) {
-         var2.f();
+         var2.reset();
       }
    }
 
@@ -686,7 +686,7 @@ public final class HubE {
       public boolean f_q;
       public long f_r;
       public String f_s;
-      public final StringSetting f_t = new StringSetting.I_a().b("gamehub-password").c("Password").d("This resource pack is locked. Enter its password to load it.").c();
+      public final StringSetting f_t = new StringSetting.Builder().name("gamehub-password").title("Password").description("This resource pack is locked. Enter its password to load it.").build();
       public final List<HubC> f_u = new ArrayList<>();
       public boolean f_v;
       public String f_w;
@@ -701,33 +701,33 @@ public final class HubE {
       public int f_E;
       private byte[] f_W;
       private int f_X;
-      public final StringSetting f_F = new StringSetting.I_a().b("gamehub-name").c("Name").d("Shown on the card (max 40 characters).").c();
-      public final StringSetting f_G = new StringSetting.I_a().b("gamehub-description").c("Description").d("What does this pack change? (max 500 characters)").c();
-      public final StringSetting f_H = new StringSetting.I_a().b("gamehub-tags").c("Tags").d("Comma separated, e.g. 16x, pvp, blue (max 8).").c();
-      public final com.duelsenjoyer.client.setting.BoolSetting f_I = new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-         .b("gamehub-public")
-         .c("Public")
-         .d("Public packs appear in the Packs list. Private ones only in your uploads.")
-         .a(true)
-         .a();
-      public final com.duelsenjoyer.client.setting.BoolSetting f_J = new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-         .b("gamehub-anonymous")
-         .c("Anonymous")
-         .d("On: no name is sent. Off: your Minecraft name is shown as the author.")
-         .a(true)
-         .a();
-      public final com.duelsenjoyer.client.setting.BoolSetting f_K = new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-         .b("gamehub-lock")
-         .c("Password")
-         .d("Only people with the password can load it.")
-         .a(false)
-         .a();
-      public final StringSetting f_L = new StringSetting.I_a()
-         .b("gamehub-passphrase")
-         .c("Password")
-         .d("Leave empty to keep the current password when editing.")
-         .a(() -> this.f_K.get())
-         .c();
+      public final StringSetting f_F = new StringSetting.Builder().name("gamehub-name").title("Name").description("Shown on the card (max 40 characters).").build();
+      public final StringSetting f_G = new StringSetting.Builder().name("gamehub-description").title("Description").description("What does this pack change? (max 500 characters)").build();
+      public final StringSetting f_H = new StringSetting.Builder().name("gamehub-tags").title("Tags").description("Comma separated, e.g. 16x, pvp, blue (max 8).").build();
+      public final com.duelsenjoyer.client.setting.BoolSetting f_I = new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+         .name("gamehub-public")
+         .title("Public")
+         .description("Public packs appear in the Packs list. Private ones only in your uploads.")
+         .defaultValue(true)
+         .build();
+      public final com.duelsenjoyer.client.setting.BoolSetting f_J = new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+         .name("gamehub-anonymous")
+         .title("Anonymous")
+         .description("On: no name is sent. Off: your Minecraft name is shown as the author.")
+         .defaultValue(true)
+         .build();
+      public final com.duelsenjoyer.client.setting.BoolSetting f_K = new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+         .name("gamehub-lock")
+         .title("Password")
+         .description("Only people with the password can load it.")
+         .defaultValue(false)
+         .build();
+      public final StringSetting f_L = new StringSetting.Builder()
+         .name("gamehub-passphrase")
+         .title("Password")
+         .description("Leave empty to keep the current password when editing.")
+         .visible(() -> this.f_K.get())
+         .build();
       public final List<Setting<?>> f_M = List.of(this.f_F, this.f_G, this.f_H, this.f_I, this.f_J, this.f_K, this.f_L);
       public String f_N;
       public String f_O;
@@ -854,7 +854,7 @@ public final class HubE {
          this.f_n = null;
          this.f_o = var1.f_l;
          this.f_q = false;
-         this.f_t.e("");
+         this.f_t.set("");
          HubA.j(var1.f_a).whenComplete((var2, var3) -> HubE.b(() -> {
             if (this.f_k == var1) {
                this.f_m = false;
@@ -1032,7 +1032,7 @@ public final class HubE {
          this.f_X = var2;
          this.f_E = 0;
          String var4 = var3 == null ? "" : var3;
-         this.f_F.e(var4.length() > 40 ? var4.substring(0, 40) : var4);
+         this.f_F.set(var4.length() > 40 ? var4.substring(0, 40) : var4);
       }
 
       public void e(HubC var1) {
@@ -1042,12 +1042,12 @@ public final class HubE {
          this.f_X = var1.f_n;
          this.f_E = var1.f_p;
          this.f_A = var1.f_g;
-         this.f_F.e(var1.f_b);
-         this.f_G.e(var1.f_c);
-         this.f_H.e(String.join(", ", var1.f_d));
-         this.f_I.e(var1.f_f);
-         this.f_J.e(var1.f_e == null);
-         this.f_K.e(var1.f_g);
+         this.f_F.set(var1.f_b);
+         this.f_G.set(var1.f_c);
+         this.f_H.set(String.join(", ", var1.f_d));
+         this.f_I.set(var1.f_f);
+         this.f_J.set(var1.f_e == null);
+         this.f_K.set(var1.f_g);
          this.f_O = var1.f_q;
       }
 
@@ -1070,7 +1070,7 @@ public final class HubE {
          this.f_E = 0;
 
          for (Setting var2 : this.f_M) {
-            var2.f();
+            var2.reset();
          }
       }
 

@@ -11,54 +11,54 @@ import net.minecraft.world.entity.player.Player;
 
 public final class HitSounds extends com.duelsenjoyer.client.module.Module {
    private static final long f_m = 4000L;
-   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.f_f.a();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.settings.getDefaultGroup();
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_o = this.f_n
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("players-only").d("Only reacts to players, not mobs.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("players-only").description("Only reacts to players, not mobs.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Double> f_p = this.f_n
-      .a(new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("volume").d("Volume of all hit sounds.").a(Double.valueOf(0.8)).a(0.0, 1.0).b(0.0, 1.0).a(2).c());
+      .add(new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("volume").description("Volume of all hit sounds.").defaultValue(Double.valueOf(0.8)).range(0.0, 1.0).sliderRange(0.0, 1.0).decimalPlaces(2).build());
    private final com.duelsenjoyer.client.setting.Setting<Double> f_q = this.f_n
-      .a(new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("pitch").d("Base pitch (1 = normal).").a(Double.valueOf(1.0)).a(0.5, 2.0).b(0.5, 2.0).a(2).c());
+      .add(new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("pitch").description("Base pitch (1 = normal).").defaultValue(Double.valueOf(1.0)).range(0.5, 2.0).sliderRange(0.5, 2.0).decimalPlaces(2).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_r = this.f_n
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("pitch-variation").d("Slightly varies the pitch so fast hits do not sound robotic.").a(true).a());
-   private final com.duelsenjoyer.client.setting.SettingGroup f_s = this.f_f.a("Events");
-   private final com.duelsenjoyer.client.setting.Setting<ClassH> f_t = this.f_s
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("hit"))
-                  .d("Sound when you hit. Client uses the menu sound pack. None = off."))
-               .a(ClassH.Client))
-            .a()
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("pitch-variation").description("Slightly varies the pitch so fast hits do not sound robotic.").defaultValue(true).build());
+   private final com.duelsenjoyer.client.setting.SettingGroup f_s = this.settings.createGroup("Events");
+   private final com.duelsenjoyer.client.setting.Setting<MentionSound> f_t = this.f_s
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("hit"))
+                  .description("Sound when you hit. Client uses the menu sound pack. None = off."))
+               .defaultValue(MentionSound.Client))
+            .build()
       );
-   private final com.duelsenjoyer.client.setting.Setting<ClassH> f_u = this.f_s
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("totem-pop"))
-                  .d("Sound when someone you hit pops a totem."))
-               .a(ClassH.Amethyst))
-            .a()
+   private final com.duelsenjoyer.client.setting.Setting<MentionSound> f_u = this.f_s
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("totem-pop"))
+                  .description("Sound when someone you hit pops a totem."))
+               .defaultValue(MentionSound.Amethyst))
+            .build()
       );
-   private final com.duelsenjoyer.client.setting.Setting<ClassH> f_v = this.f_s
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("kill"))
-                  .d("Sound when someone you hit dies."))
-               .a(ClassH.Levelup))
-            .a()
+   private final com.duelsenjoyer.client.setting.Setting<MentionSound> f_v = this.f_s
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("kill"))
+                  .description("Sound when someone you hit dies."))
+               .defaultValue(MentionSound.Levelup))
+            .build()
       );
    private final Map<Integer, Long> f_w = new HashMap<>();
 
    public HitSounds() {
-      super(com.duelsenjoyer.client.module.Category.f_g, "hit-sounds", "Plays a satisfying sound when you hit a player, pop a totem or get a kill.");
-      this.f_j = false;
+      super(com.duelsenjoyer.client.module.Category.MISC, "hit-sounds", "Plays a satisfying sound when you hit a player, pop a totem or get a kill.");
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_w.clear();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_w.clear();
    }
 
@@ -80,9 +80,9 @@ public final class HitSounds extends com.duelsenjoyer.client.module.Module {
       if (var1.f_a instanceof ClientboundEntityEventPacket var2) {
          byte var4 = var2.getEventId();
          if (var4 == 35 || var4 == 3) {
-            this.f_a.execute(() -> {
-               ClientLevel var3 = this.f_a.level;
-               if (var3 != null && this.i()) {
+            this.mc.execute(() -> {
+               ClientLevel var3 = this.mc.level;
+               if (var3 != null && this.isActive()) {
                   Entity var4x = var2.getEntity(var3);
                   if (var4x != null && System.currentTimeMillis() - this.f_w.getOrDefault(var4x.getId(), 0L) <= 4000L) {
                      if (var4 == 35) {
@@ -99,7 +99,7 @@ public final class HitSounds extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean a(Entity var1) {
-      if (var1 != null && var1 != this.f_a.player) {
+      if (var1 != null && var1 != this.mc.player) {
          return this.f_o.get() ? var1 instanceof Player : var1 instanceof LivingEntity;
       } else {
          return false;

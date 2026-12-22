@@ -54,115 +54,115 @@ public final class KillEffects extends com.duelsenjoyer.client.module.Module {
    private int f_N = -1;
 
    public KillEffects() {
-      super(com.duelsenjoyer.client.module.Category.f_e, "kill-effects", "Kill Effects", "A themed animation where the players you kill die.");
-      com.duelsenjoyer.client.event.EventBus.a(new KillEffects.I_c());
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Look");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Sound");
-      this.f_q = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("kill-effect"))
-                     .c("Effect"))
-                  .d("The animation that plays where your victim died. Each card shows it live; click one to pick it."))
-               .a(KillEffects.I_b.Lightning))
-            .a()
+      super(com.duelsenjoyer.client.module.Category.VISUALS, "kill-effects", "Kill Effects", "A themed animation where the players you kill die.");
+      com.duelsenjoyer.client.event.EventBus.subscribe(new KillEffects.I_c());
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Look");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Sound");
+      this.f_q = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("kill-effect"))
+                     .title("Effect"))
+                  .description("The animation that plays where your victim died. Each card shows it live; click one to pick it."))
+               .defaultValue(KillEffects.I_b.Lightning))
+            .build()
       );
-      var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("kill-preview")
-            .c("Preview")
-            .d("Closes the menu and plays the selected effect a few blocks in front of you.")
-            .a(false)
-            .a(var1x -> {
+      var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("kill-preview")
+            .title("Preview")
+            .description("Closes the menu and plays the selected effect a few blocks in front of you.")
+            .defaultValue(false)
+            .onChanged(var1x -> {
                if (var1x) {
-                  this.f_a.execute(() -> {
-                     if (this.f_f.b("kill-preview") instanceof com.duelsenjoyer.client.setting.BoolSetting var2x) {
-                        var2x.e(false);
+                  this.mc.execute(() -> {
+                     if (this.settings.get("kill-preview") instanceof com.duelsenjoyer.client.setting.BoolSetting var2x) {
+                        var2x.set(false);
                      }
 
                      this.a();
                   });
                }
             })
-            .a()
+            .build()
       );
-      this.f_r = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("players").c("Players").d("Play the effect when you kill a player.").a(true).a());
-      this.f_s = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hostiles").c("Hostile mobs").d("Also for monsters like zombies and creepers.").a(false).a());
-      this.f_t = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("animals").c("Animals & other mobs").d("Also for animals and every other mob.").a(false).a());
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("totem-pops").c("Totem pops").d("A small burst when someone you hit pops a totem.").a(true).a()
+      this.f_r = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("players").title("Players").description("Play the effect when you kill a player.").defaultValue(true).build());
+      this.f_s = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hostiles").title("Hostile mobs").description("Also for monsters like zombies and creepers.").defaultValue(false).build());
+      this.f_t = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("animals").title("Animals & other mobs").description("Also for animals and every other mob.").defaultValue(false).build());
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("totem-pops").title("Totem pops").description("A small burst when someone you hit pops a totem.").defaultValue(true).build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hide-body")
-            .c("Hide the body")
-            .d("Removes the falling body on your screen, so only the effect is left.")
-            .a(false)
-            .a()
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hide-body")
+            .title("Hide the body")
+            .description("Removes the falling body on your screen, so only the effect is left.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_w = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("kill-time")
-            .c("Kill credit time")
-            .d("Seconds after your last hit in which their death still counts as your kill.")
-            .a(Integer.valueOf(8))
-            .a(1, 30)
-            .b(2, 20)
-            .a()
+      this.f_w = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("kill-time")
+            .title("Kill credit time")
+            .description("Seconds after your last hit in which their death still counts as your kill.")
+            .defaultValue(Integer.valueOf(8))
+            .range(1, 30)
+            .sliderRange(2, 20)
+            .build()
       );
-      this.f_x = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("size").c("Size").d("How big the effect is.").a(Double.valueOf(1.0)).a(0.5, 2.5).b(0.5, 2.0).a(2).c()
+      this.f_x = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("size").title("Size").description("How big the effect is.").defaultValue(Double.valueOf(1.0)).range(0.5, 2.5).sliderRange(0.5, 2.0).decimalPlaces(2).build()
       );
-      this.f_y = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("duration")
-            .c("Length")
-            .d("Longer or shorter animations (1 = normal).")
-            .a(Double.valueOf(1.0))
-            .a(0.5, 2.0)
-            .b(0.5, 2.0)
-            .a(2)
-            .c()
+      this.f_y = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("duration")
+            .title("Length")
+            .description("Longer or shorter animations (1 = normal).")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.5, 2.0)
+            .sliderRange(0.5, 2.0)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_z = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("color-mode"))
-                     .c("Colours"))
-                  .d("Theme = the colours of your menu theme. Custom = pick your own."))
-               .a(KillEffects.I_a.Theme))
-            .a()
+      this.f_z = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("color-mode"))
+                     .title("Colours"))
+                  .description("Theme = the colours of your menu theme. Custom = pick your own."))
+               .defaultValue(KillEffects.I_a.Theme))
+            .build()
       );
-      this.f_A = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("color-1")
-            .c("Main colour")
-            .d("Main colour of the effect.")
-            .a(139, 92, 246, 255)
-            .a(() -> this.f_z.get() == KillEffects.I_a.Custom)
-            .a()
+      this.f_A = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("color-1")
+            .title("Main colour")
+            .description("Main colour of the effect.")
+            .defaultValue(139, 92, 246, 255)
+            .visible(() -> this.f_z.get() == KillEffects.I_a.Custom)
+            .build()
       );
-      this.f_B = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("color-2")
-            .c("Second colour")
-            .d("Second colour of the effect.")
-            .a(52, 211, 153, 255)
-            .a(() -> this.f_z.get() == KillEffects.I_a.Custom)
-            .a()
+      this.f_B = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("color-2")
+            .title("Second colour")
+            .description("Second colour of the effect.")
+            .defaultValue(52, 211, 153, 255)
+            .visible(() -> this.f_z.get() == KillEffects.I_a.Custom)
+            .build()
       );
-      this.f_C = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("sound").c("Sound").d("Play a sound with the effect.").a(true).a());
-      this.f_D = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("volume")
-            .c("Volume")
-            .d("How loud the effect sounds are.")
-            .a(Integer.valueOf(70))
-            .a(0, 100)
-            .b(0, 100)
-            .a(() -> this.f_C.get())
-            .a()
+      this.f_C = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("sound").title("Sound").description("Play a sound with the effect.").defaultValue(true).build());
+      this.f_D = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("volume")
+            .title("Volume")
+            .description("How loud the effect sounds are.")
+            .defaultValue(Integer.valueOf(70))
+            .range(0, 100)
+            .sliderRange(0, 100)
+            .visible(() -> this.f_C.get())
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
       f_o = this;
       b();
    }
@@ -184,9 +184,9 @@ public final class KillEffects extends com.duelsenjoyer.client.module.Module {
 
    private static void c() {
       KillEffects var0 = f_o;
-      if (var0 != null && var0.f_a.level != null) {
+      if (var0 != null && var0.mc.level != null) {
          var0.d();
-         com.duelsenjoyer.client.util.shader.ShaderA.a(var0.f_a.gameRenderer.mainCamera().position());
+         com.duelsenjoyer.client.util.shader.ShaderA.a(var0.mc.gameRenderer.mainCamera().position());
       } else {
          com.duelsenjoyer.client.util.shader.ShaderA.b();
       }
@@ -205,12 +205,12 @@ public final class KillEffects extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.e();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.e();
       com.duelsenjoyer.client.util.shader.ShaderA.b();
    }
@@ -224,7 +224,7 @@ public final class KillEffects extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean a(LivingEntity var1) {
-      if (var1 == this.f_a.player || var1 instanceof ArmorStand) {
+      if (var1 == this.mc.player || var1 instanceof ArmorStand) {
          return false;
       } else if (var1 instanceof Player) {
          return this.f_r.get();
@@ -296,21 +296,21 @@ public final class KillEffects extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      if (this.f_a.level != null && this.f_a.player != null) {
-         if (this.f_a.level != this.f_M) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      if (this.mc.level != null && this.mc.player != null) {
+         if (this.mc.level != this.f_M) {
             this.e();
             com.duelsenjoyer.client.util.shader.ShaderA.b();
-            this.f_M = this.f_a.level;
+            this.f_M = this.mc.level;
          }
 
          this.d();
-         int var2 = this.f_a.player.getId();
+         int var2 = this.mc.player.getId();
 
          Object var3;
          while ((var3 = this.f_H.poll()) != null) {
             if (var3 instanceof BlockPos var4) {
-               BlockState var15 = this.f_a.level.getBlockState(var4);
+               BlockState var15 = this.mc.level.getBlockState(var4);
                if (var15.is(Blocks.RESPAWN_ANCHOR) || var15.getBlock() instanceof BedBlock) {
                   this.a(var4.getX() + 0.5, var4.getY() + 0.5, var4.getZ() + 0.5, -1);
                }
@@ -323,7 +323,7 @@ public final class KillEffects extends com.duelsenjoyer.client.module.Module {
                   )) {
                   this.a(var5.entityId());
                }
-            } else if (var3 instanceof ClientboundEntityEventPacket var6 && var6.getEntity(this.f_a.level) instanceof LivingEntity var8) {
+            } else if (var3 instanceof ClientboundEntityEventPacket var6 && var6.getEntity(this.mc.level) instanceof LivingEntity var8) {
                if (var6.getEventId() == 3) {
                   this.b(var8);
                } else if (this.f_u.get() && this.a(var8) && this.b(var8.getId())) {
@@ -351,7 +351,7 @@ public final class KillEffects extends com.duelsenjoyer.client.module.Module {
 
             for (int var16 = 0; var16 < this.f_G.size(); var16++) {
                int var9 = this.f_G.getInt(var16);
-               if (this.f_a.level.getEntity(var9) instanceof LivingEntity var11 && (var11.isDeadOrDying() || var11.getHealth() <= 0.0F)) {
+               if (this.mc.level.getEntity(var9) instanceof LivingEntity var11 && (var11.isDeadOrDying() || var11.getHealth() <= 0.0F)) {
                   this.b(var11);
                } else if (var12 - this.f_E.get(var9) > var14 + 1000000000L) {
                   this.f_E.remove(var9);
@@ -359,7 +359,7 @@ public final class KillEffects extends com.duelsenjoyer.client.module.Module {
             }
          }
 
-         if (!this.f_F.isEmpty() && this.f_a.level.getGameTime() % 40L == 0L) {
+         if (!this.f_F.isEmpty() && this.mc.level.getGameTime() % 40L == 0L) {
             long var13 = System.nanoTime();
             this.f_F.values().removeIf(var2x -> var13 - var2x > 10000000000L);
          }
@@ -377,8 +377,8 @@ public final class KillEffects extends com.duelsenjoyer.client.module.Module {
          if (this.a(var1) && !this.f_F.containsKey(var2)) {
             this.f_F.put(var2, System.nanoTime());
             this.a(var1.getX(), var1.getY(), var1.getZ(), var1.getBbHeight(), var1.getVisualRotationYInDegrees(), var1.getName().getString());
-            if (this.f_v.get() && this.f_a.level != null) {
-               this.f_a.level.removeEntity(var2, RemovalReason.DISCARDED);
+            if (this.f_v.get() && this.mc.level != null) {
+               this.mc.level.removeEntity(var2, RemovalReason.DISCARDED);
             }
          }
       }
@@ -408,15 +408,15 @@ public final class KillEffects extends com.duelsenjoyer.client.module.Module {
    }
 
    public void a() {
-      if (this.f_a.player != null && this.f_a.level != null) {
-         if (this.f_a.gui.screen() != null) {
-            this.f_a.gui.setScreen(null);
+      if (this.mc.player != null && this.mc.level != null) {
+         if (this.mc.gui.screen() != null) {
+            this.mc.gui.setScreen(null);
          }
 
-         double var1 = Math.toRadians(this.f_a.player.getYRot());
-         double var3 = this.f_a.player.getX() - Math.sin(var1) * 4.0;
-         double var5 = this.f_a.player.getZ() + Math.cos(var1) * 4.0;
-         this.a(var3, this.f_a.player.getY(), var5, 1.8F, this.f_a.player.getYRot() + 180.0F, this.f_a.player.getName().getString());
+         double var1 = Math.toRadians(this.mc.player.getYRot());
+         double var3 = this.mc.player.getX() - Math.sin(var1) * 4.0;
+         double var5 = this.mc.player.getZ() + Math.cos(var1) * 4.0;
+         this.a(var3, this.mc.player.getY(), var5, 1.8F, this.mc.player.getYRot() + 180.0F, this.mc.player.getName().getString());
       }
    }
 

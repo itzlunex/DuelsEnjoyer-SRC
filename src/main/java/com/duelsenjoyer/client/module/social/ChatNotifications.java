@@ -1,20 +1,20 @@
 package com.duelsenjoyer.client.module.social;
 
 public final class ChatNotifications extends com.duelsenjoyer.client.module.Module {
-   private final com.duelsenjoyer.client.setting.SettingGroup f_m = this.f_f.a();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_m = this.settings.getDefaultGroup();
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_n = this.f_m
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("toggle-messages").d("\"Toggled X on/off\" when you use a keybind.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("toggle-messages").description("\"Toggled X on/off\" when you use a keybind.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_o = this.f_m
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("info").d("Status messages from modules (e.g. \"Delivered to order #3\").").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("info").description("Status messages from modules (e.g. \"Delivered to order #3\").").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_p = this.f_m
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("warnings").d("Warnings from modules.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("warnings").description("Warnings from modules.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_q = this.f_m
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("errors").d("Errors from modules (e.g. \"No cobwebs in your hotbar\").").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("errors").description("Errors from modules (e.g. \"No cobwebs in your hotbar\").").defaultValue(true).build());
 
    public ChatNotifications() {
-      super(com.duelsenjoyer.client.module.Category.f_g, "chat-notifications", "Shows DuelsEnjoyer messages in chat. Turn off for a clean chat.");
-      this.f_j = false;
-      this.f();
+      super(com.duelsenjoyer.client.module.Category.MISC, "chat-notifications", "Shows DuelsEnjoyer messages in chat. Turn off for a clean chat.");
+      this.chatFeedback = false;
+      this.setActiveDirect();
    }
 
    public static boolean a(ChatNotifications.I_a var0) {
@@ -23,7 +23,7 @@ public final class ChatNotifications extends com.duelsenjoyer.client.module.Modu
          return true;
       }
 
-      if (!var1.i()) {
+      if (!var1.isActive()) {
          return true;
       }
 

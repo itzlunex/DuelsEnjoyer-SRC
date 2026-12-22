@@ -58,106 +58,106 @@ public final class InventorySummary extends com.duelsenjoyer.client.module.Modul
 
    public InventorySummary() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "inventory-summary",
          "Inventory Summary",
          "Shows a compact, movable list of every item inside the open chest or inventory, filtered to the items you choose."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Filter");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Look");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Position");
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("include-inventory")
-            .c("Count your inventory too")
-            .d("Adds the items in your own inventory to the list while a chest is open.")
-            .a(false)
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Filter");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Look");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Position");
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("include-inventory")
+            .title("Count your inventory too")
+            .description("Adds the items in your own inventory to the list while a chest is open.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("shulker-contents")
-            .c("Count shulker contents")
-            .d("Adds the items stored inside shulker boxes (and other filled containers) to the totals.")
-            .a(true)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("shulker-contents")
+            .title("Count shulker contents")
+            .description("Adds the items stored inside shulker boxes (and other filled containers) to the totals.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_q = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("item-filter"))
-                     .c("Item filter"))
-                  .d("Off = every item. Whitelist = only the items in the list. Blacklist = everything except the list."))
-               .a(InventorySummary.I_b.Off))
-            .a()
+      this.f_q = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("item-filter"))
+                     .title("Item filter"))
+                  .description("Off = every item. Whitelist = only the items in the list. Blacklist = everything except the list."))
+               .defaultValue(InventorySummary.I_b.Off))
+            .build()
       );
-      this.f_r = var2.a(
-         new com.duelsenjoyer.client.setting.ItemListSetting.I_a().b("filter-items").d("The items the whitelist / blacklist uses.").a(() -> this.f_q.get() != InventorySummary.I_b.Off).a()
+      this.f_r = var2.add(
+         new com.duelsenjoyer.client.setting.ItemListSetting.Builder().name("filter-items").description("The items the whitelist / blacklist uses.").visible(() -> this.f_q.get() != InventorySummary.I_b.Off).build()
       );
-      this.f_p = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("item-names")
-            .d("Shows the item names next to the icons. Off = a narrow list with icons and counts only.")
-            .a(true)
-            .a()
+      this.f_p = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("item-names")
+            .description("Shows the item names next to the icons. Off = a narrow list with icons and counts only.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_s = var3.a(new com.duelsenjoyer.client.setting.IntSetting.I_a().b("scale").d("Size of the list in percent.").a(Integer.valueOf(100)).a(50, 150).b(60, 140).a());
-      this.f_t = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("background-opacity")
-            .d("Opacity of the glass panel in percent.")
-            .a(Integer.valueOf(80))
-            .a(0, 100)
-            .b(0, 100)
-            .a()
+      this.f_s = var3.add(new com.duelsenjoyer.client.setting.IntSetting.Builder().name("scale").description("Size of the list in percent.").defaultValue(Integer.valueOf(100)).range(50, 150).sliderRange(60, 140).build());
+      this.f_t = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("background-opacity")
+            .description("Opacity of the glass panel in percent.")
+            .defaultValue(Integer.valueOf(80))
+            .range(0, 100)
+            .sliderRange(0, 100)
+            .build()
       );
-      this.f_w = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("open-hud-editor")
-            .c("Open HUD Editor")
-            .d("Click to open the HUD editor and drag the panel anywhere.")
-            .a(false)
-            .a(var1x -> {
+      this.f_w = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("open-hud-editor")
+            .title("Open HUD Editor")
+            .description("Click to open the HUD editor and drag the panel anywhere.")
+            .defaultValue(false)
+            .onChanged(var1x -> {
                if (var1x) {
-                  this.f_a.execute(() -> {
-                     this.t().e(false);
-                     if (this.f_a.player != null) {
-                        this.f_a.gui.setScreen(new com.duelsenjoyer.client.gui.HudEditorScreen());
+                  this.mc.execute(() -> {
+                     this.t().set(false);
+                     if (this.mc.player != null) {
+                        this.mc.gui.setScreen(new com.duelsenjoyer.client.gui.HudEditorScreen());
                      }
                   });
                }
             })
-            .a()
+            .build()
       );
-      this.f_u = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("position-x")
-            .d("Horizontal anchor in percent of the screen (left half: grows right, right half: grows left).")
-            .a(Double.valueOf(80.0))
-            .a(0.0, 100.0)
-            .b(0.0, 100.0)
-            .a(1)
-            .c()
+      this.f_u = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("position-x")
+            .description("Horizontal anchor in percent of the screen (left half: grows right, right half: grows left).")
+            .defaultValue(Double.valueOf(80.0))
+            .range(0.0, 100.0)
+            .sliderRange(0.0, 100.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_v = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("position-y")
-            .d("Vertical anchor in percent of the screen (top half: grows down, bottom half: grows up).")
-            .a(Double.valueOf(20.0))
-            .a(0.0, 100.0)
-            .b(0.0, 100.0)
-            .a(1)
-            .c()
+      this.f_v = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("position-y")
+            .description("Vertical anchor in percent of the screen (top half: grows down, bottom half: grows up).")
+            .defaultValue(Double.valueOf(20.0))
+            .range(0.0, 100.0)
+            .sliderRange(0.0, 100.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
       com.duelsenjoyer.client.gui.HudEditorScreen.a(this);
       ScreenEvents.AFTER_INIT.register((AfterInit)(var1x, var2x, var3x, var4x) -> {
-         if (this.i() && var2x instanceof AbstractContainerScreen var5 && !(var2x instanceof CreativeModeInventoryScreen)) {
+         if (this.isActive() && var2x instanceof AbstractContainerScreen var5 && !(var2x instanceof CreativeModeInventoryScreen)) {
             this.f_G = 0.0F;
             this.f_H = 0.0F;
             this.f_F = null;
             ScreenEvents.afterExtract(var2x).register((AfterExtract)(var2xx, var3xx, var4xx, var5x, var6) -> {
-               if (this.i()) {
+               if (this.isActive()) {
                   try {
                      this.a(var5, var3xx, var4xx, var5x);
                   } catch (Throwable var8) {
@@ -166,7 +166,7 @@ public final class InventorySummary extends com.duelsenjoyer.client.module.Modul
                }
             });
             ScreenMouseEvents.allowMouseScroll(var2x).register((AllowMouseScroll)(var1xx, var2xx, var4xx, var6, var8) -> {
-               if (this.i() && var2xx >= this.f_J && var2xx < this.f_L && var4xx >= this.f_K && var4xx < this.f_M) {
+               if (this.isActive() && var2xx >= this.f_J && var2xx < this.f_L && var4xx >= this.f_K && var4xx < this.f_M) {
                   this.f_G -= (float)var8 * 3.0F;
                   return false;
                } else {
@@ -182,7 +182,7 @@ public final class InventorySummary extends com.duelsenjoyer.client.module.Modul
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_A.clear();
       this.f_x.clear();
       this.f_F = null;
@@ -229,8 +229,8 @@ public final class InventorySummary extends com.duelsenjoyer.client.module.Modul
       this.f_x.clear();
       this.f_D = true;
       boolean var1 = this.f_o.get();
-      if (this.f_a.player != null) {
-         Inventory var2 = this.f_a.player.getInventory();
+      if (this.mc.player != null) {
+         Inventory var2 = this.mc.player.getInventory();
 
          for (int var3 = 0; var3 < 36; var3++) {
             this.a(var2.getItem(var3), var1);
@@ -321,8 +321,8 @@ public final class InventorySummary extends com.duelsenjoyer.client.module.Modul
       float var10 = 14.0F;
       float var11 = var7 ? 128.0F : 58.0F;
       float var12 = Math.max(1, var5) * var8;
-      int var13 = this.f_a.getWindow().getGuiScaledWidth();
-      int var14 = this.f_a.getWindow().getGuiScaledHeight();
+      int var13 = this.mc.getWindow().getGuiScaledWidth();
+      int var14 = this.mc.getWindow().getGuiScaledHeight();
       float var15 = (var14 - 8.0F) / var6;
       float var16 = Math.min(var10 + var9 + var12 + var9 - 2.0F, var15);
       float var17 = var11 * var6;
@@ -442,7 +442,7 @@ public final class InventorySummary extends com.duelsenjoyer.client.module.Modul
                   ? "  (" + var52 + " × " + var36.f_a.getDefaultMaxStackSize() + (var54 > 0 ? " + " + var54 : "") + ")"
                   : ""
             );
-         var1.setComponentTooltipForNextFrame(this.f_a.font, List.of(Component.literal(var36.f_d), Component.literal("§7" + var56)), var2, var3);
+         var1.setComponentTooltipForNextFrame(this.mc.font, List.of(Component.literal(var36.f_d), Component.literal("§7" + var56)), var2, var3);
       }
    }
 
@@ -465,7 +465,7 @@ public final class InventorySummary extends com.duelsenjoyer.client.module.Modul
 
    @Override
    public boolean a() {
-      return this.i();
+      return this.isActive();
    }
 
    @Override
@@ -486,14 +486,14 @@ public final class InventorySummary extends com.duelsenjoyer.client.module.Modul
       var3 = Math.max(0.0, Math.min(var6 - var9, var3));
       double var11 = var1 + var7 / 2.0 > var5 / 2.0 ? var1 + var7 : var1;
       double var13 = var3 + var9 / 2.0 > var6 / 2.0 ? var3 + var9 : var3;
-      this.f_u.e(Math.max(0.0, Math.min(100.0, var11 * 100.0 / Math.max(1, var5))));
-      this.f_v.e(Math.max(0.0, Math.min(100.0, var13 * 100.0 / Math.max(1, var6))));
+      this.f_u.set(Math.max(0.0, Math.min(100.0, var11 * 100.0 / Math.max(1, var5))));
+      this.f_v.set(Math.max(0.0, Math.min(100.0, var13 * 100.0 / Math.max(1, var6))));
    }
 
    @Override
    public void d() {
-      this.f_u.f();
-      this.f_v.f();
+      this.f_u.reset();
+      this.f_v.reset();
    }
 
    @Override

@@ -37,100 +37,100 @@ public final class NickHider extends com.duelsenjoyer.client.module.Module {
 
    public NickHider() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "nick-hider",
          "Nick Hider",
          "Hides your name and the names of other players for clips and montages: name tags, tab list, chat, scoreboard, titles. Only on your screen."
       );
       f_n = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Other players");
-      this.f_o = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hide-own-name").c("Hide My Name").d("Shows your alias instead of your name.").a(true).a());
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.StringSetting.I_a().b("own-alias").c("My Alias").d("Shown instead of your name.").a("Me").a(() -> this.f_o.get()).c()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Other players");
+      this.f_o = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hide-own-name").title("Hide My Name").description("Shows your alias instead of your name.").defaultValue(true).build());
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.StringSetting.Builder().name("own-alias").title("My Alias").description("Shown instead of your name.").defaultValue("Me").visible(() -> this.f_o.get()).build()
       );
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("replace-everywhere")
-            .c("Replace Everywhere")
-            .d("Also replaces the names in chat, scoreboard, titles, boss bars, signs and menus. Off = only name tags and tab list.")
-            .a(true)
-            .a()
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("replace-everywhere")
+            .title("Replace Everywhere")
+            .description("Also replaces the names in chat, scoreboard, titles, boss bars, signs and menus. Off = only name tags and tab list.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_q = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hide-other-names")
-            .c("Hide Enemy Names")
-            .d("Shows an alias instead of the names of other players.")
-            .a(true)
-            .a()
+      this.f_q = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hide-other-names")
+            .title("Hide Enemy Names")
+            .description("Shows an alias instead of the names of other players.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_r = var2.a(
-         new com.duelsenjoyer.client.setting.StringSetting.I_a()
-            .b("enemy-alias")
-            .c("Enemy Alias")
-            .d("Shown instead of the name of every player who is not your friend.")
-            .a("Enemy")
-            .a(() -> this.f_q.get())
-            .c()
+      this.f_r = var2.add(
+         new com.duelsenjoyer.client.setting.StringSetting.Builder()
+            .name("enemy-alias")
+            .title("Enemy Alias")
+            .description("Shown instead of the name of every player who is not your friend.")
+            .defaultValue("Enemy")
+            .visible(() -> this.f_q.get())
+            .build()
       );
-      this.f_s = var2.a(
-         new com.duelsenjoyer.client.setting.StringSetting.I_a()
-            .b("friend-alias")
-            .c("Friend Alias")
-            .d("Shown instead of the names of your friends. Empty = friends keep their name.")
-            .a("Friend")
-            .a(() -> this.f_q.get())
-            .c()
+      this.f_s = var2.add(
+         new com.duelsenjoyer.client.setting.StringSetting.Builder()
+            .name("friend-alias")
+            .title("Friend Alias")
+            .description("Shown instead of the names of your friends. Empty = friends keep their name.")
+            .defaultValue("Friend")
+            .visible(() -> this.f_q.get())
+            .build()
       );
-      this.f_t = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("number-players")
-            .c("Number Players")
-            .d("Adds a number so you can tell players apart: Enemy 1, Enemy 2 ...")
-            .a(false)
-            .a(() -> this.f_q.get())
-            .a()
+      this.f_t = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("number-players")
+            .title("Number Players")
+            .description("Adds a number so you can tell players apart: Enemy 1, Enemy 2 ...")
+            .defaultValue(false)
+            .visible(() -> this.f_q.get())
+            .build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("no-name-tags")
-            .c("No Name Tags")
-            .d("Other players get no name tag at all (Player Tags included).")
-            .a(false)
-            .a()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("no-name-tags")
+            .title("No Name Tags")
+            .description("Other players get no name tag at all (Player Tags included).")
+            .defaultValue(false)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_w.clear();
       this.a();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_w.clear();
       this.f_x = new NickHider.I_a(0);
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
       if (++this.f_y % 10 == 0) {
          this.a();
       }
    }
 
    private void a() {
-      if (this.f_a.getConnection() != null) {
+      if (this.mc.getConnection() != null) {
          if (this.f_w.size() > 4000) {
             this.f_w.clear();
          }
 
-         String var1 = this.f_a.getUser().getName();
+         String var1 = this.mc.getUser().getName();
 
-         for (PlayerInfo var3 : this.f_a.getConnection().getOnlinePlayers()) {
+         for (PlayerInfo var3 : this.mc.getConnection().getOnlinePlayers()) {
             String var4 = var3.getProfile().name();
             if (c(var4) && !var4.equalsIgnoreCase(var1) && !this.f_w.containsKey(var4)) {
                this.f_w.put(var4, this.f_w.size() + 1);
@@ -178,7 +178,7 @@ public final class NickHider extends com.duelsenjoyer.client.module.Module {
 
    private static NickHider c() {
       NickHider var0 = f_n;
-      return var0 != null && var0.i() ? var0 : null;
+      return var0 != null && var0.isActive() ? var0 : null;
    }
 
    private static boolean a(char var0) {

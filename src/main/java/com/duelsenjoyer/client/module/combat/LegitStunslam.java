@@ -29,82 +29,82 @@ public final class LegitStunslam extends com.duelsenjoyer.client.module.Module {
 
    public LegitStunslam() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "legit-stunslam",
          "Legit Stun Slam",
          "Stun slams like a real player: while you fall onto a shielding enemy it switches to the axe early, breaks the shield, switches to the mace and smashes right before you land. One step per tick, every switch visible."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_m = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("activation"))
-                     .c("Activation"))
-                  .d("Auto = the axe hits as soon as your crosshair is on him. On Click = the axe hit is your own click; the mace follows by itself."))
-               .a(LegitStunslam.I_a.Auto))
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_m = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("activation"))
+                     .title("Activation"))
+                  .description("Auto = the axe hits as soon as your crosshair is on him. On Click = the axe hit is your own click; the mace follows by itself."))
+               .defaultValue(LegitStunslam.I_a.Auto))
+            .build()
       );
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("switch-height")
-            .c("Axe Switch Height")
-            .d(
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("switch-height")
+            .title("Axe Switch Height")
+            .description(
                "Switches to the axe once you are at most this many blocks above the shielding enemy while falling (earlier = calmer, like a player getting ready)."
             )
-            .a(Double.valueOf(20.0))
-            .a(2.0, 40.0)
-            .b(2.0, 40.0)
-            .a(0)
-            .c()
+            .defaultValue(Double.valueOf(20.0))
+            .range(2.0, 40.0)
+            .sliderRange(2.0, 40.0)
+            .decimalPlaces(0)
+            .build()
       );
-      this.f_o = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("after-slam"))
-                     .c("After Slam"))
-                  .d("Switch Back = goes back to the item you held before (one tick later). Keep Mace = the mace stays in your hand."))
-               .a(LegitStunslam.I_b.SwitchBack))
-            .a()
+      this.f_o = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("after-slam"))
+                     .title("After Slam"))
+                  .description("Switch Back = goes back to the item you held before (one tick later). Keep Mace = the mace stays in your hand."))
+               .defaultValue(LegitStunslam.I_b.SwitchBack))
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-when-falling")
-            .c("Only When Falling")
-            .d("Only while you are in the air (the mace hit becomes a smash once you fell more than 1.5 blocks). Off = also on the ground.")
-            .a(true)
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-when-falling")
+            .title("Only When Falling")
+            .description("Only while you are in the air (the mace hit becomes a smash once you fell more than 1.5 blocks). Off = also on the ground.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("reaction-delay")
-            .c("Reaction Delay")
-            .d("Human reaction time before the axe hit once he is on your crosshair, random inside the span. Cut short when you would land first.")
-            .a(40.0, 110.0)
-            .b(0.0, 500.0)
-            .c(0.0, 300.0)
-            .a("ms")
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("reaction-delay")
+            .title("Reaction Delay")
+            .description("Human reaction time before the axe hit once he is on your crosshair, random inside the span. Cut short when you would land first.")
+            .defaultValue(40.0, 110.0)
+            .range(0.0, 500.0)
+            .sliderRange(0.0, 300.0)
+            .unit("ms")
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("fallback-same-tick")
-            .c("Same-Tick Fallback")
-            .d(
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("fallback-same-tick")
+            .title("Same-Tick Fallback")
+            .description(
                "If you would land before the steps can be done one tick apart, the rest goes out in the last tick (less legit, but the slam still lands). Off = the slam is skipped then."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.a();
    }
 
    @Override
-   public void h() {
-      if (this.f_a.player != null) {
-         this.b(this.f_a.player);
+   public void onDeactivate() {
+      if (this.mc.player != null) {
+         this.b(this.mc.player);
       }
 
       this.a();
@@ -118,15 +118,15 @@ public final class LegitStunslam extends com.duelsenjoyer.client.module.Module {
       this.f_z = 0L;
    }
 
-   @com.duelsenjoyer.client.event.EventHandler(a = 200)
+   @com.duelsenjoyer.client.event.EventHandler(priority = 200)
    private void a(com.duelsenjoyer.client.event.AttackEntityEvent var1) {
       if (!this.f_y && !CrystalHelper.a() && this.f_m.get() == LegitStunslam.I_a.OnClick && this.f_s == LegitStunslam.I_c.AXE_READY) {
-         LocalPlayer var2 = this.f_a.player;
+         LocalPlayer var2 = this.mc.player;
          if (var2 != null && var1.f_a == this.f_t) {
             if (CrystalHelper.a(var2.getMainHandItem()) > 0.0F) {
                this.b();
             } else {
-               var1.a();
+               var1.cancel();
                this.f_z = com.duelsenjoyer.client.util.InventoryUtil.b() + 4L;
             }
          }
@@ -134,14 +134,14 @@ public final class LegitStunslam extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       if (var2 == null
-         || this.f_a.level == null
-         || this.f_a.gameMode == null
+         || this.mc.level == null
+         || this.mc.gameMode == null
          || !var2.isAlive()
          || var2.isSpectator()
-         || this.f_a.gui.screen() != null && !(this.f_a.gui.screen() instanceof ChatScreen)) {
+         || this.mc.gui.screen() != null && !(this.mc.gui.screen() instanceof ChatScreen)) {
          if (var2 != null && var2.isAlive() && this.f_s != LegitStunslam.I_c.IDLE) {
             this.f_s = LegitStunslam.I_c.BACK;
          } else {
@@ -215,7 +215,7 @@ public final class LegitStunslam extends com.duelsenjoyer.client.module.Module {
          } else if (this.c(var1, var4) && this.d(var1, var4)) {
             long var7 = System.currentTimeMillis();
             if (this.f_v == 0L) {
-               this.f_v = var7 + Math.round(this.f_q.d());
+               this.f_v = var7 + Math.round(this.f_q.randomDouble());
             }
 
             int var9 = var6 ? a(var1, 80) : 80;
@@ -334,7 +334,7 @@ public final class LegitStunslam extends com.duelsenjoyer.client.module.Module {
 
       try {
          CrystalHelper.a(() -> {
-            this.f_a.gameMode.attack(var1, var2);
+            this.mc.gameMode.attack(var1, var2);
             com.duelsenjoyer.client.util.EntityUtil.a(var1);
          });
       } finally {
@@ -351,7 +351,7 @@ public final class LegitStunslam extends com.duelsenjoyer.client.module.Module {
       Player var3 = null;
       double var4 = 1.7976931348623157E308;
 
-      for (Player var7 : this.f_a.level.players()) {
+      for (Player var7 : this.mc.level.players()) {
          if (var7 != var1 && var7.isAlive() && CrystalHelper.a(var7, com.duelsenjoyer.client.util.FriendsManager.I_a.TRIGGER, true, false, false, true) && CrystalHelper.a(var7)) {
             boolean var8;
             if (var2 && var1.getDeltaMovement().y < 0.0) {
@@ -386,7 +386,7 @@ public final class LegitStunslam extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean d(LocalPlayer var1, LivingEntity var2) {
-      if (this.f_a.hitResult instanceof EntityHitResult var3 && var3.getEntity() == var2) {
+      if (this.mc.hitResult instanceof EntityHitResult var3 && var3.getEntity() == var2) {
          return true;
       } else {
          Vec3 var5 = var1.getEyePosition();

@@ -19,129 +19,129 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult.Type;
 
 public final class AutoMine extends com.duelsenjoyer.client.module.Module {
-   private final SettingGroup f_m = this.f_f.a();
-   private final SettingGroup f_n = this.f_f.a("Tools");
-   private final SettingGroup f_o = this.f_f.a("Aim");
-   private final SettingGroup f_p = this.f_f.a("Pause");
+   private final SettingGroup f_m = this.settings.getDefaultGroup();
+   private final SettingGroup f_n = this.settings.createGroup("Tools");
+   private final SettingGroup f_o = this.settings.createGroup("Aim");
+   private final SettingGroup f_p = this.settings.createGroup("Pause");
    private final com.duelsenjoyer.client.setting.Setting<AutoMine.I_b> f_q = this.f_m
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("mode"))
-                  .d("Look At = mines the block under your crosshair. Vein = also mines every connected block of the same type within reach (whole ore veins)."))
-               .a(AutoMine.I_b.LookAt))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("mode"))
+                  .description("Look At = mines the block under your crosshair. Vein = also mines every connected block of the same type within reach (whole ore veins)."))
+               .defaultValue(AutoMine.I_b.LookAt))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_r = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("vein-only-ores")
-            .c("Vein Only Ores")
-            .d("Vein spreads only through ores, ancient debris and the blocks in your list. Off = through any block type (careful with stone).")
-            .a(true)
-            .a(() -> this.f_q.get() == AutoMine.I_b.Vein)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("vein-only-ores")
+            .title("Vein Only Ores")
+            .description("Vein spreads only through ores, ancient debris and the blocks in your list. Off = through any block type (careful with stone).")
+            .defaultValue(true)
+            .visible(() -> this.f_q.get() == AutoMine.I_b.Vein)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_s = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("vein-limit")
-            .d("Most blocks one vein may add.")
-            .a(Integer.valueOf(24))
-            .a(1, 128)
-            .b(1, 64)
-            .a(() -> this.f_q.get() == AutoMine.I_b.Vein)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("vein-limit")
+            .description("Most blocks one vein may add.")
+            .defaultValue(Integer.valueOf(24))
+            .range(1, 128)
+            .sliderRange(1, 64)
+            .visible(() -> this.f_q.get() == AutoMine.I_b.Vein)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<AutoMine.I_a> f_t = this.f_m
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("block-filter"))
-                  .d("All = every block. Only Listed = only the blocks in the list. Ignore Listed = everything except them."))
-               .a(AutoMine.I_a.All))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("block-filter"))
+                  .description("All = every block. Only Listed = only the blocks in the list. Ignore Listed = everything except them."))
+               .defaultValue(AutoMine.I_a.All))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<List<Block>> f_u = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.BlockListSetting.I_a()
-            .b("blocks")
-            .d("Blocks for the filter (and extra vein blocks).")
-            .a(Blocks.ANCIENT_DEBRIS, Blocks.DIAMOND_ORE, Blocks.DEEPSLATE_DIAMOND_ORE)
-            .a(() -> this.f_t.get() != AutoMine.I_a.All || this.f_q.get() == AutoMine.I_b.Vein)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BlockListSetting.Builder()
+            .name("blocks")
+            .description("Blocks for the filter (and extra vein blocks).")
+            .defaultValue(Blocks.ANCIENT_DEBRIS, Blocks.DIAMOND_ORE, Blocks.DEEPSLATE_DIAMOND_ORE)
+            .visible(() -> this.f_t.get() != AutoMine.I_a.All || this.f_q.get() == AutoMine.I_b.Vein)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_v = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("delay")
-            .c("Delay Between Blocks")
-            .d("Ticks to wait after a block broke before the next one (random inside the span).")
-            .a(0.0, 2.0)
-            .b(0.0, 40.0)
-            .c(0.0, 20.0)
-            .a("ticks")
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("delay")
+            .title("Delay Between Blocks")
+            .description("Ticks to wait after a block broke before the next one (random inside the span).")
+            .defaultValue(0.0, 2.0)
+            .range(0.0, 40.0)
+            .sliderRange(0.0, 20.0)
+            .unit("ticks")
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_w = this.f_m
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-target").d("Outlines the block being mined (and the queued vein).").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-target").description("Outlines the block being mined (and the queued vein).").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_x = this.f_n
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("switch-tool").c("Best Tool").d("Holds the fastest proper tool for each block.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("switch-tool").title("Best Tool").description("Holds the fastest proper tool for each block.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_y = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("tools-from-inventory")
-            .d("Also takes tools from the main inventory (swapped into your hand slot).")
-            .a(false)
-            .a(this.f_x::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("tools-from-inventory")
+            .description("Also takes tools from the main inventory (swapped into your hand slot).")
+            .defaultValue(false)
+            .visible(this.f_x::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_z = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("min-durability")
-            .c("Save Tools Below")
-            .d("Never uses a tool with this little durability left. If only such a tool can harvest the block, it is skipped.")
-            .a(Integer.valueOf(10))
-            .a(0, 200)
-            .b(0, 50)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("min-durability")
+            .title("Save Tools Below")
+            .description("Never uses a tool with this little durability left. If only such a tool can harvest the block, it is skipped.")
+            .defaultValue(Integer.valueOf(10))
+            .range(0, 200)
+            .sliderRange(0, 50)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_A = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("rotation-speed")
-            .d("Vein: how fast your head turns to the next block, degrees per tick (random inside the span).")
-            .a(25.0, 40.0)
-            .b(5.0, 180.0)
-            .c(5.0, 120.0)
-            .a("°/t")
-            .a(() -> this.f_q.get() == AutoMine.I_b.Vein)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("rotation-speed")
+            .description("Vein: how fast your head turns to the next block, degrees per tick (random inside the span).")
+            .defaultValue(25.0, 40.0)
+            .range(5.0, 180.0)
+            .sliderRange(5.0, 120.0)
+            .unit("°/t")
+            .visible(() -> this.f_q.get() == AutoMine.I_b.Vein)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_B = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("human-aim")
-            .d("Vein: human motion with hand tremor, small overshoots and a random spot on the block.")
-            .a(true)
-            .a(() -> this.f_q.get() == AutoMine.I_b.Vein)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("human-aim")
+            .description("Vein: human motion with hand tremor, small overshoots and a random spot on the block.")
+            .defaultValue(true)
+            .visible(() -> this.f_q.get() == AutoMine.I_b.Vein)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_C = this.f_p
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("pause-near-players").d("Stops mining while another (non-friend) player is close.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("pause-near-players").description("Stops mining while another (non-friend) player is close.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Double> f_D = this.f_p
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("player-range")
-            .d("How close a player must be to pause.")
-            .a(Double.valueOf(8.0))
-            .a(2.0, 64.0)
-            .b(2.0, 32.0)
-            .a(0)
-            .a(this.f_C::get)
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("player-range")
+            .description("How close a player must be to pause.")
+            .defaultValue(Double.valueOf(8.0))
+            .range(2.0, 64.0)
+            .sliderRange(2.0, 32.0)
+            .decimalPlaces(0)
+            .visible(this.f_C::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_E = this.f_p
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("pause-in-menus").d("Stops mining while a menu, chat or inventory is open.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("pause-in-menus").description("Stops mining while a menu, chat or inventory is open.").defaultValue(true).build());
    private final com.duelsenjoyer.client.util.pathing.PathingC f_F = new com.duelsenjoyer.client.util.pathing.PathingC(this);
    private final ArrayDeque<BlockPos> f_G = new ArrayDeque<>();
    private BlockPos f_H;
@@ -153,7 +153,7 @@ public final class AutoMine extends com.duelsenjoyer.client.module.Module {
 
    public AutoMine() {
       super(
-         com.duelsenjoyer.client.module.Category.f_c,
+         com.duelsenjoyer.client.module.Category.PLAYER,
          "auto-mine",
          "Auto Mine",
          "Mines for you: the block under your crosshair (Look At) or whole connected veins (Vein), with the best tool."
@@ -161,7 +161,7 @@ public final class AutoMine extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_G.clear();
       this.f_H = null;
       this.f_K = 0;
@@ -169,7 +169,7 @@ public final class AutoMine extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_F.c();
       this.f_G.clear();
       this.f_H = null;
@@ -177,17 +177,17 @@ public final class AutoMine extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null) {
          boolean var3 = var2.isSpectator()
             || var2.isUsingItem()
-            || this.f_E.get() && this.f_a.gui.screen() != null
+            || this.f_E.get() && this.mc.gui.screen() != null
             || this.f_C.get() && com.duelsenjoyer.client.util.pathing.PathingF.a(this.f_D.get()) != null;
          if (var3) {
             this.e();
          } else {
-            if (this.f_H != null && this.f_a.level.getBlockState(this.f_H).isAir()) {
+            if (this.f_H != null && this.mc.level.getBlockState(this.f_H).isAir()) {
                this.a(this.f_H);
             }
 
@@ -207,7 +207,7 @@ public final class AutoMine extends com.duelsenjoyer.client.module.Module {
                   } else if (var4 == com.duelsenjoyer.client.util.pathing.PathingC.I_b.FAILED) {
                      if (this.f_F.f_m && !this.f_H.equals(this.f_M)) {
                         this.f_M = this.f_H;
-                        this.b(com.duelsenjoyer.client.Lang.a("Only a tool that is about to break can harvest this block - skipped."));
+                        this.warning(com.duelsenjoyer.client.Lang.a("Only a tool that is about to break can harvest this block - skipped."));
                      }
 
                      if (this.f_I) {
@@ -232,7 +232,7 @@ public final class AutoMine extends com.duelsenjoyer.client.module.Module {
          this.b(var1);
       }
 
-      this.f_K = this.f_v.e();
+      this.f_K = this.f_v.randomInt();
    }
 
    private void a() {
@@ -241,7 +241,7 @@ public final class AutoMine extends com.duelsenjoyer.client.module.Module {
       this.f_F.f_e = this.f_y.get();
       this.f_F.f_f = this.f_z.get();
       this.f_F.f_g = this.f_B.get();
-      float var1 = (float)this.f_A.d();
+      float var1 = (float)this.f_A.randomDouble();
       this.f_F.f_a = this.f_B.get() ? RotationUtil.I_f.a(var1, 0.35F).b(true) : new RotationUtil.I_f(var1, 1.0F, 0.0F, true, true, true);
    }
 
@@ -252,7 +252,7 @@ public final class AutoMine extends com.duelsenjoyer.client.module.Module {
             if (var1 == null || !var1.equals(this.f_H)) {
                this.f_H = null;
             }
-         } else if (!this.f_a.level.getBlockState(this.f_H).is(this.f_J)) {
+         } else if (!this.mc.level.getBlockState(this.f_H).is(this.f_J)) {
             this.f_G.remove(this.f_H);
             this.f_H = null;
          }
@@ -270,7 +270,7 @@ public final class AutoMine extends com.duelsenjoyer.client.module.Module {
          }
       }
 
-      BlockState var2 = var1 == null ? null : this.f_a.level.getBlockState(var1);
+      BlockState var2 = var1 == null ? null : this.mc.level.getBlockState(var1);
       if (var1 != null && this.a(var2, var1)) {
          if (var2.getBlock() != this.f_J) {
             this.f_G.clear();
@@ -288,11 +288,11 @@ public final class AutoMine extends com.duelsenjoyer.client.module.Module {
    }
 
    private BlockPos c() {
-      return this.f_a.hitResult instanceof BlockHitResult var1 && var1.getType() == Type.BLOCK ? var1.getBlockPos() : null;
+      return this.mc.hitResult instanceof BlockHitResult var1 && var1.getType() == Type.BLOCK ? var1.getBlockPos() : null;
    }
 
    private boolean a(BlockState var1, BlockPos var2) {
-      if (!var1.isAir() && var1.getFluidState().isEmpty() && !(var1.getDestroySpeed(this.f_a.level, var2) < 0.0F)) {
+      if (!var1.isAir() && var1.getFluidState().isEmpty() && !(var1.getDestroySpeed(this.mc.level, var2) < 0.0F)) {
          return switch ((AutoMine.I_a)this.f_t.get()) {
             case All -> true;
             case OnlyListed -> this.f_u.get().contains(var1.getBlock());
@@ -317,7 +317,7 @@ public final class AutoMine extends com.duelsenjoyer.client.module.Module {
    private void b(BlockPos var1) {
       Block var2 = this.f_J;
       if (var2 != null && this.a(var2)) {
-         LocalPlayer var3 = this.f_a.player;
+         LocalPlayer var3 = this.mc.player;
          Vec3 var4 = var3.getEyePosition();
          double var5 = com.duelsenjoyer.client.util.pathing.PathingC.a() + 0.5;
          ArrayDeque var7 = new ArrayDeque();
@@ -354,7 +354,7 @@ public final class AutoMine extends com.duelsenjoyer.client.module.Module {
    }
 
    private BlockPos d() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       Vec3 var2 = var1.getEyePosition();
       double var3 = com.duelsenjoyer.client.util.pathing.PathingC.a();
       BlockPos var5 = null;

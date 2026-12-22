@@ -31,94 +31,94 @@ public final class WindChargeAura extends com.duelsenjoyer.client.module.Module 
 
    public WindChargeAura() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "wind-charge-aura",
          "Wind Charge Deflect",
          "Protects you from wind charges: an enemy's wind charge flying at you is hit away before it reaches you (your head turns only for the server, the camera stays)."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Feedback");
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("range")
-            .c("Range")
-            .d("How close a wind charge has to be before it's hit (blocks). 3 = normal reach.")
-            .a(Double.valueOf(3.0))
-            .a(1.0, 6.0)
-            .b(1.0, 4.5)
-            .a(1)
-            .c()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Feedback");
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("range")
+            .title("Range")
+            .description("How close a wind charge has to be before it's hit (blocks). 3 = normal reach.")
+            .defaultValue(Double.valueOf(3.0))
+            .range(1.0, 6.0)
+            .sliderRange(1.0, 4.5)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("react-within")
-            .c("React Within")
-            .d("Only charges that would reach you within this many ticks count as incoming (20 ticks = 1 second).")
-            .a(Integer.valueOf(8))
-            .a(2, 20)
-            .b(2, 20)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("react-within")
+            .title("React Within")
+            .description("Only charges that would reach you within this many ticks count as incoming (20 ticks = 1 second).")
+            .defaultValue(Integer.valueOf(8))
+            .range(2, 20)
+            .sliderRange(2, 20)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("danger-zone")
-            .c("Danger Zone")
-            .d("How close to you a charge has to fly (or burst) to count as dangerous (blocks). Charges passing further away are left alone.")
-            .a(Double.valueOf(1.5))
-            .a(0.3, 3.0)
-            .b(0.3, 3.0)
-            .a(1)
-            .c()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("danger-zone")
+            .title("Danger Zone")
+            .description("How close to you a charge has to fly (or burst) to count as dangerous (blocks). Charges passing further away are left alone.")
+            .defaultValue(Double.valueOf(1.5))
+            .range(0.3, 3.0)
+            .sliderRange(0.3, 3.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("silent-aim")
-            .c("Silent Aim")
-            .d(
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("silent-aim")
+            .title("Silent Aim")
+            .description(
                "Turns your head to the charge for the server only (camera stays), so it flies back the way it came. Off = hits without turning, the charge flies where you look."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("prediction")
-            .c("Prediction")
-            .d("Calculates where the charge will be when your hit reaches the server (uses your ping). Leave on.")
-            .a(true)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("prediction")
+            .title("Prediction")
+            .description("Calculates where the charge will be when your hit reaches the server (uses your ping). Leave on.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-when-charged")
-            .c("Only When Recharged")
-            .d("Only hits a charge when your attack is fully recharged, so it never costs you a sword hit. Off = always protects you.")
-            .a(false)
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-when-charged")
+            .title("Only When Recharged")
+            .description("Only hits a charge when your attack is fully recharged, so it never costs you a sword hit. Off = always protects you.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("pause-while-using")
-            .c("Pause While Using Items")
-            .d("Does nothing while you eat, drink, block or draw a bow.")
-            .a(true)
-            .a()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("pause-while-using")
+            .title("Pause While Using Items")
+            .description("Does nothing while you eat, drink, block or draw a bow.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("highlight").c("Highlight").d("Marks incoming wind charges in your theme colors.").a(true).a()
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("highlight").title("Highlight").description("Marks incoming wind charges in your theme colors.").defaultValue(true).build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_v.clear();
       this.f_w = null;
       this.f_x = false;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_v.clear();
       this.f_w = null;
       this.f_x = false;
@@ -126,10 +126,10 @@ public final class WindChargeAura extends com.duelsenjoyer.client.module.Module 
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       this.f_w = null;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null) {
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null) {
          long var3 = com.duelsenjoyer.client.util.InventoryUtil.b();
          this.f_v.values().removeIf(var2x -> var3 - var2x > 100L);
          if (this.f_x && var3 - this.f_y > 3L) {
@@ -143,7 +143,7 @@ public final class WindChargeAura extends com.duelsenjoyer.client.module.Module 
             AbstractWindCharge var10 = null;
             double var11 = 1.7976931348623157E308;
 
-            for (Entity var14 : this.f_a.level.entitiesForRendering()) {
+            for (Entity var14 : this.mc.level.entitiesForRendering()) {
                if (var14 instanceof AbstractWindCharge var15 && !var15.isRemoved() && var15.getOwner() != var2) {
                   double var16 = this.a(var2, var15);
                   if (!(var16 < 0.0) && (!this.f_r.get() || !(var16 <= var5 - 0.5)) && var16 < var11) {
@@ -157,7 +157,7 @@ public final class WindChargeAura extends com.duelsenjoyer.client.module.Module 
             if (var10 != null && !this.f_x) {
                Long var18 = this.f_v.get(var10.getId());
                if (var18 == null || var3 - var18 > (long)Math.ceil(com.duelsenjoyer.client.util.RotationUtil.v()) + 3L) {
-                  if ((this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen)
+                  if ((this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen)
                      && (!this.f_t.get() || !var2.isUsingItem())
                      && (!this.f_s.get() || !(CrystalHelper.c(var2) < 90.0F))) {
                      AbstractWindCharge var19 = var10;
@@ -168,8 +168,8 @@ public final class WindChargeAura extends com.duelsenjoyer.client.module.Module 
                         this.f_v.put(var19.getId(), var3);
                         Runnable var21 = () -> {
                            this.f_x = false;
-                           LocalPlayer var6 = this.f_a.player;
-                           if (var6 != null && this.f_a.gameMode != null && this.i() && !var19.isRemoved()) {
+                           LocalPlayer var6 = this.mc.player;
+                           if (var6 != null && this.mc.gameMode != null && this.isActive() && !var19.isRemoved()) {
                               if (Math.sqrt(this.a(var19, var5).distanceToSqr(var6.getEyePosition())) > var7 + 0.5) {
                                  this.f_v.remove(var19.getId());
                               } else {
@@ -230,7 +230,7 @@ public final class WindChargeAura extends com.duelsenjoyer.client.module.Module 
       double var10 = var2.getBoundingBox().getXsize() * 0.5;
       Vec3 var12 = var1.getDeltaMovement();
       Vec3 var13 = var4.add(var3.scale(var7));
-      BlockHitResult var14 = this.f_a.level.clip(new ClipContext(var4, var13, Block.COLLIDER, Fluid.NONE, var2));
+      BlockHitResult var14 = this.mc.level.clip(new ClipContext(var4, var13, Block.COLLIDER, Fluid.NONE, var2));
       double var15 = var7;
       if (var14.getType() != Type.MISS) {
          var15 = var14.getLocation().distanceTo(var4) / var3.length();

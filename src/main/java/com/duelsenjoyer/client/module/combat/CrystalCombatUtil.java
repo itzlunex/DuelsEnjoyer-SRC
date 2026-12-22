@@ -30,92 +30,92 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult.Type;
 
-public abstract class ClassN extends com.duelsenjoyer.client.module.Module {
+public abstract class CrystalCombatUtil extends com.duelsenjoyer.client.module.Module {
    private static final double f_m = 0.0625;
    private static final double f_n = 0.7625;
    private static final int f_o = 60;
-   private final com.duelsenjoyer.client.setting.Setting<ClassN.I_a> f_p;
+   private final com.duelsenjoyer.client.setting.Setting<CrystalCombatUtil.I_a> f_p;
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_q;
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_r;
    private final com.duelsenjoyer.client.setting.Setting<Double> f_s;
    private final com.duelsenjoyer.client.setting.Setting<Double> f_t;
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_u;
-   private ClassN.I_b f_v;
+   private CrystalCombatUtil.I_b f_v;
    private long f_w;
 
-   protected ClassN(String var1, String var2, String var3) {
-      super(com.duelsenjoyer.client.module.Category.f_b, var1, var2, var3);
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a();
-      this.f_p = var4.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("rail-type"))
-                     .c("Rail Type"))
-                  .d("Which rail is placed under the TNT cart. Any = the first rail found in your hotbar / inventory."))
-               .a(ClassN.I_a.Any))
-            .a()
+   protected CrystalCombatUtil(String var1, String var2, String var3) {
+      super(com.duelsenjoyer.client.module.Category.COMBAT, var1, var2, var3);
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.getDefaultGroup();
+      this.f_p = var4.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("rail-type"))
+                     .title("Rail Type"))
+                  .description("Which rail is placed under the TNT cart. Any = the first rail found in your hotbar / inventory."))
+               .defaultValue(CrystalCombatUtil.I_a.Any))
+            .build()
       );
-      this.f_q = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("safe-cart")
-            .c("Safe Cart")
-            .d("Also places a block between you and the rail / cart as cover against the explosion (never on the arrow's path).")
-            .a(true)
-            .a()
+      this.f_q = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("safe-cart")
+            .title("Safe Cart")
+            .description("Also places a block between you and the rail / cart as cover against the explosion (never on the arrow's path).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_r = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-near-enemy")
-            .c("Only Near Enemy")
-            .d("Only places the cart when an enemy player is near the arrow's path (no cart for every random shot).")
-            .a(true)
-            .a()
+      this.f_r = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-near-enemy")
+            .title("Only Near Enemy")
+            .description("Only places the cart when an enemy player is near the arrow's path (no cart for every random shot).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_s = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("enemy-range")
-            .c("Enemy Range")
-            .d("How close (blocks) an enemy has to be to the cart spot.")
-            .a(Double.valueOf(4.0))
-            .a(1.0, 8.0)
-            .b(1.0, 8.0)
-            .a(1)
-            .a(this.f_r::get)
-            .c()
+      this.f_s = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("enemy-range")
+            .title("Enemy Range")
+            .description("How close (blocks) an enemy has to be to the cart spot.")
+            .defaultValue(Double.valueOf(4.0))
+            .range(1.0, 8.0)
+            .sliderRange(1.0, 8.0)
+            .decimalPlaces(1)
+            .visible(this.f_r::get)
+            .build()
       );
-      this.f_t = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("min-distance")
-            .c("Min Distance")
-            .d("Never places the cart closer to you than this (blocks), so you are not standing in the blast.")
-            .a(Double.valueOf(2.5))
-            .a(0.0, 4.0)
-            .b(0.0, 4.0)
-            .a(1)
-            .c()
+      this.f_t = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("min-distance")
+            .title("Min Distance")
+            .description("Never places the cart closer to you than this (blocks), so you are not standing in the blast.")
+            .defaultValue(Double.valueOf(2.5))
+            .range(0.0, 4.0)
+            .sliderRange(0.0, 4.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_u = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hints")
-            .c("Hints")
-            .d("Short message above the hotbar when something is missing (rail, TNT cart, Flame) or no spot was found.")
-            .a(true)
-            .a()
+      this.f_u = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hints")
+            .title("Hints")
+            .description("Short message above the hotbar when something is missing (rail, TNT cart, Flame) or no spot was found.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
-   protected abstract ClassN.I_b a(LocalPlayer var1, com.duelsenjoyer.client.event.PacketReceiveEvent.I_b var2);
+   protected abstract CrystalCombatUtil.I_b a(LocalPlayer var1, com.duelsenjoyer.client.event.PacketReceiveEvent.I_b var2);
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_v = null;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.PacketReceiveEvent.I_b var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.isSameThread()) {
-         ClassN.I_b var3 = this.a(var2, var1);
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.isSameThread()) {
+         CrystalCombatUtil.I_b var3 = this.a(var2, var1);
          if (var3 != null) {
             this.f_v = var3;
          }
@@ -123,13 +123,13 @@ public abstract class ClassN extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_b var1) {
-      ClassN.I_b var2 = this.f_v;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PlayerPre var1) {
+      CrystalCombatUtil.I_b var2 = this.f_v;
       this.f_v = null;
-      LocalPlayer var3 = this.f_a.player;
-      if (var2 != null && var3 != null && this.f_a.level != null && this.f_a.gameMode != null) {
+      LocalPlayer var3 = this.mc.player;
+      if (var2 != null && var3 != null && this.mc.level != null && this.mc.gameMode != null) {
          try {
-            this.a(var3, this.f_a.level, var2);
+            this.a(var3, this.mc.level, var2);
          } catch (RuntimeException var5) {
          }
       }
@@ -150,7 +150,7 @@ public abstract class ClassN extends com.duelsenjoyer.client.module.Module {
       return false;
    }
 
-   private static List<Vec3> a(ClientLevel var0, LocalPlayer var1, ClassN.I_b var2) {
+   private static List<Vec3> a(ClientLevel var0, LocalPlayer var1, CrystalCombatUtil.I_b var2) {
       ArrayList var3 = new ArrayList();
       Vec3 var4 = var2.a();
       Vec3 var5 = var2.b();
@@ -178,7 +178,7 @@ public abstract class ClassN extends com.duelsenjoyer.client.module.Module {
       return var3;
    }
 
-   private void a(LocalPlayer var1, ClientLevel var2, ClassN.I_b var3) {
+   private void a(LocalPlayer var1, ClientLevel var2, CrystalCombatUtil.I_b var3) {
       int var4 = this.a(var1);
       int var5 = a(Items.TNT_MINECART);
       if (var4 >= 0 && var5 >= 0) {
@@ -353,7 +353,7 @@ public abstract class ClassN extends com.duelsenjoyer.client.module.Module {
    private boolean a(LocalPlayer var1, int var2, BlockHitResult var3) {
       boolean[] var4 = new boolean[1];
       com.duelsenjoyer.client.util.InventoryUtil.a(var2, var4x -> {
-         InteractionResult var5 = this.f_a.gameMode.useItemOn(var1, var4x, var3);
+         InteractionResult var5 = this.mc.gameMode.useItemOn(var1, var4x, var3);
          if (var5.consumesAction()) {
             com.duelsenjoyer.client.util.EntityUtil.a(var1, var4x);
             var4[0] = true;
@@ -363,7 +363,7 @@ public abstract class ClassN extends com.duelsenjoyer.client.module.Module {
    }
 
    private int a(LocalPlayer var1) {
-      ClassN.I_a var2 = this.f_p.get();
+      CrystalCombatUtil.I_a var2 = this.f_p.get();
 
       Item var3 = switch (var2) {
          case Any -> null;
@@ -410,7 +410,7 @@ public abstract class ClassN extends com.duelsenjoyer.client.module.Module {
       for (int var3 = 0; var3 <= 35; var3++) {
          ItemStack var4 = var1.getInventory().getItem(var3);
          if (var4.getItem() instanceof BlockItem var5
-            && var5.getBlock().defaultBlockState().isCollisionShapeFullBlock(this.f_a.level, BlockPos.ZERO)
+            && var5.getBlock().defaultBlockState().isCollisionShapeFullBlock(this.mc.level, BlockPos.ZERO)
             && !var5.getBlock().defaultBlockState().is(BlockTags.RAILS)
             && !var4.is(Items.TNT)) {
             return var3;
@@ -422,9 +422,9 @@ public abstract class ClassN extends com.duelsenjoyer.client.module.Module {
 
    protected void a(String var1) {
       long var2 = System.currentTimeMillis();
-      if (this.f_u.get() && var2 - this.f_w >= 2000L && this.f_a.gui != null) {
+      if (this.f_u.get() && var2 - this.f_w >= 2000L && this.mc.gui != null) {
          this.f_w = var2;
-         this.f_a.gui.hud.setOverlayMessage(Component.literal(com.duelsenjoyer.client.Lang.a(var1)).withStyle(ChatFormatting.GOLD), false);
+         this.mc.gui.hud.setOverlayMessage(Component.literal(com.duelsenjoyer.client.Lang.a(var1)).withStyle(ChatFormatting.GOLD), false);
       }
    }
 

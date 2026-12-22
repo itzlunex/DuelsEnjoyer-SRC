@@ -23,7 +23,7 @@ public final class EventBus {
    private EventBus() {
    }
 
-   public static synchronized void a(Object var0) {
+   public static synchronized void subscribe(Object var0) {
       for (Method var2 : a(var0.getClass())) {
          Class var3 = var2.getParameterTypes()[0];
          EventBus.I_b[] var4 = f_e.getOrDefault(var3, f_c);
@@ -37,7 +37,7 @@ public final class EventBus {
          }
 
          if (!var5) {
-            int var11 = var2.getAnnotation(EventHandler.class).a();
+            int var11 = var2.getAnnotation(EventHandler.class).priority();
 
             MethodHandle var12;
             try {
@@ -61,7 +61,7 @@ public final class EventBus {
       }
    }
 
-   public static synchronized void b(Object var0) {
+   public static synchronized void unsubscribe(Object var0) {
       for (Entry var2 : f_e.entrySet()) {
          EventBus.I_b[] var3 = (EventBus.I_b[])var2.getValue();
          int var4 = 0;
@@ -87,7 +87,7 @@ public final class EventBus {
       }
    }
 
-   public static <T> T c(T var0) {
+   public static <T> T post(T var0) {
       EventBus.I_b[] var1 = f_e.get(var0.getClass());
       if (var1 != null && var1.length != 0) {
          CancellableEvent var2 = var0 instanceof CancellableEvent var3 ? var3 : null;
@@ -99,7 +99,7 @@ public final class EventBus {
                a(var6, var0, var8);
             }
 
-            if (var2 != null && var2.b()) {
+            if (var2 != null && var2.isCancelled()) {
                break;
             }
          }

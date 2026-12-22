@@ -27,101 +27,101 @@ public final class SpearSwap extends com.duelsenjoyer.client.module.Module {
 
    public SpearSwap() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "spear-swap",
          "Spear Swap",
          "Press a key: instantly jabs (and lunges) with your spear using attribute swapping, no waiting for the spear to charge."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Spear");
-      this.f_m = var1.a(
-         new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-            .b("lunge-key")
-            .c("Lunge Key")
-            .d("Press it to jab and lunge with your spear right away. Hold it to keep lunging when Chain Lunges is on.")
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Spear");
+      this.f_m = var1.add(
+         new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+            .name("lunge-key")
+            .title("Lunge Key")
+            .description("Press it to jab and lunge with your spear right away. Hold it to keep lunging when Chain Lunges is on.")
+            .build()
       );
-      this.f_n = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("swap-mode"))
-                     .c("Swap Mode"))
-                  .d(
+      this.f_n = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("swap-mode"))
+                     .title("Swap Mode"))
+                  .description(
                      "Silent = the spear is only selected for the jab itself, your hand never changes. Visible = the spear really stays in your hand after the jab."
                   ))
-               .a(SpearSwap.I_b.Silent))
-            .a()
+               .defaultValue(SpearSwap.I_b.Silent))
+            .build()
       );
-      this.f_s = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("only-when"))
-                     .c("Only When"))
-                  .d("Anywhere = always. On Ground = only while you stand. In Air = only while you jump or fall."))
-               .a(SpearSwap.I_c.Anywhere))
-            .a()
+      this.f_s = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("only-when"))
+                     .title("Only When"))
+                  .description("Anywhere = always. On Ground = only while you stand. In Air = only while you jump or fall."))
+               .defaultValue(SpearSwap.I_c.Anywhere))
+            .build()
       );
-      this.f_r = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("lunge-direction"))
-                     .c("Lunge Direction"))
-                  .d(
+      this.f_r = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("lunge-direction"))
+                     .title("Lunge Direction"))
+                  .description(
                      "Camera = jab and lunge where you look (even if another module turns your head). Level = where you look, but held level: the strongest push forward. Server = wherever your head currently points (for example at the Silent Aim target)."
                   ))
-               .a(SpearSwap.I_a.Camera))
-            .a()
+               .defaultValue(SpearSwap.I_a.Camera))
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("chain-lunges")
-            .c("Chain Lunges")
-            .d("While you hold the key, it lunges again every time it is charged.")
-            .a(true)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("chain-lunges")
+            .title("Chain Lunges")
+            .description("While you hold the key, it lunges again every time it is charged.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("swap-back")
-            .c("Swap Back")
-            .d("Visible: switches back to the item you held before after the lunge.")
-            .a(true)
-            .a(() -> this.f_n.get() == SpearSwap.I_b.Visible)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("swap-back")
+            .title("Swap Back")
+            .description("Visible: switches back to the item you held before after the lunge.")
+            .defaultValue(true)
+            .visible(() -> this.f_n.get() == SpearSwap.I_b.Visible)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("return-delay")
-            .c("Return Delay")
-            .d("Visible: time between the jab and the swap back, random inside the span.")
-            .a(60.0, 120.0)
-            .b(0.0, 1500.0)
-            .c(0.0, 600.0)
-            .a("ms")
-            .a(() -> this.f_n.get() == SpearSwap.I_b.Visible && this.f_o.get())
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("return-delay")
+            .title("Return Delay")
+            .description("Visible: time between the jab and the swap back, random inside the span.")
+            .defaultValue(60.0, 120.0)
+            .range(0.0, 1500.0)
+            .sliderRange(0.0, 600.0)
+            .unit("ms")
+            .visible(() -> this.f_n.get() == SpearSwap.I_b.Visible && this.f_o.get())
+            .build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hints")
-            .c("Hints")
-            .d("Short message above the hotbar when it cannot work (no spear, too hungry for Lunge, in water ...).")
-            .a(true)
-            .a()
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hints")
+            .title("Hints")
+            .description("Short message above the hotbar when it cannot work (no spear, too hungry for Lunge, in water ...).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_t = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("prefer-lunge")
-            .c("Prefer Lunge")
-            .d("Picks the spear with the highest Lunge level when you have several.")
-            .a(true)
-            .a()
+      this.f_t = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("prefer-lunge")
+            .title("Prefer Lunge")
+            .description("Picks the spear with the highest Lunge level when you have several.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("require-lunge").c("Only Lunge Spears").d("Ignores spears without the Lunge enchantment.").a(false).a()
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("require-lunge").title("Only Lunge Spears").description("Ignores spears without the Lunge enchantment.").defaultValue(false).build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_w = false;
       this.f_x = 0L;
       this.f_y = -1;
@@ -129,17 +129,17 @@ public final class SpearSwap extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a();
       com.duelsenjoyer.client.util.RotationUtil.a(this.f_C);
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null) {
-         boolean var3 = this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen;
-         boolean var4 = this.f_a.gui.screen() == null && this.f_m.get().g();
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null) {
+         boolean var3 = this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen;
+         boolean var4 = this.mc.gui.screen() == null && this.f_m.get().g();
          boolean var5 = var4 && !this.f_w;
          this.f_w = var4;
          long var6 = System.currentTimeMillis();
@@ -160,7 +160,7 @@ public final class SpearSwap extends com.duelsenjoyer.client.module.Module {
                   this.f_x = 0L;
                } else if (this.a(var2, var5)) {
                   this.f_x = 0L;
-                  this.f_A = var6 + (long)this.f_p.d();
+                  this.f_A = var6 + (long)this.f_p.randomDouble();
                }
             }
 
@@ -213,8 +213,8 @@ public final class SpearSwap extends com.duelsenjoyer.client.module.Module {
          }
 
          Runnable var7 = () -> {
-            LocalPlayer var3x = this.f_a.player;
-            if (var3x != null && this.f_a.gameMode != null && com.duelsenjoyer.client.util.WeaponUtil.a(var3x.getInventory().getItem(var3))) {
+            LocalPlayer var3x = this.mc.player;
+            if (var3x != null && this.mc.gameMode != null && com.duelsenjoyer.client.util.WeaponUtil.a(var3x.getInventory().getItem(var3))) {
                if (var5) {
                   com.duelsenjoyer.client.util.WeaponUtil.a(var3);
                } else {
@@ -243,7 +243,7 @@ public final class SpearSwap extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       if (var1 != null && this.f_o.get() && this.f_z >= 0 && this.f_y >= 0 && var1.getInventory().getSelectedSlot() == this.f_y) {
          com.duelsenjoyer.client.util.InventoryUtil.a(this.f_z);
       }
@@ -274,9 +274,9 @@ public final class SpearSwap extends com.duelsenjoyer.client.module.Module {
 
    private void a(String var1) {
       long var2 = System.currentTimeMillis();
-      if (this.f_v.get() && var2 - this.f_B >= 1500L && this.f_a.gui != null) {
+      if (this.f_v.get() && var2 - this.f_B >= 1500L && this.mc.gui != null) {
          this.f_B = var2;
-         this.f_a.gui.hud.setOverlayMessage(Component.literal(com.duelsenjoyer.client.Lang.a(var1)).withStyle(ChatFormatting.GOLD), false);
+         this.mc.gui.hud.setOverlayMessage(Component.literal(com.duelsenjoyer.client.Lang.a(var1)).withStyle(ChatFormatting.GOLD), false);
       }
    }
 

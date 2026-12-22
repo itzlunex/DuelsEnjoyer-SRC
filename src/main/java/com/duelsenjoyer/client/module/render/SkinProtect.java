@@ -37,79 +37,79 @@ public final class SkinProtect extends com.duelsenjoyer.client.module.Module {
 
    public SkinProtect() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "skin-protect",
          "Skin Protect",
          "Hides your real skin: you see Steve, a built-in DuelsEnjoyer skin, a PNG of your choice or another player's skin instead (hand, third person, tab list, inventory). Purely local: other players still see your real skin."
       );
       f_q = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_r = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                           .b("mode"))
-                        .c("Skin"))
-                     .d("Steve = the default skin. Custom = built-in DuelsEnjoyer skin. File = a PNG you upload. Name = the skin of a Minecraft account."))
-                  .a(SkinProtect.I_a.Steve))
-               .a(var1x -> this.b()))
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_r = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                           .name("mode"))
+                        .title("Skin"))
+                     .description("Steve = the default skin. Custom = built-in DuelsEnjoyer skin. File = a PNG you upload. Name = the skin of a Minecraft account."))
+                  .defaultValue(SkinProtect.I_a.Steve))
+               .onChanged(var1x -> this.b()))
+            .build()
       );
-      this.f_s = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                           .b("model"))
-                        .c("Arm model"))
-                     .d("Wide (Steve, 4 px arms) or Slim (Alex, 3 px arms). Auto = Wide, for Name the account's own model."))
-                  .a(SkinProtect.I_b.Auto))
-               .a(var1x -> this.b()))
-            .a()
+      this.f_s = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                           .name("model"))
+                        .title("Arm model"))
+                     .description("Wide (Steve, 4 px arms) or Slim (Alex, 3 px arms). Auto = Wide, for Name the account's own model."))
+                  .defaultValue(SkinProtect.I_b.Auto))
+               .onChanged(var1x -> this.b()))
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("choose-file")
-            .c("Choose PNG…")
-            .d("Pick a skin PNG (64x64 or 64x32). It is copied to duelsenjoyer/skins/file.png.")
-            .a(false)
-            .a(() -> this.f_r.get() == SkinProtect.I_a.File)
-            .a(var1x -> {
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("choose-file")
+            .title("Choose PNG…")
+            .description("Pick a skin PNG (64x64 or 64x32). It is copied to duelsenjoyer/skins/file.png.")
+            .defaultValue(false)
+            .visible(() -> this.f_r.get() == SkinProtect.I_a.File)
+            .onChanged(var1x -> {
                if (var1x) {
-                  this.f_a.execute(() -> {
-                     this.f_t.e(false);
+                  this.mc.execute(() -> {
+                     this.f_t.set(false);
                      this.e();
                   });
                }
             })
-            .a()
+            .build()
       );
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.StringSetting.I_a()
-            .b("player-name")
-            .c("Player name")
-            .d("Minecraft name whose skin you want to wear (downloaded from Mojang, cached in duelsenjoyer/skins/name/).")
-            .a("")
-            .a(() -> this.f_r.get() == SkinProtect.I_a.Name)
-            .a(var1x -> {
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.StringSetting.Builder()
+            .name("player-name")
+            .title("Player name")
+            .description("Minecraft name whose skin you want to wear (downloaded from Mojang, cached in duelsenjoyer/skins/name/).")
+            .defaultValue("")
+            .visible(() -> this.f_r.get() == SkinProtect.I_a.Name)
+            .onChanged(var1x -> {
                f_E = System.currentTimeMillis();
                this.b();
             })
-            .c()
+            .build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("refresh-skin")
-            .c("Download again")
-            .d("Fetches the skin of this name again (after the player changed it).")
-            .a(false)
-            .a(() -> this.f_r.get() == SkinProtect.I_a.Name)
-            .a(var1x -> {
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("refresh-skin")
+            .title("Download again")
+            .description("Fetches the skin of this name again (after the player changed it).")
+            .defaultValue(false)
+            .visible(() -> this.f_r.get() == SkinProtect.I_a.Name)
+            .onChanged(var1x -> {
                if (var1x) {
-                  this.f_a.execute(() -> {
-                     this.f_v.e(false);
+                  this.mc.execute(() -> {
+                     this.f_v.set(false);
                      this.a(true);
                   });
                }
             })
-            .a()
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    public static SkinProtect a() {
@@ -218,7 +218,7 @@ public final class SkinProtect extends com.duelsenjoyer.client.module.Module {
 
    private void a(String var1) {
       if (var1 != null) {
-         com.duelsenjoyer.client.module.social.ClassV.a(com.duelsenjoyer.client.Lang.a(this.f_d), var1, com.duelsenjoyer.client.theme.ThemeManager.k());
+         com.duelsenjoyer.client.module.social.NotificationToastRenderer.a(com.duelsenjoyer.client.Lang.a(this.title), var1, com.duelsenjoyer.client.theme.ThemeManager.k());
       }
    }
 
@@ -247,14 +247,14 @@ public final class SkinProtect extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.b();
       this.d();
       t();
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
       this.d();
       t();
    }
@@ -270,12 +270,12 @@ public final class SkinProtect extends com.duelsenjoyer.client.module.Module {
 
    public static PlayerSkin a(UUID var0, PlayerSkin var1) {
       SkinProtect var2 = f_q;
-      return var2 != null && var2.i() && var1 != null && var0 != null && var0.equals(u()) ? var2.a(var1) : var1;
+      return var2 != null && var2.isActive() && var1 != null && var0 != null && var0.equals(u()) ? var2.a(var1) : var1;
    }
 
    public static PlayerSkin a(Object var0, PlayerSkin var1) {
       SkinProtect var2 = f_q;
-      return var2 != null && var2.i() && var1 != null && var0 == Minecraft.getInstance().player ? var2.a(var1) : var1;
+      return var2 != null && var2.isActive() && var1 != null && var0 == Minecraft.getInstance().player ? var2.a(var1) : var1;
    }
 
    private PlayerSkin a(PlayerSkin var1) {

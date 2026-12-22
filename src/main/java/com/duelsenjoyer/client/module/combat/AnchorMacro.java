@@ -26,306 +26,306 @@ import net.minecraft.world.phys.HitResult.Type;
 
 public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    private static AnchorMacro f_m;
-   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.f_f.a();
-   private final com.duelsenjoyer.client.setting.SettingGroup f_o = this.f_f.a("Combo");
-   private final com.duelsenjoyer.client.setting.SettingGroup f_p = this.f_f.a("Delays");
-   private final com.duelsenjoyer.client.setting.SettingGroup f_q = this.f_f.a("Safety");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.settings.getDefaultGroup();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_o = this.settings.createGroup("Combo");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_p = this.settings.createGroup("Delays");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_q = this.settings.createGroup("Safety");
    private final com.duelsenjoyer.client.setting.Setting<AnchorMacro.I_e> f_r = this.f_n
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("trigger"))
-                     .c("Trigger"))
-                  .d("Right Click = right-click an anchor (or a block while holding an anchor). Key = hold the macro key while aiming at it. Both = either."))
-               .a(AnchorMacro.I_e.RightClick))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("trigger"))
+                     .title("Trigger"))
+                  .description("Right Click = right-click an anchor (or a block while holding an anchor). Key = hold the macro key while aiming at it. Both = either."))
+               .defaultValue(AnchorMacro.I_e.RightClick))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<com.duelsenjoyer.client.util.Keybind> f_s = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-            .b("macro-key")
-            .c("Macro Key")
-            .d("Hold this key while aiming at an anchor (or a block, to place one) to run the macro.")
-            .a(() -> this.f_r.get() != AnchorMacro.I_e.RightClick)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+            .name("macro-key")
+            .title("Macro Key")
+            .description("Hold this key while aiming at an anchor (or a block, to place one) to run the macro.")
+            .visible(() -> this.f_r.get() != AnchorMacro.I_e.RightClick)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<AnchorMacro.I_b> f_t = this.f_n
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("works-while-holding"))
-                     .c("Works While Holding"))
-                  .d(
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("works-while-holding"))
+                     .title("Works While Holding"))
+                  .description(
                      "Any Item = every right-click on an anchor is taken over. Anchor Or Totem = only while you hold an anchor, a totem, glowstone or a shield (or block with one); with anything else the click stays normal."
                   ))
-               .a(AnchorMacro.I_b.AnyItem))
-            .a()
+               .defaultValue(AnchorMacro.I_b.AnyItem))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_u = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("charges")
-            .c("Charges")
-            .d("How much glowstone goes into the anchor. 1 is enough: the blast is just as strong with 1 as with 4.")
-            .a(Integer.valueOf(1))
-            .a(1, 4)
-            .b(1, 4)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("charges")
+            .title("Charges")
+            .description("How much glowstone goes into the anchor. 1 is enough: the blast is just as strong with 1 as with 4.")
+            .defaultValue(Integer.valueOf(1))
+            .range(1, 4)
+            .sliderRange(1, 4)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_v = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("auto-explode")
-            .c("Auto Explode")
-            .d("Blows the anchor up right after charging it. Off = it only gets charged, your next right-click blows it up.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("auto-explode")
+            .title("Auto Explode")
+            .description("Blows the anchor up right after charging it. Off = it only gets charged, your next right-click blows it up.")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_w = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("click-to-explode")
-            .c("Right-Click Explodes")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("click-to-explode")
+            .title("Right-Click Explodes")
+            .description(
                "Right-clicking an anchor that is already charged blows it up with a silent switch to a non-glowstone item, even if you hold glowstone. Off = normal click."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<AnchorMacro.I_a> f_x = this.f_n
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("explode-with"))
-                     .c("Explode With"))
-                  .d(
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("explode-with"))
+                     .title("Explode With"))
+                  .description(
                      "Held Item = your current item (if that is glowstone: the first other hotbar item). Totem = blows it up with a totem in your hand (silent switch to a hotbar totem, or one from your inventory; a totem in the offhand counts too), so a lethal blast pops the totem. Self-damage limits are skipped then."
                   ))
-               .a(AnchorMacro.I_a.HeldItem))
-            .a()
+               .defaultValue(AnchorMacro.I_a.HeldItem))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_y = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hold-totem-after")
-            .c("Hold Totem After")
-            .d("After the blast your hotbar visibly switches to the totem and stays there.")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hold-totem-after")
+            .title("Hold Totem After")
+            .description("After the blast your hotbar visibly switches to the totem and stays there.")
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_z = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("glowstone-from-inventory")
-            .c("Glowstone From Inventory")
-            .d("No glowstone in the hotbar: moves some from your inventory into the hotbar slot below first.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("glowstone-from-inventory")
+            .title("Glowstone From Inventory")
+            .description("No glowstone in the hotbar: moves some from your inventory into the hotbar slot below first.")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_A = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("glowstone-slot")
-            .c("Glowstone Hotbar Slot")
-            .d("Hotbar slot (1-9) the glowstone from your inventory is moved into.")
-            .a(Integer.valueOf(9))
-            .a(1, 9)
-            .b(1, 9)
-            .a(() -> this.f_z.get())
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("glowstone-slot")
+            .title("Glowstone Hotbar Slot")
+            .description("Hotbar slot (1-9) the glowstone from your inventory is moved into.")
+            .defaultValue(Integer.valueOf(9))
+            .range(1, 9)
+            .sliderRange(1, 9)
+            .visible(() -> this.f_z.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_B = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("place-anchor")
-            .c("Place Anchor")
-            .d("Holding an anchor and right-clicking a normal block: places the anchor first, then charges it.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("place-anchor")
+            .title("Place Anchor")
+            .description("Holding an anchor and right-clicking a normal block: places the anchor first, then charges it.")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_C = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("glowstone-shield")
-            .c("Safe Anchor (Glowstone Shield)")
-            .d("Right before the blast a glowstone block is placed on the side of the anchor that faces you: it blocks most of the blast towards you.")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("glowstone-shield")
+            .title("Safe Anchor (Glowstone Shield)")
+            .description("Right before the blast a glowstone block is placed on the side of the anchor that faces you: it blocks most of the blast towards you.")
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_D = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("shield-switch")
-            .c("Switch To Glowstone")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("shield-switch")
+            .title("Switch To Glowstone")
+            .description(
                "Safe Anchor: really switches your hotbar to the glowstone for the shield block (you see it in your hand) and back to your slot after the blast. Off = only a quick silent switch."
             )
-            .a(true)
-            .a(() -> this.f_C.get())
-            .a()
+            .defaultValue(true)
+            .visible(() -> this.f_C.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<com.duelsenjoyer.client.util.Keybind> f_E = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-            .b("safe-anchor-key")
-            .c("Safe Anchor Key")
-            .d("Press to switch Safe Anchor on or off (a short note: high = on, low = off).")
-            .a(this::u)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+            .name("safe-anchor-key")
+            .title("Safe Anchor Key")
+            .description("Press to switch Safe Anchor on or off (a short note: high = on, low = off).")
+            .onPress(this::u)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_F = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("double-anchor")
-            .c("Double Anchor")
-            .d("Right after the first blast, places, charges and blows up a second anchor on the same spot (needs anchors in the hotbar).")
-            .a(false)
-            .a(() -> this.f_B.get())
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("double-anchor")
+            .title("Double Anchor")
+            .description("Right after the first blast, places, charges and blows up a second anchor on the same spot (needs anchors in the hotbar).")
+            .defaultValue(false)
+            .visible(() -> this.f_B.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_G = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("rotate")
-            .c("Rotate")
-            .d("Looks at blocks the macro clicks that you are not aiming at yourself (shield, second anchor).")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("rotate")
+            .title("Rotate")
+            .description("Looks at blocks the macro clicks that you are not aiming at yourself (shield, second anchor).")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_H = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("silent")
-            .c("Silent Rotation")
-            .d("Only the server sees the rotation, your camera stays. Off = your camera turns too.")
-            .a(true)
-            .a(() -> this.f_G.get())
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("silent")
+            .title("Silent Rotation")
+            .description("Only the server sees the rotation, your camera stays. Off = your camera turns too.")
+            .defaultValue(true)
+            .visible(() -> this.f_G.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_I = this.f_p
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("glowstone-delay")
-            .c("Glowstone Click Delay")
-            .d("Wait between several glowstone clicks (more than 1 charge, shield). The first charge always goes out right away. Random inside the span.")
-            .a(0.0, 50.0)
-            .b(0.0, 500.0)
-            .c(0.0, 250.0)
-            .a("ms")
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("glowstone-delay")
+            .title("Glowstone Click Delay")
+            .description("Wait between several glowstone clicks (more than 1 charge, shield). The first charge always goes out right away. Random inside the span.")
+            .defaultValue(0.0, 50.0)
+            .range(0.0, 500.0)
+            .sliderRange(0.0, 250.0)
+            .unit("ms")
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_J = this.f_p
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("explode-delay")
-            .c("Explode Click Delay")
-            .d("Auto Explode: wait between charging and the click that blows the anchor up. Random inside the span; 0 = same tick.")
-            .a(0.0, 50.0)
-            .b(0.0, 500.0)
-            .c(0.0, 250.0)
-            .a("ms")
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("explode-delay")
+            .title("Explode Click Delay")
+            .description("Auto Explode: wait between charging and the click that blows the anchor up. Random inside the span; 0 = same tick.")
+            .defaultValue(0.0, 50.0)
+            .range(0.0, 500.0)
+            .sliderRange(0.0, 250.0)
+            .unit("ms")
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_K = this.f_p
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("second-anchor-delay")
-            .c("Second Anchor Delay")
-            .d("Double Anchor: wait after the first blast is gone before the second anchor is placed.")
-            .a(0.0, 50.0)
-            .b(0.0, 500.0)
-            .c(0.0, 250.0)
-            .a("ms")
-            .a(() -> this.f_F.get() && this.f_B.get())
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("second-anchor-delay")
+            .title("Second Anchor Delay")
+            .description("Double Anchor: wait after the first blast is gone before the second anchor is placed.")
+            .defaultValue(0.0, 50.0)
+            .range(0.0, 500.0)
+            .sliderRange(0.0, 250.0)
+            .unit("ms")
+            .visible(() -> this.f_F.get() && this.f_B.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_L = this.f_p
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("combo-cooldown")
-            .c("Combo Cooldown")
-            .d("Pause after a finished combo before the macro can start again.")
-            .a(50.0, 100.0)
-            .b(0.0, 1000.0)
-            .c(0.0, 500.0)
-            .a("ms")
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("combo-cooldown")
+            .title("Combo Cooldown")
+            .description("Pause after a finished combo before the macro can start again.")
+            .defaultValue(50.0, 100.0)
+            .range(0.0, 1000.0)
+            .sliderRange(0.0, 500.0)
+            .unit("ms")
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_M = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("self-damage-safety")
-            .c("Self-Damage Safety")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("self-damage-safety")
+            .title("Self-Damage Safety")
+            .description(
                "Never blows up an anchor whose blast would hurt you more than the limits below (vanilla damage formula incl. armor, Blast Protection, Resistance and blocks in between). Not used when the blast is done with a totem in your hand."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_N = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("max-self-damage")
-            .c("Max Self Damage")
-            .d("Most damage (health points, 2 = one heart) the blast may do to you.")
-            .a(Double.valueOf(10.0))
-            .a(0.0, 40.0)
-            .b(0.0, 20.0)
-            .a(1)
-            .a(() -> this.f_M.get())
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("max-self-damage")
+            .title("Max Self Damage")
+            .description("Most damage (health points, 2 = one heart) the blast may do to you.")
+            .defaultValue(Double.valueOf(10.0))
+            .range(0.0, 40.0)
+            .sliderRange(0.0, 20.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_M.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_O = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("keep-health")
-            .c("Keep Health Above")
-            .d("Health (incl. absorption) you must have left after the blast. A totem pop counts as a loss.")
-            .a(Double.valueOf(4.0))
-            .a(0.0, 36.0)
-            .b(0.0, 20.0)
-            .a(1)
-            .a(() -> this.f_M.get())
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("keep-health")
+            .title("Keep Health Above")
+            .description("Health (incl. absorption) you must have left after the blast. A totem pop counts as a loss.")
+            .defaultValue(Double.valueOf(4.0))
+            .range(0.0, 36.0)
+            .sliderRange(0.0, 20.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_M.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_P = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("protect-friends")
-            .c("Protect Friends")
-            .d("No anchor blast within 8 blocks of a friend (needs the friends option 'No projectiles at friends').")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("protect-friends")
+            .title("Protect Friends")
+            .description("No anchor blast within 8 blocks of a friend (needs the friends option 'No projectiles at friends').")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_Q = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-with-target")
-            .c("Only With Enemy Near")
-            .d("Only blows the anchor up if another player (not a friend) is near it. Charging still works.")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-with-target")
+            .title("Only With Enemy Near")
+            .description("Only blows the anchor up if another player (not a friend) is near it. Charging still works.")
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_R = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("target-range")
-            .c("Enemy Range")
-            .d("How close (blocks) to the anchor an enemy has to be.")
-            .a(Double.valueOf(6.0))
-            .a(1.0, 12.0)
-            .b(1.0, 12.0)
-            .a(1)
-            .a(() -> this.f_Q.get())
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("target-range")
+            .title("Enemy Range")
+            .description("How close (blocks) to the anchor an enemy has to be.")
+            .defaultValue(Double.valueOf(6.0))
+            .range(1.0, 12.0)
+            .sliderRange(1.0, 12.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_Q.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<AnchorMacro.I_c> f_S = this.f_p
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("server-timing"))
-                     .c("Server Timing"))
-                  .d(
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("server-timing"))
+                     .title("Server Timing"))
+                  .description(
                      "Strict = one click per tick and every step waits until the server confirms it (placed, charged) before the next: works on strict servers and anti-cheats. Fast = several clicks per tick on the client's prediction (only for lenient servers)."
                   ))
-               .a(AnchorMacro.I_c.Strict))
-            .a()
+               .defaultValue(AnchorMacro.I_c.Strict))
+            .build()
       );
    private final ArrayDeque<AnchorMacro.I_d> f_T = new ArrayDeque<>();
    private volatile long f_U = -9223372036854775808L;
@@ -351,29 +351,29 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
 
    public AnchorMacro() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "anchor-macro",
          "Anchor Macro",
          "Right-click a respawn anchor: it gets charged with glowstone through a silent hotbar switch (your hand never changes) and blown up with a safe item. Optional glowstone shield, double anchor, self-damage and friend safety."
       );
       f_m = this;
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.c();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.c();
    }
 
    private void b() {
       int var1 = this.f_aj;
       this.f_aj = -1;
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       if (var1 >= 0
          && var2 != null
          && (var2.getMainHandItem().is(Items.GLOWSTONE) || var2.getMainHandItem().isEmpty() && var2.getInventory().getSelectedSlot() == this.f_ak)) {
@@ -406,7 +406,7 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
 
    private void a(BlockPos var1) {
       this.f_U = var1.asLong();
-      BlockState var2 = this.f_a.level.getBlockState(var1);
+      BlockState var2 = this.mc.level.getBlockState(var1);
       this.f_V = var2.is(Blocks.RESPAWN_ANCHOR) ? (Integer)var2.getValue(RespawnAnchorBlock.CHARGE) : -1;
       this.f_W = 0;
    }
@@ -438,12 +438,12 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    private void u() {
-      if (this.f_a.gui.screen() == null) {
+      if (this.mc.gui.screen() == null) {
          boolean var1 = !this.f_C.get();
-         this.f_C.e(var1);
+         this.f_C.set(var1);
 
          try {
-            this.f_a.getSoundManager().play(SimpleSoundInstance.forUI((SoundEvent)SoundEvents.NOTE_BLOCK_PLING.value(), var1 ? 1.6F : 1.05F, 0.45F));
+            this.mc.getSoundManager().play(SimpleSoundInstance.forUI((SoundEvent)SoundEvents.NOTE_BLOCK_PLING.value(), var1 ? 1.6F : 1.05F, 0.45F));
          } catch (RuntimeException var3) {
          }
       }
@@ -452,12 +452,12 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    private void a(LocalPlayer var1) {
       if (!var1.isUsingItem()
          || !CombatHelper.a(var1.getUseItem())
-         || this.f_a.gui.screen() != null
-         || !this.f_a.options.keyUse.isDown()
+         || this.mc.gui.screen() != null
+         || !this.mc.options.keyUse.isDown()
          || !(
-            this.f_a.hitResult instanceof BlockHitResult var2
+            this.mc.hitResult instanceof BlockHitResult var2
                && var2.getType() == Type.BLOCK
-               && this.f_a.level.getBlockState(var2.getBlockPos()).is(Blocks.RESPAWN_ANCHOR)
+               && this.mc.level.getBlockState(var2.getBlockPos()).is(Blocks.RESPAWN_ANCHOR)
          )) {
          this.f_am = null;
       } else if (!var2.getBlockPos().equals(this.f_am)) {
@@ -470,7 +470,7 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
 
    public static boolean a(HitResult var0) {
       AnchorMacro var1 = f_m;
-      if (var1 == null || !var1.i() || var1.f_a.player == null || var1.f_a.level == null) {
+      if (var1 == null || !var1.isActive() || var1.mc.player == null || var1.mc.level == null) {
          return false;
       } else if (var1.a()) {
          return true;
@@ -480,21 +480,21 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 == null || this.f_a.level == null || this.f_a.gameMode == null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 == null || this.mc.level == null || this.mc.gameMode == null) {
          this.c();
       } else if (!this.a()) {
          if (this.f_r.get() != AnchorMacro.I_e.RightClick
             && this.f_s.get().g()
-            && this.f_a.gui.screen() == null
-            && this.f_a.hitResult instanceof BlockHitResult var3
+            && this.mc.gui.screen() == null
+            && this.mc.hitResult instanceof BlockHitResult var3
             && var3.getType() == Type.BLOCK) {
             this.a(var3, false);
          } else if (this.f_r.get() != AnchorMacro.I_e.Key) {
             this.a(var2);
          }
-      } else if ((this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen) && var2.isAlive()) {
+      } else if ((this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen) && var2.isAlive()) {
          if (this.f_ab) {
             if (com.duelsenjoyer.client.util.InventoryUtil.b() - this.f_ac > 10L) {
                this.c();
@@ -519,10 +519,10 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean a(BlockHitResult var1, boolean var2) {
-      LocalPlayer var3 = this.f_a.player;
+      LocalPlayer var3 = this.mc.player;
       if (var3 != null && !this.a()) {
          BlockPos var4 = var1.getBlockPos();
-         BlockState var5 = this.f_a.level.getBlockState(var4);
+         BlockState var5 = this.mc.level.getBlockState(var4);
          boolean var6 = var5.is(Blocks.RESPAWN_ANCHOR);
          ItemStack var7 = var3.getMainHandItem();
          boolean var8 = var7.is(Items.RESPAWN_ANCHOR) || var3.getOffhandItem().is(Items.RESPAWN_ANCHOR) && !var6 && !com.duelsenjoyer.client.util.BlockUseUtil.a(var7);
@@ -569,8 +569,8 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
                   }
                } else {
                   if (!com.duelsenjoyer.client.util.InventoryUtil.a(Items.RESPAWN_ANCHOR).a()
-                     || !this.f_a.level.getBlockState(var9).canBeReplaced()
-                     || !this.f_a.level.getEntities(null, new AABB(var9)).isEmpty()) {
+                     || !this.mc.level.getBlockState(var9).canBeReplaced()
+                     || !this.mc.level.getEntities(null, new AABB(var9)).isEmpty()) {
                      return false;
                   }
 
@@ -630,7 +630,7 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean a(long var1) {
-      LocalPlayer var3 = this.f_a.player;
+      LocalPlayer var3 = this.mc.player;
       AnchorMacro.I_d var4 = this.f_T.peekFirst();
       if (var4 != null && var3 != null) {
          if (var1 - this.f_ad > 40L) {
@@ -692,7 +692,7 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    private Boolean x() {
-      BlockState var1 = this.f_a.level.getBlockState(this.f_Y);
+      BlockState var1 = this.mc.level.getBlockState(this.f_Y);
       if (this.e() && this.f_ah > 0 && var1.is(Blocks.RESPAWN_ANCHOR)) {
          if (this.f_V >= 0) {
             return true;
@@ -715,7 +715,7 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
                this.a(var2.h(), var3, var3 == this.f_Z && this.b(var3.getBlockPos()));
             }
 
-            return !this.e() && this.f_a.level.getBlockState(this.f_Y).is(Blocks.RESPAWN_ANCHOR);
+            return !this.e() && this.mc.level.getBlockState(this.f_Y).is(Blocks.RESPAWN_ANCHOR);
          } else {
             return null;
          }
@@ -723,7 +723,7 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    private Boolean b(LocalPlayer var1) {
-      BlockState var2 = this.f_a.level.getBlockState(this.f_Y);
+      BlockState var2 = this.mc.level.getBlockState(this.f_Y);
       if (!var2.is(Blocks.RESPAWN_ANCHOR)) {
          return null;
       }
@@ -776,14 +776,14 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
             this.b(var1, var7);
          }
 
-         BlockState var6 = this.f_a.level.getBlockState(this.f_Y);
+         BlockState var6 = this.mc.level.getBlockState(this.f_Y);
          return var6.is(Blocks.RESPAWN_ANCHOR) && (Integer)var6.getValue(RespawnAnchorBlock.CHARGE) >= Math.min(4, this.f_af);
       }
    }
 
    private Boolean c(LocalPlayer var1) {
       BlockPos var2 = this.f(var1);
-      if (var2 != null && !this.f_a.level.getBlockState(var2).is(Blocks.GLOWSTONE)) {
+      if (var2 != null && !this.mc.level.getBlockState(var2).is(Blocks.GLOWSTONE)) {
          int var3 = this.a(true);
          BlockHitResult var4 = this.a(var2, this.f_Y);
          if (var3 >= 0 && var4 != null) {
@@ -801,7 +801,7 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
                this.a(var3, var4, false);
             }
 
-            return this.f_a.level.getBlockState(var2).is(Blocks.GLOWSTONE);
+            return this.mc.level.getBlockState(var2).is(Blocks.GLOWSTONE);
          } else {
             return true;
          }
@@ -811,7 +811,7 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    private Boolean d(LocalPlayer var1) {
-      BlockState var2 = this.f_a.level.getBlockState(this.f_Y);
+      BlockState var2 = this.mc.level.getBlockState(this.f_Y);
       if (!var2.is(Blocks.RESPAWN_ANCHOR) || (Integer)var2.getValue(RespawnAnchorBlock.CHARGE) == 0) {
          return null;
       }
@@ -861,7 +861,7 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    private Boolean y() {
-      if (!this.f_a.level.getBlockState(this.f_Y).is(Blocks.RESPAWN_ANCHOR) && (!this.e() || this.f_V < 0)) {
+      if (!this.mc.level.getBlockState(this.f_Y).is(Blocks.RESPAWN_ANCHOR) && (!this.e() || this.f_V < 0)) {
          this.f_aa = a(this.f_K);
          this.a(this.f_Y);
          return true;
@@ -893,13 +893,13 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    private static int a(com.duelsenjoyer.client.setting.RangeSetting var0) {
-      double var1 = Math.max(0.0, var0.d()) / 50.0;
+      double var1 = Math.max(0.0, var0.randomDouble()) / 50.0;
       int var3 = (int)Math.floor(var1);
       return var3 + (Math.random() < var1 - var3 ? 1 : 0);
    }
 
    private void b(LocalPlayer var1, int var2) {
-      if (this.f_a.hitResult instanceof BlockHitResult var3 && var3.getType() == Type.BLOCK && var3.getBlockPos().equals(this.f_Y)) {
+      if (this.mc.hitResult instanceof BlockHitResult var3 && var3.getType() == Type.BLOCK && var3.getBlockPos().equals(this.f_Y)) {
          this.a(var2, var3, true);
       } else {
          this.a(var2, this.b(var1, this.f_Y), false);
@@ -907,7 +907,7 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean b(BlockPos var1) {
-      return this.f_a.hitResult instanceof BlockHitResult var2 && var2.getType() == Type.BLOCK && var2.getBlockPos().equals(var1);
+      return this.mc.hitResult instanceof BlockHitResult var2 && var2.getType() == Type.BLOCK && var2.getBlockPos().equals(var1);
    }
 
    private void a(int var1, BlockHitResult var2, boolean var3) {
@@ -916,17 +916,17 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
       int var4 = this.f_al;
       Runnable var5 = () -> {
          if (var4 == this.f_al) {
-            LocalPlayer var4x = this.f_a.player;
+            LocalPlayer var4x = this.mc.player;
             this.f_ab = false;
-            if (var4x != null && this.f_a.gameMode != null) {
+            if (var4x != null && this.mc.gameMode != null) {
                com.duelsenjoyer.client.util.InventoryUtil.a(var1, var3xx -> {
-                  this.f_a.gameMode.useItemOn(var4x, var3xx, var2);
+                  this.mc.gameMode.useItemOn(var4x, var3xx, var2);
                   com.duelsenjoyer.client.util.EntityUtil.a(var4x, var3xx);
                });
             }
          }
       };
-      LocalPlayer var6 = this.f_a.player;
+      LocalPlayer var6 = this.mc.player;
       if (!var3 && this.f_G.get() && var6 != null) {
          float[] var7 = com.duelsenjoyer.client.util.RotationUtil.a(var6.getEyePosition(), var2.getLocation());
          if (!this.f_H.get()) {
@@ -956,10 +956,10 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
       }
 
       com.duelsenjoyer.client.util.SlotRef var3 = com.duelsenjoyer.client.util.InventoryUtil.a(var0 -> var0.is(Items.GLOWSTONE), 9, 35);
-      if (var3.a() && this.f_a.player != null) {
+      if (var3.a() && this.mc.player != null) {
          int var4 = this.f_A.get() - 1;
-         if (var1 && var4 != this.f_a.player.getInventory().getSelectedSlot()) {
-            return com.duelsenjoyer.client.util.InventoryUtil.a(var3.h(), var4) && this.f_a.player.getInventory().getItem(var4).is(Items.GLOWSTONE) ? var4 : var3.h();
+         if (var1 && var4 != this.mc.player.getInventory().getSelectedSlot()) {
+            return com.duelsenjoyer.client.util.InventoryUtil.a(var3.h(), var4) && this.mc.player.getInventory().getItem(var4).is(Items.GLOWSTONE) ? var4 : var3.h();
          } else {
             return var3.h();
          }
@@ -978,8 +978,8 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
          } else if (this.f_Q.get() && !this.a(var3)) {
             return false;
          } else if (this.f_M.get() && !this.e(var1)) {
-            float var4 = ClassR.a(var1, var3, 5.0F, var2);
-            return ClassR.a(var4, this.f_N.get(), this.f_O.get());
+            float var4 = ExplosionDamageUtil.a(var1, var3, 5.0F, var2);
+            return ExplosionDamageUtil.a(var4, this.f_N.get(), this.f_O.get());
          } else {
             return true;
          }
@@ -996,8 +996,8 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    private boolean a(Vec3 var1) {
       double var2 = this.f_R.get() * this.f_R.get();
 
-      for (Player var5 : this.f_a.level.players()) {
-         if (var5 != this.f_a.player
+      for (Player var5 : this.mc.level.players()) {
+         if (var5 != this.mc.player
             && var5.isAlive()
             && !var5.isSpectator()
             && var5.distanceToSqr(var1) <= var2
@@ -1031,12 +1031,12 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean c(BlockPos var1) {
-      BlockState var2 = this.f_a.level.getBlockState(var1);
+      BlockState var2 = this.mc.level.getBlockState(var1);
       return !var2.isAir()
          && !var2.canBeReplaced()
          && !var2.hasBlockEntity()
          && !var2.is(Blocks.RESPAWN_ANCHOR)
-         && !var2.getCollisionShape(this.f_a.level, var1).isEmpty();
+         && !var2.getCollisionShape(this.mc.level, var1).isEmpty();
    }
 
    private BlockPos f(LocalPlayer var1) {
@@ -1044,13 +1044,13 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
       Vec3 var3 = var1.position().subtract(var2);
       Direction var4 = Direction.getApproximateNearest(var3.x, 0.0, var3.z);
       BlockPos var5 = this.f_Y.relative(var4);
-      BlockState var6 = this.f_a.level.getBlockState(var5);
+      BlockState var6 = this.mc.level.getBlockState(var5);
       if (var6.is(Blocks.GLOWSTONE)) {
          return var5;
       } else {
          return var6.canBeReplaced()
                && !var1.getBoundingBox().intersects(new AABB(var5))
-               && this.f_a.level.getEntities(null, new AABB(var5)).isEmpty()
+               && this.mc.level.getEntities(null, new AABB(var5)).isEmpty()
                && this.c(var1, var5)
             ? var5
             : null;
@@ -1104,13 +1104,13 @@ public final class AnchorMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean d(BlockPos var1) {
-      if (this.f_a.level.dimension() == Level.NETHER) {
+      if (this.mc.level.dimension() == Level.NETHER) {
          return false;
       }
 
       try {
-         boolean var2 = Boolean.TRUE.equals(this.f_a.level.environmentAttributes().getValue(EnvironmentAttributes.RESPAWN_ANCHOR_WORKS, var1));
-         return !var2 || !this.f_a.level.dimensionType().hasCeiling();
+         boolean var2 = Boolean.TRUE.equals(this.mc.level.environmentAttributes().getValue(EnvironmentAttributes.RESPAWN_ANCHOR_WORKS, var1));
+         return !var2 || !this.mc.level.dimensionType().hasCeiling();
       } catch (RuntimeException var3) {
          return true;
       }

@@ -172,180 +172,180 @@ public final class Ambience extends com.duelsenjoyer.client.module.Module {
 
    public Ambience() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "ambience",
          "Ambience",
          "Beautiful client-side weather that matches your theme: tumbling autumn leaves, snow with glinting flakes, rain with ripples and mist, petals, fireflies, embers, dream orbs, quiet cozy sounds and more."
       );
       f_m = this;
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Ground");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Sound");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Thunder");
-      com.duelsenjoyer.client.setting.SettingGroup var5 = this.f_f.a("Fireflies");
-      com.duelsenjoyer.client.setting.SettingGroup var6 = this.f_f.a("Fog");
-      this.f_u = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("weather-type"))
-                     .c("Weather"))
-                  .d(
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Ground");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Sound");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Thunder");
+      com.duelsenjoyer.client.setting.SettingGroup var5 = this.settings.createGroup("Fireflies");
+      com.duelsenjoyer.client.setting.SettingGroup var6 = this.settings.createGroup("Fog");
+      this.f_u = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("weather-type"))
+                     .title("Weather"))
+                  .description(
                      "Theme = picks the weather of your GUI theme (Cozy Autumn = falling leaves, Christmas = snow, Rainy Night = rain, Sakura = petals, Deep Sea = plankton + bubbles, ...). Or choose one yourself."
                   ))
-               .a(Ambience.I_b.Theme))
-            .a()
+               .defaultValue(Ambience.I_b.Theme))
+            .build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("intensity").d("How many particles. 1 = normal.").a(Double.valueOf(1.0)).a(0.1, 2.5).b(0.1, 2.0).a(2).c()
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("intensity").description("How many particles. 1 = normal.").defaultValue(Double.valueOf(1.0)).range(0.1, 2.5).sliderRange(0.1, 2.0).decimalPlaces(2).build()
       );
-      this.f_w = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("reach")
-            .d("How far around you the weather reaches, in blocks. Particles get fewer with distance.")
-            .a(Double.valueOf(64.0))
-            .a(16.0, 96.0)
-            .b(16.0, 96.0)
-            .a(0)
-            .c()
+      this.f_w = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("reach")
+            .description("How far around you the weather reaches, in blocks. Particles get fewer with distance.")
+            .defaultValue(Double.valueOf(64.0))
+            .range(16.0, 96.0)
+            .sliderRange(16.0, 96.0)
+            .decimalPlaces(0)
+            .build()
       );
-      this.f_x = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("wind")
-            .d("How strong the wind is. It slowly changes direction, pushes leaves, snow and rain sideways and carries them along with it.")
-            .a(Double.valueOf(0.35))
-            .a(0.0, 2.0)
-            .b(0.0, 1.5)
-            .a(2)
-            .c()
+      this.f_x = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("wind")
+            .description("How strong the wind is. It slowly changes direction, pushes leaves, snow and rain sideways and carries them along with it.")
+            .defaultValue(Double.valueOf(0.35))
+            .range(0.0, 2.0)
+            .sliderRange(0.0, 1.5)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_y = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("gusts")
-            .d("The wind comes and goes in soft gusts that roll through the area, so neighbouring particles sway together.")
-            .a(true)
-            .a()
+      this.f_y = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("gusts")
+            .description("The wind comes and goes in soft gusts that roll through the area, so neighbouring particles sway together.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_z = var1.a(new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("size").d("Particle size.").a(Double.valueOf(1.0)).a(0.4, 2.5).b(0.5, 2.0).a(2).c());
-      this.f_D = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("ground-mist")
-            .d("Soft fog wisps drifting just above the ground (Theme mode adds them by itself to rain and Halloween).")
-            .a(false)
-            .a(() -> this.f_u.get() != Ambience.I_b.Theme)
-            .a()
+      this.f_z = var1.add(new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("size").description("Particle size.").defaultValue(Double.valueOf(1.0)).range(0.4, 2.5).sliderRange(0.5, 2.0).decimalPlaces(2).build());
+      this.f_D = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("ground-mist")
+            .description("Soft fog wisps drifting just above the ground (Theme mode adds them by itself to rain and Halloween).")
+            .defaultValue(false)
+            .visible(() -> this.f_u.get() != Ambience.I_b.Theme)
+            .build()
       );
-      this.f_E = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hide-real-weather")
-            .d(
+      this.f_E = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hide-real-weather")
+            .description(
                "Hides the real rain and snow (and its splashes and sound) while Ambience shows its own weather, so a cozy autumn evening never turns into snow. Only on your screen."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_A = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("ground-settling")
-            .d(
+      this.f_A = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("ground-settling")
+            .description(
                "Leaves, petals, snow flakes and confetti land on the ground (also on roofs and water), lie there for a moment and slowly fade away. Off = they vanish when they touch the ground."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_B = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("lie-time")
-            .d("How long a landed leaf or petal stays on the ground before it fades, in seconds.")
-            .a(Double.valueOf(5.0))
-            .a(1.0, 20.0)
-            .b(1.0, 15.0)
-            .a(1)
-            .a(() -> this.f_A.get())
-            .c()
+      this.f_B = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("lie-time")
+            .description("How long a landed leaf or petal stays on the ground before it fades, in seconds.")
+            .defaultValue(Double.valueOf(5.0))
+            .range(1.0, 20.0)
+            .sliderRange(1.0, 15.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_A.get())
+            .build()
       );
-      this.f_C = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("splashes")
-            .d("Raindrops leave ripples and tiny crowns of droplets on the ground near you (bigger rings on water).")
-            .a(true)
-            .a()
+      this.f_C = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("splashes")
+            .description("Raindrops leave ripples and tiny crowns of droplets on the ground near you (bigger rings on water).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_F = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("sound-volume")
-            .d(
+      this.f_F = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("sound-volume")
+            .description(
                "Quiet, cozy sounds that fit the weather and fade in and out: wind that follows the gusts, rain (muffled under a roof), crackling fire, soft chimes, fireflies at night, the deep sea. Vanilla sounds only. 0 = off."
             )
-            .a(Double.valueOf(0.25))
-            .a(0.0, 1.0)
-            .b(0.0, 1.0)
-            .a(2)
-            .c()
+            .defaultValue(Double.valueOf(0.25))
+            .range(0.0, 1.0)
+            .sliderRange(0.0, 1.0)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_G = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("thunder")
-            .d("Lightning bolts in the distance with a sky flash (only for you).")
-            .a(false)
-            .a(() -> this.f_u.get() != Ambience.I_b.Theme)
-            .a()
+      this.f_G = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("thunder")
+            .description("Lightning bolts in the distance with a sky flash (only for you).")
+            .defaultValue(false)
+            .visible(() -> this.f_u.get() != Ambience.I_b.Theme)
+            .build()
       );
-      this.f_H = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("thunder-every")
-            .d("Average seconds between two lightning strikes.")
-            .a(Double.valueOf(18.0))
-            .a(3.0, 120.0)
-            .b(4.0, 60.0)
-            .a(0)
-            .c()
+      this.f_H = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("thunder-every")
+            .description("Average seconds between two lightning strikes.")
+            .defaultValue(Double.valueOf(18.0))
+            .range(3.0, 120.0)
+            .sliderRange(4.0, 60.0)
+            .decimalPlaces(0)
+            .build()
       );
-      this.f_I = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("flash").d("How bright the sky flashes.").a(Double.valueOf(0.7)).a(0.0, 1.0).b(0.0, 1.0).a(2).c()
+      this.f_I = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("flash").description("How bright the sky flashes.").defaultValue(Double.valueOf(0.7)).range(0.0, 1.0).sliderRange(0.0, 1.0).decimalPlaces(2).build()
       );
-      this.f_J = var4.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("thunder-sound").d("A rumble follows the flash (delayed by the distance).").a(true).a());
-      this.f_K = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("thunder-volume")
-            .d("Volume of the rumble.")
-            .a(Double.valueOf(0.5))
-            .a(0.0, 1.0)
-            .b(0.0, 1.0)
-            .a(2)
-            .a(() -> this.f_J.get())
-            .c()
+      this.f_J = var4.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("thunder-sound").description("A rumble follows the flash (delayed by the distance).").defaultValue(true).build());
+      this.f_K = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("thunder-volume")
+            .description("Volume of the rumble.")
+            .defaultValue(Double.valueOf(0.5))
+            .range(0.0, 1.0)
+            .sliderRange(0.0, 1.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_J.get())
+            .build()
       );
-      this.f_L = var5.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("fireflies")
-            .d("Little glowing lights floating near the ground around you.")
-            .a(false)
-            .a(() -> this.f_u.get() != Ambience.I_b.Theme)
-            .a()
+      this.f_L = var5.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("fireflies")
+            .description("Little glowing lights floating near the ground around you.")
+            .defaultValue(false)
+            .visible(() -> this.f_u.get() != Ambience.I_b.Theme)
+            .build()
       );
-      this.f_M = var5.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("firefly-count").d("Number of fireflies.").a(Double.valueOf(40.0)).a(4.0, 80.0).b(4.0, 80.0).a(0).c()
+      this.f_M = var5.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("firefly-count").description("Number of fireflies.").defaultValue(Double.valueOf(40.0)).range(4.0, 80.0).sliderRange(4.0, 80.0).decimalPlaces(0).build()
       );
-      this.f_N = var5.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("night-only").d("Fireflies only come out in the evening and at night.").a(true).a());
-      this.f_O = var6.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("fog-tint").d("Tints the fog (in Theme mode: in the theme colour).").a(false).a());
-      this.f_P = var6.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("fog-color")
-            .d("Fog colour (when the weather is not Theme).")
-            .a(120, 90, 200, 255)
-            .a(() -> this.f_O.get() && this.f_u.get() != Ambience.I_b.Theme)
-            .a()
+      this.f_N = var5.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("night-only").description("Fireflies only come out in the evening and at night.").defaultValue(true).build());
+      this.f_O = var6.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("fog-tint").description("Tints the fog (in Theme mode: in the theme colour).").defaultValue(false).build());
+      this.f_P = var6.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("fog-color")
+            .description("Fog colour (when the weather is not Theme).")
+            .defaultValue(120, 90, 200, 255)
+            .visible(() -> this.f_O.get() && this.f_u.get() != Ambience.I_b.Theme)
+            .build()
       );
-      this.f_Q = var6.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("fog-strength")
-            .d("How strongly the fog is tinted.")
-            .a(Double.valueOf(0.3))
-            .a(0.0, 1.0)
-            .b(0.0, 1.0)
-            .a(2)
-            .a(() -> this.f_O.get())
-            .c()
+      this.f_Q = var6.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("fog-strength")
+            .description("How strongly the fog is tinted.")
+            .defaultValue(Double.valueOf(0.3))
+            .range(0.0, 1.0)
+            .sliderRange(0.0, 1.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_O.get())
+            .build()
       );
    }
 
@@ -498,7 +498,7 @@ public final class Ambience extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_ag = 0;
       this.f_ay = 0;
       this.f_aF = 0;
@@ -516,7 +516,7 @@ public final class Ambience extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_ag = 0;
       this.f_ay = 0;
       this.f_aF = 0;
@@ -530,10 +530,10 @@ public final class Ambience extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      ClientLevel var2 = this.f_a.level;
-      if (var2 != null && this.f_a.player != null && a(var2)) {
-         Vec3 var3 = this.f_a.gameRenderer.mainCamera().position();
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      ClientLevel var2 = this.mc.level;
+      if (var2 != null && this.mc.player != null && a(var2)) {
+         Vec3 var3 = this.mc.gameRenderer.mainCamera().position();
          Ambience.I_b var4 = this.d();
          this.a(var4);
          this.a(var2, var3);
@@ -615,7 +615,7 @@ public final class Ambience extends com.duelsenjoyer.client.module.Module {
             this.f_aU = -1L;
             float var22 = this.f_K.get().floatValue();
             if (this.f_J.get() && var22 > 0.0F) {
-               this.f_a.getSoundManager().play(SimpleSoundInstance.forLocalAmbience(SoundEvents.LIGHTNING_BOLT_THUNDER, this.f_aV, var22));
+               this.mc.getSoundManager().play(SimpleSoundInstance.forLocalAmbience(SoundEvents.LIGHTNING_BOLT_THUNDER, this.f_aV, var22));
             }
          }
 
@@ -886,14 +886,14 @@ public final class Ambience extends com.duelsenjoyer.client.module.Module {
    }
 
    private Ambience.I_a a(Ambience.I_a var1, SoundEvent var2, float var3, float var4, long var5) {
-      if (var3 > 0.002F && (var1 == null || var1.isStopped() || !this.f_a.getSoundManager().isActive(var1)) && var5 >= this.f_bw) {
+      if (var3 > 0.002F && (var1 == null || var1.isStopped() || !this.mc.getSoundManager().isActive(var1)) && var5 >= this.f_bw) {
          if (var1 != null && !var1.isStopped()) {
             var1.f_a = 0.0F;
          }
 
          this.f_bw = var5 + 1500L;
          var1 = new Ambience.I_a(var2, var4);
-         this.f_a.getSoundManager().play(var1);
+         this.mc.getSoundManager().play(var1);
       }
 
       if (var1 != null) {
@@ -1025,7 +1025,7 @@ public final class Ambience extends com.duelsenjoyer.client.module.Module {
       if (!(var5 <= 0.001F)) {
          double var7 = this.f_aM.nextDouble() * 3.141592653589793 * 2.0;
          double var9 = var4 * (0.5 + this.f_aM.nextDouble() * 0.6);
-         this.f_a
+         this.mc
             .getSoundManager()
             .play(
                new SimpleSoundInstance(
@@ -1044,7 +1044,7 @@ public final class Ambience extends com.duelsenjoyer.client.module.Module {
 
    private void a(SoundEvent var1, float var2, float var3) {
       if (var2 > 0.001F) {
-         this.f_a.getSoundManager().play(SimpleSoundInstance.forLocalAmbience(var1, var3, var2));
+         this.mc.getSoundManager().play(SimpleSoundInstance.forLocalAmbience(var1, var3, var2));
       }
    }
 
@@ -1054,7 +1054,7 @@ public final class Ambience extends com.duelsenjoyer.client.module.Module {
       if (!(var7 <= 0.001F) && var8 >= this.f_bv) {
          this.f_bv = var8 + 600L + this.f_aM.nextInt(900);
          SoundEvent var10 = this.f_ah == Ambience.I_b.Leaves ? SoundEvents.LEAF_LITTER_STEP : SoundEvents.CHERRY_LEAVES_STEP;
-         this.f_a
+         this.mc
             .getSoundManager()
             .play(
                new SimpleSoundInstance(
@@ -1090,14 +1090,14 @@ public final class Ambience extends com.duelsenjoyer.client.module.Module {
 
    public static void a(Vec3 var0) {
       Ambience var1 = f_m;
-      if (var1 != null && var1.i() && var1.f_a.level != null && a(var1.f_a.level)) {
+      if (var1 != null && var1.isActive() && var1.mc.level != null && a(var1.mc.level)) {
          var1.c(var0);
       }
    }
 
    public static boolean a() {
       Ambience var0 = f_m;
-      return var0 != null && var0.i() && var0.f_E.get() && var0.f_ah != Ambience.I_b.None && var0.f_aj != null;
+      return var0 != null && var0.isActive() && var0.f_E.get() && var0.f_ah != Ambience.I_b.None && var0.f_aj != null;
    }
 
    private static boolean a(ClientLevel var0) {
@@ -1110,7 +1110,7 @@ public final class Ambience extends com.duelsenjoyer.client.module.Module {
       this.f_bg = var2;
       this.f_bh = (this.f_bh + var4) % 36000.0F;
       Identifier var5 = u();
-      Camera var6 = this.f_a.gameRenderer.mainCamera();
+      Camera var6 = this.mc.gameRenderer.mainCamera();
       double var7 = Math.toRadians(var6.yRot());
       double var9 = Math.toRadians(var6.xRot());
       this.f_bE = (float)(-Math.cos(var7));
@@ -2503,7 +2503,7 @@ public final class Ambience extends com.duelsenjoyer.client.module.Module {
 
    public static Object a(EnvironmentAttribute<?> var0, Object var1) {
       Ambience var2 = f_m;
-      if (var2 != null && var2.i() && var1 instanceof Integer var3 && var2.f_a.level != null && a(var2.f_a.level)) {
+      if (var2 != null && var2.isActive() && var1 instanceof Integer var3 && var2.mc.level != null && a(var2.mc.level)) {
          int var4 = var3;
          if (var0 == EnvironmentAttributes.FOG_COLOR && var2.f_O.get()) {
             var4 = a(var4, var2.e(), var2.f_Q.get().floatValue());

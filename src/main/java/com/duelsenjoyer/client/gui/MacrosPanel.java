@@ -145,12 +145,12 @@ public final class MacrosPanel extends BaseGuiScreen {
    }
 
    private float a(GuiGraphicsExtractor var1, float var2, float var3, float var4, com.duelsenjoyer.client.setting.Setting<Boolean> var5) {
-      this.b(var1, var2, var3, var4, var5.f_h, (Boolean)var5.get(), () -> {
-         var5.e(!(Boolean)var5.get());
+      this.b(var1, var2, var3, var4, var5.title, (Boolean)var5.get(), () -> {
+         var5.set(!(Boolean)var5.get());
          super.k();
       });
-      if (this.a(var2, var3, var2 + var4, var3 + 14.0F) && var5.f_i != null) {
-         this.d(com.duelsenjoyer.client.Lang.a(var5.f_i));
+      if (this.a(var2, var3, var2 + var4, var3 + 14.0F) && var5.description != null) {
+         this.d(com.duelsenjoyer.client.Lang.a(var5.description));
       }
 
       return var3 + 16.0F;
@@ -293,7 +293,7 @@ public final class MacrosPanel extends BaseGuiScreen {
          this.a(var1, this.a(var23, var22), (float)(var3 + var22 + 14.0F), var21 + 7.0F, h());
       }
 
-      if (!this.f_v.i()) {
+      if (!this.f_v.isActive()) {
          String var25 = com.duelsenjoyer.client.Lang.a("The module is off: Record and Play turn it on.");
          this.a(var1, this.a(var25, var7), (float)var3, Math.min(var6 - 2.0F, var21 + 30.0F), Render2DUtil.a(h(), 0.8F));
       }

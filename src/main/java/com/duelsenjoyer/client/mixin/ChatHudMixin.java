@@ -20,7 +20,7 @@ public abstract class ChatHudMixin {
       cancellable = true
    )
    private void ismet$onAddMessage(Component var1, MessageSignature var2, GuiMessageSource var3, GuiMessageTag var4, CallbackInfo var5) {
-      if (EventBus.c(new ActionEvent(var1)).b()) {
+      if (EventBus.post(new ActionEvent(var1)).isCancelled()) {
          var5.cancel();
       }
    }

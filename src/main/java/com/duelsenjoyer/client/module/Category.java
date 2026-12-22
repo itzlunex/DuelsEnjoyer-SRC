@@ -1,22 +1,22 @@
 package com.duelsenjoyer.client.module;
 
 public final class Category {
-   public static final Category f_a = new Category("DuelsEnjoyer");
-   public static final Category f_b = new Category("Combat");
-   public static final Category f_c = new Category("Player");
-   public static final Category f_d = new Category("Movement");
-   public static final Category f_e = new Category("Visuals");
-   public static final Category f_f = new Category("GUI & Theme");
-   public static final Category f_g = new Category("Misc");
-   public static final Category[] f_h = new Category[]{f_a, f_b, f_c, f_d, f_e, f_f, f_g};
-   public final String f_i;
+   public static final Category DUELS_ENJOYER = new Category("DuelsEnjoyer");
+   public static final Category COMBAT = new Category("Combat");
+   public static final Category PLAYER = new Category("Player");
+   public static final Category MOVEMENT = new Category("Movement");
+   public static final Category VISUALS = new Category("Visuals");
+   public static final Category GUI_AND_THEME = new Category("GUI & Theme");
+   public static final Category MISC = new Category("Misc");
+   public static final Category[] VALUES = new Category[]{DUELS_ENJOYER, COMBAT, PLAYER, MOVEMENT, VISUALS, GUI_AND_THEME, MISC};
+   public final String name;
 
    private Category(String var1) {
-      this.f_i = var1;
+      this.name = var1;
    }
 
    @Override
    public String toString() {
-      return this.f_i;
+      return this.name;
    }
 }

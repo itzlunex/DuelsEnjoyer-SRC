@@ -55,88 +55,88 @@ public final class WebReplace extends com.duelsenjoyer.client.module.Module {
 
    public WebReplace() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "web-replace",
          "Web Replace",
          "Breaks an enemy's lever or button near you with water (picks the water up again) and puts a cobweb into that spot."
       );
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_m = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("range")
-            .c("Range")
-            .d("Levers and buttons this close to your eyes (blocks) are replaced. Also limited by your block reach.")
-            .a(Double.valueOf(4.5))
-            .a(1.0, 6.0)
-            .b(1.0, 6.0)
-            .a(1)
-            .c()
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_m = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("range")
+            .title("Range")
+            .description("Levers and buttons this close to your eyes (blocks) are replaced. Also limited by your block reach.")
+            .defaultValue(Double.valueOf(4.5))
+            .range(1.0, 6.0)
+            .sliderRange(1.0, 6.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("only-near-target").c("Only Near Target").d("Only levers and buttons close to an enemy player.").a(true).a()
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("only-near-target").title("Only Near Target").description("Only levers and buttons close to an enemy player.").defaultValue(true).build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("target-range")
-            .c("Target Range")
-            .d("How close the lever / button must be to the enemy (blocks, to their hitbox).")
-            .a(Double.valueOf(3.0))
-            .a(0.5, 8.0)
-            .b(0.5, 8.0)
-            .a(1)
-            .a(this.f_n::get)
-            .c()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("target-range")
+            .title("Target Range")
+            .description("How close the lever / button must be to the enemy (blocks, to their hitbox).")
+            .defaultValue(Double.valueOf(3.0))
+            .range(0.5, 8.0)
+            .sliderRange(0.5, 8.0)
+            .decimalPlaces(1)
+            .visible(this.f_n::get)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("delay")
-            .c("Delay")
-            .d("Ticks before the start and between water, pick-up and cobweb (random inside the span). Water starts flowing after 5 ticks.")
-            .a(0.0, 1.0)
-            .b(0.0, 10.0)
-            .c(0.0, 6.0)
-            .a("ticks")
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("delay")
+            .title("Delay")
+            .description("Ticks before the start and between water, pick-up and cobweb (random inside the span). Water starts flowing after 5 ticks.")
+            .defaultValue(0.0, 1.0)
+            .range(0.0, 10.0)
+            .sliderRange(0.0, 6.0)
+            .unit("ticks")
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("place-web")
-            .c("Place Cobweb")
-            .d("Puts a cobweb into the spot after the lever is gone. Off = only washes the lever / button away.")
-            .a(true)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("place-web")
+            .title("Place Cobweb")
+            .description("Puts a cobweb into the spot after the lever is gone. Off = only washes the lever / button away.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("silent-switch")
-            .c("Silent Switch")
-            .d("Switches to the bucket / cobweb only for the click and straight back. Off = keeps the item in hand.")
-            .a(true)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("silent-switch")
+            .title("Silent Switch")
+            .description("Switches to the bucket / cobweb only for the click and straight back. Off = keeps the item in hand.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("from-inventory")
-            .c("From Inventory")
-            .d("Also takes the bucket and cobwebs from your main inventory, not only the hotbar (always switched back).")
-            .a(true)
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("from-inventory")
+            .title("From Inventory")
+            .description("Also takes the bucket and cobwebs from your main inventory, not only the hotbar (always switched back).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("ignore-own").c("Ignore Own Levers").d("Leaves levers and buttons you placed yourself alone.").a(true).a()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("ignore-own").title("Ignore Own Levers").description("Leaves levers and buttons you placed yourself alone.").defaultValue(true).build()
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_u = 0;
       this.f_C.clear();
       this.f_B = 0L;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       com.duelsenjoyer.client.util.RotationUtil.a(this);
       this.f_u = 0;
    }
@@ -150,10 +150,10 @@ public final class WebReplace extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      ClientLevel var3 = this.f_a.level;
-      if (var2 != null && var3 != null && this.f_a.gameMode != null && !var2.isSpectator()) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      ClientLevel var3 = this.mc.level;
+      if (var2 != null && var3 != null && this.mc.gameMode != null && !var2.isSpectator()) {
          if (var3 != this.f_F) {
             this.f_F = var3;
             this.f_D.clear();
@@ -164,7 +164,7 @@ public final class WebReplace extends com.duelsenjoyer.client.module.Module {
          this.a(var3);
          if (this.f_u != 0) {
             this.a(var2);
-         } else if ((this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen) && com.duelsenjoyer.client.util.InventoryUtil.b() >= this.f_B) {
+         } else if ((this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen) && com.duelsenjoyer.client.util.InventoryUtil.b() >= this.f_B) {
             this.f_B = com.duelsenjoyer.client.util.InventoryUtil.b() + 2L;
             if (this.a(Items.WATER_BUCKET).a() && (!this.f_q.get() || this.a(Items.COBWEB).a())) {
                WebReplace.I_a var4 = this.a(var2, var3);
@@ -174,7 +174,7 @@ public final class WebReplace extends com.duelsenjoyer.client.module.Module {
                   this.f_x = var4.c;
                   this.f_y = var4.d;
                   this.f_u = 1;
-                  this.f_z = com.duelsenjoyer.client.util.InventoryUtil.b() + this.f_p.e();
+                  this.f_z = com.duelsenjoyer.client.util.InventoryUtil.b() + this.f_p.randomInt();
                   this.f_A = com.duelsenjoyer.client.util.InventoryUtil.b() + 40L;
                   this.f_C.put(var4.a, com.duelsenjoyer.client.util.InventoryUtil.b() + 40L);
                   if (com.duelsenjoyer.client.util.InventoryUtil.b() >= this.f_z) {
@@ -257,7 +257,7 @@ public final class WebReplace extends com.duelsenjoyer.client.module.Module {
 
    private boolean a(ClientLevel var1, AABB var2) {
       for (Player var4 : var1.players()) {
-         if (var4 != this.f_a.player
+         if (var4 != this.mc.player
             && com.duelsenjoyer.client.util.FriendsManager.a(var4, com.duelsenjoyer.client.util.FriendsManager.I_a.BLOCKING)
             && var4.getBoundingBox().intersects(var2)) {
             return true;
@@ -335,7 +335,7 @@ public final class WebReplace extends com.duelsenjoyer.client.module.Module {
       if (com.duelsenjoyer.client.util.InventoryUtil.b() <= this.f_A && this.f_v != null) {
          if (this.f_u >= 0 && com.duelsenjoyer.client.util.InventoryUtil.b() >= this.f_z) {
             int var2 = this.f_u;
-            ClientLevel var3 = this.f_a.level;
+            ClientLevel var3 = this.mc.level;
             BlockState var4 = var3.getBlockState(this.f_v);
             FluidState var5 = var4.getFluidState();
             switch (var2) {
@@ -356,26 +356,26 @@ public final class WebReplace extends com.duelsenjoyer.client.module.Module {
             }
 
             if (var2 != 3 || this.f_q.get() && var4.canBeReplaced()) {
-               if (this.f_a.level.getBlockState(this.f_w).canBeReplaced()) {
+               if (this.mc.level.getBlockState(this.f_w).canBeReplaced()) {
                   this.a();
                } else {
                   int var6 = var2;
                   this.f_u = -var6;
                   com.duelsenjoyer.client.util.RotationUtil.a(
                      this, com.duelsenjoyer.client.util.RotationUtil.a(this.f_y), 70, com.duelsenjoyer.client.util.RotationUtil.I_f.f_a, 0.5F, 3, () -> {
-                        LocalPlayer var2x = this.f_a.player;
-                        if (var2x != null && this.f_a.gameMode != null && this.f_u == -var6) {
+                        LocalPlayer var2x = this.mc.player;
+                        if (var2x != null && this.mc.gameMode != null && this.f_u == -var6) {
                            boolean var3x = switch (var6) {
-                              case 1 -> this.a(Items.WATER_BUCKET, var2xx -> this.f_a.gameMode.useItem(var2x, var2xx), var2x);
-                              case 2 -> this.a(Items.BUCKET, var2xx -> this.f_a.gameMode.useItem(var2x, var2xx), var2x);
+                              case 1 -> this.a(Items.WATER_BUCKET, var2xx -> this.mc.gameMode.useItem(var2x, var2xx), var2x);
+                              case 2 -> this.a(Items.BUCKET, var2xx -> this.mc.gameMode.useItem(var2x, var2xx), var2x);
                               default -> {
                                  BlockHitResult var4x = new BlockHitResult(this.f_y, this.f_x, this.f_w, false);
-                                 yield this.a(Items.COBWEB, var3xx -> this.f_a.gameMode.useItemOn(var2x, var3xx, var4x), var2x);
+                                 yield this.a(Items.COBWEB, var3xx -> this.mc.gameMode.useItemOn(var2x, var3xx, var4x), var2x);
                               }
                            };
                            if (var3x && var6 < 3 && (var6 != 2 || this.f_q.get())) {
                               this.f_u = var6 + 1;
-                              this.f_z = com.duelsenjoyer.client.util.InventoryUtil.b() + Math.max(var6 == 1 ? 1 : 0, this.f_p.e());
+                              this.f_z = com.duelsenjoyer.client.util.InventoryUtil.b() + Math.max(var6 == 1 ? 1 : 0, this.f_p.randomInt());
                            } else {
                               this.a();
                            }
@@ -421,8 +421,8 @@ public final class WebReplace extends com.duelsenjoyer.client.module.Module {
    }
 
    private com.duelsenjoyer.client.util.SlotRef a(Item var1) {
-      if (this.f_a.player != null && this.f_a.player.getOffhandItem().is(var1)) {
-         return new com.duelsenjoyer.client.util.SlotRef(40, this.f_a.player.getOffhandItem().getCount());
+      if (this.mc.player != null && this.mc.player.getOffhandItem().is(var1)) {
+         return new com.duelsenjoyer.client.util.SlotRef(40, this.mc.player.getOffhandItem().getCount());
       }
 
       com.duelsenjoyer.client.util.SlotRef var2 = com.duelsenjoyer.client.util.InventoryUtil.a(var1);
@@ -436,7 +436,7 @@ public final class WebReplace extends com.duelsenjoyer.client.module.Module {
    private void a() {
       this.f_u = 0;
       this.f_v = null;
-      this.f_B = com.duelsenjoyer.client.util.InventoryUtil.b() + Math.max(2, this.f_p.e());
+      this.f_B = com.duelsenjoyer.client.util.InventoryUtil.b() + Math.max(2, this.f_p.randomInt());
    }
 
    private record I_a(BlockPos a, BlockPos b, Direction c, Vec3 d) {

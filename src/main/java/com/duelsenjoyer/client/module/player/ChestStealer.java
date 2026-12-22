@@ -18,95 +18,95 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 public final class ChestStealer extends com.duelsenjoyer.client.module.Module {
-   private final SettingGroup f_m = this.f_f.a();
+   private final SettingGroup f_m = this.settings.getDefaultGroup();
    private final com.duelsenjoyer.client.setting.RangeSetting f_n = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("delay")
-            .d("Ticks between two items (20 = 1 second), random inside the span. 0 = several per tick.")
-            .a(2.0, 3.0)
-            .b(0.0, 20.0)
-            .c(0.0, 10.0)
-            .a("ticks")
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("delay")
+            .description("Ticks between two items (20 = 1 second), random inside the span. 0 = several per tick.")
+            .defaultValue(2.0, 3.0)
+            .range(0.0, 20.0)
+            .sliderRange(0.0, 10.0)
+            .unit("ticks")
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_o = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("start-delay")
-            .d("Ticks to wait after the container opened (gives the server time to send its contents), random inside the span.")
-            .a(3.0, 5.0)
-            .b(0.0, 20.0)
-            .c(0.0, 10.0)
-            .a("ticks")
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("start-delay")
+            .description("Ticks to wait after the container opened (gives the server time to send its contents), random inside the span.")
+            .defaultValue(3.0, 5.0)
+            .range(0.0, 20.0)
+            .sliderRange(0.0, 10.0)
+            .unit("ticks")
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_p = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("auto-close")
-            .d("Closes the container when there is nothing left to take (or your inventory is full).")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("auto-close")
+            .description("Closes the container when there is nothing left to take (or your inventory is full).")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_q = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("skip-custom-titles")
-            .c("Skip server menus")
-            .d("Ignores containers with a custom title: server menus (kits, shops, warps) and renamed chests. Prevents clicking menu buttons by accident.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("skip-custom-titles")
+            .title("Skip server menus")
+            .description("Ignores containers with a custom title: server menus (kits, shops, warps) and renamed chests. Prevents clicking menu buttons by accident.")
+            .defaultValue(true)
+            .build()
       );
-   private final SettingGroup f_r = this.f_f.a("Items");
+   private final SettingGroup f_r = this.settings.createGroup("Items");
    private final com.duelsenjoyer.client.setting.Setting<ChestStealer.I_a> f_s = this.f_r
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("filter"))
-                  .d("All = take everything. Whitelist = only the listed items. Blacklist = everything except the listed items."))
-               .a(ChestStealer.I_a.All))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("filter"))
+                  .description("All = take everything. Whitelist = only the listed items. Blacklist = everything except the listed items."))
+               .defaultValue(ChestStealer.I_a.All))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<List<Item>> f_t = this.f_r
-      .a(new com.duelsenjoyer.client.setting.ItemListSetting.I_a().b("items").d("Items for the whitelist / blacklist.").a(() -> this.f_s.get() != ChestStealer.I_a.All).a());
-   private final SettingGroup f_u = this.f_f.a("Containers");
+      .add(new com.duelsenjoyer.client.setting.ItemListSetting.Builder().name("items").description("Items for the whitelist / blacklist.").visible(() -> this.f_s.get() != ChestStealer.I_a.All).build());
+   private final SettingGroup f_u = this.settings.createGroup("Containers");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_v = this.f_u
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("chests").d("Chests, trapped chests, barrels, ender chests, minecarts with chests.").a(true).a());
-   private final com.duelsenjoyer.client.setting.Setting<Boolean> f_w = this.f_u.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("shulker-boxes").a(true).a());
-   private final com.duelsenjoyer.client.setting.Setting<Boolean> f_x = this.f_u.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hoppers").a(false).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("chests").description("Chests, trapped chests, barrels, ender chests, minecarts with chests.").defaultValue(true).build());
+   private final com.duelsenjoyer.client.setting.Setting<Boolean> f_w = this.f_u.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("shulker-boxes").defaultValue(true).build());
+   private final com.duelsenjoyer.client.setting.Setting<Boolean> f_x = this.f_u.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hoppers").defaultValue(false).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_y = this.f_u
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("dispensers").c("Dispensers / droppers").a(false).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("dispensers").title("Dispensers / droppers").defaultValue(false).build());
    private int f_z = -1;
    private int f_A;
 
    public ChestStealer() {
       super(
-         com.duelsenjoyer.client.module.Category.f_c,
+         com.duelsenjoyer.client.module.Category.PLAYER,
          "chest-stealer",
          "Takes everything (or only the items you choose) out of a container you open, with a configurable delay."
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_z = -1;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.gameMode != null && this.f_a.gui.screen() instanceof AbstractContainerScreen var3) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.gameMode != null && this.mc.gui.screen() instanceof AbstractContainerScreen var3) {
          AbstractContainerMenu var11 = var2.containerMenu;
          if (var11 != var2.inventoryMenu && this.a(var11) && (!this.f_q.get() || a(var3.getTitle()))) {
             if (var11.containerId != this.f_z) {
                this.f_z = var11.containerId;
-               this.f_A = this.f_o.e();
+               this.f_A = this.f_o.randomInt();
             }
 
             if (this.f_A > 0) {
                this.f_A--;
             } else if (var11.getCarried().isEmpty()) {
-               int var5 = this.f_n.c() < 0.5 ? 4 : 1;
+               int var5 = this.f_n.getMax() < 0.5 ? 4 : 1;
                Inventory var6 = var2.getInventory();
                boolean var7 = false;
 
@@ -119,7 +119,7 @@ public final class ChestStealer extends com.duelsenjoyer.client.module.Module {
                            break;
                         }
 
-                        this.f_a.gameMode.handleContainerInput(var11.containerId, var9.index, 0, ContainerInput.QUICK_MOVE, var2);
+                        this.mc.gameMode.handleContainerInput(var11.containerId, var9.index, 0, ContainerInput.QUICK_MOVE, var2);
                         var5--;
                      }
                   }
@@ -132,7 +132,7 @@ public final class ChestStealer extends com.duelsenjoyer.client.module.Module {
 
                   this.f_z = -1;
                } else {
-                  this.f_A = this.f_n.e();
+                  this.f_A = this.f_n.randomInt();
                }
             }
          } else {

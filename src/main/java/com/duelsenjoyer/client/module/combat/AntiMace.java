@@ -50,160 +50,160 @@ public final class AntiMace extends com.duelsenjoyer.client.module.Module {
 
    public AntiMace() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "anti-mace",
          "Anti Mace",
          "Raises your shield right before a falling enemy's mace smash lands, so it hits the shield. Only works while you stand on the ground; in the air it does nothing."
       );
       f_m = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Shield");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Conditions");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Feedback");
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("lead-time")
-            .c("Lead time")
-            .d(
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Shield");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Conditions");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Feedback");
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("lead-time")
+            .title("Lead time")
+            .description(
                "How long before the predicted hit the shield goes up (random inside the span for each threat). It must cover the shield's raise time (250 ms for a vanilla shield, read from the item) -- lower values are raised to that + 50 ms automatically."
             )
-            .a(280.0, 340.0)
-            .b(100.0, 1000.0)
-            .c(150.0, 700.0)
-            .a("ms")
-            .a()
+            .defaultValue(280.0, 340.0)
+            .range(100.0, 1000.0)
+            .sliderRange(150.0, 700.0)
+            .unit("ms")
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("ping-compensation")
-            .c("Add ping")
-            .d("Adds your ping to the lead time, so the shield is already up on the server when the hit arrives. Leave on.")
-            .a(true)
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("ping-compensation")
+            .title("Add ping")
+            .description("Adds your ping to the lead time, so the shield is already up on the server when the hit arrives. Leave on.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("reach")
-            .c("Attacker reach")
-            .d("Distance from the attacker's eyes to your hitbox at which the hit is expected. 3 = vanilla; raise it against reach / hitbox cheaters.")
-            .a(Double.valueOf(3.5))
-            .a(2.5, 6.0)
-            .b(2.5, 6.0)
-            .a(1)
-            .c()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("reach")
+            .title("Attacker reach")
+            .description("Distance from the attacker's eyes to your hitbox at which the hit is expected. 3 = vanilla; raise it against reach / hitbox cheaters.")
+            .defaultValue(Double.valueOf(3.5))
+            .range(2.5, 6.0)
+            .sliderRange(2.5, 6.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("watch-range")
-            .c("Watch range")
-            .d("Players further away than this (blocks) are ignored.")
-            .a(Double.valueOf(40.0))
-            .a(8.0, 80.0)
-            .b(8.0, 80.0)
-            .a(0)
-            .c()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("watch-range")
+            .title("Watch range")
+            .description("Players further away than this (blocks) are ignored.")
+            .defaultValue(Double.valueOf(40.0))
+            .range(8.0, 80.0)
+            .sliderRange(8.0, 80.0)
+            .decimalPlaces(0)
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-mace")
-            .c("Only mace holders")
-            .d("Only react to players holding a mace. Off = any enemy falling onto you (catches a last-moment switch to the mace).")
-            .a(true)
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-mace")
+            .title("Only mace holders")
+            .description("Only react to players holding a mace. Off = any enemy falling onto you (catches a last-moment switch to the mace).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-hold")
-            .c("Max hold (ms)")
-            .d("Lowers the shield after this long even if the hit never came.")
-            .a(Integer.valueOf(1500))
-            .a(300, 5000)
-            .b(300, 3000)
-            .e(50)
-            .a()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-hold")
+            .title("Max hold (ms)")
+            .description("Lowers the shield after this long even if the hit never came.")
+            .defaultValue(Integer.valueOf(1500))
+            .range(300, 5000)
+            .sliderRange(300, 3000)
+            .step(50)
+            .build()
       );
-      this.f_u = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("source"))
-                     .c("Take shield from"))
-                  .d(
+      this.f_u = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("source"))
+                     .title("Take shield from"))
+                  .description(
                      "Only hands = only a shield already in your main hand or offhand. Hotbar = may switch to a hotbar shield (number key). Hotbar + inventory = same as Hotbar: a shield in the inventory cannot be reached without opening it, and with it open the shield cannot be raised. The offhand is never emptied, so Auto Totem's totem stays there."
                   ))
-               .a(AntiMace.I_a.Hotbar))
-            .a()
+               .defaultValue(AntiMace.I_a.Hotbar))
+            .build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("switch-back").c("Switch back").d("Afterwards go back to the slot / item you held before.").a(true).a()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("switch-back").title("Switch back").description("Afterwards go back to the slot / item you held before.").defaultValue(true).build()
       );
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("auto-face")
-            .c("Face the attacker")
-            .d("Silently turns your head toward the attacker while blocking (a shield only blocks from the front). Your camera does not move.")
-            .a(true)
-            .a()
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("auto-face")
+            .title("Face the attacker")
+            .description("Silently turns your head toward the attacker while blocking (a shield only blocks from the front). Your camera does not move.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_x = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("stun-slam")
-            .c("Stun slam protection")
-            .d("Falling enemy with an axe (shield-disable + mace combo) or your shield is disabled: hold a totem in your main hand instead of the shield.")
-            .a(true)
-            .a()
+      this.f_x = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("stun-slam")
+            .title("Stun slam protection")
+            .description("Falling enemy with an axe (shield-disable + mace combo) or your shield is disabled: hold a totem in your main hand instead of the shield.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_y = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-low-health")
-            .c("Only at low health")
-            .d("Only react when your health is at or below the value below.")
-            .a(false)
-            .a()
+      this.f_y = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-low-health")
+            .title("Only at low health")
+            .description("Only react when your health is at or below the value below.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_z = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("health")
-            .c("Health")
-            .d("Health limit (with absorption, 20 = full).")
-            .a(Double.valueOf(16.0))
-            .a(1.0, 36.0)
-            .b(1.0, 20.0)
-            .a(0)
-            .a(this.f_y::get)
-            .c()
+      this.f_z = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("health")
+            .title("Health")
+            .description("Health limit (with absorption, 20 = full).")
+            .defaultValue(Double.valueOf(16.0))
+            .range(1.0, 36.0)
+            .sliderRange(1.0, 20.0)
+            .decimalPlaces(0)
+            .visible(this.f_y::get)
+            .build()
       );
-      this.f_A = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("sound").c("Sound cue").d("Plays a short sound (only for you) when the shield goes up.").a(true).a()
+      this.f_A = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("sound").title("Sound cue").description("Plays a short sound (only for you) when the shield goes up.").defaultValue(true).build()
       );
-      this.f_B = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("highlight")
-            .c("Highlight attacker")
-            .d("Draws a box in your theme color around the attacker while blocking.")
-            .a(true)
-            .a()
+      this.f_B = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("highlight")
+            .title("Highlight attacker")
+            .description("Draws a box in your theme color around the attacker while blocking.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    public static boolean a() {
-      return f_m != null && f_m.i() && f_m.f_D != AntiMace.I_b.Idle;
+      return f_m != null && f_m.isActive() && f_m.f_D != AntiMace.I_b.Idle;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.c();
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null) {
          this.g(var2);
-         ClassP.a();
+         CrystalDamageTracker.a();
          if (!var2.isSpectator() && var2.isAlive() && var2.onGround()) {
             int var3 = CombatHelper.c(this.c(var2));
             if (this.f_D == AntiMace.I_b.Idle && this.f_E == null) {
-               this.f_o = this.f_n.d();
+               this.f_o = this.f_n.randomDouble();
             }
 
             double var4 = Math.max(this.f_o, var3 * 50 + 50) + (this.f_p.get() ? com.duelsenjoyer.client.util.RotationUtil.v() * 50.0 : 0.0);
@@ -239,7 +239,7 @@ public final class AntiMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean b() {
-      return !this.f_y.get() || ClassP.d() <= this.f_z.get();
+      return !this.f_y.get() || CrystalDamageTracker.d() <= this.f_z.get();
    }
 
    private void a(LocalPlayer var1, int var2) {
@@ -251,7 +251,7 @@ public final class AntiMace extends com.duelsenjoyer.client.module.Module {
       double var8 = var1.getDeltaMovement().x;
       double var10 = var1.getDeltaMovement().z;
 
-      for (Player var13 : this.f_a.level.players()) {
+      for (Player var13 : this.mc.level.players()) {
          if (var13 != var1
             && var13.isAlive()
             && !var13.isSpectator()
@@ -291,7 +291,7 @@ public final class AntiMace extends com.duelsenjoyer.client.module.Module {
       }
 
       double var22 = var1.getEyeHeight();
-      double var24 = ClassP.b(var1);
+      double var24 = CrystalDamageTracker.b(var1);
 
       for (int var26 = 0; var26 <= var7; var26++) {
          if (var18 >= 0.0) {
@@ -389,7 +389,7 @@ public final class AntiMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private void c() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       CombatHelper.b(this);
       com.duelsenjoyer.client.util.RotationUtil.a(this.f_C);
       if (var1 != null && this.f_D != AntiMace.I_b.Idle) {
@@ -416,8 +416,8 @@ public final class AntiMace extends com.duelsenjoyer.client.module.Module {
          double var9 = var2.getX();
          double var5 = var2.getY();
          double var7 = var2.getZ();
-         this.f_a.execute(() -> {
-            LocalPlayer var7x = this.f_a.player;
+         this.mc.execute(() -> {
+            LocalPlayer var7x = this.mc.player;
             if (var7x != null && var7x.distanceToSqr(var9, var5, var7) < 4.0 && this.f_J < 0) {
                this.f_J = 0;
             }
@@ -435,7 +435,7 @@ public final class AntiMace extends com.duelsenjoyer.client.module.Module {
 
    private void d() {
       if (this.f_A.get()) {
-         this.f_a.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BELL, 1.7F));
+         this.mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BELL, 1.7F));
       }
    }
 
@@ -470,7 +470,7 @@ public final class AntiMace extends com.duelsenjoyer.client.module.Module {
          return true;
       }
 
-      if (this.f_u.get() != AntiMace.I_a.Hands && this.f_a.gui.screen() == null && !MaceHelper.g()) {
+      if (this.f_u.get() != AntiMace.I_a.Hands && this.mc.gui.screen() == null && !MaceHelper.g()) {
          int var3 = var2.getSelectedSlot();
 
          for (int var4 = 0; var4 < 9; var4++) {
@@ -495,7 +495,7 @@ public final class AntiMace extends com.duelsenjoyer.client.module.Module {
       }
 
       int var3 = var2.getSelectedSlot();
-      if (this.f_a.gui.screen() == null) {
+      if (this.mc.gui.screen() == null) {
          if (MaceHelper.g()) {
             return false;
          }
@@ -562,7 +562,7 @@ public final class AntiMace extends com.duelsenjoyer.client.module.Module {
    private void g(LocalPlayer var1) {
       if (this.f_M >= 0) {
          if (com.duelsenjoyer.client.util.InventoryUtil.b() <= this.f_O && var1.getInventory().getSelectedSlot() == this.f_N && com.duelsenjoyer.client.util.CombatTimingUtil.a(this, 95)) {
-            if (this.f_a.gui.screen() == null && !MaceHelper.g()) {
+            if (this.mc.gui.screen() == null && !MaceHelper.g()) {
                com.duelsenjoyer.client.util.InventoryUtil.a(this.f_M);
                this.f_M = -1;
             }

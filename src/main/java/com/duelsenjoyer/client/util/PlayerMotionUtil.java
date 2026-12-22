@@ -30,13 +30,13 @@ public final class PlayerMotionUtil {
    private static int f_g;
    private static long f_h = -1000L;
    private static final Object f_i = new Object() {
-      @com.duelsenjoyer.client.event.EventHandler(a = 100000)
-      private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+      @com.duelsenjoyer.client.event.EventHandler(priority = 100000)
+      private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
          PlayerMotionUtil.f_f++;
          PlayerMotionUtil.d();
       }
 
-      @com.duelsenjoyer.client.event.EventHandler(a = 100000)
+      @com.duelsenjoyer.client.event.EventHandler(priority = 100000)
       private void a(com.duelsenjoyer.client.event.RenderPassEvent var1) {
          PlayerMotionUtil.d();
       }
@@ -393,7 +393,7 @@ public final class PlayerMotionUtil {
    }
 
    static {
-      com.duelsenjoyer.client.event.EventBus.a(f_i);
+      com.duelsenjoyer.client.event.EventBus.subscribe(f_i);
    }
 
    private static final class I_a {

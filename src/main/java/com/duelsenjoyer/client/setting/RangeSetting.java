@@ -5,7 +5,7 @@ import com.google.gson.JsonElement;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
 
-public final class RangeSetting extends Setting<RangeSetting.I_b> {
+public final class RangeSetting extends Setting<RangeSetting.Range> {
    public final double f_a;
    public final double f_b;
    public final double f_c;
@@ -17,9 +17,9 @@ public final class RangeSetting extends Setting<RangeSetting.I_b> {
       String var1,
       String var2,
       String var3,
-      RangeSetting.I_b var4,
-      Consumer<RangeSetting.I_b> var5,
-      Setting.I_a var6,
+      RangeSetting.Range var4,
+      Consumer<RangeSetting.Range> var5,
+      Setting.VisibleCondition var6,
       double var7,
       double var9,
       double var11,
@@ -36,28 +36,28 @@ public final class RangeSetting extends Setting<RangeSetting.I_b> {
       this.f_f = var16 == null ? "" : var16;
    }
 
-   public double b() {
-      return this.f_k.d();
+   public double getMin() {
+      return this.value.min();
    }
 
-   public double c() {
-      return this.f_k.e();
+   public double getMax() {
+      return this.value.max();
    }
 
-   public double d() {
-      return this.f_k.a();
+   public double randomDouble() {
+      return this.value.randomDouble();
    }
 
-   public int e() {
-      return this.f_k.m_b();
+   public int randomInt() {
+      return this.value.randomInt();
    }
 
-   public boolean a(double var1, double var3) {
-      return this.e(new RangeSetting.I_b(var1, var3));
+   public boolean set(double var1, double var3) {
+      return this.set(new RangeSetting.Range(var1, var3));
    }
 
-   protected boolean a(RangeSetting.I_b var1) {
-      return var1 != null && var1.d() >= this.f_a && var1.e() <= this.f_b;
+   protected boolean a(RangeSetting.Range var1) {
+      return var1 != null && var1.min() >= this.f_a && var1.max() <= this.f_b;
    }
 
    private double a(double var1) {
@@ -65,28 +65,28 @@ public final class RangeSetting extends Setting<RangeSetting.I_b> {
    }
 
    @Override
-   public JsonElement b_() {
+   public JsonElement toJson() {
       JsonArray var1 = new JsonArray();
-      var1.add(this.f_k.d());
-      var1.add(this.f_k.e());
+      var1.add(this.value.min());
+      var1.add(this.value.max());
       return var1;
    }
 
    @Override
-   public void a(JsonElement var1) {
+   public void fromJson(JsonElement var1) {
       try {
          if (var1.isJsonArray() && var1.getAsJsonArray().size() >= 2) {
             JsonArray var5 = var1.getAsJsonArray();
-            this.e(new RangeSetting.I_b(this.a(var5.get(0).getAsDouble()), this.a(var5.get(1).getAsDouble())));
+            this.set(new RangeSetting.Range(this.a(var5.get(0).getAsDouble()), this.a(var5.get(1).getAsDouble())));
          } else if (var1.isJsonPrimitive()) {
             double var2 = this.a(var1.getAsDouble());
-            this.e(new RangeSetting.I_b(var2, var2));
+            this.set(new RangeSetting.Range(var2, var2));
          }
       } catch (RuntimeException var4) {
       }
    }
 
-   public static final class I_a extends Setting.I_b<RangeSetting.I_a, RangeSetting.I_b, RangeSetting> {
+   public static final class Builder extends Setting.Builder<RangeSetting.Builder, RangeSetting.Range, RangeSetting> {
       private double f_g = 0.0;
       private double f_h = 1.7976931348623157E308;
       private double f_i = 0.0;
@@ -94,50 +94,50 @@ public final class RangeSetting extends Setting<RangeSetting.I_b> {
       private int f_k = 0;
       private String f_l = "";
 
-      public I_a() {
-         super(new RangeSetting.I_b(0.0, 0.0));
+      public Builder() {
+         super(new RangeSetting.Range(0.0, 0.0));
       }
 
-      public RangeSetting.I_a a(double var1, double var3) {
-         return this.a(new RangeSetting.I_b(var1, var3));
+      public RangeSetting.Builder defaultValue(double var1, double var3) {
+         return this.defaultValue(new RangeSetting.Range(var1, var3));
       }
 
-      public RangeSetting.I_a b(double var1, double var3) {
+      public RangeSetting.Builder range(double var1, double var3) {
          this.f_g = Math.min(var1, var3);
          this.f_h = Math.max(var1, var3);
          return this;
       }
 
-      public RangeSetting.I_a c(double var1, double var3) {
+      public RangeSetting.Builder sliderRange(double var1, double var3) {
          this.f_i = var1;
          this.f_j = var3;
          return this;
       }
 
-      public RangeSetting.I_a a(int var1) {
+      public RangeSetting.Builder decimalPlaces(int var1) {
          this.f_k = var1;
          return this;
       }
 
-      public RangeSetting.I_a a(String var1) {
+      public RangeSetting.Builder unit(String var1) {
          this.f_l = var1;
          return this;
       }
 
-      public RangeSetting a() {
+      public RangeSetting build() {
          double var1 = Math.max(this.f_i, this.f_g);
          double var3 = Math.min(this.f_j, this.f_h);
-         return new RangeSetting(this.f_b, this.f_a, this.f_c, this.f_d, this.f_f, this.f_e, this.f_g, this.f_h, var1, var3, this.f_k, this.f_l);
+         return new RangeSetting(this.title, this.name, this.description, this.defaultValue, this.onChanged, this.visible, this.f_g, this.f_h, var1, var3, this.f_k, this.f_l);
       }
 
       @Override
-      public RangeSetting b() {
-         return this.a();
+      public RangeSetting buildSetting() {
+         return this.build();
       }
    }
 
-   public record I_b(double a, double b) {
-      public I_b(double a, double b) {
+   public record Range(double a, double b) {
+      public Range(double a, double b) {
          if (a > b) {
             double var5 = a;
             a = b;
@@ -148,11 +148,11 @@ public final class RangeSetting extends Setting<RangeSetting.I_b> {
          this.b = b;
       }
 
-      public double a() {
+      public double randomDouble() {
          return this.b <= this.a ? this.a : ThreadLocalRandom.current().nextDouble(this.a, this.b);
       }
 
-      public int m_b() {
+      public int randomInt() {
          int var1 = (int)Math.round(this.a);
          int var2 = (int)Math.round(this.b);
          return var2 <= var1 ? var1 : ThreadLocalRandom.current().nextInt(var1, var2 + 1);
@@ -162,11 +162,11 @@ public final class RangeSetting extends Setting<RangeSetting.I_b> {
          return (this.a + this.b) * 0.5;
       }
 
-      public double d() {
+      public double min() {
          return this.a;
       }
 
-      public double e() {
+      public double max() {
          return this.b;
       }
    }

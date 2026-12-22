@@ -24,7 +24,7 @@ public abstract class LevelChunkMixin {
    private void duelsenjoyer$changed(BlockPos var1, BlockState var2, int var3, CallbackInfoReturnable<BlockState> var4) {
       if (var4.getReturnValue() != null && this.level.isClientSide()) {
          try {
-            EventBus.c(new BlockUpdateEvent(var1, var2));
+            EventBus.post(new BlockUpdateEvent(var1, var2));
          } catch (Throwable var6) {
             ErrorLogUtil.a("BlockChange", var6);
          }

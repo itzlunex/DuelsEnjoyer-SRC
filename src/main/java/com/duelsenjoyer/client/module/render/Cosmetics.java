@@ -78,133 +78,133 @@ public final class Cosmetics extends com.duelsenjoyer.client.module.Module {
 
    public Cosmetics() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "cosmetics",
          "Cosmetics",
          "Cosmetics on your body in your theme colours: hats, wings, auras and trails. Only you can see them."
       );
       f_q = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Colours");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Size & Motion");
-      this.f_m = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("hat"))
-                     .c("Hat"))
-                  .d("What floats on or above your head."))
-               .a(Cosmetics.I_c.MatchTheme))
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Colours");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Size & Motion");
+      this.f_m = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("hat"))
+                     .title("Hat"))
+                  .description("What floats on or above your head."))
+               .defaultValue(Cosmetics.I_c.MatchTheme))
+            .build()
       );
-      this.f_n = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("wings"))
-                     .c("Wings"))
-                  .d("Wings on your back. They flap faster while you fly or fall."))
-               .a(Cosmetics.I_e.None))
-            .a()
+      this.f_n = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("wings"))
+                     .title("Wings"))
+                  .description("Wings on your back. They flap faster while you fly or fall."))
+               .defaultValue(Cosmetics.I_e.None))
+            .build()
       );
-      this.f_o = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("aura"))
-                     .c("Aura"))
-                  .d("Light around your body."))
-               .a(Cosmetics.I_a.None))
-            .a()
+      this.f_o = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("aura"))
+                     .title("Aura"))
+                  .description("Light around your body."))
+               .defaultValue(Cosmetics.I_a.None))
+            .build()
       );
-      this.f_p = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("trail"))
-                     .c("Trail"))
-                  .d("What you leave behind when you move."))
-               .a(Cosmetics.I_d.None))
-            .a()
+      this.f_p = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("trail"))
+                     .title("Trail"))
+                  .description("What you leave behind when you move."))
+               .defaultValue(Cosmetics.I_d.None))
+            .build()
       );
-      this.f_w = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("color-mode"))
-                     .c("Colours"))
-                  .d("Theme = your menu theme colours. Custom = the two colours below. Rainbow = slowly cycling hues."))
-               .a(Cosmetics.I_b.Theme))
-            .a()
+      this.f_w = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("color-mode"))
+                     .title("Colours"))
+                  .description("Theme = your menu theme colours. Custom = the two colours below. Rainbow = slowly cycling hues."))
+               .defaultValue(Cosmetics.I_b.Theme))
+            .build()
       );
-      this.f_x = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("color-1")
-            .c("Main Colour")
-            .d("Main colour (Custom).")
-            .a(139, 92, 246, 255)
-            .a(() -> this.f_w.get() == Cosmetics.I_b.Custom)
-            .a()
+      this.f_x = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("color-1")
+            .title("Main Colour")
+            .description("Main colour (Custom).")
+            .defaultValue(139, 92, 246, 255)
+            .visible(() -> this.f_w.get() == Cosmetics.I_b.Custom)
+            .build()
       );
-      this.f_y = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("color-2")
-            .c("Accent Colour")
-            .d("Accent colour (Custom).")
-            .a(244, 114, 182, 255)
-            .a(() -> this.f_w.get() == Cosmetics.I_b.Custom)
-            .a()
+      this.f_y = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("color-2")
+            .title("Accent Colour")
+            .description("Accent colour (Custom).")
+            .defaultValue(244, 114, 182, 255)
+            .visible(() -> this.f_w.get() == Cosmetics.I_b.Custom)
+            .build()
       );
-      this.f_z = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("glow")
-            .c("Glow")
-            .d("Brightness of the glowing parts.")
-            .a(Double.valueOf(1.0))
-            .a(0.2, 1.5)
-            .b(0.2, 1.5)
-            .a(2)
-            .c()
+      this.f_z = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("glow")
+            .title("Glow")
+            .description("Brightness of the glowing parts.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.2, 1.5)
+            .sliderRange(0.2, 1.5)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_A = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("glass-opacity")
-            .c("Glass Opacity")
-            .d("How clear the glass is: low = almost invisible with bright edges, high = dense coloured glass.")
-            .a(Double.valueOf(0.5))
-            .a(0.15, 1.0)
-            .b(0.15, 1.0)
-            .a(2)
-            .c()
+      this.f_A = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("glass-opacity")
+            .title("Glass Opacity")
+            .description("How clear the glass is: low = almost invisible with bright edges, high = dense coloured glass.")
+            .defaultValue(Double.valueOf(0.5))
+            .range(0.15, 1.0)
+            .sliderRange(0.15, 1.0)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_B = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("hat-size").c("Hat Size").d("Size of the hat.").a(Double.valueOf(1.0)).a(0.5, 2.0).b(0.5, 2.0).a(2).c()
+      this.f_B = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("hat-size").title("Hat Size").description("Size of the hat.").defaultValue(Double.valueOf(1.0)).range(0.5, 2.0).sliderRange(0.5, 2.0).decimalPlaces(2).build()
       );
-      this.f_C = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("wing-size").c("Wing Size").d("Size of the wings.").a(Double.valueOf(1.0)).a(0.5, 2.0).b(0.5, 2.0).a(2).c()
+      this.f_C = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("wing-size").title("Wing Size").description("Size of the wings.").defaultValue(Double.valueOf(1.0)).range(0.5, 2.0).sliderRange(0.5, 2.0).decimalPlaces(2).build()
       );
-      this.f_D = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("aura-size").c("Aura Size").d("Size of the aura.").a(Double.valueOf(1.0)).a(0.5, 2.0).b(0.5, 2.0).a(2).c()
+      this.f_D = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("aura-size").title("Aura Size").description("Size of the aura.").defaultValue(Double.valueOf(1.0)).range(0.5, 2.0).sliderRange(0.5, 2.0).decimalPlaces(2).build()
       );
-      this.f_E = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("animation-speed")
-            .c("Animation Speed")
-            .d("Speed of every animation.")
-            .a(Double.valueOf(1.0))
-            .a(0.25, 3.0)
-            .b(0.25, 3.0)
-            .a(2)
-            .c()
+      this.f_E = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("animation-speed")
+            .title("Animation Speed")
+            .description("Speed of every animation.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.25, 3.0)
+            .sliderRange(0.25, 3.0)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_F = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("first-person")
-            .c("Show In First Person")
-            .d("Aura and trail stay visible in first person (hat and wings only show in third person).")
-            .a(true)
-            .a()
+      this.f_F = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("first-person")
+            .title("Show In First Person")
+            .description("Aura and trail stay visible in first person (hat and wings only show in third person).")
+            .defaultValue(true)
+            .build()
       );
       t();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_ag = null;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_V = 0;
       this.f_aa = 0;
       this.f_af = null;
@@ -360,9 +360,9 @@ public final class Cosmetics extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null) {
          int var3 = 0;
 
          for (int var4 = 0; var4 < this.f_V; var4++) {
@@ -391,11 +391,11 @@ public final class Cosmetics extends com.duelsenjoyer.client.module.Module {
          this.f_V = var3;
          Vec3 var16 = var2.position();
          double var5 = this.f_af == null ? 0.0 : Math.hypot(var16.x - this.f_af.x, var16.z - this.f_af.z);
-         if (var5 > 8.0 || this.f_af != null && Math.abs(var16.y - this.f_af.y) > 8.0 || this.f_ag != this.f_a.level) {
+         if (var5 > 8.0 || this.f_af != null && Math.abs(var16.y - this.f_af.y) > 8.0 || this.f_ag != this.mc.level) {
             var5 = 0.0;
             this.f_aa = 0;
             this.f_V = 0;
-            this.f_ag = this.f_a.level;
+            this.f_ag = this.mc.level;
          }
 
          this.f_af = var16;
@@ -488,7 +488,7 @@ public final class Cosmetics extends com.duelsenjoyer.client.module.Module {
          f_r = true;
          LevelRenderEvents.END_MAIN.register((EndMain)var0 -> {
             Cosmetics var1 = f_q;
-            if (var1 != null && var1.i()) {
+            if (var1 != null && var1.isActive()) {
                try {
                   var1.v();
                } catch (Throwable var3) {
@@ -534,22 +534,22 @@ public final class Cosmetics extends com.duelsenjoyer.client.module.Module {
    }
 
    private void v() {
-      LocalPlayer var1 = this.f_a.player;
-      if (var1 != null && this.f_a.level != null && this.f_a.options != null) {
+      LocalPlayer var1 = this.mc.player;
+      if (var1 != null && this.mc.level != null && this.mc.options != null) {
          long var2 = System.nanoTime();
          float var4 = this.f_M == 0L ? 0.016F : Math.min(0.1F, (float)(var2 - this.f_M) / 1.0E9F);
          this.f_M = var2;
          this.f_L = this.f_L + var4 * this.f_E.get().floatValue();
-         boolean var5 = !this.f_a.options.getCameraType().isFirstPerson() || Freecam.b() != null;
+         boolean var5 = !this.mc.options.getCameraType().isFirstPerson() || Freecam.b() != null;
          boolean var6 = var5 && !var1.isInvisible() && !var1.isSpectator();
          boolean var7 = var6 || this.f_F.get() && !var1.isSpectator();
          if (var6 || var7) {
-            float var8 = this.f_a.getDeltaTracker().getGameTimeDeltaPartialTick(true);
-            Camera var9 = this.f_a.gameRenderer.mainCamera();
+            float var8 = this.mc.getDeltaTracker().getGameTimeDeltaPartialTick(true);
+            Camera var9 = this.mc.gameRenderer.mainCamera();
             Vec3 var10 = var9.position();
             Vec3 var11 = var1.getPosition(var8);
             a(this.f_I);
-            int var12 = this.f_a.level.getMaxLocalRawBrightness(this.f_J.set(var11.x, var11.y + 1.0, var11.z));
+            int var12 = this.mc.level.getMaxLocalRawBrightness(this.f_J.set(var11.x, var11.y + 1.0, var11.z));
             float var13 = Math.max(0.25F, (float)Math.pow(var12 / 15.0F, 0.9));
             this.f_K = this.f_K + (var13 - this.f_K) * Math.min(1.0F, var4 * 4.0F);
             com.duelsenjoyer.client.util.combat.CombatB var14 = this.f_G;

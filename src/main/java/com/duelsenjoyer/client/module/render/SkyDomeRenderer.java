@@ -2,7 +2,7 @@ package com.duelsenjoyer.client.module.render;
 
 import net.minecraft.resources.Identifier;
 
-final class ClassAN {
+final class SkyDomeRenderer {
    static final float f_a = 100.0F;
    private static final float f_f = 1.7453293F;
    private static float f_g;
@@ -32,7 +32,7 @@ final class ClassAN {
    private static float[] f_A;
    private static float[] f_B;
    private static int[] f_C;
-   private static ClassAL.I_a f_D;
+   private static SkyColorMath.I_a f_D;
    private static final float[][] f_E;
    private static final int[] f_F;
    private static final int f_G = 22;
@@ -53,7 +53,7 @@ final class ClassAN {
    private static final int[] f_V;
    private static final int[] f_W;
 
-   private ClassAN() {
+   private SkyDomeRenderer() {
    }
 
    private static void a(double var0, double var2) {
@@ -191,11 +191,11 @@ final class ClassAN {
       }
    }
 
-   static void a(ClassAN.I_a var0) {
-      ClassAO.I_a var1 = ClassAO.a(var0.f_a);
+   static void a(SkyDomeRenderer.I_a var0) {
+      SkyTextureGenerator.I_a var1 = SkyTextureGenerator.a(var0.f_a);
       if (var1 != null) {
-         ClassAO.I_a var2 = ClassAO.a();
-         float var3 = var2 == null ? 1.0F : ClassAO.b();
+         SkyTextureGenerator.I_a var2 = SkyTextureGenerator.a();
+         float var3 = var2 == null ? 1.0F : SkyTextureGenerator.b();
          int var4 = com.duelsenjoyer.client.util.FxTextureRenderer.a(16777215, var0.f_c);
          if (var2 != null) {
             a(var2.f_c, 0.0F, var4, true);
@@ -209,7 +209,7 @@ final class ClassAN {
          Identifier var9 = com.duelsenjoyer.client.util.FxSpriteRenderer.a();
          if (var9 != null) {
             com.duelsenjoyer.client.theme.ThemePreset var10 = var1.f_a;
-            ClassAL.I_a var11 = var1.f_b;
+            SkyColorMath.I_a var11 = var1.f_b;
             float var12 = var0.f_c * var3;
             com.duelsenjoyer.client.util.FxTextureRenderer.a();
             a(var0, var11, var12);
@@ -247,7 +247,7 @@ final class ClassAN {
       return f_w[var1];
    }
 
-   private static void a(ClassAN.I_a var0, ClassAL.I_a var1, float var2) {
+   private static void a(SkyDomeRenderer.I_a var0, SkyColorMath.I_a var1, float var2) {
       float var3 = 0.5F + 0.5F * (float)Math.sin(var0.f_b * 0.06F);
       float var4 = 0.5F + 0.5F * (float)Math.sin(var0.f_b * 0.043F + 1.7F);
       a(var0, var1.f_d, var1.f_f, var1.f_g, var1.f_h, var1.f_i, var3, var2);
@@ -268,7 +268,7 @@ final class ClassAN {
       }
    }
 
-   private static void a(ClassAN.I_a var0, int var1, float var2, float var3, float var4, float var5, float var6, float var7) {
+   private static void a(SkyDomeRenderer.I_a var0, int var1, float var2, float var3, float var4, float var5, float var6, float var7) {
       if (!(var5 <= 0.0F)) {
          float var8 = 0.16F * var5 * (0.35F + 0.65F * var6) * var7;
          if (!(var8 < 0.004F)) {
@@ -288,7 +288,7 @@ final class ClassAN {
       }
    }
 
-   private static void a(ClassAN.I_a var0, ClassAL.I_a var1, com.duelsenjoyer.client.theme.ThemePreset var2, float var3) {
+   private static void a(SkyDomeRenderer.I_a var0, SkyColorMath.I_a var1, com.duelsenjoyer.client.theme.ThemePreset var2, float var3) {
       float var4 = var1.f_av > 0.0F ? var1.f_av : (var2 == com.duelsenjoyer.client.theme.ThemePreset.DeepSea ? 0.0F : 0.5F * var0.f_d);
       float var5 = var3 * var4 * var0.f_e * (0.35F + 0.65F * var0.f_d);
       if (!(var5 < 0.01F)) {
@@ -340,7 +340,7 @@ final class ClassAN {
       }
    }
 
-   private static void a(ClassAN.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, float var2) {
+   private static void a(SkyDomeRenderer.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, float var2) {
       switch (var1) {
          case Halloween:
             a(150.0, 26.0);
@@ -485,7 +485,7 @@ final class ClassAN {
       }
    }
 
-   private static void b(ClassAN.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, float var2) {
+   private static void b(SkyDomeRenderer.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, float var2) {
       switch (var1) {
          case Halloween:
             a(150.0, 26.0);
@@ -549,7 +549,7 @@ final class ClassAN {
       }
    }
 
-   private static void a(ClassAN.I_a var0, float var1, float var2, int var3, float var4, int var5, float var6, int var7) {
+   private static void a(SkyDomeRenderer.I_a var0, float var1, float var2, int var3, float var4, int var5, float var6, int var7) {
       if (!(var6 < 0.004F)) {
          a((double)var1, (double)var2);
          float var8 = (float)Math.sin(var0.f_b * 0.013F + var7) * (var3 * 0.5F) * var4;
@@ -584,7 +584,7 @@ final class ClassAN {
       return 1.0F - 0.5F * var2 * var2 * (0.5F + 0.5F * var1);
    }
 
-   private static void b(ClassAN.I_a var0, ClassAL.I_a var1, float var2) {
+   private static void b(SkyDomeRenderer.I_a var0, SkyColorMath.I_a var1, float var2) {
       float var3 = var2 * var1.f_av * var0.f_e * (0.35F + 0.65F * var0.f_d);
       if (!(var3 < 0.01F)) {
          if (f_D != var1) {
@@ -615,7 +615,7 @@ final class ClassAN {
       }
    }
 
-   private static void a(ClassAL.I_a var0) {
+   private static void a(SkyColorMath.I_a var0) {
       if (f_y == null) {
          f_y = new float[1100];
          f_z = new float[1100];
@@ -648,7 +648,7 @@ final class ClassAN {
       f_D = var0;
    }
 
-   private static void a(ClassAN.I_a var0, float var1) {
+   private static void a(SkyDomeRenderer.I_a var0, float var1) {
       float var2 = var1 * var0.f_e * (0.35F + 0.65F * var0.f_d);
       if (!(var2 < 0.01F)) {
          a(35.0, 52.0);
@@ -683,7 +683,7 @@ final class ClassAN {
       }
    }
 
-   private static void a(ClassAN.I_a var0, float var1, int var2, float var3, int var4) {
+   private static void a(SkyDomeRenderer.I_a var0, float var1, int var2, float var3, int var4) {
       for (int var5 = 0; var5 < var2; var5++) {
          float var6 = a(var5 * 43 + var4);
          float var7 = a(var5 * 19 + var4 + 1);
@@ -706,7 +706,7 @@ final class ClassAN {
       }
    }
 
-   private static void c(ClassAN.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, float var2) {
+   private static void c(SkyDomeRenderer.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, float var2) {
       boolean var3 = var1 == com.duelsenjoyer.client.theme.ThemePreset.Media;
       boolean var4 = var1 == com.duelsenjoyer.client.theme.ThemePreset.Dreamscape || var3;
       var2 *= var4 ? 0.8F : 0.35F + 0.65F * var0.f_d;
@@ -814,11 +814,11 @@ final class ClassAN {
       }
    }
 
-   static void b(ClassAN.I_a var0) {
-      ClassAO.I_a var1 = ClassAO.a(var0.f_a);
+   static void b(SkyDomeRenderer.I_a var0) {
+      SkyTextureGenerator.I_a var1 = SkyTextureGenerator.a(var0.f_a);
       if (var1 != null) {
-         ClassAO.I_a var2 = ClassAO.a();
-         float var3 = var2 == null ? 1.0F : ClassAO.b();
+         SkyTextureGenerator.I_a var2 = SkyTextureGenerator.a();
+         float var3 = var2 == null ? 1.0F : SkyTextureGenerator.b();
          float var4 = var0.f_f * 0.08F;
          float var5 = -var0.f_f * 0.055F;
          float var6 = var0.f_c * (0.86F + 0.14F * (float)Math.sin(var0.f_b * 0.07F));
@@ -844,7 +844,7 @@ final class ClassAN {
          Identifier var10 = com.duelsenjoyer.client.util.FxSpriteRenderer.a();
          if (var10 != null) {
             com.duelsenjoyer.client.theme.ThemePreset var11 = var1.f_a;
-            ClassAL.I_a var12 = var1.f_b;
+            SkyColorMath.I_a var12 = var1.f_b;
             float var13 = var0.f_c * var3;
             com.duelsenjoyer.client.util.FxTextureRenderer.a();
             c(var0, var12, var13);
@@ -862,7 +862,7 @@ final class ClassAN {
       }
    }
 
-   private static void c(ClassAN.I_a var0, ClassAL.I_a var1, float var2) {
+   private static void c(SkyDomeRenderer.I_a var0, SkyColorMath.I_a var1, float var2) {
       float var3 = var2 * var1.f_aw * Math.min(1.0F, var1.f_K * 2.0F);
       if (!(var3 < 0.01F)) {
          for (int var4 = 0; var4 < 22; var4++) {
@@ -896,7 +896,7 @@ final class ClassAN {
       }
    }
 
-   private static void d(ClassAN.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, float var2) {
+   private static void d(SkyDomeRenderer.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, float var2) {
       switch (var1) {
          case Halloween:
             c(var0, var2);
@@ -935,7 +935,7 @@ final class ClassAN {
       }
    }
 
-   private static void a(ClassAN.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, ClassAL.I_a var2, float var3) {
+   private static void a(SkyDomeRenderer.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, SkyColorMath.I_a var2, float var3) {
       if (var2.f_av >= 0.5F && var1 != com.duelsenjoyer.client.theme.ThemePreset.Stardust && var1 != com.duelsenjoyer.client.theme.ThemePreset.Dreamscape) {
          e(var0, var1, var3 * Math.max(0.3F, var0.f_d));
       }
@@ -991,7 +991,7 @@ final class ClassAN {
       }
    }
 
-   private static void a(ClassAN.I_a var0, float var1, int var2, int[] var3, float var4, float var5, float var6, float var7, int var8) {
+   private static void a(SkyDomeRenderer.I_a var0, float var1, int var2, int[] var3, float var4, float var5, float var6, float var7, int var8) {
       if (!(var1 < 0.01F)) {
          for (int var9 = 0; var9 < var2; var9++) {
             float var10 = a(var9 * 43 + var8);
@@ -1022,7 +1022,7 @@ final class ClassAN {
       }
    }
 
-   private static void b(ClassAN.I_a var0, float var1) {
+   private static void b(SkyDomeRenderer.I_a var0, float var1) {
       for (int var2 = 0; var2 < 70; var2++) {
          float var3 = a(var2 * 47 + 900);
          float var4 = a(var2 * 29 + 901);
@@ -1048,7 +1048,7 @@ final class ClassAN {
       }
    }
 
-   private static void c(ClassAN.I_a var0, float var1) {
+   private static void c(SkyDomeRenderer.I_a var0, float var1) {
       for (int var2 = 0; var2 < 12; var2++) {
          float var3 = a(var2 * 31 + 920);
          float var4 = a(var2 * 17 + 921);
@@ -1070,7 +1070,7 @@ final class ClassAN {
       }
    }
 
-   private static void d(ClassAN.I_a var0, float var1) {
+   private static void d(SkyDomeRenderer.I_a var0, float var1) {
       float var2 = 72.0F;
       float var3 = 12.0F;
       int var4 = (int)Math.floor(var0.f_b / var2);
@@ -1105,11 +1105,11 @@ final class ClassAN {
       }
    }
 
-   private static void e(ClassAN.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, float var2) {
+   private static void e(SkyDomeRenderer.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, float var2) {
       a(var0, var2, 2, 9.0F, 0.6F, null, com.duelsenjoyer.client.util.FxTextureRenderer.a(-1, var1.primary, 0.25F));
    }
 
-   private static void a(ClassAN.I_a var0, float var1, int var2, float var3, float var4, int[] var5, int var6) {
+   private static void a(SkyDomeRenderer.I_a var0, float var1, int var2, float var3, float var4, int[] var5, int var6) {
       for (int var7 = 0; var7 < var2; var7++) {
          float var8 = var3 + var7 * 4.3F;
          float var9 = (var0.f_b + var7 * 3.1F) / var8;
@@ -1169,7 +1169,7 @@ final class ClassAN {
       }
    }
 
-   private static void a(ClassAN.I_a var0, float var1, float var2, int var3, float var4, int var5, boolean var6, int var7, float var8) {
+   private static void a(SkyDomeRenderer.I_a var0, float var1, float var2, int var3, float var4, int var5, boolean var6, int var7, float var8) {
       float var9 = var0.f_b / var1 + var7 * 0.37F;
       int var10 = (int)Math.floor(var9);
       float var11 = (var9 - var10) * var1 / var2;
@@ -1211,7 +1211,7 @@ final class ClassAN {
       }
    }
 
-   private static void e(ClassAN.I_a var0, float var1) {
+   private static void e(SkyDomeRenderer.I_a var0, float var1) {
       int var2 = com.duelsenjoyer.client.util.FxTextureRenderer.a(-15857644, 0.95F * var1);
 
       for (int var3 = 0; var3 < 8; var3++) {
@@ -1230,7 +1230,7 @@ final class ClassAN {
       }
    }
 
-   private static void f(ClassAN.I_a var0, float var1) {
+   private static void f(SkyDomeRenderer.I_a var0, float var1) {
       float var2 = 40.0F;
       float var3 = 14.0F;
       float var4 = var0.f_b % var2 / var3;
@@ -1252,7 +1252,7 @@ final class ClassAN {
       }
    }
 
-   private static void a(ClassAN.I_a var0, float var1, boolean var2) {
+   private static void a(SkyDomeRenderer.I_a var0, float var1, boolean var2) {
       float var3 = 55.0F;
       float var4 = 22.0F;
       float var5 = var0.f_b % var3 / var4;
@@ -1299,7 +1299,7 @@ final class ClassAN {
       }
    }
 
-   private static void a(ClassAN.I_a var0, int var1, float var2, boolean var3) {
+   private static void a(SkyDomeRenderer.I_a var0, int var1, float var2, boolean var3) {
       for (int var4 = 0; var4 < var1; var4++) {
          float var5 = a(var4 * 41 + 3);
          float var6 = a(var4 * 23 + 19);
@@ -1320,7 +1320,7 @@ final class ClassAN {
       }
    }
 
-   private static void g(ClassAN.I_a var0, float var1) {
+   private static void g(SkyDomeRenderer.I_a var0, float var1) {
       for (int var2 = 0; var2 < 40; var2++) {
          float var3 = a(var2 * 43 + 8);
          float var4 = a(var2 * 19 + 4);
@@ -1338,7 +1338,7 @@ final class ClassAN {
       }
    }
 
-   private static void h(ClassAN.I_a var0, float var1) {
+   private static void h(SkyDomeRenderer.I_a var0, float var1) {
       for (int var2 = 0; var2 < 70; var2++) {
          float var3 = a(var2 * 61 + 2);
          float var4 = a(var2 * 17 + 9);
@@ -1363,7 +1363,7 @@ final class ClassAN {
       }
    }
 
-   private static void i(ClassAN.I_a var0, float var1) {
+   private static void i(SkyDomeRenderer.I_a var0, float var1) {
       float var2 = 6.5F;
       int var3 = (int)Math.floor(var0.f_b / var2);
       if (!(a(var3 * 19 + 5) > 0.6F)) {
@@ -1380,7 +1380,7 @@ final class ClassAN {
       }
    }
 
-   private static void f(ClassAN.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, float var2) {
+   private static void f(SkyDomeRenderer.I_a var0, com.duelsenjoyer.client.theme.ThemePreset var1, float var2) {
       int[] var3 = f_R;
       var3[0] = -11930;
       var3[1] = var1.primary;
@@ -1488,7 +1488,7 @@ final class ClassAN {
       }
    }
 
-   private static void j(ClassAN.I_a var0, float var1) {
+   private static void j(SkyDomeRenderer.I_a var0, float var1) {
       a(250.0, 6.0);
 
       for (int var2 = 0; var2 < 12; var2++) {
@@ -1530,7 +1530,7 @@ final class ClassAN {
       }
    }
 
-   private static void k(ClassAN.I_a var0, float var1) {
+   private static void k(SkyDomeRenderer.I_a var0, float var1) {
       if (!(var1 < 0.01F)) {
          a(250.0, -2.5);
          float var2 = 0.85F + 0.15F * (float)Math.sin(var0.f_b * 1.7F) * (float)Math.sin(var0.f_b * 0.6F);
@@ -1560,7 +1560,7 @@ final class ClassAN {
       }
    }
 
-   private static void l(ClassAN.I_a var0, float var1) {
+   private static void l(SkyDomeRenderer.I_a var0, float var1) {
       float var2 = 150.0F;
       float var3 = 16.0F;
       int var4 = (int)Math.floor(var0.f_b / var2);
@@ -1599,7 +1599,7 @@ final class ClassAN {
       }
    }
 
-   private static void m(ClassAN.I_a var0, float var1) {
+   private static void m(SkyDomeRenderer.I_a var0, float var1) {
       float var2 = 64.0F;
       float var3 = 11.0F;
       int var4 = (int)Math.floor(var0.f_b / var2);
@@ -1634,7 +1634,7 @@ final class ClassAN {
       }
    }
 
-   private static void n(ClassAN.I_a var0, float var1) {
+   private static void n(SkyDomeRenderer.I_a var0, float var1) {
       for (int var2 = 0; var2 < 5; var2++) {
          float var3 = a(var2 * 37 + 560);
          float var4 = 0.5F + 0.5F * (float)Math.sin(var0.f_b * (0.03F + var3 * 0.02F) + var2 * 2.0F);
@@ -1664,7 +1664,7 @@ final class ClassAN {
       }
    }
 
-   private static void o(ClassAN.I_a var0, float var1) {
+   private static void o(SkyDomeRenderer.I_a var0, float var1) {
       for (int var2 = 0; var2 < 5; var2++) {
          float var3 = a(var2 * 53 + 540);
          float var4 = a(var2 * 17 + 541);
@@ -1710,7 +1710,7 @@ final class ClassAN {
    static {
       for (int var0 = 0; var0 <= 40; var0++) {
          float var1 = var0 / 40.0F;
-         double var2 = Math.toRadians(ClassAO.a(var1));
+         double var2 = Math.toRadians(SkyTextureGenerator.a(var1));
          f_r[var0] = (float)Math.sin(var2);
          f_s[var0] = (float)Math.cos(var2);
          f_t[var0] = var1;

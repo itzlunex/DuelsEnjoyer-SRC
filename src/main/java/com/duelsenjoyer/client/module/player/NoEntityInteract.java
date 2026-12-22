@@ -19,62 +19,62 @@ import net.minecraft.world.phys.HitResult.Type;
 
 public final class NoEntityInteract extends com.duelsenjoyer.client.module.Module {
    private static NoEntityInteract f_m;
-   private final SettingGroup f_n = this.f_f.a();
+   private final SettingGroup f_n = this.settings.getDefaultGroup();
    private final com.duelsenjoyer.client.setting.Setting<NoEntityInteract.I_b> f_o = this.f_n
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("when"))
-                     .c("Active when"))
-                  .d(
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("when"))
+                     .title("Active when"))
+                  .description(
                      "Holding Items = only while one of your hands holds an item from the lists below. Always = every item (you can then never hit an entity that stands in front of a block)."
                   ))
-               .a(NoEntityInteract.I_b.HoldingItems))
-            .a()
+               .defaultValue(NoEntityInteract.I_b.HoldingItems))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<NoEntityInteract.I_a> f_p = this.f_n
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("targets"))
-                     .c("Ignore"))
-                  .d(
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("targets"))
+                     .title("Ignore"))
+                  .description(
                      "Which entities the crosshair looks through. Players = only players. Living = players and mobs. All = every entity except end crystals (so you can still break crystals)."
                   ))
-               .a(NoEntityInteract.I_a.Players))
-            .a()
+               .defaultValue(NoEntityInteract.I_a.Players))
+            .build()
       );
-   private final SettingGroup f_q = this.f_f.a("Items");
+   private final SettingGroup f_q = this.settings.createGroup("Items");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_r = this.f_q
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("pickaxes").d("Any pickaxe.").a(true).a((com.duelsenjoyer.client.setting.Setting.I_a)this::b).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("pickaxes").description("Any pickaxe.").defaultValue(true).visible((com.duelsenjoyer.client.setting.Setting.VisibleCondition)this::b).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_s = this.f_q
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("shovels").d("Any shovel.").a(true).a((com.duelsenjoyer.client.setting.Setting.I_a)this::b).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("shovels").description("Any shovel.").defaultValue(true).visible((com.duelsenjoyer.client.setting.Setting.VisibleCondition)this::b).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_t = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("axes")
-            .d("Any axe. Off by default because axes are also weapons (shield breaking).")
-            .a(false)
-            .a((com.duelsenjoyer.client.setting.Setting.I_a)this::b)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("axes")
+            .description("Any axe. Off by default because axes are also weapons (shield breaking).")
+            .defaultValue(false)
+            .visible((com.duelsenjoyer.client.setting.Setting.VisibleCondition)this::b)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_u = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("blocks")
-            .c("All blocks")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("blocks")
+            .title("All blocks")
+            .description(
                "Any block item. Note: the server refuses a solid block (obsidian, stone...) whose spot is inside an entity; levers, buttons, torches, carpets and other non-solid blocks always work."
             )
-            .a(true)
-            .a((com.duelsenjoyer.client.setting.Setting.I_a)this::b)
-            .a()
+            .defaultValue(true)
+            .visible((com.duelsenjoyer.client.setting.Setting.VisibleCondition)this::b)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<List<Item>> f_v = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.ItemListSetting.I_a()
-            .b("items")
-            .c("Other items")
-            .d("Extra items that also count (crystals, buckets, flint and steel...).")
-            .a(
+      .add(
+         new com.duelsenjoyer.client.setting.ItemListSetting.Builder()
+            .name("items")
+            .title("Other items")
+            .description("Extra items that also count (crystals, buckets, flint and steel...).")
+            .defaultValue(
                Items.END_CRYSTAL,
                Items.OBSIDIAN,
                Items.LEVER,
@@ -88,13 +88,13 @@ public final class NoEntityInteract extends com.duelsenjoyer.client.module.Modul
                Items.TNT,
                Items.STONE_BUTTON
             )
-            .a((com.duelsenjoyer.client.setting.Setting.I_a)this::b)
-            .a()
+            .visible((com.duelsenjoyer.client.setting.Setting.VisibleCondition)this::b)
+            .build()
       );
 
    public NoEntityInteract() {
       super(
-         com.duelsenjoyer.client.module.Category.f_c,
+         com.duelsenjoyer.client.module.Category.PLAYER,
          "no-entity-interact",
          "Mine and place through entities: when someone stands in front of a block, your crosshair targets the block behind them (only while holding the chosen items). Solid blocks still can't be placed inside an entity, non-solid ones (levers, buttons, torches) can."
       );
@@ -106,7 +106,7 @@ public final class NoEntityInteract extends com.duelsenjoyer.client.module.Modul
    }
 
    public static boolean a() {
-      return f_m != null && f_m.i();
+      return f_m != null && f_m.isActive();
    }
 
    public static boolean a(Entity var0) {

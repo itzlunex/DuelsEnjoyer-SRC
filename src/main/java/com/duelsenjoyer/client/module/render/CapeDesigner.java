@@ -36,64 +36,64 @@ public final class CapeDesigner extends com.duelsenjoyer.client.module.Module {
 
    public CapeDesigner() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "cape-designer",
          "Cape Designer",
          "Paint your own cape (and elytra) and wear it. Client side only: you see it, other players don't."
       );
       f_p = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("open-editor")
-            .c("Open Cape Editor")
-            .d("Click to open the cape editor: paint pixel by pixel, fill, mirror, presets and a live 3D preview.")
-            .a(false)
-            .a(var1x -> {
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("open-editor")
+            .title("Open Cape Editor")
+            .description("Click to open the cape editor: paint pixel by pixel, fill, mirror, presets and a live 3D preview.")
+            .defaultValue(false)
+            .onChanged(var1x -> {
                if (var1x) {
-                  this.f_a.execute(() -> {
-                     this.y().e(false);
-                     this.f_a.gui.setScreen(new com.duelsenjoyer.client.gui.CapeDesignerPanel(this.f_a.gui.screen(), this));
+                  this.mc.execute(() -> {
+                     this.y().set(false);
+                     this.mc.gui.setScreen(new com.duelsenjoyer.client.gui.CapeDesignerPanel(this.mc.gui.screen(), this));
                   });
                }
             })
-            .a()
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("elytra")
-            .c("Use on elytra")
-            .d("Your elytra uses the painted design too (like a real cape). Off = the normal elytra.")
-            .a(true)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("elytra")
+            .title("Use on elytra")
+            .description("Your elytra uses the painted design too (like a real cape). Off = the normal elytra.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("always-show")
-            .c("Show even if capes are off")
-            .d("Shows the cape even when \"Cape\" is switched off in Skin Customization.")
-            .a(true)
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("always-show")
+            .title("Show even if capes are off")
+            .description("Shows the cape even when \"Cape\" is switched off in Skin Customization.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("auto-edges")
-            .c("Edges follow the outside")
-            .d("The cape's thin rims copy the edge pixels of the outside.")
-            .a(true)
-            .a(() -> false)
-            .a()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("auto-edges")
+            .title("Edges follow the outside")
+            .description("The cape's thin rims copy the edge pixels of the outside.")
+            .defaultValue(true)
+            .visible(() -> false)
+            .build()
       );
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("elytra-follows")
-            .c("Elytra follows the cape")
-            .d("The elytra part of the texture is generated from the cape's outside.")
-            .a(true)
-            .a(() -> false)
-            .a()
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("elytra-follows")
+            .title("Elytra follows the cape")
+            .description("The elytra part of the texture is generated from the cape's outside.")
+            .defaultValue(true)
+            .visible(() -> false)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    public static CapeDesigner a() {
@@ -208,21 +208,21 @@ public final class CapeDesigner extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       w();
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
       w();
-      if (f_B && System.currentTimeMillis() - f_C > 2000L && !(this.f_a.gui.screen() instanceof com.duelsenjoyer.client.gui.CapeDesignerPanel)) {
+      if (f_B && System.currentTimeMillis() - f_C > 2000L && !(this.mc.gui.screen() instanceof com.duelsenjoyer.client.gui.CapeDesignerPanel)) {
          v();
       }
    }
 
    public static void a(Avatar var0, AvatarRenderState var1) {
       CapeDesigner var2 = f_p;
-      if (var2 != null && var2.i() && var0 != null && var0 == Minecraft.getInstance().player && x()) {
+      if (var2 != null && var2.isActive() && var0 != null && var0 == Minecraft.getInstance().player && x()) {
          PlayerSkin var3 = var1.skin;
          if (var3 != null) {
             boolean var4 = var1.showCape;

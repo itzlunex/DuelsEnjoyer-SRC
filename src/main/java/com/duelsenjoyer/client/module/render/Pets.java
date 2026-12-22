@@ -83,68 +83,68 @@ public final class Pets extends com.duelsenjoyer.client.module.Module {
    private final MutableBlockPos f_af = new MutableBlockPos();
 
    public Pets() {
-      super(com.duelsenjoyer.client.module.Category.f_e, "pets", "Pets", "A cute animated pet follows you around. Only you can see it.");
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Look");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Sound");
-      this.f_r = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                           .b("pet-kind"))
-                        .c("Pet"))
-                     .d("Your pet. Every card shows it live; click one to adopt it. \"Match Theme\" follows your menu theme."))
-                  .a(Pets.I_a.Cat))
-               .a(var1x -> this.a()))
-            .a()
+      super(com.duelsenjoyer.client.module.Category.VISUALS, "pets", "Pets", "A cute animated pet follows you around. Only you can see it.");
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Look");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Sound");
+      this.f_r = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                           .name("pet-kind"))
+                        .title("Pet"))
+                     .description("Your pet. Every card shows it live; click one to adopt it. \"Match Theme\" follows your menu theme."))
+                  .defaultValue(Pets.I_a.Cat))
+               .onChanged(var1x -> this.a()))
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("follow-distance")
-            .c("Follow distance")
-            .d("How close the pet stays to you, in blocks.")
-            .a(Double.valueOf(2.5))
-            .a(1.0, 8.0)
-            .b(1.5, 6.0)
-            .a(1)
-            .c()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("follow-distance")
+            .title("Follow distance")
+            .description("How close the pet stays to you, in blocks.")
+            .defaultValue(Double.valueOf(2.5))
+            .range(1.0, 8.0)
+            .sliderRange(1.5, 6.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_y = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("third-person-only")
-            .c("Hide in first person")
-            .d("Only show the pet while you are in third person (F5).")
-            .a(false)
-            .a()
+      this.f_y = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("third-person-only")
+            .title("Hide in first person")
+            .description("Only show the pet while you are in third person (F5).")
+            .defaultValue(false)
+            .build()
       );
-      this.f_s = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("size").c("Size").d("How big your pet is.").a(Double.valueOf(1.0)).a(0.5, 2.0).b(0.5, 1.6).a(2).c()
+      this.f_s = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("size").title("Size").description("How big your pet is.").defaultValue(Double.valueOf(1.0)).range(0.5, 2.0).sliderRange(0.5, 1.6).decimalPlaces(2).build()
       );
-      this.f_u = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("name-tag").c("Name tag").d("Shows a name above your pet.").a(false).a());
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.StringSetting.I_a().b("pet-name").c("Name").d("Your pet's name (empty = its kind).").a("").a(() -> this.f_u.get()).c()
+      this.f_u = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("name-tag").title("Name tag").description("Shows a name above your pet.").defaultValue(false).build());
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.StringSetting.Builder().name("pet-name").title("Name").description("Your pet's name (empty = its kind).").defaultValue("").visible(() -> this.f_u.get()).build()
       );
-      this.f_z = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hearts")
-            .c("Hearts when you crouch")
-            .d("Crouch next to your pet and look at it: it gets happy and shows little hearts.")
-            .a(true)
-            .a()
+      this.f_z = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hearts")
+            .title("Hearts when you crouch")
+            .description("Crouch next to your pet and look at it: it gets happy and shows little hearts.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_w = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("sounds").c("Sounds").d("Quiet vanilla animal sounds now and then (only you hear them).").a(true).a()
+      this.f_w = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("sounds").title("Sounds").description("Quiet vanilla animal sounds now and then (only you hear them).").defaultValue(true).build()
       );
-      this.f_x = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("volume")
-            .c("Volume")
-            .d("How loud the pet sounds are.")
-            .a(Integer.valueOf(35))
-            .a(0, 100)
-            .b(0, 100)
-            .a(() -> this.f_w.get())
-            .a()
+      this.f_x = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("volume")
+            .title("Volume")
+            .description("How loud the pet sounds are.")
+            .defaultValue(Integer.valueOf(35))
+            .range(0, 100)
+            .sliderRange(0, 100)
+            .visible(() -> this.f_w.get())
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
       f_n = this;
       x();
    }
@@ -185,14 +185,14 @@ public final class Pets extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_D = false;
       this.f_A.c();
       this.f_ae = 0L;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_Y = null;
       this.f_D = false;
    }
@@ -219,7 +219,7 @@ public final class Pets extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean a(Player var1) {
-      ClientLevel var2 = this.f_a.level;
+      ClientLevel var2 = this.mc.level;
       double var3 = Math.toRadians(var1.getYRot());
       double var5 = -Math.sin(var3);
       double var7 = Math.cos(var3);
@@ -324,9 +324,9 @@ public final class Pets extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      LocalPlayer var2 = this.f_a.player;
-      ClientLevel var3 = this.f_a.level;
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      LocalPlayer var2 = this.mc.player;
+      ClientLevel var3 = this.mc.level;
       if (var2 != null && var3 != null) {
          com.duelsenjoyer.client.util.pet.PetA var4 = a(this.f_r.get());
          if (var4 != this.f_C) {
@@ -581,10 +581,10 @@ public final class Pets extends com.duelsenjoyer.client.module.Module {
    }
 
    private void v() {
-      if (this.f_a.level != null) {
+      if (this.mc.level != null) {
          for (int var1 = 0; var1 < 6; var1++) {
             double var2 = var1 * 3.141592653589793 / 3.0;
-            this.f_a
+            this.mc
                .level
                .addParticle(
                   ParticleTypes.POOF,
@@ -652,9 +652,9 @@ public final class Pets extends com.duelsenjoyer.client.module.Module {
       boolean var11 = var8 < 4.0 && (var10.x * var2 + var10.y * var4 + var10.z * var6) / Math.max(1.0E-4, var8) > 0.93;
       boolean var12 = var11 && var1.isShiftKeyDown() && var8 < 3.0;
       this.f_A.f_p = var11 && var8 < this.f_t.get() + 1.5;
-      if (var12 && this.f_z.get() && --this.f_ac <= 0 && this.f_a.level != null) {
+      if (var12 && this.f_z.get() && --this.f_ac <= 0 && this.mc.level != null) {
          this.f_ac = 14;
-         this.f_a
+         this.mc
             .level
             .addParticle(
                ParticleTypes.HEART, this.f_E + (this.f_A.a() - 0.5) * 0.3, this.f_F + this.d() + 0.15, this.f_G + (this.f_A.a() - 0.5) * 0.3, 0.0, 0.02, 0.0
@@ -678,12 +678,12 @@ public final class Pets extends com.duelsenjoyer.client.module.Module {
    }
 
    private void w() {
-      if (this.f_w.get() && this.f_a.level != null && this.f_x.get() > 0) {
+      if (this.f_w.get() && this.mc.level != null && this.f_x.get() > 0) {
          SoundEvent var1 = a(this.f_C.f_aq);
          if (var1 != null) {
             float var2 = this.f_x.get().intValue() / 100.0F * 0.5F;
             float var3 = this.f_C.f_ar * (0.92F + this.f_A.a() * 0.16F) * (float)(1.0 / Math.sqrt(this.f_s.get()));
-            this.f_a.level.playLocalSound(this.f_E, this.f_F + 0.3, this.f_G, var1, SoundSource.NEUTRAL, var2, var3, false);
+            this.mc.level.playLocalSound(this.f_E, this.f_F + 0.3, this.f_G, var1, SoundSource.NEUTRAL, var2, var3, false);
          }
       }
    }
@@ -728,7 +728,7 @@ public final class Pets extends com.duelsenjoyer.client.module.Module {
          f_o = true;
          LevelRenderEvents.END_MAIN.register((EndMain)var0 -> {
             Pets var1 = f_n;
-            if (var1 != null && var1.i() && var1.f_D) {
+            if (var1 != null && var1.isActive() && var1.f_D) {
                try {
                   var1.A();
                } catch (Throwable var3) {
@@ -740,7 +740,7 @@ public final class Pets extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean y() {
-      return this.f_a.options != null && this.f_a.player != null ? this.f_y.get() && this.f_a.options.getCameraType().isFirstPerson() && Freecam.b() == null : true;
+      return this.mc.options != null && this.mc.player != null ? this.f_y.get() && this.mc.options.getCameraType().isFirstPerson() && Freecam.b() == null : true;
    }
 
    private static void z() {
@@ -770,14 +770,14 @@ public final class Pets extends com.duelsenjoyer.client.module.Module {
    }
 
    private void A() {
-      if (this.f_a.level != null && this.f_C != null && !this.y()) {
+      if (this.mc.level != null && this.f_C != null && !this.y()) {
          long var1 = System.nanoTime();
          float var3 = this.f_ae == 0L ? 0.016F : Math.min(0.1F, (float)(var1 - this.f_ae) / 1.0E9F);
          this.f_ae = var1;
          this.f_A.a(this.f_C, var3);
          if (!(this.f_A.f_aa <= 0.001F)) {
-            float var4 = this.f_a.getDeltaTracker().getGameTimeDeltaPartialTick(true);
-            Camera var5 = this.f_a.gameRenderer.mainCamera();
+            float var4 = this.mc.getDeltaTracker().getGameTimeDeltaPartialTick(true);
+            Camera var5 = this.mc.gameRenderer.mainCamera();
             Vec3 var6 = var5.position();
             double var7 = Mth.lerp(var4, this.f_H, this.f_E);
             double var9 = Mth.lerp(var4, this.f_I, this.f_F);
@@ -787,7 +787,7 @@ public final class Pets extends com.duelsenjoyer.client.module.Module {
             float var15 = (float)(var9 - var6.y);
             float var16 = (float)(var11 - var6.z);
             if (!(var14 * var14 + var15 * var15 + var16 * var16 > 9216.0F)) {
-               int var17 = this.f_a.level.getMaxLocalRawBrightness(this.f_af.set(var7, var9 + 0.3, var11));
+               int var17 = this.mc.level.getMaxLocalRawBrightness(this.f_af.set(var7, var9 + 0.3, var11));
                float var18 = Math.max(0.14F, (float)Math.pow(var17 / 15.0F, 1.1));
                this.f_ad = this.f_ad + (var18 - this.f_ad) * Math.min(1.0F, var3 * 4.0F);
                double var19 = Math.toRadians(var5.yRot());
@@ -847,7 +847,7 @@ public final class Pets extends com.duelsenjoyer.client.module.Module {
          return var3;
       }
 
-      ClientLevel var7 = this.f_a.level;
+      ClientLevel var7 = this.mc.level;
       MutableBlockPos var8 = this.f_af;
 
       for (int var9 = 0; var9 < 6; var9++) {
@@ -862,7 +862,7 @@ public final class Pets extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(VertexConsumer var1, float var2, float var3, float var4, float var5) {
-      float var6 = (float)(this.f_F - (var4 + this.f_a.gameRenderer.mainCamera().position().y));
+      float var6 = (float)(this.f_F - (var4 + this.mc.gameRenderer.mainCamera().position().y));
       if (!(var6 > 5.0F)) {
          float var7 = this.f_C.f_aF * 1.25F * var5 * this.f_C.f_aw * this.f_A.f_aa;
          float var8 = 0.36F * (1.0F - Math.max(0.0F, var6) / 5.0F) * (0.5F + 0.5F * this.f_ad);

@@ -5,121 +5,121 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public abstract class Setting<T> implements Supplier<T> {
-   public final String f_g;
-   public final String f_h;
-   public final String f_i;
-   private final Setting.I_a f_a;
-   private final Consumer<T> f_b;
-   protected final T f_j;
-   protected T f_k;
+   public final String name;
+   public final String title;
+   public final String description;
+   private final Setting.VisibleCondition visible;
+   private final Consumer<T> onChanged;
+   protected final T defaultValue;
+   protected T value;
 
-   protected Setting(String var1, String var2, T var3, Consumer<T> var4, Setting.I_a var5) {
+   protected Setting(String var1, String var2, T var3, Consumer<T> var4, Setting.VisibleCondition var5) {
       this(null, var1, var2, (T)var3, var4, var5);
    }
 
-   protected Setting(String var1, String var2, String var3, T var4, Consumer<T> var5, Setting.I_a var6) {
-      this.f_g = var2;
-      this.f_h = var1 != null && !var1.isBlank() ? var1 : Settings.c(var2);
-      this.f_i = var3 == null ? "" : var3;
-      this.f_j = (T)var4;
-      this.f_b = var5;
-      this.f_a = var6;
-      this.f_k = this.d((T)var4);
+   protected Setting(String var1, String var2, String var3, T var4, Consumer<T> var5, Setting.VisibleCondition var6) {
+      this.name = var2;
+      this.title = var1 != null && !var1.isBlank() ? var1 : Settings.nameToTitle(var2);
+      this.description = var3 == null ? "" : var3;
+      this.defaultValue = (T)var4;
+      this.onChanged = var5;
+      this.visible = var6;
+      this.value = this.parseImpl((T)var4);
    }
 
    @Override
    public T get() {
-      return this.f_k;
+      return this.value;
    }
 
-   public boolean e(T var1) {
-      if (var1 != null && this.a_((T)var1)) {
-         this.f_k = (T)var1;
-         this.i();
+   public boolean set(T var1) {
+      if (var1 != null && this.isValueValid((T)var1)) {
+         this.value = (T)var1;
+         this.onChanged();
          return true;
       } else {
          return false;
       }
    }
 
-   public void f() {
-      this.f_k = this.d(this.f_j);
-      this.i();
+   public void reset() {
+      this.value = this.parseImpl(this.defaultValue);
+      this.onChanged();
    }
 
-   public T g() {
-      return this.f_j;
+   public T getDefaultValue() {
+      return this.defaultValue;
    }
 
-   public boolean h() {
-      return this.f_a == null || this.f_a.isVisible();
+   public boolean isVisible() {
+      return this.visible == null || this.visible.isVisible();
    }
 
-   public void i() {
-      if (this.f_b != null) {
-         this.f_b.accept(this.f_k);
+   public void onChanged() {
+      if (this.onChanged != null) {
+         this.onChanged.accept(this.value);
       }
    }
 
-   protected boolean a_(T var1) {
+   protected boolean isValueValid(T var1) {
       return true;
    }
 
-   protected T d(T var1) {
+   protected T parseImpl(T var1) {
       return (T)var1;
    }
 
-   public abstract JsonElement b_();
+   public abstract JsonElement toJson();
 
-   public abstract void a(JsonElement var1);
+   public abstract void fromJson(JsonElement var1);
 
    @FunctionalInterface
-   public interface I_a {
+   public interface VisibleCondition {
       boolean isVisible();
    }
 
-   public abstract static class I_b<B, V, S> {
-      protected String f_a = "undefined";
-      protected String f_b;
-      protected String f_c = "";
-      protected V f_d;
-      protected Setting.I_a f_e;
-      protected Consumer<V> f_f;
+   public abstract static class Builder<B, V, S> {
+      protected String name = "undefined";
+      protected String title;
+      protected String description = "";
+      protected V defaultValue;
+      protected Setting.VisibleCondition visible;
+      protected Consumer<V> onChanged;
 
-      protected I_b(V var1) {
-         this.f_d = (V)var1;
+      protected Builder(V var1) {
+         this.defaultValue = (V)var1;
       }
 
-      public B b(String var1) {
-         this.f_a = var1;
+      public B name(String var1) {
+         this.name = var1;
          return (B)this;
       }
 
-      public B c(String var1) {
-         this.f_b = var1;
+      public B title(String var1) {
+         this.title = var1;
          return (B)this;
       }
 
-      public B d(String var1) {
-         this.f_c = var1;
+      public B description(String var1) {
+         this.description = var1;
          return (B)this;
       }
 
-      public B a(V var1) {
-         this.f_d = (V)var1;
+      public B defaultValue(V var1) {
+         this.defaultValue = (V)var1;
          return (B)this;
       }
 
-      public B a(Setting.I_a var1) {
-         this.f_e = var1;
+      public B visible(Setting.VisibleCondition var1) {
+         this.visible = var1;
          return (B)this;
       }
 
-      public B a(Consumer<V> var1) {
-         this.f_f = var1;
+      public B onChanged(Consumer<V> var1) {
+         this.onChanged = var1;
          return (B)this;
       }
 
-      public abstract S b();
+      public abstract S buildSetting();
    }
 }

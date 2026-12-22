@@ -38,7 +38,7 @@ public final class HandEditorPanel extends BaseGuiScreen {
       if (var7 == null) {
          this.onClose();
       } else {
-         if (this.f_s && this.f_q.i() && !var7.isSwinging()) {
+         if (this.f_s && this.f_q.isActive() && !var7.isSwinging()) {
             com.duelsenjoyer.client.util.EntityUtil.b(var7, this.l());
          }
 
@@ -53,11 +53,11 @@ public final class HandEditorPanel extends BaseGuiScreen {
          float var15 = 190.0F;
          float var16 = var11 + 10.0F;
          this.b(var1, com.duelsenjoyer.client.Lang.a("Hand Editor"), var14, var16, e());
-         String var17 = this.f_q.i() ? com.duelsenjoyer.client.Lang.a("Live preview") : com.duelsenjoyer.client.Lang.a("Module is off");
-         this.a(var1, var17, (float)(var12 - 12.0F - this.b(var17)), var16, this.f_q.i() ? -6514261 : -38278);
+         String var17 = this.f_q.isActive() ? com.duelsenjoyer.client.Lang.a("Live preview") : com.duelsenjoyer.client.Lang.a("Module is off");
+         this.a(var1, var17, (float)(var12 - 12.0F - this.b(var17)), var16, this.f_q.isActive() ? -6514261 : -38278);
          var16 += 16.0F;
-         if (!this.f_q.i()) {
-            this.a(var1, var14, var16, var15, 16.0F, com.duelsenjoyer.client.Lang.a("Enable Hand Animations"), true, this.f_q::j);
+         if (!this.f_q.isActive()) {
+            this.a(var1, var14, var16, var15, 16.0F, com.duelsenjoyer.client.Lang.a("Enable Hand Animations"), true, this.f_q::toggle);
             var16 += 20.0F;
          }
 
@@ -107,7 +107,7 @@ public final class HandEditorPanel extends BaseGuiScreen {
                40.0,
                0,
                " " + com.duelsenjoyer.client.Lang.a("ticks"),
-               var1x -> var20.e((int)Math.round(var1x)),
+               var1x -> var20.set((int)Math.round(var1x)),
                6.0
             );
             var16 += 24.0F;
@@ -130,15 +130,15 @@ public final class HandEditorPanel extends BaseGuiScreen {
    }
 
    private float a(GuiGraphicsExtractor var1, float var2, float var3, float var4, com.duelsenjoyer.client.setting.Setting<Double> var5, int var6, String var7) {
-      double var8 = var5.f_h.startsWith("Rotation") ? -180.0 : (var5.f_h.equals("Scale") ? 0.1 : -1.0);
-      double var10 = var5.f_h.startsWith("Rotation") ? 180.0 : (var5.f_h.equals("Scale") ? 2.0 : 1.0);
-      this.a(var1, var2, var3, var4, var5.f_h, (Double)var5.get(), var8, var10, var6, var7, var5::e, (Double)var5.g());
+      double var8 = var5.title.startsWith("Rotation") ? -180.0 : (var5.title.equals("Scale") ? 0.1 : -1.0);
+      double var10 = var5.title.startsWith("Rotation") ? 180.0 : (var5.title.equals("Scale") ? 2.0 : 1.0);
+      this.a(var1, var2, var3, var4, var5.title, (Double)var5.get(), var8, var10, var6, var7, var5::set, (Double)var5.getDefaultValue());
       return var3 + 24.0F;
    }
 
    private float a(GuiGraphicsExtractor var1, float var2, float var3, float var4, com.duelsenjoyer.client.setting.Setting<Boolean> var5) {
-      this.b(var1, var2, var3, var4, var5.f_h, (Boolean)var5.get(), () -> {
-         var5.e(!(Boolean)var5.get());
+      this.b(var1, var2, var3, var4, var5.title, (Boolean)var5.get(), () -> {
+         var5.set(!(Boolean)var5.get());
          this.k();
       });
       return var3 + 16.0F;

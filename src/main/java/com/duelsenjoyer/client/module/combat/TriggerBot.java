@@ -33,84 +33,84 @@ public final class TriggerBot extends com.duelsenjoyer.client.module.Module {
 
    public TriggerBot() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "trigger-bot",
          "Trigger Bot",
          "Hits the enemy in your crosshair as soon as your attack is charged, after a short random reaction delay like a human."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Targets");
-      this.f_m = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("activation"))
-                     .c("Activation"))
-                  .d(
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Targets");
+      this.f_m = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("activation"))
+                     .title("Activation"))
+                  .description(
                      "Always = hits on its own. Hold Left Click / Hold Right Click / Hold Key = only hits while you hold that button (your attack / use binding or the key below)."
                   ))
-               .a(TriggerBot.I_a.Always))
-            .a()
+               .defaultValue(TriggerBot.I_a.Always))
+            .build()
       );
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-            .b("hold-key")
-            .c("Hold Key")
-            .d("Trigger Bot only hits while this key or mouse button is held.")
-            .a(com.duelsenjoyer.client.util.Keybind.a())
-            .a(() -> this.f_m.get() == TriggerBot.I_a.HoldKey)
-            .a()
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+            .name("hold-key")
+            .title("Hold Key")
+            .description("Trigger Bot only hits while this key or mouse button is held.")
+            .defaultValue(com.duelsenjoyer.client.util.Keybind.a())
+            .visible(() -> this.f_m.get() == TriggerBot.I_a.HoldKey)
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("attack-at")
-            .c("Attack At Charge %")
-            .d("Hits when your attack charge reaches this percent. 100 = full damage.")
-            .a(Integer.valueOf(100))
-            .a(50, 100)
-            .b(50, 100)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("attack-at")
+            .title("Attack At Charge %")
+            .description("Hits when your attack charge reaches this percent. 100 = full damage.")
+            .defaultValue(Integer.valueOf(100))
+            .range(50, 100)
+            .sliderRange(50, 100)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("reaction-delay")
-            .c("Reaction Delay")
-            .d("Wait between 'target in crosshair and charged' and the hit. Each hit picks a random delay inside the span.")
-            .a(30.0, 90.0)
-            .b(0.0, 500.0)
-            .c(0.0, 300.0)
-            .a("ms")
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("reaction-delay")
+            .title("Reaction Delay")
+            .description("Wait between 'target in crosshair and charged' and the hit. Each hit picks a random delay inside the span.")
+            .defaultValue(30.0, 90.0)
+            .range(0.0, 500.0)
+            .sliderRange(0.0, 300.0)
+            .unit("ms")
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("crits-only")
-            .c("Only Critical Hits")
-            .d("Only hits while you are falling, so every hit is a critical hit (jump to attack).")
-            .a(false)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("crits-only")
+            .title("Only Critical Hits")
+            .description("Only hits while you are falling, so every hit is a critical hit (jump to attack).")
+            .defaultValue(false)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-with-weapon")
-            .c("Only With Weapon")
-            .d("Only while you hold a sword, axe, mace, spear or trident.")
-            .a(true)
-            .a(() -> !this.f_s.get())
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-with-weapon")
+            .title("Only With Weapon")
+            .description("Only while you hold a sword, axe, mace, spear or trident.")
+            .defaultValue(true)
+            .visible(() -> !this.f_s.get())
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-with-items")
-            .c("Only With Chosen Items")
-            .d("Only hits while your main hand holds one of the items in the list below (replaces 'Only With Weapon').")
-            .a(false)
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-with-items")
+            .title("Only With Chosen Items")
+            .description("Only hits while your main hand holds one of the items in the list below (replaces 'Only With Weapon').")
+            .defaultValue(false)
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.ItemListSetting.I_a()
-            .b("items")
-            .c("Items")
-            .d("Trigger Bot only hits while you hold one of these items.")
-            .a(
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.ItemListSetting.Builder()
+            .name("items")
+            .title("Items")
+            .description("Trigger Bot only hits while you hold one of these items.")
+            .defaultValue(
                Items.WOODEN_SWORD,
                Items.STONE_SWORD,
                Items.COPPER_SWORD,
@@ -127,46 +127,46 @@ public final class TriggerBot extends com.duelsenjoyer.client.module.Module {
                Items.NETHERITE_AXE,
                Items.MACE
             )
-            .a(() -> this.f_s.get())
-            .a()
+            .visible(() -> this.f_s.get())
+            .build()
       );
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("silent-aim-target")
-            .c("Use Silent Aim Target")
-            .d("Also hits the Silent Aim target when your server-side head points at it, even if your crosshair is next to it.")
-            .a(true)
-            .a()
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("silent-aim-target")
+            .title("Use Silent Aim Target")
+            .description("Also hits the Silent Aim target when your server-side head points at it, even if your crosshair is next to it.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("pause-while-using")
-            .c("Pause While Using Items")
-            .d("No hits while you eat, drink, block or draw a bow.")
-            .a(true)
-            .a()
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("pause-while-using")
+            .title("Pause While Using Items")
+            .description("No hits while you eat, drink, block or draw a bow.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_w = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("players").c("Players").d("Hit players (never friends).").a(true).a());
-      this.f_x = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hostiles").c("Hostile Mobs").d("Hit hostile mobs.").a(false).a());
-      this.f_y = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("animals").c("Animals").d("Hit animals and other passive mobs.").a(false).a());
-      this.f_z = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("invisibles").c("Invisible").d("Also hit invisible targets.").a(true).a());
+      this.f_w = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("players").title("Players").description("Hit players (never friends).").defaultValue(true).build());
+      this.f_x = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hostiles").title("Hostile Mobs").description("Hit hostile mobs.").defaultValue(false).build());
+      this.f_y = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("animals").title("Animals").description("Hit animals and other passive mobs.").defaultValue(false).build());
+      this.f_z = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("invisibles").title("Invisible").description("Also hit invisible targets.").defaultValue(true).build());
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_A = null;
       this.f_B = 0L;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null
-         && this.f_a.level != null
-         && this.f_a.gameMode != null
+         && this.mc.level != null
+         && this.mc.gameMode != null
          && !var2.isSpectator()
          && var2.isAlive()
-         && (this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen)
+         && (this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen)
          && (!this.f_v.get() || !OffhandUse.b(var2))
          && this.a()
          && this.b(var2)) {
@@ -177,7 +177,7 @@ public final class TriggerBot extends com.duelsenjoyer.client.module.Module {
             long var4 = System.currentTimeMillis();
             if (this.f_A != var3) {
                this.f_A = var3;
-               this.f_B = var4 + this.f_p.e();
+               this.f_B = var4 + this.f_p.randomInt();
             }
 
             if (var4 >= this.f_B) {
@@ -199,7 +199,7 @@ public final class TriggerBot extends com.duelsenjoyer.client.module.Module {
          return false;
       }
 
-      boolean var2 = ((KeyPressCountAccessor)this.f_a.options.keyUse).duelsenjoyer$getTimesPressed() > 0 || this.f_a.options.keyUse.isDown();
+      boolean var2 = ((KeyPressCountAccessor)this.mc.options.keyUse).duelsenjoyer$getTimesPressed() > 0 || this.mc.options.keyUse.isDown();
       return var2 && (a(var1, var1.getOffhandItem()) || a(var1, var1.getMainHandItem()));
    }
 
@@ -219,8 +219,8 @@ public final class TriggerBot extends com.duelsenjoyer.client.module.Module {
    private boolean a() {
       return switch ((TriggerBot.I_a)this.f_m.get()) {
          case Always -> true;
-         case HoldLeftClick -> this.f_a.options.keyAttack.isDown();
-         case HoldRightClick -> this.f_a.options.keyUse.isDown();
+         case HoldLeftClick -> this.mc.options.keyAttack.isDown();
+         case HoldRightClick -> this.mc.options.keyUse.isDown();
          case HoldKey -> this.f_n.get().g();
       };
    }
@@ -230,7 +230,7 @@ public final class TriggerBot extends com.duelsenjoyer.client.module.Module {
    }
 
    private LivingEntity c(LocalPlayer var1) {
-      if (WebHit.b(this.f_a.hitResult) instanceof EntityHitResult var2 && var2.getEntity() instanceof LivingEntity var3 && this.a(var3)) {
+      if (WebHit.b(this.mc.hitResult) instanceof EntityHitResult var2 && var2.getEntity() instanceof LivingEntity var3 && this.a(var3)) {
          return var3;
       } else {
          if (this.f_u.get()) {

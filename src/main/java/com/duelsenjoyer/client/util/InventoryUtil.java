@@ -22,8 +22,8 @@ public final class InventoryUtil {
    private static long f_f = -1000L;
    public static final InventoryUtil.I_a f_b = new InventoryUtil.I_a(12, 0);
    private static final Object f_g = new Object() {
-      @com.duelsenjoyer.client.event.EventHandler(a = 100000)
-      private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+      @com.duelsenjoyer.client.event.EventHandler(priority = 100000)
+      private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
          InventoryUtil.f_e++;
       }
    };
@@ -403,7 +403,7 @@ public final class InventoryUtil {
    }
 
    static {
-      com.duelsenjoyer.client.event.EventBus.a(f_g);
+      com.duelsenjoyer.client.event.EventBus.subscribe(f_g);
    }
 
    public static final class I_a {

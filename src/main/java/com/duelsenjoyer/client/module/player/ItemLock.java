@@ -39,59 +39,59 @@ public final class ItemLock extends com.duelsenjoyer.client.module.Module {
 
    public ItemLock() {
       super(
-         com.duelsenjoyer.client.module.Category.f_c,
+         com.duelsenjoyer.client.module.Category.PLAYER,
          "item-lock",
          "Item Lock",
          "Locks chosen slots or item types so they can't be dropped by accident or moved inside the inventory."
       );
       f_m = this;
-      SettingGroup var1 = this.f_f.a();
-      this.f_n = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("lock-mode"))
-                     .c("Lock mode"))
-                  .d("Slots = the exact positions you mark. Items = every stack of the chosen item types. Both = both lists."))
-               .a(ItemLock.I_a.Slots))
-            .a()
+      SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_n = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("lock-mode"))
+                     .title("Lock mode"))
+                  .description("Slots = the exact positions you mark. Items = every stack of the chosen item types. Both = both lists."))
+               .defaultValue(ItemLock.I_a.Slots))
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.ItemListSetting.I_a()
-            .b("locked-items")
-            .d("Item types that are protected everywhere in Items / Both mode.")
-            .a(() -> this.f_n.get() != ItemLock.I_a.Slots)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.ItemListSetting.Builder()
+            .name("locked-items")
+            .description("Item types that are protected everywhere in Items / Both mode.")
+            .visible(() -> this.f_n.get() != ItemLock.I_a.Slots)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-            .b("lock-key")
-            .c("Lock/unlock key")
-            .d("While an inventory is open, press this over a slot to lock/unlock it (Slots/Both) or the hovered item type (Items).")
-            .a(Keybind.a(15))
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+            .name("lock-key")
+            .title("Lock/unlock key")
+            .description("While an inventory is open, press this over a slot to lock/unlock it (Slots/Both) or the hovered item type (Items).")
+            .defaultValue(Keybind.a(15))
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("protect-drop-key")
-            .c("Protect the drop key")
-            .d("Also blocks the normal drop key (Q) while a locked item is selected in the hotbar.")
-            .a(true)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("protect-drop-key")
+            .title("Protect the drop key")
+            .description("Also blocks the normal drop key (Q) while a locked item is selected in the hotbar.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("show-badge")
-            .c("Show lock badge")
-            .d("Draws a small padlock on every locked slot while an inventory is open.")
-            .a(true)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("show-badge")
+            .title("Show lock badge")
+            .description("Draws a small padlock on every locked slot while an inventory is open.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_s = var1.a(new StringListSetting.I_a().b("locked-slots").d("Saved locked slot positions (set with the lock key).").a(var1x -> this.c()).a(() -> false).a());
-      this.f_j = false;
+      this.f_s = var1.add(new StringListSetting.Builder().name("locked-slots").description("Saved locked slot positions (set with the lock key).").onChanged(var1x -> this.c()).visible(() -> false).build());
+      this.chatFeedback = false;
       this.c();
       ScreenEvents.AFTER_INIT.register((AfterInit)(var1x, var2, var3, var4) -> {
-         if (this.i() && var2 instanceof AbstractContainerScreen var5 && !(var2 instanceof CreativeModeInventoryScreen)) {
+         if (this.isActive() && var2 instanceof AbstractContainerScreen var5 && !(var2 instanceof CreativeModeInventoryScreen)) {
             ScreenEvents.afterExtract(var2).register((AfterExtract)(var2x, var3x, var4x, var5x, var6) -> {
-               if (this.i() && this.f_r.get()) {
+               if (this.isActive() && this.f_r.get()) {
                   try {
                      this.a(var5, var3x);
                   } catch (Throwable var8) {
@@ -131,7 +131,7 @@ public final class ItemLock extends com.duelsenjoyer.client.module.Module {
       this.f_u = true;
 
       try {
-         this.f_s.e(var1);
+         this.f_s.set(var1);
       } finally {
          this.f_u = false;
       }
@@ -155,12 +155,12 @@ public final class ItemLock extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.MouseButtonEvent var1) {
-      if (var1.f_d == 1 && this.f_a.player != null) {
+      if (var1.f_d == 1 && this.mc.player != null) {
          Keybind var2 = this.f_p.get();
          if (var2.d() && var2.a(var1.f_a, var1.f_b)) {
-            if (this.f_a.gui.screen() instanceof AbstractContainerScreen var3
-               && !(this.f_a.gui.screen() instanceof CreativeModeInventoryScreen)
-               && !com.duelsenjoyer.client.module.movement.ClassF.a(var3)) {
+            if (this.mc.gui.screen() instanceof AbstractContainerScreen var3
+               && !(this.mc.gui.screen() instanceof CreativeModeInventoryScreen)
+               && !com.duelsenjoyer.client.module.movement.MovementKeyHelper.a(var3)) {
                Slot var8 = ((HandledScreenFocusAccessor)var3).duelsenjoyer$getFocusedSlot();
                if (var8 != null && var8.container instanceof Inventory) {
                   ItemLock.I_a var5 = this.f_n.get();
@@ -193,12 +193,12 @@ public final class ItemLock extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
    }
 
    public static boolean a(int var0, int var1, ContainerInput var2, Player var3) {
       ItemLock var4 = f_m;
-      if (var4 == null || !var4.i() || var3 != Minecraft.getInstance().player) {
+      if (var4 == null || !var4.isActive() || var3 != Minecraft.getInstance().player) {
          return false;
       }
 
@@ -245,7 +245,7 @@ public final class ItemLock extends com.duelsenjoyer.client.module.Module {
 
    public static boolean a(int var0, ItemStack var1) {
       ItemLock var2 = f_m;
-      return var2 != null && var2.i() && var2.b(var0, var1);
+      return var2 != null && var2.isActive() && var2.b(var0, var1);
    }
 
    private static ItemStack a(AbstractContainerMenu var0, int var1) {
@@ -260,7 +260,7 @@ public final class ItemLock extends com.duelsenjoyer.client.module.Module {
 
    public static boolean a() {
       ItemLock var0 = f_m;
-      if (var0 != null && var0.i() && var0.f_q.get()) {
+      if (var0 != null && var0.isActive() && var0.f_q.get()) {
          LocalPlayer var1 = Minecraft.getInstance().player;
          if (var1 == null) {
             return false;

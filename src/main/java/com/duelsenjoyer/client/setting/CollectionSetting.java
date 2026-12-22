@@ -9,11 +9,11 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public abstract class CollectionSetting<E, C extends Collection<E>> extends Setting<C> {
-   protected CollectionSetting(String var1, String var2, C var3, Consumer<C> var4, Setting.I_a var5) {
+   protected CollectionSetting(String var1, String var2, C var3, Consumer<C> var4, Setting.VisibleCondition var5) {
       super(var1, var2, (C)var3, var4, var5);
    }
 
-   protected CollectionSetting(String var1, String var2, String var3, C var4, Consumer<C> var5, Setting.I_a var6) {
+   protected CollectionSetting(String var1, String var2, String var3, C var4, Consumer<C> var5, Setting.VisibleCondition var6) {
       super(var1, var2, var3, (C)var4, var5, var6);
    }
 
@@ -24,9 +24,9 @@ public abstract class CollectionSetting<E, C extends Collection<E>> extends Sett
    public abstract List<E> a();
 
    public boolean b(E var1) {
-      if (var1 != null && !this.f_k.contains(var1)) {
-         this.f_k.add((E)var1);
-         this.i();
+      if (var1 != null && !this.value.contains(var1)) {
+         this.value.add((E)var1);
+         this.onChanged();
          return true;
       } else {
          return false;
@@ -34,16 +34,16 @@ public abstract class CollectionSetting<E, C extends Collection<E>> extends Sett
    }
 
    public void c(E var1) {
-      if (this.f_k.remove(var1)) {
-         this.i();
+      if (this.value.remove(var1)) {
+         this.onChanged();
       }
    }
 
    @Override
-   public JsonElement b_() {
+   public JsonElement toJson() {
       JsonArray var1 = new JsonArray();
 
-      for (Object var3 : (Collection)this.f_k) {
+      for (Object var3 : (Collection)this.value) {
          var1.add(new JsonPrimitive(this.a((E)var3)));
       }
 
@@ -51,7 +51,7 @@ public abstract class CollectionSetting<E, C extends Collection<E>> extends Sett
    }
 
    @Override
-   public void a(JsonElement var1) {
+   public void fromJson(JsonElement var1) {
       ArrayList var2 = new ArrayList();
 
       for (JsonElement var4 : var1.getAsJsonArray()) {
@@ -61,8 +61,8 @@ public abstract class CollectionSetting<E, C extends Collection<E>> extends Sett
          }
       }
 
-      this.f_k.clear();
-      this.f_k.addAll(var2);
-      this.i();
+      this.value.clear();
+      this.value.addAll(var2);
+      this.onChanged();
    }
 }

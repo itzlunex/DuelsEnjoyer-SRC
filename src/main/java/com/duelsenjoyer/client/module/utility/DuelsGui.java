@@ -10,21 +10,21 @@ public final class DuelsGui extends com.duelsenjoyer.client.module.Module {
 
    public DuelsGui() {
       super(
-         com.duelsenjoyer.client.module.Category.f_a, "duels-gui", "The key that opens this menu. Default: Right Shift. Pressing Right Shift twice always opens it too."
+         com.duelsenjoyer.client.module.Category.DUELS_ENJOYER, "duels-gui", "The key that opens this menu. Default: Right Shift. Pressing Right Shift twice always opens it too."
       );
       this.a();
-      this.f_j = false;
-      this.f_k = true;
+      this.chatFeedback = false;
+      this.runInMainMenu = true;
    }
 
    public void a() {
-      if (!this.f_g.d()) {
-         this.f_g.a(true, 229, 0);
+      if (!this.keybind.d()) {
+         this.keybind.a(true, 229, 0);
       }
    }
 
    public boolean a(boolean var1, int var2) {
-      if (var1 && var2 == 229 && !this.f_g.a(true, 229)) {
+      if (var1 && var2 == 229 && !this.keybind.a(true, 229)) {
          long var3 = Util.getMillis();
          boolean var5 = this.f_o != 0L && var3 - this.f_o <= 400L;
          this.f_o = var5 ? 0L : var3;
@@ -36,10 +36,10 @@ public final class DuelsGui extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void a(JsonObject var1, boolean var2) {
+   public void fromJson(JsonObject var1, boolean var2) {
       if (!var2) {
          try {
-            super.a(var1, false);
+            super.fromJson(var1, false);
          } finally {
             this.a();
          }
@@ -47,11 +47,11 @@ public final class DuelsGui extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       try {
-         this.f_a.gui.setScreen(new com.duelsenjoyer.client.gui.ClickGuiScreen());
+         this.mc.gui.setScreen(new com.duelsenjoyer.client.gui.ClickGuiScreen());
       } finally {
-         this.j();
+         this.toggle();
       }
    }
 }

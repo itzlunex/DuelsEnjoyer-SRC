@@ -28,166 +28,166 @@ public final class AutoTotem extends com.duelsenjoyer.client.module.Module imple
 
    public AutoTotem() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "auto-totem",
          "Auto Totem",
          "Keeps a totem in your offhand: with your inventory open from anywhere in it, without a screen from your hotbar (number key + F), or in Blatant from anywhere without opening the inventory. Can also keep totems in chosen hotbar slots."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Smart mode");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Refill");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Hotbar totems");
-      this.f_m = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("mode"))
-                     .c("Mode"))
-                  .d(
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Smart mode");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Refill");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Hotbar totems");
+      this.f_m = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("mode"))
+                     .title("Mode"))
+                  .description(
                      "Always = there is always a totem in your offhand. Smart = only when you are in danger (conditions below), so your offhand stays free otherwise."
                   ))
-               .a(AutoTotem.I_a.Always))
-            .a()
+               .defaultValue(AutoTotem.I_a.Always))
+            .build()
       );
-      this.f_n = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("source"))
-                     .c("Source"))
-                  .d(
+      this.f_n = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("source"))
+                     .title("Source"))
+                  .description(
                      "Legit = from the inventory only while it is open, otherwise from the hotbar (number key + F). Blatant = takes totems from anywhere in your inventory even when it is closed (a click without opening the inventory; anticheats may notice)."
                   ))
-               .a(AutoTotem.I_b.Legit))
-            .a()
+               .defaultValue(AutoTotem.I_b.Legit))
+            .build()
       );
-      this.f_o = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("health")
-            .c("Health")
-            .d("Smart: refill when your health (with absorption) is at or below this. 20 = full health.")
-            .a(Double.valueOf(14.0))
-            .a(1.0, 36.0)
-            .b(1.0, 20.0)
-            .a(0)
-            .a(() -> this.f_m.get() == AutoTotem.I_a.Smart)
-            .c()
+      this.f_o = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("health")
+            .title("Health")
+            .description("Smart: refill when your health (with absorption) is at or below this. 20 = full health.")
+            .defaultValue(Double.valueOf(14.0))
+            .range(1.0, 36.0)
+            .sliderRange(1.0, 20.0)
+            .decimalPlaces(0)
+            .visible(() -> this.f_m.get() == AutoTotem.I_a.Smart)
+            .build()
       );
-      this.f_p = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("crystals")
-            .c("End crystals nearby")
-            .d("Smart: also refill when an end crystal is close to you.")
-            .a(true)
-            .a(() -> this.f_m.get() == AutoTotem.I_a.Smart)
-            .a()
+      this.f_p = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("crystals")
+            .title("End crystals nearby")
+            .description("Smart: also refill when an end crystal is close to you.")
+            .defaultValue(true)
+            .visible(() -> this.f_m.get() == AutoTotem.I_a.Smart)
+            .build()
       );
-      this.f_q = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("crystal-range")
-            .c("Crystal range")
-            .d("Smart: how close (blocks) a crystal has to be.")
-            .a(Double.valueOf(8.0))
-            .a(2.0, 16.0)
-            .b(2.0, 16.0)
-            .a(0)
-            .a(() -> this.f_m.get() == AutoTotem.I_a.Smart && this.f_p.get())
-            .c()
+      this.f_q = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("crystal-range")
+            .title("Crystal range")
+            .description("Smart: how close (blocks) a crystal has to be.")
+            .defaultValue(Double.valueOf(8.0))
+            .range(2.0, 16.0)
+            .sliderRange(2.0, 16.0)
+            .decimalPlaces(0)
+            .visible(() -> this.f_m.get() == AutoTotem.I_a.Smart && this.f_p.get())
+            .build()
       );
-      this.f_r = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("mace")
-            .c("Mace attack")
-            .d("Smart: also refill when an enemy with a mace is falling down onto you.")
-            .a(true)
-            .a(() -> this.f_m.get() == AutoTotem.I_a.Smart)
-            .a()
+      this.f_r = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("mace")
+            .title("Mace attack")
+            .description("Smart: also refill when an enemy with a mace is falling down onto you.")
+            .defaultValue(true)
+            .visible(() -> this.f_m.get() == AutoTotem.I_a.Smart)
+            .build()
       );
-      this.f_s = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("falling")
-            .c("Falling")
-            .d("Smart: also refill while you fall far enough to get hurt.")
-            .a(true)
-            .a(() -> this.f_m.get() == AutoTotem.I_a.Smart)
-            .a()
+      this.f_s = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("falling")
+            .title("Falling")
+            .description("Smart: also refill while you fall far enough to get hurt.")
+            .defaultValue(true)
+            .visible(() -> this.f_m.get() == AutoTotem.I_a.Smart)
+            .build()
       );
-      this.f_t = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("fall-distance")
-            .c("Fall distance")
-            .d("Smart: blocks fallen before it counts as danger.")
-            .a(Double.valueOf(4.0))
-            .a(2.0, 30.0)
-            .b(2.0, 20.0)
-            .a(0)
-            .a(() -> this.f_m.get() == AutoTotem.I_a.Smart && this.f_s.get())
-            .c()
+      this.f_t = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("fall-distance")
+            .title("Fall distance")
+            .description("Smart: blocks fallen before it counts as danger.")
+            .defaultValue(Double.valueOf(4.0))
+            .range(2.0, 30.0)
+            .sliderRange(2.0, 20.0)
+            .decimalPlaces(0)
+            .visible(() -> this.f_m.get() == AutoTotem.I_a.Smart && this.f_s.get())
+            .build()
       );
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("elytra")
-            .c("Elytra flight")
-            .d("Smart: also refill while you fly with an elytra (crash damage).")
-            .a(true)
-            .a(() -> this.f_m.get() == AutoTotem.I_a.Smart)
-            .a()
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("elytra")
+            .title("Elytra flight")
+            .description("Smart: also refill while you fly with an elytra (crash damage).")
+            .defaultValue(true)
+            .visible(() -> this.f_m.get() == AutoTotem.I_a.Smart)
+            .build()
       );
-      this.f_y = var3.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("delay")
-            .c("Delay after pop")
-            .d(
+      this.f_y = var3.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("delay")
+            .title("Delay after pop")
+            .description(
                "Waits this long after a pop before the offhand gets the next totem (random inside the span, looks more human). 0 = instant: refilled before the next tick."
             )
-            .a(0.0, 0.0)
-            .b(0.0, 1000.0)
-            .c(0.0, 500.0)
-            .a("ms")
-            .a()
+            .defaultValue(0.0, 0.0)
+            .range(0.0, 1000.0)
+            .sliderRange(0.0, 500.0)
+            .unit("ms")
+            .build()
       );
-      this.f_z = var3.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("reaction-delay")
-            .c("Reaction time")
-            .d("Pause before a refill that does not follow a pop (you opened your inventory, danger started), random inside the span.")
-            .a(80.0, 160.0)
-            .b(0.0, 1000.0)
-            .c(0.0, 500.0)
-            .a("ms")
-            .a()
+      this.f_z = var3.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("reaction-delay")
+            .title("Reaction time")
+            .description("Pause before a refill that does not follow a pop (you opened your inventory, danger started), random inside the span.")
+            .defaultValue(80.0, 160.0)
+            .range(0.0, 1000.0)
+            .sliderRange(0.0, 500.0)
+            .unit("ms")
+            .build()
       );
-      this.f_v = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("in-screens")
-            .c("Work in inventory")
-            .d(
+      this.f_v = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("in-screens")
+            .title("Work in inventory")
+            .description(
                "Refill while your inventory or a container is open, from anywhere in it (like pressing F over a totem). Chat, pause menu and other screens never move items."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_w = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hotbar-swap")
-            .c("Swap from hotbar (F)")
-            .d(
+      this.f_w = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hotbar-swap")
+            .title("Swap from hotbar (F)")
+            .description(
                "Without a screen open, a hotbar totem goes into the offhand like pressing its number key and F; your slot comes back right after. Off = refills wait until you open your inventory."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_x = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("keep-main-hand")
-            .c("Keep main-hand totem")
-            .d("Never moves the totem you hold in your main hand (double hand) to the offhand.")
-            .a(true)
-            .a()
+      this.f_x = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("keep-main-hand")
+            .title("Keep main-hand totem")
+            .description("Never moves the totem you hold in your main hand (double hand) to the offhand.")
+            .defaultValue(true)
+            .build()
       );
       this.f_A = new MaceHelper.I_a(this, var4, 0, 180.0, 450.0);
-      this.f_j = false;
+      this.chatFeedback = false;
       MaceHelper.a(this);
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_D = -1L;
       this.f_E = false;
       this.f_B.a();
@@ -196,12 +196,12 @@ public final class AutoTotem extends com.duelsenjoyer.client.module.Module imple
 
    @Override
    public boolean a() {
-      return this.i();
+      return this.isActive();
    }
 
    @Override
    public void b() {
-      long var1 = (long)this.f_y.d();
+      long var1 = (long)this.f_y.randomDouble();
       if (var1 > 0L) {
          this.f_D = System.nanoTime() + var1 * 1000000L;
       } else {
@@ -213,8 +213,8 @@ public final class AutoTotem extends com.duelsenjoyer.client.module.Module imple
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      if (this.f_a.player != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      if (this.mc.player != null) {
          boolean var2 = false;
          if (this.f_D != -1L) {
             if (System.nanoTime() < this.f_D) {
@@ -227,7 +227,7 @@ public final class AutoTotem extends com.duelsenjoyer.client.module.Module imple
 
          if (var2 || com.duelsenjoyer.client.util.InventoryUtil.b() >= this.f_F) {
             boolean var3 = var2 || this.f_m.get() == AutoTotem.I_a.Always || MaceHelper.a() < 60L || this.c();
-            if (var3 && !MaceHelper.a(this.f_a.player.getOffhandItem()) && !MaceHelper.c(40)) {
+            if (var3 && !MaceHelper.a(this.mc.player.getOffhandItem()) && !MaceHelper.c(40)) {
                this.a(var2);
                this.f_B.a();
             } else {
@@ -239,29 +239,29 @@ public final class AutoTotem extends com.duelsenjoyer.client.module.Module imple
    }
 
    private boolean c() {
-      if (ClassP.d() <= this.f_o.get()) {
+      if (CrystalDamageTracker.d() <= this.f_o.get()) {
          return true;
-      } else if (this.f_p.get() && ClassP.b() <= this.f_q.get()) {
+      } else if (this.f_p.get() && CrystalDamageTracker.b() <= this.f_q.get()) {
          return true;
-      } else if (this.f_r.get() && ClassP.c() < 32.0) {
+      } else if (this.f_r.get() && CrystalDamageTracker.c() < 32.0) {
          return true;
       } else {
-         return this.f_s.get() && ClassP.a(this.f_t.get()) ? true : this.f_u.get() && ClassP.e();
+         return this.f_s.get() && CrystalDamageTracker.a(this.f_t.get()) ? true : this.f_u.get() && CrystalDamageTracker.e();
       }
    }
 
    private int d() {
       if (MaceHelper.d() != null) {
          return this.f_v.get() && MaceHelper.e() ? 1 : 0;
-      } else if (this.f_n.get() != AutoTotem.I_b.Blatant || this.f_a.gui.screen() != null && !(this.f_a.gui.screen() instanceof ChatScreen)) {
-         return this.f_a.gui.screen() == null && this.f_w.get() ? 2 : 0;
+      } else if (this.f_n.get() != AutoTotem.I_b.Blatant || this.mc.gui.screen() != null && !(this.mc.gui.screen() instanceof ChatScreen)) {
+         return this.mc.gui.screen() == null && this.f_w.get() ? 2 : 0;
       } else {
          return 3;
       }
    }
 
    private boolean a(boolean var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null && !MaceHelper.a(var2.getOffhandItem())) {
          if ((!CombatHelper.a() || !CombatHelper.a(InteractionHand.OFF_HAND)) && !InstantShield.a()) {
             int var3 = this.d();
@@ -297,7 +297,7 @@ public final class AutoTotem extends com.duelsenjoyer.client.module.Module imple
 
             if (!this.f_E && MaceHelper.a(40, false, 3) < 0 && MaceHelper.a(false) < 0) {
                this.f_E = true;
-               this.b("No totems left.");
+               this.warning("No totems left.");
             }
 
             return false;
@@ -312,7 +312,7 @@ public final class AutoTotem extends com.duelsenjoyer.client.module.Module imple
    }
 
    private void e() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       if (this.f_A.b() != 0 && this.f_v.get() && MaceHelper.e() && !AutoInventoryTotem.c() && !CombatHelper.a()) {
          int var2 = var1.isUsingItem() && var1.getUsedItemHand() == InteractionHand.MAIN_HAND ? var1.getInventory().getSelectedSlot() : -1;
          int var3 = this.f_A.a(this.f_x.get(), var2);

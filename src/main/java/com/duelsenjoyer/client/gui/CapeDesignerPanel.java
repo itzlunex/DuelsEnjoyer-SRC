@@ -141,8 +141,8 @@ public final class CapeDesignerPanel extends BaseGuiScreen {
          h()
       );
       this.a(var1, var9 - 32.0F, var12 + 4.0F, 18.0F, this::onClose);
-      if (!this.f_B.i()) {
-         this.a(var1, var9 - 172.0F, var12 + 3.0F, 134.0F, 20.0F, "power", com.duelsenjoyer.client.Lang.a("Enable Cape Designer"), 1, true, this.f_B::j);
+      if (!this.f_B.isActive()) {
+         this.a(var1, var9 - 172.0F, var12 + 3.0F, 134.0F, 20.0F, "power", com.duelsenjoyer.client.Lang.a("Enable Cape Designer"), 1, true, this.f_B::toggle);
       }
 
       float var13 = var8 + 50.0F;
@@ -525,12 +525,12 @@ public final class CapeDesignerPanel extends BaseGuiScreen {
       com.duelsenjoyer.client.setting.Setting<Boolean> var31 = this.f_B.d();
       com.duelsenjoyer.client.setting.Setting<Boolean> var32 = this.f_B.e();
       this.b(var1, var2, var25, var29, "Edges follow", (Boolean)var31.get(), () -> {
-         var31.e(!(Boolean)var31.get());
+         var31.set(!(Boolean)var31.get());
          this.k();
          com.duelsenjoyer.client.module.render.CapeDesigner.u();
       });
       this.b(var1, var2 + var29 + 8.0F, var25, var29, "Elytra follows", (Boolean)var32.get(), () -> {
-         var32.e(!(Boolean)var32.get());
+         var32.set(!(Boolean)var32.get());
          this.k();
          com.duelsenjoyer.client.module.render.CapeDesigner.u();
       });
@@ -654,7 +654,7 @@ public final class CapeDesignerPanel extends BaseGuiScreen {
          com.duelsenjoyer.client.setting.Setting var4 = this.f_B.e();
          com.duelsenjoyer.client.setting.Setting var5 = this.f_B.d();
          if (var3.a().equals("Elytra") && (Boolean)var4.get()) {
-            var4.e(false);
+            var4.set(false);
             this.k();
             this.b(com.duelsenjoyer.client.Lang.a("Elytra is painted by hand now."), false);
          } else if ((
@@ -664,7 +664,7 @@ public final class CapeDesignerPanel extends BaseGuiScreen {
                   || var3 == com.duelsenjoyer.client.util.cape.CapeA.f_h
             )
             && (Boolean)var5.get()) {
-            var5.e(false);
+            var5.set(false);
             this.k();
             this.b(com.duelsenjoyer.client.Lang.a("Edges are painted by hand now."), false);
          }

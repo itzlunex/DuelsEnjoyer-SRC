@@ -19,71 +19,71 @@ public final class Freelook extends com.duelsenjoyer.client.module.Module {
    private CameraType f_y;
 
    public Freelook() {
-      super(com.duelsenjoyer.client.module.Category.f_e, "freelook", "Look around freely without turning your player. Glides back to your view when you let go.");
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a("Camera");
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Motion");
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("sensitivity")
-            .d("How fast the camera turns compared to your normal mouse speed.")
-            .a(Double.valueOf(1.0))
-            .a(0.1, 5.0)
-            .b(0.1, 3.0)
-            .a(2)
-            .c()
+      super(com.duelsenjoyer.client.module.Category.VISUALS, "freelook", "Look around freely without turning your player. Glides back to your view when you let go.");
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.createGroup("Camera");
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Motion");
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("sensitivity")
+            .description("How fast the camera turns compared to your normal mouse speed.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.1, 5.0)
+            .sliderRange(0.1, 3.0)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("pitch-limit")
-            .d("How far (in degrees) you can look up and down.")
-            .a(Integer.valueOf(90))
-            .a(10, 90)
-            .b(10, 90)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("pitch-limit")
+            .description("How far (in degrees) you can look up and down.")
+            .defaultValue(Integer.valueOf(90))
+            .range(10, 90)
+            .sliderRange(10, 90)
+            .build()
       );
-      this.f_s = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("invert-pitch").d("Moving the mouse up looks down.").a(false).a());
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("auto-third-person").d("Switches to third person while active and back afterwards.").a(true).a()
+      this.f_s = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("invert-pitch").description("Moving the mouse up looks down.").defaultValue(false).build());
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("auto-third-person").description("Switches to third person while active and back afterwards.").defaultValue(true).build()
       );
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("glide-back").d("The camera smoothly swings back to your view instead of snapping.").a(true).a()
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("glide-back").description("The camera smoothly swings back to your view instead of snapping.").defaultValue(true).build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("glide-speed")
-            .d("How fast the camera glides back.")
-            .a(Double.valueOf(9.0))
-            .a(1.0, 30.0)
-            .b(2.0, 20.0)
-            .a(1)
-            .a(() -> this.f_u.get())
-            .c()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("glide-speed")
+            .description("How fast the camera glides back.")
+            .defaultValue(Double.valueOf(9.0))
+            .range(1.0, 30.0)
+            .sliderRange(2.0, 20.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_u.get())
+            .build()
       );
    }
 
    @Override
-   public void g() {
-      if (this.f_a.player != null) {
+   public void onActivate() {
+      if (this.mc.player != null) {
          if (!this.f_w) {
-            this.f_m = this.f_a.player.getYRot();
-            this.f_n = this.f_a.player.getXRot();
+            this.f_m = this.mc.player.getYRot();
+            this.f_n = this.mc.player.getXRot();
          }
 
          this.f_w = false;
          if (this.f_t.get() && this.f_y == null) {
-            CameraType var1 = this.f_a.options.getCameraType();
+            CameraType var1 = this.mc.options.getCameraType();
             if (var1.isFirstPerson()) {
                this.f_y = var1;
-               this.f_a.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+               this.mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
             }
          }
       }
    }
 
    @Override
-   public void h() {
-      if (this.f_u.get() && this.f_a.player != null) {
+   public void onDeactivate() {
+      if (this.f_u.get() && this.mc.player != null) {
          this.f_w = true;
          this.f_x = System.nanoTime();
       } else {
@@ -100,19 +100,19 @@ public final class Freelook extends com.duelsenjoyer.client.module.Module {
    }
 
    public boolean a() {
-      if (this.i()) {
+      if (this.isActive()) {
          return true;
       } else if (!this.f_w) {
          return false;
-      } else if (this.f_a.player == null) {
+      } else if (this.mc.player == null) {
          this.c();
          return false;
       } else {
          long var1 = System.nanoTime();
          float var3 = Math.min(0.1F, (float)(var1 - this.f_x) / 1.0E9F);
          this.f_x = var1;
-         float var4 = this.f_a.player.getYRot();
-         float var5 = this.f_a.player.getXRot();
+         float var4 = this.mc.player.getYRot();
+         float var5 = this.mc.player.getXRot();
          float var6 = Mth.wrapDegrees(var4 - this.f_m);
          float var7 = var5 - this.f_n;
          if (Math.abs(var6) < 0.35F && Math.abs(var7) < 0.35F) {
@@ -132,8 +132,8 @@ public final class Freelook extends com.duelsenjoyer.client.module.Module {
    private void c() {
       this.f_w = false;
       if (this.f_y != null) {
-         if (this.f_a.options != null) {
-            this.f_a.options.setCameraType(this.f_y);
+         if (this.mc.options != null) {
+            this.mc.options.setCameraType(this.f_y);
          }
 
          this.f_y = null;

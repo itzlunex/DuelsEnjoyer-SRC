@@ -71,96 +71,96 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
 
    public FastCraft() {
       super(
-         com.duelsenjoyer.client.module.Category.f_a,
+         com.duelsenjoyer.client.module.Category.DUELS_ENJOYER,
          "fast-craft",
          "Fast Craft",
          "Preset crafts in an editor and run them with a key or a button next to the crafting table: crafts one, a stack or everything as fast as possible."
       );
       f_m = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Speed");
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("open-editor")
-            .c("Open Fast Craft Editor")
-            .d("Click to open the editor: pick recipes from your recipe book, choose the amount and a key for each preset.")
-            .a(false)
-            .a(var1x -> {
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Speed");
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("open-editor")
+            .title("Open Fast Craft Editor")
+            .description("Click to open the editor: pick recipes from your recipe book, choose the amount and a key for each preset.")
+            .defaultValue(false)
+            .onChanged(var1x -> {
                if (var1x) {
-                  this.f_a.execute(() -> {
-                     this.t().e(false);
-                     if (this.f_a.player != null) {
-                        this.f_a.gui.setScreen(new com.duelsenjoyer.client.gui.FastCraftEditorPanel(this.f_a.gui.screen(), this));
+                  this.mc.execute(() -> {
+                     this.t().set(false);
+                     if (this.mc.player != null) {
+                        this.mc.gui.setScreen(new com.duelsenjoyer.client.gui.FastCraftEditorPanel(this.mc.gui.screen(), this));
                      } else {
-                        this.b("Join a world first (the recipes come from your recipe book).");
+                        this.warning("Join a world first (the recipes come from your recipe book).");
                      }
                   });
                }
             })
-            .a()
+            .build()
       );
-      this.f_p = var1.a(
-         new StringListSetting.I_a()
-            .b("presets")
-            .d("Your saved crafts (edited in the Fast Craft editor).")
-            .a("minecraft:oak_planks;All;-1;k-1", "minecraft:stick;All;-1;k-1")
-            .a(var1x -> this.u())
-            .a(() -> false)
-            .a()
+      this.f_p = var1.add(
+         new StringListSetting.Builder()
+            .name("presets")
+            .description("Your saved crafts (edited in the Fast Craft editor).")
+            .defaultValue("minecraft:oak_planks;All;-1;k-1", "minecraft:stick;All;-1;k-1")
+            .onChanged(var1x -> this.u())
+            .visible(() -> false)
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("screen-buttons")
-            .d("Shows a button for every preset above the crafting table and the inventory.")
-            .a(true)
-            .a()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("screen-buttons")
+            .description("Shows a button for every preset above the crafting table and the inventory.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("keys-without-screen")
-            .c("Keys work without a screen")
-            .d("Preset keys also work while no screen is open: crafts 2x2 recipes in your inventory grid without opening the inventory.")
-            .a(true)
-            .a()
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("keys-without-screen")
+            .title("Keys work without a screen")
+            .description("Preset keys also work while no screen is open: crafts 2x2 recipes in your inventory grid without opening the inventory.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("notify").d("Chat message with the number of crafted items when a craft is done.").a(true).a()
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("notify").description("Chat message with the number of crafted items when a craft is done.").defaultValue(true).build()
       );
-      this.f_q = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("speed"))
-                  .d("Instant = as fast as possible (several crafts per tick). Delay = waits a random time from the span between crafts."))
-               .a(FastCraft.I_c.Instant))
-            .a()
+      this.f_q = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("speed"))
+                  .description("Instant = as fast as possible (several crafts per tick). Delay = waits a random time from the span between crafts."))
+               .defaultValue(FastCraft.I_c.Instant))
+            .build()
       );
-      this.f_r = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("crafts-per-tick")
-            .d("How many crafts are sent per tick in Instant mode. Each craft moves up to a full grid (one stack per ingredient).")
-            .a(Integer.valueOf(2))
-            .a(1, 8)
-            .b(1, 8)
-            .a(() -> this.f_q.get() == FastCraft.I_c.Instant)
-            .a()
+      this.f_r = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("crafts-per-tick")
+            .description("How many crafts are sent per tick in Instant mode. Each craft moves up to a full grid (one stack per ingredient).")
+            .defaultValue(Integer.valueOf(2))
+            .range(1, 8)
+            .sliderRange(1, 8)
+            .visible(() -> this.f_q.get() == FastCraft.I_c.Instant)
+            .build()
       );
-      this.f_s = var2.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("delay")
-            .d("Wait between two crafts (random inside the span).")
-            .a(60.0, 120.0)
-            .b(0.0, 2000.0)
-            .c(0.0, 600.0)
-            .a("ms")
-            .a(() -> this.f_q.get() == FastCraft.I_c.Delay)
-            .a()
+      this.f_s = var2.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("delay")
+            .description("Wait between two crafts (random inside the span).")
+            .defaultValue(60.0, 120.0)
+            .range(0.0, 2000.0)
+            .sliderRange(0.0, 600.0)
+            .unit("ms")
+            .visible(() -> this.f_q.get() == FastCraft.I_c.Delay)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
       this.u();
       ScreenEvents.AFTER_INIT.register((AfterInit)(var1x, var2x, var3, var4) -> {
-         if (this.i() && (var2x instanceof InventoryScreen || var2x instanceof CraftingScreen)) {
+         if (this.isActive() && (var2x instanceof InventoryScreen || var2x instanceof CraftingScreen)) {
             AbstractContainerScreen var5 = (AbstractContainerScreen)var2x;
             ScreenEvents.afterExtract(var2x).register((AfterExtract)(var2xx, var3x, var4x, var5x, var6) -> {
-               if (this.i() && this.f_t.get()) {
+               if (this.isActive() && this.f_t.get()) {
                   try {
                      this.a(var5, var3x, var4x, var5x);
                   } catch (Throwable var8) {
@@ -169,14 +169,14 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
                }
             });
             ScreenMouseEvents.allowMouseClick(var2x).register((AllowMouseClick)(var1xx, var2xx) -> {
-               if (this.i() && this.f_t.get() && var2xx.button() == 1) {
+               if (this.isActive() && this.f_t.get() && var2xx.button() == 1) {
                   int var3x = this.a(var2xx.x(), var2xx.y());
                   if (var3x < 0) {
                      return true;
                   }
 
                   if (var3x == this.f_w.size()) {
-                     this.f_a.gui.setScreen(new com.duelsenjoyer.client.gui.FastCraftEditorPanel(var1xx, this));
+                     this.mc.gui.setScreen(new com.duelsenjoyer.client.gui.FastCraftEditorPanel(var1xx, this));
                   } else {
                      this.a(this.f_w.get(var3x), false);
                   }
@@ -231,7 +231,7 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
       this.f_x = true;
 
       try {
-         this.f_p.e(var1);
+         this.f_p.set(var1);
       } finally {
          this.f_x = false;
       }
@@ -279,13 +279,13 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
    }
 
    public void a(FastCraft.I_b var1, boolean var2) {
-      LocalPlayer var3 = this.f_a.player;
-      if (var3 != null && this.f_a.gameMode != null && var1.f_a != Items.AIR) {
+      LocalPlayer var3 = this.mc.player;
+      if (var3 != null && this.mc.gameMode != null && var1.f_a != Items.AIR) {
          if (this.f_y != null) {
             this.a(com.duelsenjoyer.client.Lang.a("stopped"));
          } else {
             AbstractContainerMenu var4 = var3.containerMenu;
-            boolean var5 = this.f_a.gui.screen() == null;
+            boolean var5 = this.mc.gui.screen() == null;
             if (!var5 || var2 && var4 == var3.inventoryMenu) {
                if (var4 instanceof AbstractCraftingMenu) {
                   a(var3, var1.f_a, this.f_A);
@@ -296,7 +296,7 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
                   }
 
                   if (this.f_A.isEmpty()) {
-                     this.b(
+                     this.warning(
                         com.duelsenjoyer.client.Lang.a("No recipe for %s in your recipe book (only unlocked recipes can be crafted)."),
                         Component.translatable(var1.f_a.getDescriptionId()).getString()
                      );
@@ -320,7 +320,7 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_y = null;
       this.f_z = null;
       this.f_A.clear();
@@ -329,7 +329,7 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
       this.f_N = Math.max(0, this.f_N - 1);
       if (this.f_y != null) {
          this.v();
@@ -342,14 +342,14 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.MouseButtonEvent var1) {
-      if (var1.f_d == 1 && this.f_a.player != null) {
-         boolean var2 = this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof InventoryScreen || this.f_a.gui.screen() instanceof CraftingScreen;
-         if (var2 && (this.f_a.gui.screen() != null || this.f_u.get()) && !com.duelsenjoyer.client.module.movement.ClassF.a(this.f_a.gui.screen())) {
+      if (var1.f_d == 1 && this.mc.player != null) {
+         boolean var2 = this.mc.gui.screen() == null || this.mc.gui.screen() instanceof InventoryScreen || this.mc.gui.screen() instanceof CraftingScreen;
+         if (var2 && (this.mc.gui.screen() != null || this.f_u.get()) && !com.duelsenjoyer.client.module.movement.MovementKeyHelper.a(this.mc.gui.screen())) {
             for (FastCraft.I_b var4 : this.f_w) {
                if (var4.f_e >= 0 && var4.f_d == var1.f_a && var4.f_e == var1.f_b) {
                   this.a(var4, true);
-                  if (this.f_a.gui.screen() != null) {
-                     var1.a();
+                  if (this.mc.gui.screen() != null) {
+                     var1.cancel();
                   }
 
                   return;
@@ -360,11 +360,11 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
    }
 
    private void v() {
-      LocalPlayer var1 = this.f_a.player;
-      if (var1 != null && this.f_a.gameMode != null) {
+      LocalPlayer var1 = this.mc.player;
+      if (var1 != null && this.mc.gameMode != null) {
          AbstractContainerMenu var2 = var1.containerMenu;
          if (var2 == this.f_z && var2 instanceof AbstractCraftingMenu var3) {
-            if (this.f_D && this.f_a.gui.screen() != null) {
+            if (this.f_D && this.mc.gui.screen() != null) {
                this.a(com.duelsenjoyer.client.Lang.a("stopped"));
             } else if (!var2.getCarried().isEmpty()) {
                this.a(com.duelsenjoyer.client.Lang.a("item on the cursor"));
@@ -373,7 +373,7 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
                if (var4 != this.f_I) {
                   this.f_I = var4;
                   this.f_J = 0;
-               } else if (this.f_B > 0 && ++this.f_J > 40 + (int)(this.f_s.c() / 50.0)) {
+               } else if (this.f_B > 0 && ++this.f_J > 40 + (int)(this.f_s.getMax() / 50.0)) {
                   this.a(com.duelsenjoyer.client.Lang.a("no response from the server"));
                   return;
                }
@@ -400,8 +400,8 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
                      }
 
                      this.f_N++;
-                     this.f_a.gameMode.handlePlaceRecipe(var2.containerId, var9.id(), this.f_y.f_b != FastCraft.I_a.One);
-                     this.f_a.gameMode.handleContainerInput(var2.containerId, var3.getResultSlot().index, 0, ContainerInput.QUICK_MOVE, var1);
+                     this.mc.gameMode.handlePlaceRecipe(var2.containerId, var9.id(), this.f_y.f_b != FastCraft.I_a.One);
+                     this.mc.gameMode.handleContainerInput(var2.containerId, var3.getResultSlot().index, 0, ContainerInput.QUICK_MOVE, var1);
                      this.f_B++;
                      if (this.f_y.f_b != FastCraft.I_a.All) {
                         this.a((String)null);
@@ -410,7 +410,7 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
                   }
 
                   if (this.f_q.get() == FastCraft.I_c.Delay) {
-                     this.f_E = var5 + (long)(this.f_s.d() * 1000000.0);
+                     this.f_E = var5 + (long)(this.f_s.randomDouble() * 1000000.0);
                   }
 
                   return;
@@ -458,7 +458,7 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
    }
 
    private int a(Item var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       int var3 = 0;
       if (var2 != null) {
          for (int var4 = 0; var4 < 36; var4++) {
@@ -479,11 +479,11 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
 
    private void a(String var1) {
       FastCraft.I_b var2 = this.f_y;
-      LocalPlayer var3 = this.f_a.player;
-      if (this.f_D && var3 != null && this.f_a.gameMode != null && var3.containerMenu == var3.inventoryMenu && this.f_z instanceof AbstractCraftingMenu var4) {
+      LocalPlayer var3 = this.mc.player;
+      if (this.f_D && var3 != null && this.mc.gameMode != null && var3.containerMenu == var3.inventoryMenu && this.f_z instanceof AbstractCraftingMenu var4) {
          for (Slot var6 : var4.getInputGridSlots()) {
             if (var6.hasItem()) {
-               this.f_a.gameMode.handleContainerInput(var3.containerMenu.containerId, var6.index, 0, ContainerInput.QUICK_MOVE, var3);
+               this.mc.gameMode.handleContainerInput(var3.containerMenu.containerId, var6.index, 0, ContainerInput.QUICK_MOVE, var3);
             }
          }
       }
@@ -498,15 +498,15 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
 
    private void w() {
       FastCraft.I_b var1 = this.f_G;
-      if (var1 != null && this.f_a.player != null) {
+      if (var1 != null && this.mc.player != null) {
          int var2 = this.a(var1.f_a) - this.f_C;
          String var3 = Component.translatable(var1.f_a.getDescriptionId()).getString();
          if (var2 > 0) {
             if (this.f_v.get()) {
-               this.a(com.duelsenjoyer.client.Lang.a("Crafted %d × %s") + (this.f_H != null ? " (" + this.f_H + ")" : ""), var2, var3);
+               this.info(com.duelsenjoyer.client.Lang.a("Crafted %d × %s") + (this.f_H != null ? " (" + this.f_H + ")" : ""), var2, var3);
             }
          } else if (this.f_H != null) {
-            this.b(com.duelsenjoyer.client.Lang.a("Could not craft %s: %s"), var3, this.f_H);
+            this.warning(com.duelsenjoyer.client.Lang.a("Could not craft %s: %s"), var3, this.f_H);
          }
 
          this.f_G = null;
@@ -595,7 +595,7 @@ public final class FastCraft extends com.duelsenjoyer.client.module.Module {
                var22 = Component.literal(com.duelsenjoyer.client.Lang.a("Open Fast Craft Editor"));
             }
 
-            var2.setTooltipForNextFrame(this.f_a.font, var22, var3, var4);
+            var2.setTooltipForNextFrame(this.mc.font, var22, var3, var4);
          }
       }
    }

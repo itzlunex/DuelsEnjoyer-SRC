@@ -53,13 +53,13 @@ public final class HubA {
    private static String f_j;
    private static final Map<String, String> f_k = new LinkedHashMap<>();
    private static final Map<String, String> f_l = new LinkedHashMap<>();
-   public static final StringSetting f_e = new StringSetting.I_a()
-      .b("hub-url")
-      .c("Hub address")
-      .d("Base URL of the config hub API. Public sharing needs a server everybody can reach.")
-      .a("http://duelsenjoyer.duckdns.org:7331/hub/api")
-      .a(var0 -> i())
-      .c();
+   public static final StringSetting f_e = new StringSetting.Builder()
+      .name("hub-url")
+      .title("Hub address")
+      .description("Base URL of the config hub API. Public sharing needs a server everybody can reach.")
+      .defaultValue("http://duelsenjoyer.duckdns.org:7331/hub/api")
+      .onChanged(var0 -> i())
+      .build();
    private static boolean f_m;
    private static boolean f_n;
 
@@ -85,7 +85,7 @@ public final class HubA {
                if (var1.has("url") && var1.get("url").isJsonPrimitive()) {
                   boolean var2 = !var1.has("urlVersion") && "http://127.0.0.1:7331/hub/api".equals(var1.get("url").getAsString().trim());
                   if (!var2) {
-                     f_e.a(var1.get("url"));
+                     f_e.fromJson(var1.get("url"));
                   }
                }
 

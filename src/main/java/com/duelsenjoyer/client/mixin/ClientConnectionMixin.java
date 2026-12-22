@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ClientConnectionMixin {
    @Inject(method = "genericsFtw", at = @At("HEAD"), cancellable = true)
    private static void ismet$onReceive(Packet<?> var0, PacketListener var1, CallbackInfo var2) {
-      if (EventBus.c(new PacketReceiveEvent.I_a(var0, var1)).b()) {
+      if (EventBus.post(new PacketReceiveEvent.I_a(var0, var1)).isCancelled()) {
          var2.cancel();
       }
    }
@@ -30,7 +30,7 @@ public abstract class ClientConnectionMixin {
       if (EntityUtil.a(var1)) {
          var2.cancel();
       } else {
-         if (EventBus.c(new PacketReceiveEvent.I_b(var1)).b()) {
+         if (EventBus.post(new PacketReceiveEvent.I_b(var1)).isCancelled()) {
             var2.cancel();
          }
       }

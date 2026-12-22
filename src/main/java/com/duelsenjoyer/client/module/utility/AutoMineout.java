@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.module.utility;
 
-import com.duelsenjoyer.client.module.social.ClassV;
+import com.duelsenjoyer.client.module.social.NotificationToastRenderer;
 import com.duelsenjoyer.client.setting.StringSetting;
 import com.duelsenjoyer.client.util.Render2DUtil;
 import com.duelsenjoyer.client.util.Render3DUtil;
@@ -33,205 +33,205 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
    private static final int f_n = 262144;
    private static final int f_o = 16384;
    private static final int f_p = 900;
-   private final com.duelsenjoyer.client.setting.SettingGroup f_q = this.f_f.a();
-   private final com.duelsenjoyer.client.setting.SettingGroup f_r = this.f_f.a("Bot");
-   private final com.duelsenjoyer.client.setting.SettingGroup f_s = this.f_f.a("Tools");
-   private final com.duelsenjoyer.client.setting.SettingGroup f_t = this.f_f.a("Safety");
-   private final com.duelsenjoyer.client.setting.SettingGroup f_u = this.f_f.a("Display");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_q = this.settings.getDefaultGroup();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_r = this.settings.createGroup("Bot");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_s = this.settings.createGroup("Tools");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_t = this.settings.createGroup("Safety");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_u = this.settings.createGroup("Display");
    private final com.duelsenjoyer.client.setting.Setting<String> f_v = this.f_q
-      .a(new StringSetting.I_a().b("corner-a").d("First corner as \"x y z\". Set it with the key below or type the coordinates.").a("").a(var1 -> this.d()).c());
+      .add(new StringSetting.Builder().name("corner-a").description("First corner as \"x y z\". Set it with the key below or type the coordinates.").defaultValue("").onChanged(var1 -> this.d()).build());
    private final com.duelsenjoyer.client.setting.Setting<String> f_w = this.f_q
-      .a(
-         new StringSetting.I_a()
-            .b("corner-b")
-            .d("Opposite corner as \"x y z\". Every block in the box between A and B (inclusive) gets mined.")
-            .a("")
-            .a(var1 -> this.d())
-            .c()
+      .add(
+         new StringSetting.Builder()
+            .name("corner-b")
+            .description("Opposite corner as \"x y z\". Every block in the box between A and B (inclusive) gets mined.")
+            .defaultValue("")
+            .onChanged(var1 -> this.d())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<AutoMineout.I_a> f_x = this.f_q
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("corner-from"))
-                     .c("Corner Keys Use"))
-                  .d("Looked At Block = the block under your crosshair (falls back to the block you stand on). Standing Block = the block under your feet."))
-               .a(AutoMineout.I_a.LookedAtBlock))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("corner-from"))
+                     .title("Corner Keys Use"))
+                  .description("Looked At Block = the block under your crosshair (falls back to the block you stand on). Standing Block = the block under your feet."))
+               .defaultValue(AutoMineout.I_a.LookedAtBlock))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Keybind> f_y = this.f_q
-      .a(new com.duelsenjoyer.client.setting.KeybindSetting.I_a().b("set-corner-a-key").c("Set Corner A Key").d("Sets corner A (module must be on).").a(() -> this.a(true)).a());
+      .add(new com.duelsenjoyer.client.setting.KeybindSetting.Builder().name("set-corner-a-key").title("Set Corner A Key").description("Sets corner A (module must be on).").onPress(() -> this.a(true)).build());
    private final com.duelsenjoyer.client.setting.Setting<Keybind> f_z = this.f_q
-      .a(new com.duelsenjoyer.client.setting.KeybindSetting.I_a().b("set-corner-b-key").c("Set Corner B Key").d("Sets corner B (module must be on).").a(() -> this.a(false)).a());
+      .add(new com.duelsenjoyer.client.setting.KeybindSetting.Builder().name("set-corner-b-key").title("Set Corner B Key").description("Sets corner B (module must be on).").onPress(() -> this.a(false)).build());
    private final com.duelsenjoyer.client.setting.Setting<Keybind> f_A = this.f_q
-      .a(new com.duelsenjoyer.client.setting.KeybindSetting.I_a().b("pause-key").c("Start / Pause Key").d("Starts, pauses and resumes the bot.").a((Runnable)this::c).a());
+      .add(new com.duelsenjoyer.client.setting.KeybindSetting.Builder().name("pause-key").title("Start / Pause Key").description("Starts, pauses and resumes the bot.").onPress((Runnable)this::c).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_B = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("auto-start")
-            .d("Starts right away when the module is turned on (and when both corners are set). Off = wait for the Start / Pause key.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("auto-start")
+            .description("Starts right away when the module is turned on (and when both corners are set). Off = wait for the Start / Pause key.")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_C = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("3x3-mode")
-            .c("3x3 Mode")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("3x3-mode")
+            .title("3x3 Mode")
+            .description(
                "Only mines the middle block of every 3x3 cell (cells counted from the lowest x/z corner) - for a 3x3 tool or another client that removes the 8 blocks around it. Make the area a multiple of 3 wide."
             )
-            .a(false)
-            .a()
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_D = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("3x3-hit-from-above")
-            .c("3x3: Hit From Above")
-            .d("Hits the middle block on its top face, so a 3x3 tool clears a flat 3x3 layer (from the side it would clear a wall).")
-            .a(true)
-            .a(this.f_C::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("3x3-hit-from-above")
+            .title("3x3: Hit From Above")
+            .description("Hits the middle block on its top face, so a 3x3 tool clears a flat 3x3 layer (from the side it would clear a wall).")
+            .defaultValue(true)
+            .visible(this.f_C::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<List<Block>> f_E = this.f_q
-      .a(new com.duelsenjoyer.client.setting.BlockListSetting.I_a().b("ignore-blocks").d("Blocks in the area that are left alone (e.g. torches, chests).").b());
+      .add(new com.duelsenjoyer.client.setting.BlockListSetting.Builder().name("ignore-blocks").description("Blocks in the area that are left alone (e.g. torches, chests).").buildSetting());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_F = this.f_r
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("human-mode")
-            .d("Moves like a person: slower, shaky rotations with small overshoots and corrections, varied walking, short random pauses.")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("human-mode")
+            .description("Moves like a person: slower, shaky rotations with small overshoots and corrections, varied walking, short random pauses.")
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_G = this.f_r
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("rotation-speed")
-            .d("How fast the head turns to the next block, degrees per tick (random inside the span). Human mode uses about 60% of it.")
-            .a(30.0, 50.0)
-            .b(5.0, 180.0)
-            .c(5.0, 120.0)
-            .a("°/t")
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("rotation-speed")
+            .description("How fast the head turns to the next block, degrees per tick (random inside the span). Human mode uses about 60% of it.")
+            .defaultValue(30.0, 50.0)
+            .range(5.0, 180.0)
+            .sliderRange(5.0, 120.0)
+            .unit("°/t")
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_H = this.f_r
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("block-delay")
-            .c("Delay Between Blocks")
-            .d("Ticks to wait after each block (random inside the span).")
-            .a(1.0, 3.0)
-            .b(0.0, 40.0)
-            .c(0.0, 20.0)
-            .a("ticks")
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("block-delay")
+            .title("Delay Between Blocks")
+            .description("Ticks to wait after each block (random inside the span).")
+            .defaultValue(1.0, 3.0)
+            .range(0.0, 40.0)
+            .sliderRange(0.0, 20.0)
+            .unit("ticks")
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_I = this.f_r
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("human-pauses")
-            .d("Human mode: now and then (about every 4th block) it stops for this long, like someone looking around.")
-            .a(8.0, 30.0)
-            .b(0.0, 200.0)
-            .c(0.0, 100.0)
-            .a("ticks")
-            .a(this.f_F::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("human-pauses")
+            .description("Human mode: now and then (about every 4th block) it stops for this long, like someone looking around.")
+            .defaultValue(8.0, 30.0)
+            .range(0.0, 200.0)
+            .sliderRange(0.0, 100.0)
+            .unit("ticks")
+            .visible(this.f_F::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_J = this.f_r
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("sprint").d("Sprints on longer walks.").a(false).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("sprint").description("Sprints on longer walks.").defaultValue(false).build());
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_K = this.f_r
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-drop")
-            .d("Highest drop the bot walks down. 3 = still no fall damage.")
-            .a(Integer.valueOf(3))
-            .a(1, 3)
-            .b(1, 3)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-drop")
+            .description("Highest drop the bot walks down. 3 = still no fall damage.")
+            .defaultValue(Integer.valueOf(3))
+            .range(1, 3)
+            .sliderRange(1, 3)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_L = this.f_s
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("tools-from-inventory")
-            .d("Also takes tools from the main inventory (swapped into the hand slot).")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("tools-from-inventory")
+            .description("Also takes tools from the main inventory (swapped into the hand slot).")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_M = this.f_s
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("min-durability")
-            .c("Stop At Durability")
-            .d("Never uses a tool with this little durability left; stops when only such a tool could mine the block.")
-            .a(Integer.valueOf(10))
-            .a(0, 200)
-            .b(0, 50)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("min-durability")
+            .title("Stop At Durability")
+            .description("Never uses a tool with this little durability left; stops when only such a tool could mine the block.")
+            .defaultValue(Integer.valueOf(10))
+            .range(0, 200)
+            .sliderRange(0, 50)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_N = this.f_t
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("min-health")
-            .d("Stops when health + absorption drops to this many hearts.")
-            .a(Double.valueOf(5.0))
-            .a(0.0, 20.0)
-            .b(0.0, 10.0)
-            .a(1)
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("min-health")
+            .description("Stops when health + absorption drops to this many hearts.")
+            .defaultValue(Double.valueOf(5.0))
+            .range(0.0, 20.0)
+            .sliderRange(0.0, 10.0)
+            .decimalPlaces(1)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_O = this.f_t
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("stop-when-full").c("Stop When Inventory Full").d("Stops when no inventory slot is free.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("stop-when-full").title("Stop When Inventory Full").description("Stops when no inventory slot is free.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<AutoMineout.I_b> f_P = this.f_t
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("player-nearby"))
-                  .d("What to do while another (non-friend) player is close: Pause = waits until they are gone, Stop = stops the bot."))
-               .a(AutoMineout.I_b.Pause))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("player-nearby"))
+                  .description("What to do while another (non-friend) player is close: Pause = waits until they are gone, Stop = stops the bot."))
+               .defaultValue(AutoMineout.I_b.Pause))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_Q = this.f_t
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("player-range")
-            .d("How close a player must be.")
-            .a(Double.valueOf(24.0))
-            .a(4.0, 128.0)
-            .b(4.0, 64.0)
-            .a(0)
-            .a(() -> this.f_P.get() != AutoMineout.I_b.Ignore)
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("player-range")
+            .description("How close a player must be.")
+            .defaultValue(Double.valueOf(24.0))
+            .range(4.0, 128.0)
+            .sliderRange(4.0, 64.0)
+            .decimalPlaces(0)
+            .visible(() -> this.f_P.get() != AutoMineout.I_b.Ignore)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_R = this.f_t
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("pause-in-menus").d("Pauses while a menu, chat or inventory is open.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("pause-in-menus").description("Pauses while a menu, chat or inventory is open.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_S = this.f_u
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-area").d("Draws the area, the current block and the walking path.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-area").description("Draws the area, the current block and the walking path.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_T = this.f_u
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("progress-hud").d("Small progress card on screen.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("progress-hud").description("Small progress card on screen.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_U = this.f_u
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("hud-x")
-            .d("Horizontal position of the card in % of the screen width.")
-            .a(Integer.valueOf(1))
-            .a(0, 100)
-            .b(0, 100)
-            .a(this.f_T::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("hud-x")
+            .description("Horizontal position of the card in % of the screen width.")
+            .defaultValue(Integer.valueOf(1))
+            .range(0, 100)
+            .sliderRange(0, 100)
+            .visible(this.f_T::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_V = this.f_u
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("hud-y")
-            .d("Vertical position of the card in % of the screen height.")
-            .a(Integer.valueOf(35))
-            .a(0, 100)
-            .b(0, 100)
-            .a(this.f_T::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("hud-y")
+            .description("Vertical position of the card in % of the screen height.")
+            .defaultValue(Integer.valueOf(35))
+            .range(0, 100)
+            .sliderRange(0, 100)
+            .visible(this.f_T::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_W = this.f_u
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("toasts").d("Notification cards for start, finish and stops.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("toasts").description("Notification cards for start, finish and stops.").defaultValue(true).build());
    private final com.duelsenjoyer.client.util.pathing.PathingC f_X = new com.duelsenjoyer.client.util.pathing.PathingC(this);
    private final com.duelsenjoyer.client.util.pathing.PathingD f_Y = new com.duelsenjoyer.client.util.pathing.PathingD();
    private BlockPos f_Z;
@@ -259,7 +259,7 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
 
    public AutoMineout() {
       super(
-         com.duelsenjoyer.client.module.Category.f_a,
+         com.duelsenjoyer.client.module.Category.DUELS_ENJOYER,
          "auto-mineout",
          "Auto Mineout",
          "Bot that mines out an area you mark with two corners: walks and positions itself, mines layer by layer with rotations. 3x3 and Human modes."
@@ -267,7 +267,7 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_af = AutoMineout.I_c.Idle;
       this.f_ag = false;
       this.f_ah = false;
@@ -284,7 +284,7 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.b();
       this.f_ag = false;
       this.f_af = AutoMineout.I_c.Idle;
@@ -296,7 +296,7 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
       } else {
          long var1 = (long)(this.f_aa.getX() - this.f_Z.getX() + 1) * (this.f_aa.getY() - this.f_Z.getY() + 1) * (this.f_aa.getZ() - this.f_Z.getZ() + 1);
          if (var1 > 262144L) {
-            this.c(com.duelsenjoyer.client.Lang.a("Area too big (%d blocks, max %d). Split it into smaller parts."), var1, 262144);
+            this.error(com.duelsenjoyer.client.Lang.a("Area too big (%d blocks, max %d). Split it into smaller parts."), var1, 262144);
             this.f_ai = "Area too big";
          } else {
             int var3 = this.f_aa.getY() - this.f_Z.getY() + 1;
@@ -342,7 +342,7 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
       this.f_af = AutoMineout.I_c.Idle;
       this.f_ai = "Stopped";
       this.f_aj = var1;
-      this.b(com.duelsenjoyer.client.Lang.a("Stopped: %s"), com.duelsenjoyer.client.Lang.a(var1));
+      this.warning(com.duelsenjoyer.client.Lang.a("Stopped: %s"), com.duelsenjoyer.client.Lang.a(var1));
       this.a("Stopped", com.duelsenjoyer.client.Lang.a(var1));
    }
 
@@ -379,10 +379,10 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(boolean var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.gui.screen() == null) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.gui.screen() == null) {
          BlockPos var3 = null;
-         if (this.f_x.get() == AutoMineout.I_a.LookedAtBlock && this.f_a.hitResult instanceof BlockHitResult var4 && var4.getType() == Type.BLOCK) {
+         if (this.f_x.get() == AutoMineout.I_a.LookedAtBlock && this.mc.hitResult instanceof BlockHitResult var4 && var4.getType() == Type.BLOCK) {
             var3 = var4.getBlockPos();
          }
 
@@ -391,8 +391,8 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
          }
 
          String var6 = var3.getX() + " " + var3.getY() + " " + var3.getZ();
-         (var1 ? this.f_v : this.f_w).e(var6);
-         this.a(com.duelsenjoyer.client.Lang.a("Corner %s = %s"), var1 ? "A" : "B", var6);
+         (var1 ? this.f_v : this.f_w).set(var6);
+         this.info(com.duelsenjoyer.client.Lang.a("Corner %s = %s"), var1 ? "A" : "B", var6);
          if (!this.f_ag && this.e() && this.f_B.get()) {
             this.a();
          }
@@ -431,9 +431,9 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null) {
          this.f_Y.f_g.e();
          if (this.f_ag && !this.f_ah) {
             if (this.f_af != AutoMineout.I_c.Done) {
@@ -465,7 +465,7 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
                      }
                   }
 
-                  if (this.f_au || this.f_R.get() && this.f_a.gui.screen() != null) {
+                  if (this.f_au || this.f_R.get() && this.mc.gui.screen() != null) {
                      this.b();
                      if (this.f_af == AutoMineout.I_c.Move || this.f_af == AutoMineout.I_c.Mine || this.f_af == AutoMineout.I_c.Settle) {
                         this.f_af = AutoMineout.I_c.Plan;
@@ -545,7 +545,7 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
    private boolean a(BlockPos var1) {
       if (!this.f_C.get() || Math.floorMod(var1.getX() - this.f_Z.getX(), 3) == 1 && Math.floorMod(var1.getZ() - this.f_Z.getZ(), 3) == 1) {
          BlockState var2 = com.duelsenjoyer.client.util.pathing.PathingH.b(var1);
-         return var2 != null && !var2.isAir() && var2.getFluidState().isEmpty() && !(var2.getDestroySpeed(this.f_a.level, var1) < 0.0F)
+         return var2 != null && !var2.isAir() && var2.getFluidState().isEmpty() && !(var2.getDestroySpeed(this.mc.level, var1) < 0.0F)
             ? !this.f_E.get().contains(var2.getBlock())
             : false;
       } else {
@@ -703,7 +703,7 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
 
    private void a(BlockPos var1, String var2) {
       if (this.f_ad.add(var1.asLong()) && !"fluid".equals(var2)) {
-         this.b(com.duelsenjoyer.client.Lang.a("Skipped %s (%s)."), d(var1), com.duelsenjoyer.client.Lang.a(var2));
+         this.warning(com.duelsenjoyer.client.Lang.a("Skipped %s (%s)."), d(var1), com.duelsenjoyer.client.Lang.a(var2));
       }
    }
 
@@ -844,7 +844,7 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
       this.f_X.f_d = true;
       this.f_X.f_e = this.f_L.get();
       this.f_X.f_f = this.f_M.get();
-      float var3 = (float)this.f_G.d();
+      float var3 = (float)this.f_G.randomDouble();
       this.f_X.f_a = var2 ? RotationUtil.I_f.a(var3 * 0.6F, 0.45F) : new RotationUtil.I_f(var3, 1.0F, 0.0F, true, false, true);
    }
 
@@ -900,9 +900,9 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
          this.a(this.f_ab[this.f_ao]);
       }
 
-      this.f_aq = this.f_H.e();
+      this.f_aq = this.f_H.randomInt();
       if (this.f_F.get() && ThreadLocalRandom.current().nextFloat() < 0.25F) {
-         this.f_aq = this.f_aq + this.f_I.e();
+         this.f_aq = this.f_aq + this.f_I.randomInt();
       }
 
       this.f_af = this.f_aq > 0 ? AutoMineout.I_c.Wait : AutoMineout.I_c.Plan;
@@ -929,10 +929,10 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean y() {
-      if (this.f_Z != null && this.f_aa != null && this.f_a.level != null) {
+      if (this.f_Z != null && this.f_aa != null && this.mc.level != null) {
          for (int var1 = this.f_Z.getX() >> 4; var1 <= this.f_aa.getX() >> 4; var1++) {
             for (int var2 = this.f_Z.getZ() >> 4; var2 <= this.f_aa.getZ() >> 4; var2++) {
-               if (!this.f_a.level.hasChunk(var1, var2)) {
+               if (!this.mc.level.hasChunk(var1, var2)) {
                   return true;
                }
             }
@@ -946,7 +946,7 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
 
    private void a(String var1, String var2) {
       if (this.f_W.get()) {
-         ClassV.a(com.duelsenjoyer.client.Lang.a(this.f_d) + " - " + com.duelsenjoyer.client.Lang.a(var1), var2, com.duelsenjoyer.client.theme.ThemeManager.f_b);
+         NotificationToastRenderer.a(com.duelsenjoyer.client.Lang.a(this.title) + " - " + com.duelsenjoyer.client.Lang.a(var1), var2, com.duelsenjoyer.client.theme.ThemeManager.f_b);
       }
    }
 
@@ -1009,7 +1009,7 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_T.get() && !this.f_a.gui.hud.isHidden()) {
+      if (this.f_T.get() && !this.mc.gui.hud.isHidden()) {
          GuiGraphicsExtractor var2 = var1.f_a;
          float var3 = var2.guiWidth();
          float var4 = var2.guiHeight();
@@ -1019,7 +1019,7 @@ public final class AutoMineout extends com.duelsenjoyer.client.module.Module {
          float var8 = Mth.clamp(var4 * this.f_V.get().intValue() / 100.0F, 2.0F, var4 - var6 - 2.0F);
          int var9 = com.duelsenjoyer.client.theme.ThemeManager.f_b;
          Render2DUtil.b(var2, var7, var8, var7 + var5, var8 + var6, 6.0F, var9, 1.0F);
-         String var10 = com.duelsenjoyer.client.Lang.a(this.f_d) + (this.f_ah ? "  (" + com.duelsenjoyer.client.Lang.a("paused") + ")" : "");
+         String var10 = com.duelsenjoyer.client.Lang.a(this.title) + (this.f_ah ? "  (" + com.duelsenjoyer.client.Lang.a("paused") + ")" : "");
          Render2DUtil.a(var2, var10, var7 + 7.0F, var8 + 5.0F, -723976);
          float var11 = this.f_am <= 0 ? 0.0F : Math.min(1.0F, (float)this.f_an / this.f_am);
          String var12 = this.f_am <= 0 ? "" : String.format(Locale.ROOT, "%d/%d", this.f_an, this.f_am);

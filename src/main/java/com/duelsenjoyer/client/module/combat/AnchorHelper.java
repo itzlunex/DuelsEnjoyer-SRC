@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 
-public final class AnchorHelper extends ClassN {
+public final class AnchorHelper extends CrystalCombatUtil {
    public AnchorHelper() {
       super(
          "auto-cart",
@@ -18,7 +18,7 @@ public final class AnchorHelper extends ClassN {
    }
 
    @Override
-   protected ClassN.I_b a(LocalPlayer var1, com.duelsenjoyer.client.event.PacketReceiveEvent.I_b var2) {
+   protected CrystalCombatUtil.I_b a(LocalPlayer var1, com.duelsenjoyer.client.event.PacketReceiveEvent.I_b var2) {
       if (var2.f_a instanceof ServerboundPlayerActionPacket var3 && var3.getAction() == Action.RELEASE_USE_ITEM) {
          ItemStack var9 = var1.getUseItem();
          if (var1.isUsingItem() && var9.is(Items.BOW)) {
@@ -30,7 +30,7 @@ public final class AnchorHelper extends ClassN {
             Vec3 var6 = var1.getDeltaMovement();
             Vec3 var7 = a(a(), b()).scale(var5 * 3.0F).add(var6.x, var1.onGround() ? 0.0 : var6.y, var6.z);
             Vec3 var8 = new Vec3(var1.getX(), var1.getEyeY() - 0.10000000149011612, var1.getZ());
-            return new ClassN.I_b(var8, var7, a(var9) || var1.isOnFire());
+            return new CrystalCombatUtil.I_b(var8, var7, a(var9) || var1.isOnFire());
          } else {
             return null;
          }

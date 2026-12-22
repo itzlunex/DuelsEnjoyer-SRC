@@ -26,7 +26,7 @@ public final class MaceHelper {
    private static final List<MaceHelper.I_c> f_b = new ArrayList<>();
    private static long f_c = -1000L;
    private static final Object f_d = new Object() {
-      @com.duelsenjoyer.client.event.EventHandler(a = 1000)
+      @com.duelsenjoyer.client.event.EventHandler(priority = 1000)
       private void a(com.duelsenjoyer.client.event.PacketReceiveEvent.I_a var1) {
          if (var1.f_a instanceof ClientboundEntityEventPacket var2 && var2.getEventId() == 35) {
             LocalPlayer var5 = MaceHelper.f_a.player;
@@ -35,8 +35,8 @@ public final class MaceHelper {
          }
       }
 
-      @com.duelsenjoyer.client.event.EventHandler(a = 50000)
-      private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+      @com.duelsenjoyer.client.event.EventHandler(priority = 50000)
+      private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
          MaceHelper.i();
          MaceHelper.m();
          MaceHelper.l();
@@ -189,7 +189,7 @@ public final class MaceHelper {
       int var0 = 0;
 
       for (MaceHelper.I_a var2 : f_h) {
-         if (var2.f_f.i()) {
+         if (var2.f_f.isActive()) {
             var0 |= var2.b();
          }
       }
@@ -529,7 +529,7 @@ public final class MaceHelper {
    }
 
    static {
-      com.duelsenjoyer.client.event.EventBus.a(f_d);
+      com.duelsenjoyer.client.event.EventBus.subscribe(f_d);
    }
 
    public static final class I_a {
@@ -547,58 +547,58 @@ public final class MaceHelper {
 
       public I_a(com.duelsenjoyer.client.module.Module var1, com.duelsenjoyer.client.setting.SettingGroup var2, int var3, double var4, double var6) {
          this.f_f = var1;
-         this.f_a = var2.a(
-            new com.duelsenjoyer.client.setting.IntSetting.I_a()
-               .b("totem-slot")
-               .c("Totem slot")
-               .d("Hotbar slot (1-9) that gets a totem back whenever your inventory is open. 0 = off.")
-               .a(Integer.valueOf(var3))
-               .a(0, 9)
-               .b(0, 9)
-               .a()
+         this.f_a = var2.add(
+            new com.duelsenjoyer.client.setting.IntSetting.Builder()
+               .name("totem-slot")
+               .title("Totem slot")
+               .description("Hotbar slot (1-9) that gets a totem back whenever your inventory is open. 0 = off.")
+               .defaultValue(Integer.valueOf(var3))
+               .range(0, 9)
+               .sliderRange(0, 9)
+               .build()
          );
-         this.f_b = var2.a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("spread")
-               .c("Spread spare totems")
-               .d("Spare totems from your inventory also go into the extra slots below, one after another in a random order, like sorting by hand.")
-               .a(false)
-               .a()
+         this.f_b = var2.add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("spread")
+               .title("Spread spare totems")
+               .description("Spare totems from your inventory also go into the extra slots below, one after another in a random order, like sorting by hand.")
+               .defaultValue(false)
+               .build()
          );
-         this.f_c = var2.a(
-            new com.duelsenjoyer.client.setting.IntSetting.I_a()
-               .b("extra-slot-1")
-               .c("Extra slot 1")
-               .d("Another hotbar slot (1-9) for a spare totem. 0 = off.")
-               .a(Integer.valueOf(8))
-               .a(0, 9)
-               .b(0, 9)
-               .a(this.f_b::get)
-               .a()
+         this.f_c = var2.add(
+            new com.duelsenjoyer.client.setting.IntSetting.Builder()
+               .name("extra-slot-1")
+               .title("Extra slot 1")
+               .description("Another hotbar slot (1-9) for a spare totem. 0 = off.")
+               .defaultValue(Integer.valueOf(8))
+               .range(0, 9)
+               .sliderRange(0, 9)
+               .visible(this.f_b::get)
+               .build()
          );
-         this.f_d = var2.a(
-            new com.duelsenjoyer.client.setting.IntSetting.I_a()
-               .b("extra-slot-2")
-               .c("Extra slot 2")
-               .d("Another hotbar slot (1-9) for a spare totem. 0 = off.")
-               .a(Integer.valueOf(0))
-               .a(0, 9)
-               .b(0, 9)
-               .a(this.f_b::get)
-               .a()
+         this.f_d = var2.add(
+            new com.duelsenjoyer.client.setting.IntSetting.Builder()
+               .name("extra-slot-2")
+               .title("Extra slot 2")
+               .description("Another hotbar slot (1-9) for a spare totem. 0 = off.")
+               .defaultValue(Integer.valueOf(0))
+               .range(0, 9)
+               .sliderRange(0, 9)
+               .visible(this.f_b::get)
+               .build()
          );
          this.f_e = var4 < 0.0
             ? null
-            : var2.a(
-               new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-                  .b("spread-delay")
-                  .c("Hotbar delay")
-                  .d("Pause before and between moves into the hotbar slots (random inside the span, looks natural).")
-                  .a(var4, var6)
-                  .b(0.0, 2000.0)
-                  .c(0.0, 1000.0)
-                  .a("ms")
-                  .a()
+            : var2.add(
+               new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+                  .name("spread-delay")
+                  .title("Hotbar delay")
+                  .description("Pause before and between moves into the hotbar slots (random inside the span, looks natural).")
+                  .defaultValue(var4, var6)
+                  .range(0.0, 2000.0)
+                  .sliderRange(0.0, 1000.0)
+                  .unit("ms")
+                  .build()
             );
          MaceHelper.f_h.add(this);
       }
@@ -672,14 +672,14 @@ public final class MaceHelper {
          long var3 = System.nanoTime();
          if (!this.f_a) {
             this.f_a = true;
-            this.f_b = var3 + (long)(var2.d() * 1000000.0);
+            this.f_b = var3 + (long)(var2.randomDouble() * 1000000.0);
          }
 
          return var3 >= this.f_b;
       }
 
       public void a(com.duelsenjoyer.client.setting.RangeSetting var1) {
-         this.f_b = System.nanoTime() + (long)(var1.d() * 1000000.0);
+         this.f_b = System.nanoTime() + (long)(var1.randomDouble() * 1000000.0);
       }
 
       public void a() {

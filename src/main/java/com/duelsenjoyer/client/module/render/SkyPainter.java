@@ -25,111 +25,111 @@ public final class SkyPainter extends com.duelsenjoyer.client.module.Module {
    private volatile int f_E;
    private volatile long f_F;
    private com.duelsenjoyer.client.theme.ThemePreset f_G;
-   private final ClassAN.I_a f_H = new ClassAN.I_a();
+   private final SkyDomeRenderer.I_a f_H = new SkyDomeRenderer.I_a();
    private double f_I;
    private double f_J;
    private float f_K;
 
    public SkyPainter() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "sky-painter",
          "Painted theme skies (soft volumetric-looking clouds, glowing horizons, stars, aurora and a few calm animated details) over the normal sky."
       );
       f_m = this;
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a("Theme Sky");
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Clean Sky");
-      this.f_o = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("theme-sky"))
-                  .d("Painted sky behind the terrain. Match theme = the sky of your GUI theme."))
-               .a(SkyPainter.I_a.MatchTheme))
-            .a()
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.createGroup("Theme Sky");
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Clean Sky");
+      this.f_o = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("theme-sky"))
+                  .description("Painted sky behind the terrain. Match theme = the sky of your GUI theme."))
+               .defaultValue(SkyPainter.I_a.MatchTheme))
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("sky-intensity")
-            .d("How strongly the theme sky covers the normal sky. 1 = fully.")
-            .a(Double.valueOf(1.0))
-            .a(0.0, 1.0)
-            .b(0.0, 1.0)
-            .a(2)
-            .a(() -> this.f_o.get() != SkyPainter.I_a.Off)
-            .c()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("sky-intensity")
+            .description("How strongly the theme sky covers the normal sky. 1 = fully.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.0, 1.0)
+            .sliderRange(0.0, 1.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_o.get() != SkyPainter.I_a.Off)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("cloud-speed")
-            .d("How fast the cloud layers drift. 0 = still.")
-            .a(Double.valueOf(1.0))
-            .a(0.0, 6.0)
-            .b(0.0, 4.0)
-            .a(1)
-            .a(() -> this.f_o.get() != SkyPainter.I_a.Off)
-            .c()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("cloud-speed")
+            .description("How fast the cloud layers drift. 0 = still.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.0, 6.0)
+            .sliderRange(0.0, 4.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_o.get() != SkyPainter.I_a.Off)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("theme-stars")
-            .d("Brightness of the twinkling stars of the theme sky. 0 = none.")
-            .a(Double.valueOf(1.0))
-            .a(0.0, 1.5)
-            .b(0.0, 1.5)
-            .a(2)
-            .a(() -> this.f_o.get() != SkyPainter.I_a.Off)
-            .c()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("theme-stars")
+            .description("Brightness of the twinkling stars of the theme sky. 0 = none.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.0, 1.5)
+            .sliderRange(0.0, 1.5)
+            .decimalPlaces(2)
+            .visible(() -> this.f_o.get() != SkyPainter.I_a.Off)
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("sky-extras")
-            .d("Animated details of the theme: shooting stars, aurora, birds, bats, sleigh, fireworks, embers, petals, light rays.")
-            .a(true)
-            .a(() -> this.f_o.get() != SkyPainter.I_a.Off)
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("sky-extras")
+            .description("Animated details of the theme: shooting stars, aurora, birds, bats, sleigh, fireworks, embers, petals, light rays.")
+            .defaultValue(true)
+            .visible(() -> this.f_o.get() != SkyPainter.I_a.Off)
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("day-night-blend")
-            .d("The theme sky fades out during the day and in rain and comes back at dusk. Off = always shown.")
-            .a(false)
-            .a(() -> this.f_o.get() != SkyPainter.I_a.Off)
-            .a()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("day-night-blend")
+            .description("The theme sky fades out during the day and in rain and comes back at dusk. Off = always shown.")
+            .defaultValue(false)
+            .visible(() -> this.f_o.get() != SkyPainter.I_a.Off)
+            .build()
       );
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hide-vanilla-clouds")
-            .d("Hides the blocky vanilla clouds while the theme sky is shown.")
-            .a(true)
-            .a(() -> this.f_o.get() != SkyPainter.I_a.Off)
-            .a()
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hide-vanilla-clouds")
+            .description("Hides the blocky vanilla clouds while the theme sky is shown.")
+            .defaultValue(true)
+            .visible(() -> this.f_o.get() != SkyPainter.I_a.Off)
+            .build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("match-fog")
-            .d("Colours the distance fog like the horizon of the theme sky, so the terrain blends into it.")
-            .a(true)
-            .a(() -> this.f_o.get() != SkyPainter.I_a.Off)
-            .a()
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("match-fog")
+            .description("Colours the distance fog like the horizon of the theme sky, so the terrain blends into it.")
+            .defaultValue(true)
+            .visible(() -> this.f_o.get() != SkyPainter.I_a.Off)
+            .build()
       );
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hide-sun").d("Removes the sun from the sky (the theme sky always replaces it).").a(false).a()
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hide-sun").description("Removes the sun from the sky (the theme sky always replaces it).").defaultValue(false).build()
       );
-      this.f_x = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hide-moon").d("Removes the moon from the sky (the theme sky always replaces it).").a(false).a()
+      this.f_x = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hide-moon").description("Removes the moon from the sky (the theme sky always replaces it).").defaultValue(false).build()
       );
-      this.f_y = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hide-stars").d("Removes the vanilla stars (the theme sky replaces them with its own anyway).").a(false).a()
+      this.f_y = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hide-stars").description("Removes the vanilla stars (the theme sky replaces them with its own anyway).").defaultValue(false).build()
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.a(1.0F);
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a(0.0F);
    }
 
@@ -145,12 +145,12 @@ public final class SkyPainter extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean v() {
-      return !this.i() && this.f_B == 0.0F && System.currentTimeMillis() - this.f_C >= 1200L;
+      return !this.isActive() && this.f_B == 0.0F && System.currentTimeMillis() - this.f_C >= 1200L;
    }
 
    private static SkyPainter w() {
       SkyPainter var0 = f_m;
-      return var0 != null && var0.i() ? var0 : null;
+      return var0 != null && var0.isActive() ? var0 : null;
    }
 
    private static boolean x() {
@@ -186,7 +186,7 @@ public final class SkyPainter extends com.duelsenjoyer.client.module.Module {
          var2.f_F = System.currentTimeMillis();
          if (var2.f_o.get() == SkyPainter.I_a.Off) {
             var2.f_D = 0.0F;
-            ClassAO.c();
+            SkyTextureGenerator.c();
          } else {
             float var3 = Math.max(0.0F, Math.min(1.0F, var1 * 2.2F));
             float var4 = var2.f_p.get().floatValue() * var2.u();
@@ -198,11 +198,11 @@ public final class SkyPainter extends com.duelsenjoyer.client.module.Module {
             var2.f_D = var4;
             if (var5 != var2.f_G) {
                var2.f_G = var5;
-               var2.f_E = ClassAL.I_a.a(var5).f_s;
+               var2.f_E = SkyColorMath.I_a.a(var5).f_s;
             }
 
             if (!(var4 < 0.01F)) {
-               ClassAN.I_a var6 = var2.f_H;
+               SkyDomeRenderer.I_a var6 = var2.f_H;
                var6.f_a = var5;
                var6.f_b = (float)(System.currentTimeMillis() - var2.f_z) / 1000.0F;
                var6.f_c = var4;
@@ -217,7 +217,7 @@ public final class SkyPainter extends com.duelsenjoyer.client.module.Module {
                var6.f_h = var2.f_s.get();
 
                try {
-                  ClassAN.a(var6);
+                  SkyDomeRenderer.a(var6);
                } catch (Throwable var10) {
                   com.duelsenjoyer.client.util.FxTextureRenderer.a(null, 0, false);
                   com.duelsenjoyer.client.util.ErrorLogUtil.a("SkyScenes.back", var10);
@@ -227,7 +227,7 @@ public final class SkyPainter extends com.duelsenjoyer.client.module.Module {
       } else {
          if (var2 != null) {
             var2.f_D = 0.0F;
-            ClassAO.c();
+            SkyTextureGenerator.c();
          }
       }
    }
@@ -237,7 +237,7 @@ public final class SkyPainter extends com.duelsenjoyer.client.module.Module {
       if (var0 != null && !var0.v()) {
          if (var0.f_o.get() != SkyPainter.I_a.Off && var0.f_H.f_c >= 0.01F && var0.f_D >= 0.01F) {
             try {
-               ClassAN.b(var0.f_H);
+               SkyDomeRenderer.b(var0.f_H);
             } catch (Throwable var2) {
                com.duelsenjoyer.client.util.FxTextureRenderer.a(null, 0, false);
                com.duelsenjoyer.client.util.ErrorLogUtil.a("SkyScenes.front", var2);

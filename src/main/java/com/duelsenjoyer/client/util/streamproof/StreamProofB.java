@@ -123,7 +123,7 @@ public final class StreamProofB {
             f_g = null;
             GuiGraphicsExtractor var7 = new GuiGraphicsExtractor(f_b, var1, var6 != null ? f_h : -1, var6 != null ? f_i : -1);
             if (var2) {
-               EventBus.c(new RenderHudEvent(var7, f_b.getDeltaTracker().getGameTimeDeltaPartialTick(false)));
+               EventBus.post(new RenderHudEvent(var7, f_b.getDeltaTracker().getGameTimeDeltaPartialTick(false)));
             }
 
             if (var6 != null) {

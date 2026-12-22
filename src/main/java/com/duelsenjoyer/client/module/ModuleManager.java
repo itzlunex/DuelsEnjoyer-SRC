@@ -30,7 +30,7 @@ public final class ModuleManager {
    private final Set<Module> f_e = new HashSet<>();
 
    private ModuleManager() {
-      for (Category var4 : Category.f_h) {
+      for (Category var4 : Category.VALUES) {
          this.f_d.put(var4, new ArrayList<>());
       }
    }
@@ -42,7 +42,7 @@ public final class ModuleManager {
    public void a(Module var1) {
       this.f_b.add(var1);
       this.f_c.put((Class<? extends Module>)var1.getClass(), var1);
-      this.f_d.get(var1.f_b).add(var1);
+      this.f_d.get(var1.category).add(var1);
    }
 
    public <T extends Module> T a(Class<T> var1) {
@@ -51,7 +51,7 @@ public final class ModuleManager {
 
    public Module a(String var1) {
       for (Module var3 : this.f_b) {
-         if (var3.f_c.equalsIgnoreCase(var1)) {
+         if (var3.name.equalsIgnoreCase(var1)) {
             return var3;
          }
       }
@@ -127,7 +127,7 @@ public final class ModuleManager {
    }
 
    public static Iterable<Category> c() {
-      return Arrays.asList(Category.f_h);
+      return Arrays.asList(Category.VALUES);
    }
 
    @SafeVarargs
@@ -143,40 +143,40 @@ public final class ModuleManager {
          }
 
          if (!var4) {
-            var3.m();
+            var3.disable();
          }
       }
    }
 
    public void d() {
       for (Module var2 : this.f_b) {
-         var2.n();
+         var2.activateIfReady();
       }
    }
 
    public void e() {
       for (Module var2 : this.f_b) {
-         var2.o();
+         var2.deactivateOnLeave();
       }
    }
 
    public void f() {
       for (Module var2 : this.f_b) {
-         var2.p();
+         var2.activateOnJoin();
       }
    }
 
    public void a(MouseButtonEvent var1) {
       Minecraft var2 = Minecraft.getInstance();
-      if (var2.gui.screen() instanceof TitleScreen && var1.f_d == 1 && !com.duelsenjoyer.client.license.LicenseManager.a() && this.a(DuelsGui.class).f_g.a(var1.f_a, var1.f_b)) {
+      if (var2.gui.screen() instanceof TitleScreen && var1.f_d == 1 && !com.duelsenjoyer.client.license.LicenseManager.a() && this.a(DuelsGui.class).keybind.a(var1.f_a, var1.f_b)) {
          var2.gui.setScreen(new LicenseScreen(var2.gui.screen()));
       } else {
          if (var2.gui.screen() != null && var1.f_d == 0 && !this.f_e.isEmpty()) {
             for (Module var4 : new ArrayList<>(this.f_e)) {
-               if (var4.f_g.a(var1.f_a, var1.f_b)) {
+               if (var4.keybind.a(var1.f_a, var1.f_b)) {
                   this.f_e.remove(var4);
-                  if (var4.f_h && var4.i()) {
-                     var4.k();
+                  if (var4.toggleOnBindRelease && var4.isActive()) {
+                     var4.toggleWithSound();
                   }
                }
             }
@@ -184,34 +184,34 @@ public final class ModuleManager {
 
          if (var2.gui.screen() == null && var1.f_d != -1) {
             if (!com.duelsenjoyer.client.license.LicenseManager.a()) {
-               if (var1.f_d == 1 && this.a(DuelsGui.class).f_g.a(var1.f_a, var1.f_b)) {
+               if (var1.f_d == 1 && this.a(DuelsGui.class).keybind.a(var1.f_a, var1.f_b)) {
                   var2.gui.setScreen(new LicenseScreen((Screen)null));
                }
             } else {
                boolean var11 = var2.level != null && var2.player != null;
                if (var1.f_d == 1 && this.a(DuelsGui.class).a(var1.f_a, var1.f_b)) {
-                  this.a(DuelsGui.class).l();
+                  this.a(DuelsGui.class).enable();
                   return;
                }
 
                for (Module var5 : this.f_b) {
-                  if (var11 || var5.f_k) {
-                     if (var5.f_g.a(var1.f_a, var1.f_b)) {
+                  if (var11 || var5.runInMainMenu) {
+                     if (var5.keybind.a(var1.f_a, var1.f_b)) {
                         if (var1.f_d == 1) {
-                           var5.k();
-                           var5.q();
-                           if (var5.f_h && var5.i()) {
+                           var5.toggleWithSound();
+                           var5.onConfigLoaded();
+                           if (var5.toggleOnBindRelease && var5.isActive()) {
                               this.f_e.add(var5);
                            }
-                        } else if (var1.f_d == 0 && var5.f_h && var5.i()) {
+                        } else if (var1.f_d == 0 && var5.toggleOnBindRelease && var5.isActive()) {
                            this.f_e.remove(var5);
-                           var5.k();
-                           var5.q();
+                           var5.toggleWithSound();
+                           var5.onConfigLoaded();
                         }
                      }
 
-                     if (var5.i() && var11) {
-                        for (SettingGroup var7 : var5.f_f) {
+                     if (var5.isActive() && var11) {
+                        for (SettingGroup var7 : var5.settings) {
                            for (Setting var9 : var7) {
                               if (var9 instanceof KeybindSetting var10) {
                                  var10.a(var1.f_a, var1.f_b, var1.f_d);

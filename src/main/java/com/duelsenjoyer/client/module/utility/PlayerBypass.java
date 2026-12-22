@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.module.utility;
 
-import com.duelsenjoyer.client.module.social.ClassV;
+import com.duelsenjoyer.client.module.social.NotificationToastRenderer;
 import com.duelsenjoyer.client.setting.StringSetting;
 import com.duelsenjoyer.client.util.Render2DUtil;
 import com.duelsenjoyer.client.util.Render3DUtil;
@@ -186,7 +186,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_X;
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_Y;
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_Z;
-   private final com.duelsenjoyer.client.setting.Setting<com.duelsenjoyer.client.module.social.ClassH> f_aa;
+   private final com.duelsenjoyer.client.setting.Setting<com.duelsenjoyer.client.module.social.MentionSound> f_aa;
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_ab;
    private final ConcurrentLinkedQueue<PlayerBypass.I_b> f_ac = new ConcurrentLinkedQueue<>();
    private final ConcurrentLinkedQueue<double[]> f_ad = new ConcurrentLinkedQueue<>();
@@ -235,126 +235,126 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
 
    public PlayerBypass() {
       super(
-         com.duelsenjoyer.client.module.Category.f_a,
+         com.duelsenjoyer.client.module.Category.DUELS_ENJOYER,
          "player-bypass",
          "Player Bypass",
          "Marks chunks where another player was in the last 5 minutes and shows a big message when it finds one. Uses everything the server sends: players, their sounds, mining, elytra rockets, rides and dropped items. Block changes only count with a player right next to them. Fake blocks from anti-xray and your own actions are ignored."
       );
       f_M = this;
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Show");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Alerts");
-      this.f_P = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-range")
-            .c("Range (chunks)")
-            .d("How many chunks around you are checked. 32 = everything the server sends.")
-            .a(Integer.valueOf(32))
-            .a(1, 32)
-            .b(1, 32)
-            .a()
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Show");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Alerts");
+      this.f_P = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-range")
+            .title("Range (chunks)")
+            .description("How many chunks around you are checked. 32 = everything the server sends.")
+            .defaultValue(Integer.valueOf(32))
+            .range(1, 32)
+            .sliderRange(1, 32)
+            .build()
       );
-      this.f_Q = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("player-radius")
-            .c("Player distance")
-            .d("Block changes only count when a player stood at most this many blocks away when it happened.")
-            .a(Integer.valueOf(8))
-            .a(2, 16)
-            .b(2, 16)
-            .a()
+      this.f_Q = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("player-radius")
+            .title("Player distance")
+            .description("Block changes only count when a player stood at most this many blocks away when it happened.")
+            .defaultValue(Integer.valueOf(8))
+            .range(2, 16)
+            .sliderRange(2, 16)
+            .build()
       );
-      this.f_R = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("ignore-friends").c("Ignore friends").d("What your friends do is not marked.").a(true).a());
-      this.f_S = var1.a(
-         new StringSetting.I_a()
-            .b("ignored-players")
-            .c("Ignored players")
-            .d(
+      this.f_R = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("ignore-friends").title("Ignore friends").description("What your friends do is not marked.").defaultValue(true).build());
+      this.f_S = var1.add(
+         new StringSetting.Builder()
+            .name("ignored-players")
+            .title("Ignored players")
+            .description(
                "Names that never count, separated by commas (server NPCs like Herobrine on 6b6t). Players missing from the tab list and NPC UUIDs are always ignored."
             )
-            .a("Herobrine")
-            .c()
+            .defaultValue("Herobrine")
+            .build()
       );
-      this.f_T = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("show-chunks")
-            .c("Mark chunks")
-            .d("Colored square on every chunk with player activity, with the player name and when.")
-            .a(true)
-            .a()
+      this.f_T = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("show-chunks")
+            .title("Mark chunks")
+            .description("Colored square on every chunk with player activity, with the player name and when.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_U = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("marker-y")
-            .c("Marker height (Y)")
-            .d("Y level of the chunk squares (fresh and kept marks).")
-            .a(Integer.valueOf(64))
-            .a(-64, 320)
-            .b(-64, 320)
-            .a(() -> this.f_T.get())
-            .a()
+      this.f_U = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("marker-y")
+            .title("Marker height (Y)")
+            .description("Y level of the chunk squares (fresh and kept marks).")
+            .defaultValue(Integer.valueOf(64))
+            .range(-64, 320)
+            .sliderRange(-64, 320)
+            .visible(() -> this.f_T.get())
+            .build()
       );
-      this.f_V = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("keep-marks")
-            .c("Keep marks")
-            .d(
+      this.f_V = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("keep-marks")
+            .title("Keep marks")
+            .description(
                "Chunks that were marked once stay marked (dimmer) after the activity is older than 5 minutes or the chunk unloads. Saved per server and dimension."
             )
-            .a(true)
-            .a(() -> this.f_T.get())
-            .a()
+            .defaultValue(true)
+            .visible(() -> this.f_T.get())
+            .build()
       );
-      this.f_W = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("clear-marks").c("Clear marks").d("Click to delete all kept marks of this server.").a(false).a(var1x -> {
+      this.f_W = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("clear-marks").title("Clear marks").description("Click to delete all kept marks of this server.").defaultValue(false).onChanged(var1x -> {
             if (var1x) {
                this.u();
-               this.f_W.e(false);
+               this.f_W.set(false);
             }
-         }).a()
+         }).build()
       );
-      this.f_X = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-items").c("Item name tags").d("Name tag above dropped items that count as player traces.").a(true).a()
+      this.f_X = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-items").title("Item name tags").description("Name tag above dropped items that count as player traces.").defaultValue(true).build()
       );
-      this.f_Y = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hud-line")
-            .c("HUD line")
-            .d("One short line at the top of the screen: how many chunks have activity.")
-            .a(true)
-            .a()
+      this.f_Y = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hud-line")
+            .title("HUD line")
+            .description("One short line at the top of the screen: how many chunks have activity.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_Z = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("notify")
-            .c("Notify")
-            .d("Big message and a sound when a player is found; a small note at the top for item traces.")
-            .a(true)
-            .a()
+      this.f_Z = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("notify")
+            .title("Notify")
+            .description("Big message and a sound when a player is found; a small note at the top for item traces.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_aa = var3.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("sound"))
-                     .d("Sound of the message. Client uses the menu sound pack."))
-                  .a(com.duelsenjoyer.client.module.social.ClassH.Client))
-               .a(() -> this.f_Z.get()))
-            .a()
+      this.f_aa = var3.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("sound"))
+                     .description("Sound of the message. Client uses the menu sound pack."))
+                  .defaultValue(com.duelsenjoyer.client.module.social.MentionSound.Client))
+               .visible(() -> this.f_Z.get()))
+            .build()
       );
-      this.f_ab = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("debug-log")
-            .c("Debug log (for support)")
-            .d("Writes every mark to duelsenjoyer/logs/playerbypass.log (time, server, position, what, player, distance).")
-            .a(true)
-            .a()
+      this.f_ab = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("debug-log")
+            .title("Debug log (for support)")
+            .description("Writes every mark to duelsenjoyer/logs/playerbypass.log (time, server, position, what, player, distance).")
+            .defaultValue(true)
+            .build()
       );
    }
 
    public static boolean a(long var0) {
       PlayerBypass var2 = f_M;
       long var3 = f_N;
-      return var2 != null && var2.i() && var3 != 0L && var3 >= var0;
+      return var2 != null && var2.isActive() && var3 != 0L && var3 >= var0;
    }
 
    public static String a() {
@@ -363,7 +363,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
 
    public static boolean b() {
       PlayerBypass var0 = f_M;
-      return var0 != null && var0.i() && var0.f_Y.get();
+      return var0 != null && var0.isActive() && var0.f_Y.get();
    }
 
    public static boolean a(Player var0) {
@@ -458,17 +458,17 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.c();
       this.f_av = false;
-      if (this.f_a.level != null && this.f_a.player != null) {
+      if (this.mc.level != null && this.mc.player != null) {
          long var1 = System.nanoTime() - 4000000000L;
-         int var3 = this.f_a.player.chunkPosition().x();
-         int var4 = this.f_a.player.chunkPosition().z();
+         int var3 = this.mc.player.chunkPosition().x();
+         int var4 = this.mc.player.chunkPosition().z();
 
          for (int var5 = var3 - 34; var5 <= var3 + 34; var5++) {
             for (int var6 = var4 - 34; var6 <= var4 + 34; var6++) {
-               if (this.f_a.level.getChunkSource().hasChunk(var5, var6)) {
+               if (this.mc.level.getChunkSource().hasChunk(var5, var6)) {
                   this.f_af.put(ChunkPos.pack(var5, var6), var1);
                }
             }
@@ -479,7 +479,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.c();
       this.f_at = null;
       f_N = 0L;
@@ -562,7 +562,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
             var29.f_s = var21.immutable();
             this.a(var29);
          } else if (var1 instanceof ClientboundSoundEntityPacket var8) {
-            LocalPlayer var22 = this.f_a.player;
+            LocalPlayer var22 = this.mc.player;
             if (var22 != null && var8.getId() == var22.getId()) {
                return;
             }
@@ -652,7 +652,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
          Long var6 = this.f_af.get(var4);
          boolean var7 = var6 != null && System.nanoTime() - var6 >= 4000000000L;
          double var8 = 1.7976931348623157E308;
-         LocalPlayer var10 = this.f_a.player;
+         LocalPlayer var10 = this.mc.player;
          if (var10 != null) {
             var8 = Math.sqrt(var10.distanceToSqr(var1.getX(), var1.getY(), var1.getZ()));
          }
@@ -794,8 +794,8 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(BlockPos var1, BlockState var2) {
-      ClientLevel var3 = this.f_a.level;
-      LocalPlayer var4 = this.f_a.player;
+      ClientLevel var3 = this.mc.level;
+      LocalPlayer var4 = this.mc.player;
       if (var3 != null && var4 != null && this.f_ae.get() <= 4096) {
          if (!a(var3, var1.getY())) {
             int var5 = var1.getX() >> 4;
@@ -856,9 +856,9 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      ClientLevel var2 = this.f_a.level;
-      if (var2 != null && this.f_a.player != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      ClientLevel var2 = this.mc.level;
+      if (var2 != null && this.mc.player != null) {
          if (var2 != this.f_at) {
             this.f_at = var2;
             this.c();
@@ -920,7 +920,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
          this.f_as.add(var3);
       }
 
-      LocalPlayer var4 = this.f_a.player;
+      LocalPlayer var4 = this.mc.player;
       if (this.f_aq.f_f > 0) {
          int var5 = Math.floorMod(this.f_aq.f_e - 1, 128) * 3;
          double var6 = var4.getX() - this.f_aq.f_d[var5];
@@ -950,12 +950,12 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean c(Player var1) {
-      return var1 == this.f_a.player || a(var1) || this.f_R.get() && com.duelsenjoyer.client.util.FriendsManager.a().b(var1);
+      return var1 == this.mc.player || a(var1) || this.f_R.get() && com.duelsenjoyer.client.util.FriendsManager.a().b(var1);
    }
 
    private void a(ClientLevel var1, long var2) {
       for (Player var5 : var1.players()) {
-         if (var5 != this.f_a.player && !var5.isRemoved() && !var5.isSpectator() && !a(var5)) {
+         if (var5 != this.mc.player && !var5.isRemoved() && !var5.isSpectator() && !a(var5)) {
             UUID var6 = var5.getUUID();
             PlayerBypass.I_g var7 = this.f_ai.get(var6);
             if (var7 == null) {
@@ -1008,7 +1008,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(ClientLevel var1, PlayerBypass.I_b var2) {
-      LocalPlayer var3 = this.f_a.player;
+      LocalPlayer var3 = this.mc.player;
       Entity var4 = var2.f_p == 0 && var2.f_a != PlayerBypass.I_d.MINING ? null : var1.getEntity(var2.f_p);
       if (var2.f_a == PlayerBypass.I_d.MINING) {
          if (var4 == var3 || var4 != null && !(var4 instanceof Player)) {
@@ -1071,7 +1071,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
       UUID var13 = null;
       double var14 = 0.0;
       if (var2 instanceof Player var16) {
-         if (this.c(var16) || var16.getUUID().equals(this.f_a.player.getUUID())) {
+         if (this.c(var16) || var16.getUUID().equals(this.mc.player.getUUID())) {
             return;
          }
 
@@ -1143,7 +1143,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
          double var18 = var2.f_b;
          double var20 = var2.f_c;
          double var9 = var2.f_d;
-         LocalPlayer var11 = this.f_a.player;
+         LocalPlayer var11 = this.mc.player;
          if ((var3 == PlayerBypass.I_d.THREW || var3 == PlayerBypass.I_d.FLYING) && var2.f_l != 0) {
             Entity var12 = var1.getEntity(var2.f_l);
             if (var12 == var11 || var12 != null && var12.getUUID().equals(var11.getUUID())) {
@@ -1241,9 +1241,9 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
    }
 
    private void b(PlayerBypass.I_b var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       double var3 = Math.hypot(var1.f_b - var2.getX(), var1.f_d - var2.getZ());
-      int var5 = this.f_a.options.getEffectiveRenderDistance() * 16;
+      int var5 = this.mc.options.getEffectiveRenderDistance() * 16;
       if (var3 < var5 - 24) {
          this.a(PlayerBypass.I_d.EVENT, var1.f_b, var1.f_c, var1.f_d, var1.f_e, null, null, 0.0, var1.f_f, true);
       } else {
@@ -1252,7 +1252,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
          }
 
          if (this.f_Z.get()) {
-            ClassV.a(
+            NotificationToastRenderer.a(
                com.duelsenjoyer.client.Lang.a("Player activity"),
                com.duelsenjoyer.client.Lang.a(var1.f_f)
                   + " · "
@@ -1515,8 +1515,8 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
 
    private boolean a(long var1, int var3) {
       int var4 = this.f_P.get() + var3;
-      return Math.abs(ChunkPos.getX(var1) - (this.f_a.player.getBlockX() >> 4)) <= var4
-         && Math.abs(ChunkPos.getZ(var1) - (this.f_a.player.getBlockZ() >> 4)) <= var4;
+      return Math.abs(ChunkPos.getX(var1) - (this.mc.player.getBlockX() >> 4)) <= var4
+         && Math.abs(ChunkPos.getZ(var1) - (this.mc.player.getBlockZ() >> 4)) <= var4;
    }
 
    private void a(PlayerBypass.I_d var1, double var2, double var4, double var6, long var8, String var10, UUID var11, double var12, String var14, boolean var15) {
@@ -1564,8 +1564,8 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
 
    private void c(ClientLevel var1, long var2) {
       this.f_ao.clear();
-      double var4 = this.f_a.player.getX();
-      double var6 = this.f_a.player.getZ();
+      double var4 = this.mc.player.getX();
+      double var6 = this.mc.player.getZ();
       ObjectIterator var8 = this.f_aj.long2ObjectEntrySet().fastIterator();
 
       while (var8.hasNext()) {
@@ -1659,8 +1659,8 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
             }
          }
 
-         double var4 = this.f_a.player.getX();
-         double var6 = this.f_a.player.getZ();
+         double var4 = this.mc.player.getX();
+         double var6 = this.mc.player.getZ();
          String var8 = Math.round(var3.f_k) + "m " + a(var3.f_i - var4, var3.f_j - var6);
          String var9 = (var3.f_d != null ? var3.f_d : com.duelsenjoyer.client.Lang.a(var3.f_g == PlayerBypass.I_d.ITEMS ? "Items" : var3.f_g.label)) + " · " + var8;
          f_O = var9;
@@ -1694,7 +1694,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
       ItemStack var2 = new ItemStack(Items.PLAYER_HEAD);
 
       try {
-         ClientPacketListener var3 = this.f_a.getConnection();
+         ClientPacketListener var3 = this.mc.getConnection();
          if (var3 != null && var1.f_d != null) {
             PlayerInfo var4 = var1.f_e != null ? var3.getPlayerInfo(var1.f_e) : null;
             if (var4 == null) {
@@ -1793,8 +1793,8 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
       this.f_aB.clear();
       Long2ObjectOpenHashMap var1 = this.f_aJ;
       if (var1 != null && !var1.isEmpty() && this.f_V.get() && this.f_T.get()) {
-         double var2 = this.f_a.player.getX();
-         double var4 = this.f_a.player.getZ();
+         double var2 = this.mc.player.getX();
+         double var4 = this.mc.player.getZ();
          double var6 = 589824.0;
          ObjectIterator var8 = var1.values().iterator();
 
@@ -1819,7 +1819,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
    }
 
    private void u() {
-      String var1 = this.f_a.level != null ? this.d() + "|" : "";
+      String var1 = this.mc.level != null ? this.d() + "|" : "";
       this.f_aA.entrySet().removeIf(var2 -> {
          if (!var2.getKey().startsWith(var1)) {
             return false;
@@ -1996,9 +1996,9 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
    private void a(PlayerBypass.I_d var1, double var2, double var4, double var6, long var8, String var10, UUID var11, double var12, String var14) {
       if (f_aN.get() <= 2000) {
          String var15 = this.d();
-         String var16 = this.f_a.level != null ? this.f_a.level.dimension().identifier().getPath() : "?";
+         String var16 = this.mc.level != null ? this.mc.level.dimension().identifier().getPath() : "?";
          String var17 = LocalDateTime.ofInstant(Instant.ofEpochMilli(var8), ZoneId.systemDefault()).format(f_aO);
-         double var18 = this.f_a.player != null ? Math.sqrt(this.f_a.player.distanceToSqr(var2, var4, var6)) : -1.0;
+         double var18 = this.mc.player != null ? Math.sqrt(this.mc.player.distanceToSqr(var2, var4, var6)) : -1.0;
          String var20 = String.format(
             Locale.ROOT,
             "%s | %s | %s | %d %d %d | %s | %s | %s %s | %.1fm | you %.1fm%n",
@@ -2061,7 +2061,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderWorldEvent var1) {
-      if (this.f_a.player != null && this.f_a.level != null) {
+      if (this.mc.player != null && this.mc.level != null) {
          long var2 = System.currentTimeMillis();
          int var4 = com.duelsenjoyer.client.theme.ThemeManager.k() | 0xFF000000;
          int var5 = com.duelsenjoyer.client.theme.ThemeManager.l() | 0xFF000000;
@@ -2167,7 +2167,7 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_Y.get() && this.f_a.player != null && !this.f_a.gui.hud.isHidden()) {
+      if (this.f_Y.get() && this.mc.player != null && !this.mc.gui.hud.isHidden()) {
          GuiGraphicsExtractor var2 = var1.f_a;
          int var3 = this.f_ao.size();
          String var4 = var3 == 0
@@ -2181,10 +2181,10 @@ public final class PlayerBypass extends com.duelsenjoyer.client.module.Module {
                + " "
                + Math.round(var5.f_k)
                + "m "
-               + a(var5.f_i - this.f_a.player.getX(), var5.f_j - this.f_a.player.getZ());
+               + a(var5.f_i - this.mc.player.getX(), var5.f_j - this.mc.player.getZ());
          }
 
-         float var7 = this.f_a.getWindow().getGuiScaledWidth();
+         float var7 = this.mc.getWindow().getGuiScaledWidth();
          int var6 = var3 > 0 ? com.duelsenjoyer.client.theme.ThemeManager.k() | 0xFF000000 : -6514261;
          Render2DUtil.a(var2, var4, var7 / 2.0F, 8.0F, 0.85F, var3 > 0 ? -723976 : -6514261, var6, 1.0F);
       }

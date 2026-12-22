@@ -14,34 +14,34 @@ public final class ChatMacros extends com.duelsenjoyer.client.module.Module {
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_r;
 
    public ChatMacros() {
-      super(com.duelsenjoyer.client.module.Category.f_g, "chat-macros", "Bind messages or /commands to keys (up to 5).");
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_r = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("click-sound").d("Soft click when a macro is sent (menu sound pack).").a(true).a());
+      super(com.duelsenjoyer.client.module.Category.MISC, "chat-macros", "Bind messages or /commands to keys (up to 5).");
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_r = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("click-sound").description("Soft click when a macro is sent (menu sound pack).").defaultValue(true).build());
 
       for (int var2 = 0; var2 < 5; var2++) {
          int var3 = var2;
-         com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Macro " + (var2 + 1));
+         com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Macro " + (var2 + 1));
          this.f_o
             .add(
-               var4.a(
-                  new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-                     .b("key-" + (var2 + 1))
-                     .d("Key or mouse button that sends this macro.")
-                     .a(() -> this.a(var3))
-                     .a(() -> this.b(var3))
-                     .a()
+               var4.add(
+                  new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+                     .name("key-" + (var2 + 1))
+                     .description("Key or mouse button that sends this macro.")
+                     .visible(() -> this.a(var3))
+                     .onPress(() -> this.b(var3))
+                     .build()
                )
             );
          this.f_p
             .add(
-               var4.a(
-                  new com.duelsenjoyer.client.setting.StringSetting.I_a()
-                     .b("message-" + (var2 + 1))
-                     .d("Text or /command, e.g. /home or \"I'm at {coords}\".")
-                     .a("")
-                     .a(() -> this.a(var3))
-                     .c()
+               var4.add(
+                  new com.duelsenjoyer.client.setting.StringSetting.Builder()
+                     .name("message-" + (var2 + 1))
+                     .description("Text or /command, e.g. /home or \"I'm at {coords}\".")
+                     .defaultValue("")
+                     .visible(() -> this.a(var3))
+                     .build()
                )
             );
       }
@@ -56,10 +56,10 @@ public final class ChatMacros extends com.duelsenjoyer.client.module.Module {
       if (var2 - this.f_q[var1] >= 400L) {
          String var4 = this.f_p.get(var1).get().trim();
          if (!var4.isEmpty()) {
-            if (ClassM.b(this.a(var4))) {
+            if (ChatSoundHelper.b(this.a(var4))) {
                this.f_q[var1] = var2;
                if (this.f_r.get()) {
-                  ClassM.b("click", 1.1F, 0.7F);
+                  ChatSoundHelper.b("click", 1.1F, 0.7F);
                }
             }
          }
@@ -71,7 +71,7 @@ public final class ChatMacros extends com.duelsenjoyer.client.module.Module {
          return var1;
       }
 
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       if (var2 == null) {
          return var1;
       }

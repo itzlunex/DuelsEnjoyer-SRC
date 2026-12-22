@@ -53,62 +53,62 @@ public final class AutoInventoryTotem extends com.duelsenjoyer.client.module.Mod
 
    public AutoInventoryTotem() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "auto-inventory-totem",
          "Auto Inventory Totem",
          "When you open your inventory, totems are swapped into your offhand and your totem slots, like pressing F and the number keys yourself. Your mouse cursor can glide along."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Hotbar totems");
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("move-cursor")
-            .c("Move cursor")
-            .d(
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Hotbar totems");
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("move-cursor")
+            .title("Move cursor")
+            .description(
                "Your real mouse cursor visibly glides to each totem before it is swapped. Move the mouse yourself and it stops gliding; the swaps still finish."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("speed")
-            .c("Glide time")
-            .d("How long one cursor glide to a totem takes (random inside the span, a bit shorter for short distances). Lower = faster.")
-            .a(70.0, 110.0)
-            .b(20.0, 600.0)
-            .c(20.0, 300.0)
-            .a("ms")
-            .a(this.f_q::get)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("speed")
+            .title("Glide time")
+            .description("How long one cursor glide to a totem takes (random inside the span, a bit shorter for short distances). Lower = faster.")
+            .defaultValue(70.0, 110.0)
+            .range(20.0, 600.0)
+            .sliderRange(20.0, 300.0)
+            .unit("ms")
+            .visible(this.f_q::get)
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("delay")
-            .c("Reaction time")
-            .d("Pause after opening the inventory and between two swaps (random inside the span). 0 = instant.")
-            .a(40.0, 90.0)
-            .b(0.0, 1000.0)
-            .c(0.0, 400.0)
-            .a("ms")
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("delay")
+            .title("Reaction time")
+            .description("Pause after opening the inventory and between two swaps (random inside the span). 0 = instant.")
+            .defaultValue(40.0, 90.0)
+            .range(0.0, 1000.0)
+            .sliderRange(0.0, 400.0)
+            .unit("ms")
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("containers")
-            .c("Also in chests")
-            .d("Also works when you open a chest, shulker, furnace ... (your inventory part of it).")
-            .a(false)
-            .a()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("containers")
+            .title("Also in chests")
+            .description("Also works when you open a chest, shulker, furnace ... (your inventory part of it).")
+            .defaultValue(false)
+            .build()
       );
       this.f_u = new MaceHelper.I_a(this, var2, 9);
-      this.f_j = false;
+      this.chatFeedback = false;
       f_p = this;
       MaceHelper.a(this);
       ScreenEvents.AFTER_INIT.register((AfterInit)(var1x, var2x, var3, var4) -> {
-         if (this.i() && var2x instanceof AbstractContainerScreen) {
+         if (this.isActive() && var2x instanceof AbstractContainerScreen) {
             ScreenEvents.beforeExtract(var2x).register((BeforeExtract)(var1xx, var2xx, var3x, var4x, var5) -> {
-               if (this.i() && (this.f_x || this.f_w || var1xx != this.f_v)) {
+               if (this.isActive() && (this.f_x || this.f_w || var1xx != this.f_v)) {
                   this.a(System.nanoTime());
                }
             });
@@ -117,36 +117,36 @@ public final class AutoInventoryTotem extends com.duelsenjoyer.client.module.Mod
    }
 
    public static boolean c() {
-      return f_p != null && f_p.f_x && f_p.i();
+      return f_p != null && f_p.f_x && f_p.isActive();
    }
 
    @Override
-   public void g() {
-      this.f_v = this.f_a.gui.screen();
+   public void onActivate() {
+      this.f_v = this.mc.gui.screen();
       this.f_w = false;
       this.t();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_w = false;
       this.t();
    }
 
    @Override
    public boolean a() {
-      return this.i() && this.f_a.gui.screen() != null;
+      return this.isActive() && this.mc.gui.screen() != null;
    }
 
    @Override
    public void b() {
-      if (this.f_a.gui.screen() == this.f_v && this.f_v != null && !this.f_x) {
+      if (this.mc.gui.screen() == this.f_v && this.f_v != null && !this.f_x) {
          this.f_w = true;
       }
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
       this.d();
       if (this.f_x || this.f_w) {
          this.a(System.nanoTime());
@@ -154,7 +154,7 @@ public final class AutoInventoryTotem extends com.duelsenjoyer.client.module.Mod
    }
 
    private void d() {
-      Screen var1 = this.f_a.gui.screen();
+      Screen var1 = this.mc.gui.screen();
       if (var1 != this.f_v) {
          this.f_v = var1;
          this.t();
@@ -163,9 +163,9 @@ public final class AutoInventoryTotem extends com.duelsenjoyer.client.module.Mod
    }
 
    private boolean a(Screen var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       if (var2 == null
-         || this.f_a.gameMode == null
+         || this.mc.gameMode == null
          || !var2.isAlive()
          || var2.isSpectator()
          || !(!var2.isCreative() && var1 instanceof AbstractContainerScreen var3)
@@ -178,7 +178,7 @@ public final class AutoInventoryTotem extends com.duelsenjoyer.client.module.Mod
 
    private boolean e() {
       AutoTotem var1 = com.duelsenjoyer.client.module.ModuleManager.a().a(AutoTotem.class);
-      return var1 != null && var1.i();
+      return var1 != null && var1.isActive();
    }
 
    private int a(Inventory var1) {
@@ -199,7 +199,7 @@ public final class AutoInventoryTotem extends com.duelsenjoyer.client.module.Mod
    }
 
    private int a(AbstractContainerMenu var1, int var2, int var3) {
-      Inventory var4 = this.f_a.player.getInventory();
+      Inventory var4 = this.mc.player.getInventory();
       int var5 = -1;
       double var6 = 1.7976931348623157E308;
       double var8 = this.v();
@@ -226,7 +226,7 @@ public final class AutoInventoryTotem extends com.duelsenjoyer.client.module.Mod
    private Slot a(AbstractContainerMenu var1, int var2) {
       if (var2 >= 0 && var2 < var1.slots.size()) {
          Slot var3 = var1.getSlot(var2);
-         return var3.container == this.f_a.player.getInventory() && var3.getContainerSlot() <= 35 && MaceHelper.a(var3.getItem()) ? var3 : null;
+         return var3.container == this.mc.player.getInventory() && var3.getContainerSlot() <= 35 && MaceHelper.a(var3.getItem()) ? var3 : null;
       } else {
          return null;
       }
@@ -243,13 +243,13 @@ public final class AutoInventoryTotem extends com.duelsenjoyer.client.module.Mod
    }
 
    private long u() {
-      return (long)(this.f_s.d() * 1000000.0);
+      return (long)(this.f_s.randomDouble() * 1000000.0);
    }
 
    private void a(long var1) {
       this.d();
-      LocalPlayer var3 = this.f_a.player;
-      Screen var4 = this.f_a.gui.screen();
+      LocalPlayer var3 = this.mc.player;
+      Screen var4 = this.mc.gui.screen();
       if (var3 != null && var4 != null && (this.f_x || this.f_w) && this.a(var4)) {
          AbstractContainerScreen var5 = (AbstractContainerScreen)var4;
          AbstractContainerMenu var6 = var5.getMenu();
@@ -264,7 +264,7 @@ public final class AutoInventoryTotem extends com.duelsenjoyer.client.module.Mod
             this.f_z = var5;
             this.f_A = var1;
             this.f_B = var1 + this.u();
-            this.f_y = !this.f_q.get() || !this.f_a.isWindowActive();
+            this.f_y = !this.f_q.get() || !this.mc.isWindowActive();
             this.a(!this.f_y);
          }
 
@@ -354,7 +354,7 @@ public final class AutoInventoryTotem extends com.duelsenjoyer.client.module.Mod
    }
 
    private void a(boolean var1) {
-      Window var2 = this.f_a.getWindow();
+      Window var2 = this.mc.getWindow();
       double[] var3 = com.duelsenjoyer.client.util.EntityUtil.c();
       this.f_Q[0] = var3[0];
       this.f_R[0] = var3[1];
@@ -365,7 +365,7 @@ public final class AutoInventoryTotem extends com.duelsenjoyer.client.module.Mod
    }
 
    private boolean x() {
-      if (!this.f_a.isWindowActive()) {
+      if (!this.mc.isWindowActive()) {
          return false;
       }
 
@@ -389,7 +389,7 @@ public final class AutoInventoryTotem extends com.duelsenjoyer.client.module.Mod
       this.f_K = var4.nextDouble(-3.0, 3.0);
       double var5 = Math.hypot(this.v() + var3.x + 8 + this.f_J - this.f_H, this.w() + var3.y + 8 + this.f_K - this.f_I);
       double var7 = Math.max(0.55, Math.min(1.2, 0.55 + var5 / 160.0));
-      this.f_G = (long)(Math.max(15.0, this.f_r.d() * var7) * 1000000.0);
+      this.f_G = (long)(Math.max(15.0, this.f_r.randomDouble() * var7) * 1000000.0);
       this.f_L = var5 * var4.nextDouble(0.04, 0.12) * (var4.nextBoolean() ? 1.0 : -1.0);
    }
 
@@ -412,18 +412,18 @@ public final class AutoInventoryTotem extends com.duelsenjoyer.client.module.Mod
    }
 
    private void a(double var1, double var3) {
-      Window var5 = this.f_a.getWindow();
+      Window var5 = this.mc.getWindow();
       var1 = Math.max(0.0, Math.min(var5.getGuiScaledWidth() - 0.5, var1));
       var3 = Math.max(0.0, Math.min(var5.getGuiScaledHeight() - 0.5, var3));
       this.f_M = var1;
       this.f_N = var3;
-      if (this.f_a.isWindowActive() && com.duelsenjoyer.client.util.EntityUtil.d()) {
+      if (this.mc.isWindowActive() && com.duelsenjoyer.client.util.EntityUtil.d()) {
          double var6 = var1 * var5.getScreenWidth() / Math.max(1, var5.getGuiScaledWidth());
          double var8 = var3 * var5.getScreenHeight() / Math.max(1, var5.getGuiScaledHeight());
          com.duelsenjoyer.client.util.EntityUtil.a(var6, var8);
          this.f_O = var6;
          this.f_P = var8;
-         MouseCursorAccessor var10 = (MouseCursorAccessor)this.f_a.mouseHandler;
+         MouseCursorAccessor var10 = (MouseCursorAccessor)this.mc.mouseHandler;
          var10.duelsenjoyer$setX(this.f_O);
          var10.duelsenjoyer$setY(this.f_P);
       }

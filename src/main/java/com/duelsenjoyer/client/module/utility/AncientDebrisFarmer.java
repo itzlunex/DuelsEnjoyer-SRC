@@ -80,353 +80,353 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    private static AncientDebrisFarmer f_m;
    private static final int f_n = -42418;
    private static final int f_o = -9640549;
-   private final com.duelsenjoyer.client.setting.SettingGroup f_p = this.f_f.a();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_p = this.settings.getDefaultGroup();
    private final com.duelsenjoyer.client.setting.Setting<AncientDebrisFarmer.I_d> f_q = this.f_p
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("mode"))
-                  .d(
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("mode"))
+                  .description(
                      "Legit: digs branch tunnels in random directions and only mines debris a player could really see (max 3 blocks away, max 3 blocks in between). Unlegit: knows every debris in the loaded chunks and digs straight to it."
                   ))
-               .a(AncientDebrisFarmer.I_d.Legit))
-            .a()
+               .defaultValue(AncientDebrisFarmer.I_d.Legit))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_r = this.f_p
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("mining-y")
-            .c("Mining Height (Y)")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("mining-y")
+            .title("Mining Height (Y)")
+            .description(
                "Feet height of the tunnels (the tunnel is 2 high). Recommended: 15. Ancient debris is most common around Y 13-17 (peak near 16), so at Y 15 the tunnel and the blocks next to it cover the richest band. If you start higher or lower it digs there first."
             )
-            .a(Integer.valueOf(15))
-            .a(8, 22)
-            .b(8, 22)
-            .a()
+            .defaultValue(Integer.valueOf(15))
+            .range(8, 22)
+            .sliderRange(8, 22)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_s = this.f_p
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("tunnel-height")
-            .c("Tunnel Height")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("tunnel-height")
+            .title("Tunnel Height")
+            .description(
                "Height of the straight tunnels. A taller tunnel shows more rock per block walked, so it finds more debris per minute (4 high: about a third more than 2 high), but the pickaxe wears faster. Only used when your pickaxe mines netherrack instantly (Efficiency II or more, or Haste); otherwise the tunnel stays 2 high, because then every extra block costs a full break."
             )
-            .a(Integer.valueOf(4))
-            .a(2, 4)
-            .b(2, 4)
-            .a()
+            .defaultValue(Integer.valueOf(4))
+            .range(2, 4)
+            .sliderRange(2, 4)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_t = this.f_p
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-distance")
-            .d("Stops once it is this many blocks away from where it started (0 = no limit).")
-            .a(Integer.valueOf(0))
-            .a(0, 10000)
-            .b(0, 1000)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-distance")
+            .description("Stops once it is this many blocks away from where it started (0 = no limit).")
+            .defaultValue(Integer.valueOf(0))
+            .range(0, 10000)
+            .sliderRange(0, 1000)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_u = this.f_p
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("avoid-mined")
-            .c("Avoid Mined Areas")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("avoid-mined")
+            .title("Avoid Mined Areas")
+            .description(
                "Treats tunnels other players dug at your height (air with a tunnel shape; below the lava sea there are no natural air caves) as already searched and heads into untouched netherrack instead."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_v = this.f_p
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-path").d("Draws the planned path, the block being mined and the debris it goes for.").a(true).a());
-   private final com.duelsenjoyer.client.setting.SettingGroup f_w = this.f_f.a("Legit");
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-path").description("Draws the planned path, the block being mined and the debris it goes for.").defaultValue(true).build());
+   private final com.duelsenjoyer.client.setting.SettingGroup f_w = this.settings.createGroup("Legit");
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_x = this.f_w
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("sight-range")
-            .c("Sight Range")
-            .d("Debris is only noticed this close to you (blocks, max 3). Further away it is ignored, like a player who does not see it.")
-            .a(Integer.valueOf(3))
-            .a(1, 3)
-            .b(1, 3)
-            .a((com.duelsenjoyer.client.setting.Setting.I_a)this::b)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("sight-range")
+            .title("Sight Range")
+            .description("Debris is only noticed this close to you (blocks, max 3). Further away it is ignored, like a player who does not see it.")
+            .defaultValue(Integer.valueOf(3))
+            .range(1, 3)
+            .sliderRange(1, 3)
+            .visible((com.duelsenjoyer.client.setting.Setting.VisibleCondition)this::b)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_y = this.f_w
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-blocks-between")
-            .c("Max Blocks In Between")
-            .d("Goes for noticed debris only when at most this many blocks are between you and it (max 3). It also needs a visible face (touching air).")
-            .a(Integer.valueOf(3))
-            .a(0, 3)
-            .b(0, 3)
-            .a((com.duelsenjoyer.client.setting.Setting.I_a)this::b)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-blocks-between")
+            .title("Max Blocks In Between")
+            .description("Goes for noticed debris only when at most this many blocks are between you and it (max 3). It also needs a visible face (touching air).")
+            .defaultValue(Integer.valueOf(3))
+            .range(0, 3)
+            .sliderRange(0, 3)
+            .visible((com.duelsenjoyer.client.setting.Setting.VisibleCondition)this::b)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_z = this.f_w
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("branch-length")
-            .c("Tunnel Length")
-            .d("Length of each straight tunnel piece before it turns (random inside the span, now and then a short jog).")
-            .a(24.0, 48.0)
-            .b(4.0, 64.0)
-            .c(4.0, 48.0)
-            .a(0)
-            .a((com.duelsenjoyer.client.setting.Setting.I_a)this::b)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("branch-length")
+            .title("Tunnel Length")
+            .description("Length of each straight tunnel piece before it turns (random inside the span, now and then a short jog).")
+            .defaultValue(24.0, 48.0)
+            .range(4.0, 64.0)
+            .sliderRange(4.0, 48.0)
+            .decimalPlaces(0)
+            .visible((com.duelsenjoyer.client.setting.Setting.VisibleCondition)this::b)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_A = this.f_w
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("side-branches")
-            .c("Side Branch Chance")
-            .d("Chance (%) that a tunnel piece gets a short side branch to the left or right.")
-            .a(Integer.valueOf(15))
-            .a(0, 100)
-            .b(0, 100)
-            .a((com.duelsenjoyer.client.setting.Setting.I_a)this::b)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("side-branches")
+            .title("Side Branch Chance")
+            .description("Chance (%) that a tunnel piece gets a short side branch to the left or right.")
+            .defaultValue(Integer.valueOf(15))
+            .range(0, 100)
+            .sliderRange(0, 100)
+            .visible((com.duelsenjoyer.client.setting.Setting.VisibleCondition)this::b)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_B = this.f_w
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("side-branch-length")
-            .c("Side Branch Length")
-            .d("How far a side branch goes before it comes back to the main tunnel.")
-            .a(4.0, 9.0)
-            .b(2.0, 32.0)
-            .c(2.0, 20.0)
-            .a(0)
-            .a(() -> this.b() && this.f_A.get() > 0)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("side-branch-length")
+            .title("Side Branch Length")
+            .description("How far a side branch goes before it comes back to the main tunnel.")
+            .defaultValue(4.0, 9.0)
+            .range(2.0, 32.0)
+            .sliderRange(2.0, 20.0)
+            .decimalPlaces(0)
+            .visible(() -> this.b() && this.f_A.get() > 0)
+            .build()
       );
-   private final com.duelsenjoyer.client.setting.SettingGroup f_C = this.f_f.a("Unlegit");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_C = this.settings.createGroup("Unlegit");
    private final com.duelsenjoyer.client.setting.Setting<AncientDebrisFarmer.I_b> f_D = this.f_C
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("known-debris"))
-                     .d(
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("known-debris"))
+                     .description(
                         "Exposed Only: goes for debris that touches air (works on servers with anti-xray, which show fake ore inside solid rock). Everything: every debris block your client knows (singleplayer / servers without anti-xray)."
                      ))
-                  .a(AncientDebrisFarmer.I_b.ExposedOnly))
-               .a(() -> !this.b()))
-            .a()
+                  .defaultValue(AncientDebrisFarmer.I_b.ExposedOnly))
+               .visible(() -> !this.b()))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<String> f_E = this.f_C
-      .a(
-         new StringSetting.I_a()
-            .b("world-seed")
-            .c("World Seed")
-            .d(
+      .add(
+         new StringSetting.Builder()
+            .name("world-seed")
+            .title("World Seed")
+            .description(
                "The Nether seed of the server (a number or the text used to create the world). With it, every debris position is calculated from the world generation, also the ones anti-xray hides in solid rock, and the bot digs straight to them: by far the highest rate. Empty = off. Only right for worlds generated by vanilla 1.18 or newer."
             )
-            .a("")
-            .a(() -> !this.b())
-            .c()
+            .defaultValue("")
+            .visible(() -> !this.b())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_F = this.f_C
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("debris-range")
-            .d("Known debris within this many blocks is mined before tunnelling on.")
-            .a(Integer.valueOf(24))
-            .a(4, 64)
-            .b(4, 48)
-            .a(() -> !this.b())
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("debris-range")
+            .description("Known debris within this many blocks is mined before tunnelling on.")
+            .defaultValue(Integer.valueOf(24))
+            .range(4, 64)
+            .sliderRange(4, 48)
+            .visible(() -> !this.b())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_G = this.f_C
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("tunnel-length")
-            .d("Length of each straight tunnel before it shifts sideways and comes back (serpentine strip mine).")
-            .a(Integer.valueOf(32))
-            .a(8, 256)
-            .b(8, 96)
-            .a(() -> !this.b())
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("tunnel-length")
+            .description("Length of each straight tunnel before it shifts sideways and comes back (serpentine strip mine).")
+            .defaultValue(Integer.valueOf(32))
+            .range(8, 256)
+            .sliderRange(8, 96)
+            .visible(() -> !this.b())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_H = this.f_C
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("tunnel-spacing")
-            .d("Distance between parallel tunnels. 3 = two blocks of rock in between, every block gets seen from a tunnel.")
-            .a(Integer.valueOf(3))
-            .a(2, 8)
-            .b(2, 8)
-            .a(() -> !this.b())
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("tunnel-spacing")
+            .description("Distance between parallel tunnels. 3 = two blocks of rock in between, every block gets seen from a tunnel.")
+            .defaultValue(Integer.valueOf(3))
+            .range(2, 8)
+            .sliderRange(2, 8)
+            .visible(() -> !this.b())
+            .build()
       );
-   private final com.duelsenjoyer.client.setting.SettingGroup f_I = this.f_f.a("Movement");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_I = this.settings.createGroup("Movement");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_J = this.f_I
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("wait-for-server")
-            .c("Wait For Server")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("wait-for-server")
+            .title("Wait For Server")
+            .description(
                "Only steps into a freshly mined block after the server confirmed that block (it already mines the next blocks meanwhile). Off: walks on right away, which is fine on normal servers; it switches itself on for a while after a setback or a block the server put back."
             )
-            .a(false)
-            .a()
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_K = this.f_I
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("smooth-tunnelling")
-            .c("Smooth Tunnelling")
-            .d("In straight tunnels it keeps walking and leans into the next block while mining it, instead of stopping in every block.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("smooth-tunnelling")
+            .title("Smooth Tunnelling")
+            .description("In straight tunnels it keeps walking and leans into the next block while mining it, instead of stopping in every block.")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_L = this.f_I
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("sprint")
-            .d("Sprints through straight tunnels where the way ahead is already open, like a player holding sprint (about 30% faster, uses a bit more food).")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("sprint")
+            .description("Sprints through straight tunnels where the way ahead is already open, like a player holding sprint (about 30% faster, uses a bit more food).")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_M = this.f_I
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("watchdog")
-            .c("Stuck Watchdog (s)")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("watchdog")
+            .title("Stuck Watchdog (s)")
+            .description(
                "When nothing was mined and no new block reached for this many seconds, it plans again; if that does not help it turns, backs off and starts a new branch (and relocates with RTP if that is on)."
             )
-            .a(Integer.valueOf(8))
-            .a(3, 60)
-            .b(3, 30)
-            .a()
+            .defaultValue(Integer.valueOf(8))
+            .range(3, 60)
+            .sliderRange(3, 30)
+            .build()
       );
-   private final com.duelsenjoyer.client.setting.SettingGroup f_N = this.f_f.a("Safety");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_N = this.settings.createGroup("Safety");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_O = this.f_N
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("seal-lava")
-            .d("Places a block into lava that appears next to you (and walls off mobs) instead of only backing off.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("seal-lava")
+            .description("Places a block into lava that appears next to you (and walls off mobs) instead of only backing off.")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<List<Item>> f_P = this.f_N
-      .a(
-         new com.duelsenjoyer.client.setting.ItemListSetting.I_a()
-            .b("seal-blocks")
-            .d("Blocks used to seal lava and holes (cheap full blocks).")
-            .a(Items.NETHERRACK, Items.COBBLESTONE, Items.COBBLED_DEEPSLATE, Items.BLACKSTONE, Items.BASALT, Items.STONE, Items.DIRT)
-            .a(var0 -> var0 instanceof BlockItem)
-            .a(this.f_O::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.ItemListSetting.Builder()
+            .name("seal-blocks")
+            .description("Blocks used to seal lava and holes (cheap full blocks).")
+            .defaultValue(Items.NETHERRACK, Items.COBBLESTONE, Items.COBBLED_DEEPSLATE, Items.BLACKSTONE, Items.BASALT, Items.STONE, Items.DIRT)
+            .filter(var0 -> var0 instanceof BlockItem)
+            .visible(this.f_O::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_Q = this.f_N
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("keep-blocks")
-            .d("Seal blocks that are never dropped when the inventory is full.")
-            .a(Integer.valueOf(64))
-            .a(0, 512)
-            .b(0, 256)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("keep-blocks")
+            .description("Seal blocks that are never dropped when the inventory is full.")
+            .defaultValue(Integer.valueOf(64))
+            .range(0, 512)
+            .sliderRange(0, 256)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_R = this.f_N
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("eat-hunger")
-            .d("Eats when the food bar is at or below this (20 = full).")
-            .a(Integer.valueOf(14))
-            .a(1, 19)
-            .b(1, 19)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("eat-hunger")
+            .description("Eats when the food bar is at or below this (20 = full).")
+            .defaultValue(Integer.valueOf(14))
+            .range(1, 19)
+            .sliderRange(1, 19)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_S = this.f_N
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("golden-apple-health")
-            .d("Eats a golden apple at or below this health (half hearts, absorption counts).")
-            .a(Integer.valueOf(12))
-            .a(0, 20)
-            .b(0, 20)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("golden-apple-health")
+            .description("Eats a golden apple at or below this health (half hearts, absorption counts).")
+            .defaultValue(Integer.valueOf(12))
+            .range(0, 20)
+            .sliderRange(0, 20)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_T = this.f_N
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("retreat-health")
-            .d("At or below this health it stops, backs off a few blocks through its own tunnel and heals.")
-            .a(Integer.valueOf(10))
-            .a(1, 20)
-            .b(1, 20)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("retreat-health")
+            .description("At or below this health it stops, backs off a few blocks through its own tunnel and heals.")
+            .defaultValue(Integer.valueOf(10))
+            .range(1, 20)
+            .sliderRange(1, 20)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_U = this.f_N
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("resume-health")
-            .d("Health at which it goes on after retreating.")
-            .a(Integer.valueOf(18))
-            .a(2, 20)
-            .b(2, 20)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("resume-health")
+            .description("Health at which it goes on after retreating.")
+            .defaultValue(Integer.valueOf(18))
+            .range(2, 20)
+            .sliderRange(2, 20)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_V = this.f_N
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("auto-disconnect").d("Leaves the server when health drops very low (and turns itself off).").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("auto-disconnect").description("Leaves the server when health drops very low (and turns itself off).").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_W = this.f_N
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("disconnect-health")
-            .d("Health (half hearts) at or below which it disconnects.")
-            .a(Integer.valueOf(5))
-            .a(1, 19)
-            .b(1, 19)
-            .a(this.f_V::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("disconnect-health")
+            .description("Health (half hearts) at or below which it disconnects.")
+            .defaultValue(Integer.valueOf(5))
+            .range(1, 19)
+            .sliderRange(1, 19)
+            .visible(this.f_V::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<AncientDebrisFarmer.I_c> f_X = this.f_N
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("mobs"))
-                  .d("Fight: hits hostile mobs that come close. Wall Off: blocks the tunnel towards them. Ignore: does nothing (not recommended)."))
-               .a(AncientDebrisFarmer.I_c.Fight))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("mobs"))
+                  .description("Fight: hits hostile mobs that come close. Wall Off: blocks the tunnel towards them. Ignore: does nothing (not recommended)."))
+               .defaultValue(AncientDebrisFarmer.I_c.Fight))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_Y = this.f_N
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("mob-range")
-            .d("Hostile mobs closer than this (and in sight) interrupt the work.")
-            .a(Integer.valueOf(6))
-            .a(3, 16)
-            .b(3, 16)
-            .a(() -> this.f_X.get() != AncientDebrisFarmer.I_c.Ignore)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("mob-range")
+            .description("Hostile mobs closer than this (and in sight) interrupt the work.")
+            .defaultValue(Integer.valueOf(6))
+            .range(3, 16)
+            .sliderRange(3, 16)
+            .visible(() -> this.f_X.get() != AncientDebrisFarmer.I_c.Ignore)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_Z = this.f_N
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("keep-durability")
-            .d("A pickaxe with this little durability left is never used (it stops before it breaks).")
-            .a(Integer.valueOf(30))
-            .a(1, 500)
-            .b(1, 200)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("keep-durability")
+            .description("A pickaxe with this little durability left is never used (it stops before it breaks).")
+            .defaultValue(Integer.valueOf(30))
+            .range(1, 500)
+            .sliderRange(1, 200)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_aa = this.f_N
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("drop-junk")
-            .d("When the inventory is full, throws junk (and surplus seal blocks) behind you. Debris is never dropped.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("drop-junk")
+            .description("When the inventory is full, throws junk (and surplus seal blocks) behind you. Debris is never dropped.")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<List<Item>> f_ab = this.f_N
-      .a(
-         new com.duelsenjoyer.client.setting.ItemListSetting.I_a()
-            .b("junk-items")
-            .d("Items that may be thrown away when the inventory is full.")
-            .a(
+      .add(
+         new com.duelsenjoyer.client.setting.ItemListSetting.Builder()
+            .name("junk-items")
+            .description("Items that may be thrown away when the inventory is full.")
+            .defaultValue(
                Items.NETHERRACK,
                Items.GRAVEL,
                Items.FLINT,
@@ -437,265 +437,265 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
                Items.BLACKSTONE,
                Items.NETHER_BRICK
             )
-            .a(this.f_aa::get)
-            .a()
+            .visible(this.f_aa::get)
+            .build()
       );
-   private final com.duelsenjoyer.client.setting.SettingGroup f_ac = this.f_f.a("Pickaxe Repair");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_ac = this.settings.createGroup("Pickaxe Repair");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_ad = this.f_ac
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("repair-pickaxe")
-            .c("Repair With Mending")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("repair-pickaxe")
+            .title("Repair With Mending")
+            .description(
                "When a Mending pickaxe gets low it repairs it with XP before going on: throws XP bottles at your feet (pickaxe in hand) and mines nether quartz / nether gold ore it sees (they drop XP). Without Mending it switches to a spare pickaxe and stops before the last one breaks."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_ae = this.f_ac
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("repair-below")
-            .c("Repair Below")
-            .d("Starts repairing when the pickaxe has this much durability left.")
-            .a(Integer.valueOf(200))
-            .a(10, 2000)
-            .b(10, 1000)
-            .a(this.f_ad::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("repair-below")
+            .title("Repair Below")
+            .description("Starts repairing when the pickaxe has this much durability left.")
+            .defaultValue(Integer.valueOf(200))
+            .range(10, 2000)
+            .sliderRange(10, 1000)
+            .visible(this.f_ad::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_af = this.f_ac
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("repair-until")
-            .c("Repair Until (%)")
-            .d("Stops repairing at this much durability (percent of the maximum).")
-            .a(Integer.valueOf(90))
-            .a(20, 100)
-            .b(20, 100)
-            .a(this.f_ad::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("repair-until")
+            .title("Repair Until (%)")
+            .description("Stops repairing at this much durability (percent of the maximum).")
+            .defaultValue(Integer.valueOf(90))
+            .range(20, 100)
+            .sliderRange(20, 100)
+            .visible(this.f_ad::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_ag = this.f_ac
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("xp-bottles")
-            .c("Use XP Bottles")
-            .d("Throws Bottles o' Enchanting from the inventory at your feet (pickaxe stays in the hand) to repair it.")
-            .a(true)
-            .a(this.f_ad::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("xp-bottles")
+            .title("Use XP Bottles")
+            .description("Throws Bottles o' Enchanting from the inventory at your feet (pickaxe stays in the hand) to repair it.")
+            .defaultValue(true)
+            .visible(this.f_ad::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_ah = this.f_ac
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("xp-ores")
-            .c("Mine XP Ores")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("xp-ores")
+            .title("Mine XP Ores")
+            .description(
                "While repairing it also mines nether quartz and nether gold ore it can see (same sight rules as debris) with the Mending pickaxe and collects the XP. Not with Silk Touch (no XP)."
             )
-            .a(true)
-            .a(this.f_ad::get)
-            .a()
+            .defaultValue(true)
+            .visible(this.f_ad::get)
+            .build()
       );
-   private final com.duelsenjoyer.client.setting.SettingGroup f_ai = this.f_f.a("Relocate");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_ai = this.settings.createGroup("Relocate");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_aj = this.f_ai
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("rtp-when-bad")
-            .c("RTP When Area Is Bad")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("rtp-when-bad")
+            .title("RTP When Area Is Bad")
+            .description(
                "Sends the RTP command when the area is bad (heavily mined by others, too much lava, no debris for a while, or stuck), then digs down in a safe staircase to the mining height and goes on. Never while in danger."
             )
-            .a(false)
-            .a()
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<String> f_ak = this.f_ai
-      .a(
-         new StringSetting.I_a()
-            .b("rtp-command")
-            .c("RTP Command")
-            .d("Command that teleports you to a random place in the Nether, without the slash.")
-            .a("rtp")
-            .a(this.f_aj::get)
-            .c()
+      .add(
+         new StringSetting.Builder()
+            .name("rtp-command")
+            .title("RTP Command")
+            .description("Command that teleports you to a random place in the Nether, without the slash.")
+            .defaultValue("rtp")
+            .visible(this.f_aj::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_al = this.f_ai
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("rtp-no-debris")
-            .c("No Debris For (min)")
-            .d("Relocates when no debris was found for this many minutes.")
-            .a(Integer.valueOf(10))
-            .a(1, 120)
-            .b(1, 60)
-            .a(this.f_aj::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("rtp-no-debris")
+            .title("No Debris For (min)")
+            .description("Relocates when no debris was found for this many minutes.")
+            .defaultValue(Integer.valueOf(10))
+            .range(1, 120)
+            .sliderRange(1, 60)
+            .visible(this.f_aj::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_am = this.f_ai
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("rtp-mined")
-            .c("Mined Area (%)")
-            .d("Relocates when this much of the rock around you (24 blocks) at your height belongs to other players' tunnels.")
-            .a(Integer.valueOf(20))
-            .a(5, 90)
-            .b(5, 60)
-            .a(this.f_aj::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("rtp-mined")
+            .title("Mined Area (%)")
+            .description("Relocates when this much of the rock around you (24 blocks) at your height belongs to other players' tunnels.")
+            .defaultValue(Integer.valueOf(20))
+            .range(5, 90)
+            .sliderRange(5, 60)
+            .visible(this.f_aj::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_an = this.f_ai
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("rtp-lava")
-            .c("Lava (%)")
-            .d("Relocates when this much of the area around you at your height is lava.")
-            .a(Integer.valueOf(35))
-            .a(5, 90)
-            .b(5, 80)
-            .a(this.f_aj::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("rtp-lava")
+            .title("Lava (%)")
+            .description("Relocates when this much of the area around you at your height is lava.")
+            .defaultValue(Integer.valueOf(35))
+            .range(5, 90)
+            .sliderRange(5, 80)
+            .visible(this.f_aj::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_ao = this.f_ai
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("rtp-cooldown")
-            .c("RTP Cooldown (s)")
-            .d("Minimum time between two RTP commands (the server's cooldown or more).")
-            .a(Integer.valueOf(300))
-            .a(10, 3600)
-            .b(10, 900)
-            .a(this.f_aj::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("rtp-cooldown")
+            .title("RTP Cooldown (s)")
+            .description("Minimum time between two RTP commands (the server's cooldown or more).")
+            .defaultValue(Integer.valueOf(300))
+            .range(10, 3600)
+            .sliderRange(10, 900)
+            .visible(this.f_aj::get)
+            .build()
       );
-   private final com.duelsenjoyer.client.setting.SettingGroup f_ap = this.f_f.a("Human");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_ap = this.settings.createGroup("Human");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_aq = this.f_ap
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("human-mode")
-            .d("Moves like a person: eased, slightly shaky turns, reaction times, small pauses, uneven walking speed and little mistakes (glances around).")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("human-mode")
+            .description("Moves like a person: eased, slightly shaky turns, reaction times, small pauses, uneven walking speed and little mistakes (glances around).")
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_ar = this.f_ap
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("turn-speed")
-            .d("How fast it turns in human mode (degrees per tick, a new value per turn).")
-            .a(9.0, 18.0)
-            .b(2.0, 60.0)
-            .c(2.0, 40.0)
-            .a("°")
-            .a(this.f_aq::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("turn-speed")
+            .description("How fast it turns in human mode (degrees per tick, a new value per turn).")
+            .defaultValue(9.0, 18.0)
+            .range(2.0, 60.0)
+            .sliderRange(2.0, 40.0)
+            .unit("°")
+            .visible(this.f_aq::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_as = this.f_ap
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("reaction-time")
-            .d("Wait before it starts on the next block or step.")
-            .a(80.0, 220.0)
-            .b(0.0, 1000.0)
-            .c(0.0, 600.0)
-            .a("ms")
-            .a(this.f_aq::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("reaction-time")
+            .description("Wait before it starts on the next block or step.")
+            .defaultValue(80.0, 220.0)
+            .range(0.0, 1000.0)
+            .sliderRange(0.0, 600.0)
+            .unit("ms")
+            .visible(this.f_aq::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_at = this.f_ap
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("pause-chance")
-            .d("Chance (%) per step to stop for a moment.")
-            .a(Integer.valueOf(3))
-            .a(0, 50)
-            .b(0, 20)
-            .a(this.f_aq::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("pause-chance")
+            .description("Chance (%) per step to stop for a moment.")
+            .defaultValue(Integer.valueOf(3))
+            .range(0, 50)
+            .sliderRange(0, 20)
+            .visible(this.f_aq::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_au = this.f_ap
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("pause-time")
-            .d("How long such a pause lasts.")
-            .a(400.0, 1600.0)
-            .b(0.0, 10000.0)
-            .c(0.0, 4000.0)
-            .a("ms")
-            .a(this.f_aq::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("pause-time")
+            .description("How long such a pause lasts.")
+            .defaultValue(400.0, 1600.0)
+            .range(0.0, 10000.0)
+            .sliderRange(0.0, 4000.0)
+            .unit("ms")
+            .visible(this.f_aq::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_av = this.f_ap
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("small-mistakes")
-            .d("Now and then looks around, stutters while walking or stands slightly off-centre (never anything unsafe).")
-            .a(true)
-            .a(this.f_aq::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("small-mistakes")
+            .description("Now and then looks around, stutters while walking or stands slightly off-centre (never anything unsafe).")
+            .defaultValue(true)
+            .visible(this.f_aq::get)
+            .build()
       );
-   private final com.duelsenjoyer.client.setting.SettingGroup f_aw = this.f_f.a("Delays");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_aw = this.settings.createGroup("Delays");
    private final com.duelsenjoyer.client.setting.RangeSetting f_ax = this.f_aw
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("break-delay")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("break-delay")
+            .description(
                "Wait after a block broke before the next one is started (0 = none, fastest: with an instant-mining pickaxe even a short wait halves the speed)."
             )
-            .a(0.0, 0.0)
-            .b(0.0, 2000.0)
-            .c(0.0, 500.0)
-            .a("ms")
-            .a()
+            .defaultValue(0.0, 0.0)
+            .range(0.0, 2000.0)
+            .sliderRange(0.0, 500.0)
+            .unit("ms")
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_ay = this.f_aw
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("place-delay")
-            .d("Wait between two placed blocks (sealing).")
-            .a(60.0, 140.0)
-            .b(0.0, 2000.0)
-            .c(0.0, 500.0)
-            .a("ms")
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("place-delay")
+            .description("Wait between two placed blocks (sealing).")
+            .defaultValue(60.0, 140.0)
+            .range(0.0, 2000.0)
+            .sliderRange(0.0, 500.0)
+            .unit("ms")
+            .build()
       );
-   private final com.duelsenjoyer.client.setting.SettingGroup f_az = this.f_f.a("HUD");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_az = this.settings.createGroup("HUD");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_aA = this.f_az
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hud").d("Small panel with status, debris found, time and danger warnings.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hud").description("Small panel with status, debris found, time and danger warnings.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<AncientDebrisFarmer.I_a> f_aB = this.f_az
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("hud-corner"))
-                     .d("Screen corner of the panel."))
-                  .a(AncientDebrisFarmer.I_a.TopLeft))
-               .a(this.f_aA::get))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("hud-corner"))
+                     .description("Screen corner of the panel."))
+                  .defaultValue(AncientDebrisFarmer.I_a.TopLeft))
+               .visible(this.f_aA::get))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_aC = this.f_az
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("hud-x")
-            .c("HUD Offset X")
-            .d("Distance from the side of the screen.")
-            .a(Integer.valueOf(4))
-            .a(0, 2000)
-            .b(0, 400)
-            .a(this.f_aA::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("hud-x")
+            .title("HUD Offset X")
+            .description("Distance from the side of the screen.")
+            .defaultValue(Integer.valueOf(4))
+            .range(0, 2000)
+            .sliderRange(0, 400)
+            .visible(this.f_aA::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_aD = this.f_az
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("hud-y")
-            .c("HUD Offset Y")
-            .d("Distance from the top / bottom of the screen.")
-            .a(Integer.valueOf(60))
-            .a(0, 2000)
-            .b(0, 400)
-            .a(this.f_aA::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("hud-y")
+            .title("HUD Offset Y")
+            .description("Distance from the top / bottom of the screen.")
+            .defaultValue(Integer.valueOf(60))
+            .range(0, 2000)
+            .sliderRange(0, 400)
+            .visible(this.f_aA::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_aE = this.f_az
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("toasts").d("Pop-up notes for debris found and dangers.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("toasts").description("Pop-up notes for debris found and dangers.").defaultValue(true).build());
    private final com.duelsenjoyer.client.util.world.WorldF f_aF = new com.duelsenjoyer.client.util.world.WorldF();
    private final com.duelsenjoyer.client.util.world.WorldD f_aG = new com.duelsenjoyer.client.util.world.WorldD();
    private final com.duelsenjoyer.client.util.world.WorldC f_aH = new com.duelsenjoyer.client.util.world.WorldC(this.f_aF);
@@ -830,7 +830,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
       } else if (!var4.getFluidState().isEmpty()) {
          return 2;
       } else {
-         return com.duelsenjoyer.client.util.world.WorldF.a(var4, this.f_a.level, this.f_db.set(var1, var2, var3)) ? 1 : 0;
+         return com.duelsenjoyer.client.util.world.WorldF.a(var4, this.mc.level, this.f_db.set(var1, var2, var3)) ? 1 : 0;
       }
    };
    private double f_dd;
@@ -841,7 +841,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
       @Override
       public boolean a(int var1, int var2, int var3) {
          BlockState var4 = AncientDebrisFarmer.this.f_aF.a(var1, var2, var3);
-         return var4 == null || !var4.getCollisionShape(AncientDebrisFarmer.this.f_a.level, this.f_b.set(var1, var2, var3)).isEmpty();
+         return var4 == null || !var4.getCollisionShape(AncientDebrisFarmer.this.mc.level, this.f_b.set(var1, var2, var3)).isEmpty();
       }
 
       @Override
@@ -858,7 +858,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
 
    public AncientDebrisFarmer() {
       super(
-         com.duelsenjoyer.client.module.Category.f_a,
+         com.duelsenjoyer.client.module.Category.DUELS_ENJOYER,
          "ancient-debris-farmer",
          "Auto Debris Farmer",
          "Bot that mines ancient debris in the Nether. Stand in the Nether with a diamond or netherite pickaxe, food and some netherrack, pick Legit or Unlegit and turn it on: it digs tunnels at the set height (Y 15 recommended) and mines the debris it finds. Avoids lava, falls and mobs, eats, manages pickaxes and the inventory. Keeps working while you are tabbed out (Tabout)."
@@ -876,7 +876,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_aT = System.currentTimeMillis();
       this.f_aX = 0;
       this.f_aY = -1;
@@ -904,7 +904,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    }
 
    private void c() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       String var2 = this.b()
          ? com.duelsenjoyer.client.Lang.a(
             "Legit: digs branch tunnels at Y %d and only mines debris it can really see (max %d blocks away).", this.f_r.get(), this.f_x.get()
@@ -913,7 +913,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
       this.a(var2 + " " + com.duelsenjoyer.client.Lang.a("Needs: diamond or netherite pickaxe (spares help), food, netherrack to seal lava."));
       String var3 = null;
       if (var1 != null) {
-         if (this.f_a.level != null && this.f_a.level.dimension() != Level.NETHER) {
+         if (this.mc.level != null && this.mc.level.dimension() != Level.NETHER) {
             var3 = com.duelsenjoyer.client.Lang.a("Go to the Nether, it starts there");
          } else if (this.c(var1, Blocks.ANCIENT_DEBRIS.defaultBlockState()) < 0) {
             var3 = com.duelsenjoyer.client.Lang.a("No diamond or netherite pickaxe in your inventory");
@@ -935,7 +935,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
       }
 
       this.a(
-         this.f_d,
+         this.title,
          var3 != null ? var3 : (this.b() ? com.duelsenjoyer.client.Lang.a("Legit") : com.duelsenjoyer.client.Lang.a("Unlegit")) + " · Y " + this.f_r.get(),
          var3 != null ? -42418 : -9640549
       );
@@ -991,7 +991,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_bv = null;
       if (this.f_bS) {
          this.B();
@@ -999,8 +999,8 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
 
       this.z();
       CombatTimingUtil.a(this);
-      if (this.f_a.gameMode != null && this.f_a.gameMode.isDestroying()) {
-         this.f_a.gameMode.stopDestroyBlock();
+      if (this.mc.gameMode != null && this.mc.gameMode.isDestroying()) {
+         this.mc.gameMode.stopDestroyBlock();
       }
 
       this.f_bh = null;
@@ -1023,7 +1023,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
       if (var1.f_a instanceof ClientboundBlockChangedAckPacket var2) {
          this.f_cj = Math.max(this.f_cj, var2.sequence());
       } else if (var1.f_a instanceof ClientboundPlayerPositionPacket var3) {
-         LocalPlayer var7 = this.f_a.player;
+         LocalPlayer var7 = this.mc.player;
          boolean var5 = this.f_cK != AncientDebrisFarmer.I_e.NONE
             || var7 != null && !var3.relatives().contains(Relative.X) && var3.change().position().distanceToSqr(var7.position()) > 64.0;
          if (!var5) {
@@ -1107,7 +1107,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
 
    public static boolean a() {
       AncientDebrisFarmer var0 = f_m;
-      if (var0 != null && var0.i()) {
+      if (var0 != null && var0.isActive()) {
          Minecraft var1 = Minecraft.getInstance();
          LocalPlayer var2 = var1.player;
          if (var2 == null || var1.gameMode == null || var1.level == null || var2.isUsingItem()) {
@@ -1142,17 +1142,17 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
       this.f_aR++;
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null) {
          this.f_bH = this.f_bI = this.f_bJ = this.f_bK = this.f_bL = this.f_bM = false;
-         if (this.f_a.level != this.f_aS) {
+         if (this.mc.level != this.f_aS) {
             if (this.f_aS != null) {
                this.d();
             }
 
-            this.f_aS = this.f_a.level;
+            this.f_aS = this.mc.level;
          }
 
          this.f_cm = this.f_cl;
@@ -1166,7 +1166,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
          }
 
          try {
-            this.f_aF.a(this.f_a.level);
+            this.f_aF.a(this.mc.level);
             this.f_aF.b();
             this.f_cB.clear();
             this.f_aH.b();
@@ -1194,7 +1194,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
          }
 
          if (!this.w(var1)) {
-            if (this.f_a.level.dimension() != Level.NETHER) {
+            if (this.mc.level.dimension() != Level.NETHER) {
                this.f_aU = "Not in the Nether";
                this.f_bv = null;
                this.f_aI.a();
@@ -1208,7 +1208,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
                   if (!this.f_bS || !this.J(var1)) {
                      if (!this.G(var1)) {
                         if (!this.J(var1)) {
-                           if (this.f_a.gui.screen() != null) {
+                           if (this.mc.gui.screen() != null) {
                               this.f_aU = "Paused (menu open)";
                               this.f_bv = null;
                               this.f_aI.a();
@@ -1222,11 +1222,11 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
                                              this.f_aG.a(com.duelsenjoyer.client.util.world.WorldE.a(this.f_E.get()));
                                              this.f_aG
                                                 .a(
-                                                   this.f_a.level,
+                                                   this.mc.level,
                                                    var1.blockPosition(),
                                                    this.f_aR,
                                                    8,
-                                                   Math.max(this.f_a.level.getMinY() + 5, var2 - 12),
+                                                   Math.max(this.mc.level.getMinY() + 5, var2 - 12),
                                                    var2 + 16,
                                                    3,
                                                    20,
@@ -1299,7 +1299,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
                BlockState var12 = this.f_aF.a(var10, var9, var11);
                if (var12 != null && var12.getFluidState().isEmpty() && !this.f_aF.b(var10, var9, var11)) {
                   BlockPos var13 = new BlockPos(var10, var9, var11);
-                  VoxelShape var14 = var12.getCollisionShape(this.f_a.level, var13);
+                  VoxelShape var14 = var12.getCollisionShape(this.mc.level, var13);
                   if (!var14.isEmpty()
                      && var2.intersects(var14.bounds().move(var13))
                      && this.f_aF.a(var12, var10, var9, var11)
@@ -1377,13 +1377,13 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    }
 
    private void t() {
-      com.duelsenjoyer.client.setting.RangeSetting.I_b var1 = this.f_z.get();
-      com.duelsenjoyer.client.setting.RangeSetting.I_b var2 = this.f_B.get();
-      this.f_aJ.f_f = (int)Math.round(var1.d());
-      this.f_aJ.f_g = (int)Math.round(var1.e());
+      com.duelsenjoyer.client.setting.RangeSetting.Range var1 = this.f_z.get();
+      com.duelsenjoyer.client.setting.RangeSetting.Range var2 = this.f_B.get();
+      this.f_aJ.f_f = (int)Math.round(var1.min());
+      this.f_aJ.f_g = (int)Math.round(var1.max());
       this.f_aJ.f_h = this.f_A.get();
-      this.f_aJ.f_i = (int)Math.round(var2.d());
-      this.f_aJ.f_j = (int)Math.round(var2.e());
+      this.f_aJ.f_i = (int)Math.round(var2.min());
+      this.f_aJ.f_j = (int)Math.round(var2.max());
    }
 
    private BlockPos u() {
@@ -1617,11 +1617,11 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    }
 
    private void a(AncientDebrisFarmer.I_f var1, int var2, boolean var3) {
-      LocalPlayer var4 = this.f_a.player;
+      LocalPlayer var4 = this.mc.player;
       this.f_aH.f_a = this.f_aO;
       this.f_aH.f_b = this.f_r.get();
       this.f_aH.f_c = var1 == AncientDebrisFarmer.I_f.EXPLORE ? 2.0 : 0.5;
-      this.f_aH.f_d = this.f_a.level.getMinY() + 6;
+      this.f_aH.f_d = this.mc.level.getMinY() + 6;
       this.f_aH.f_e = 118;
       this.f_aH.f_f = var2;
       this.f_aH.f_i = var3;
@@ -1635,7 +1635,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
       this.f_be = false;
       this.f_bh = var3;
       this.f_bi = 0;
-      this.f_bj = this.f(this.f_a.player);
+      this.f_bj = this.f(this.mc.player);
       this.f_bc = var1;
       this.f_bd = var2;
       this.f_bk = 1.7976931348623157E308;
@@ -1665,7 +1665,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    }
 
    private void a(AncientDebrisFarmer.I_f var1, BlockPos var2, BlockPos var3, com.duelsenjoyer.client.util.world.WorldC.I_b var4, boolean var5, int var6) {
-      LocalPlayer var7 = this.f_a.player;
+      LocalPlayer var7 = this.mc.player;
       this.a(var1, var6, var5);
       this.f_aH.a(var3, var4);
       this.f_be = true;
@@ -2034,7 +2034,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    private void d(LocalPlayer var1, BlockPos var2) {
       if (this.f_bv != null && this.f_bv.equals(var2) && this.f_bx == this.f_aR && this.f_bh != null) {
          BlockState var3 = this.f_aF.a(var2);
-         if (var3 != null && !(this.a(var1, var3) > 1.0) && ((ClientPlayerInteractionManagerAccessor)this.f_a.gameMode).ismet$getBlockBreakingCooldown() <= 0) {
+         if (var3 != null && !(this.a(var1, var3) > 1.0) && ((ClientPlayerInteractionManagerAccessor)this.mc.gameMode).ismet$getBlockBreakingCooldown() <= 0) {
             for (int var4 = this.f_bi; var4 < this.f_bh.size() && var4 <= this.f_bi + 2; var4++) {
                com.duelsenjoyer.client.util.world.WorldC.I_f var5 = this.f_bh.get(var4);
 
@@ -2065,7 +2065,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    }
 
    private boolean a(LocalPlayer var1, Vec3 var2, BlockPos var3) {
-      BlockHitResult var4 = this.f_a.level.clip(new ClipContext(var2, Vec3.atCenterOf(var3), Block.OUTLINE, Fluid.NONE, var1));
+      BlockHitResult var4 = this.mc.level.clip(new ClipContext(var2, Vec3.atCenterOf(var3), Block.OUTLINE, Fluid.NONE, var1));
       return var4 != null && var4.getType() == Type.BLOCK && var4.getBlockPos().equals(var3);
    }
 
@@ -2129,7 +2129,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
 
    private boolean e(BlockPos var1) {
       AABB var2 = new AABB(var1.getX() - 0.5, var1.getY(), var1.getZ() - 0.5, var1.getX() + 1.5, var1.getY() + 6, var1.getZ() + 1.5);
-      return !this.f_a.level.getEntitiesOfClass(FallingBlockEntity.class, var2, var0 -> true).isEmpty();
+      return !this.mc.level.getEntitiesOfClass(FallingBlockEntity.class, var2, var0 -> true).isEmpty();
    }
 
    private boolean b(BlockPos var1, com.duelsenjoyer.client.util.world.WorldC.I_f var2) {
@@ -2177,7 +2177,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
       if (this.f_aq.get()) {
          ThreadLocalRandom var3 = ThreadLocalRandom.current();
          if (var3.nextInt(100) < this.f_at.get()) {
-            this.f_bD = System.currentTimeMillis() + (long)this.f_au.get().a();
+            this.f_bD = System.currentTimeMillis() + (long)this.f_au.get().randomDouble();
          }
 
          if (this.f_av.get()) {
@@ -2315,12 +2315,12 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
 
          this.f_by = var2;
          this.f_bz = this.f_aR;
-         long var3 = this.f_aq.get() ? (long)(this.f_as.get().a() * (this.f_aR - this.f_bE > 10L ? 1.0 : 0.25)) : 0L;
-         long var5 = (long)this.f_ax.get().a() + var3;
+         long var3 = this.f_aq.get() ? (long)(this.f_as.get().randomDouble() * (this.f_aR - this.f_bE > 10L ? 1.0 : 0.25)) : 0L;
+         long var5 = (long)this.f_ax.get().randomDouble() + var3;
          this.f_bB = Math.max(this.f_bB, System.currentTimeMillis() + var5);
          ThreadLocalRandom var7 = ThreadLocalRandom.current();
          this.f_bA = this.f_aq.get() ? new Vec3((var7.nextDouble() - 0.5) * 0.5, (var7.nextDouble() - 0.5) * 0.5, (var7.nextDouble() - 0.5) * 0.5) : Vec3.ZERO;
-         this.f_ch = (float)this.f_ar.get().a();
+         this.f_ch = (float)this.f_ar.get().randomDouble();
       } else if (this.f_aR - this.f_cx > 1L) {
          this.f_bz = this.f_bz + (this.f_aR - this.f_cx - 1L);
       }
@@ -2391,7 +2391,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
       }
 
       if (this.b()) {
-         if (this.f_bc != AncientDebrisFarmer.I_f.DEBRIS && this.f_bc != AncientDebrisFarmer.I_f.RETREAT && !this.f_bZ && this.f_a.player != null && this.A(this.f_a.player) != null) {
+         if (this.f_bc != AncientDebrisFarmer.I_f.DEBRIS && this.f_bc != AncientDebrisFarmer.I_f.RETREAT && !this.f_bZ && this.mc.player != null && this.A(this.mc.player) != null) {
             this.f_bh = null;
             this.f_be = false;
          }
@@ -2622,7 +2622,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    }
 
    private boolean s(LocalPlayer var1) {
-      return !this.f_a.level.getEntitiesOfClass(ExperienceOrb.class, var1.getBoundingBox().inflate(6.0), var0 -> true).isEmpty();
+      return !this.mc.level.getEntitiesOfClass(ExperienceOrb.class, var1.getBoundingBox().inflate(6.0), var0 -> true).isEmpty();
    }
 
    private boolean b(LocalPlayer var1, int var2) {
@@ -2674,7 +2674,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
          if (CombatTimingUtil.a(this, 20, 5) && this.b(var1, var2)) {
             float var4 = this.a(var1, var1.getYRot(), 82.0F);
             if (var4 < 10.0F && this.f_aR >= this.f_cV) {
-               InventoryUtil.a(var5, var2x -> this.f_a.gameMode.useItem(var1, var2x));
+               InventoryUtil.a(var5, var2x -> this.mc.gameMode.useItem(var1, var2x));
                this.f_cV = this.f_aR + 3L + ThreadLocalRandom.current().nextInt(3);
             }
 
@@ -2732,7 +2732,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
          && this.f_cK == AncientDebrisFarmer.I_e.NONE
          && var3 - this.f_cM >= this.f_ao.get().intValue() * 1000L
          && this.v(var1)
-         && this.f_a.getConnection() != null) {
+         && this.mc.getConnection() != null) {
          String var5 = this.f_ak.get().trim();
 
          while (var5.startsWith("/")) {
@@ -2743,11 +2743,11 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
             return false;
          }
 
-         this.f_a.getConnection().sendCommand(var5);
+         this.mc.getConnection().sendCommand(var5);
          this.f_cM = var3;
          this.f_cL = var3;
          this.f_cO = var1.position();
-         this.f_cP = this.f_a.level;
+         this.f_cP = this.mc.level;
          this.f_cK = AncientDebrisFarmer.I_e.WAIT;
          this.f_bv = null;
          this.f_bh = null;
@@ -2772,7 +2772,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
       this.x(var1);
       if (this.f_cK == AncientDebrisFarmer.I_e.WAIT) {
          this.f_aU = "Teleporting (RTP)";
-         if (this.f_a.level != this.f_cP || var1.position().distanceToSqr(this.f_cO) > 4096.0) {
+         if (this.mc.level != this.f_cP || var1.position().distanceToSqr(this.f_cO) > 4096.0) {
             this.f_cK = AncientDebrisFarmer.I_e.ARRIVED;
             this.f_cN = var2;
             this.f_cT++;
@@ -2795,7 +2795,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
 
          this.f_cK = AncientDebrisFarmer.I_e.NONE;
          this.f_bo = null;
-         if (this.f_a.level.dimension() != Level.NETHER) {
+         if (this.mc.level.dimension() != Level.NETHER) {
             this.b(com.duelsenjoyer.client.Lang.a("RTP took you out of the Nether: set a Nether RTP command"));
          }
 
@@ -2901,7 +2901,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    }
 
    private void x() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       if (var1 != null) {
          if (this.f_cH) {
             if (!var1.isSprinting()) {
@@ -2921,12 +2921,12 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
       boolean var2 = this.f_bH || this.f_bI || this.f_bJ || this.f_bK || this.f_bL || this.f_bM;
       if (var2 || this.f_bR) {
          this.f_bR = var2;
-         this.a(this.f_a.options.keyUp, this.f_bH);
-         this.a(this.f_a.options.keyDown, this.f_bI);
-         this.a(this.f_a.options.keyLeft, this.f_bJ);
-         this.a(this.f_a.options.keyRight, this.f_bK);
-         this.a(this.f_a.options.keyJump, this.f_bL);
-         this.a(this.f_a.options.keyShift, this.f_bM);
+         this.a(this.mc.options.keyUp, this.f_bH);
+         this.a(this.mc.options.keyDown, this.f_bI);
+         this.a(this.mc.options.keyLeft, this.f_bJ);
+         this.a(this.mc.options.keyRight, this.f_bK);
+         this.a(this.mc.options.keyJump, this.f_bL);
+         this.a(this.mc.options.keyShift, this.f_bM);
       }
    }
 
@@ -2935,8 +2935,8 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    }
 
    private void y() {
-      LocalPlayer var1 = this.f_a.player;
-      if (this.f_cI && var1 != null && var1.isSprinting() && !a(this.f_a.options.keySprint)) {
+      LocalPlayer var1 = this.mc.player;
+      if (this.f_cI && var1 != null && var1.isSprinting() && !a(this.mc.options.keySprint)) {
          var1.setSprinting(false);
       }
 
@@ -2989,7 +2989,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
                if (!(var21 > var2)) {
                   BlockState var23 = this.f_aF.a(var8);
                   boolean var24 = this.f_aG.b(var13);
-                  if (var23 != null && (var23.is(Blocks.ANCIENT_DEBRIS) || var24 && com.duelsenjoyer.client.util.world.WorldD.a(this.f_a.level, var8))) {
+                  if (var23 != null && (var23.is(Blocks.ANCIENT_DEBRIS) || var24 && com.duelsenjoyer.client.util.world.WorldD.a(this.mc.level, var8))) {
                      int var25 = this.f_aF.d(var8.getX(), var8.getY(), var8.getZ());
                      if (var25 != 0) {
                         if (var25 > 0) {
@@ -3081,7 +3081,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
       ItemEntity var2 = null;
       double var3 = 36.0;
 
-      for (Entity var6 : this.f_a.level.entitiesForRendering()) {
+      for (Entity var6 : this.mc.level.entitiesForRendering()) {
          if (var6 instanceof ItemEntity var7 && var7.getItem().is(Items.ANCIENT_DEBRIS)) {
             double var8 = var6.distanceToSqr(var1);
             if (var8 < var3) {
@@ -3112,11 +3112,11 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    private boolean D(LocalPlayer var1) {
       float var2 = var1.getHealth() + var1.getAbsorptionAmount();
       if (this.f_V.get() && var2 <= this.f_W.get().intValue()) {
-         ClientPacketListener var3 = this.f_a.getConnection();
+         ClientPacketListener var3 = this.mc.getConnection();
          this.a(com.duelsenjoyer.client.Lang.a("Disconnected"), com.duelsenjoyer.client.Lang.a("Health too low"), -42418);
-         this.m();
+         this.disable();
          if (var3 != null) {
-            var3.getConnection().disconnect(Component.literal("[DuelsEnjoyer] " + this.f_d + ": " + com.duelsenjoyer.client.Lang.a("Health too low")));
+            var3.getConnection().disconnect(Component.literal("[DuelsEnjoyer] " + this.title + ": " + com.duelsenjoyer.client.Lang.a("Health too low")));
          }
 
          return true;
@@ -3411,7 +3411,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
       for (Direction var10 : Direction.values()) {
          BlockPos var11 = var2.relative(var10);
          BlockState var12 = this.f_aF.a(var11);
-         if (var12 != null && !var12.canBeReplaced() && var12.getFluidState().isEmpty() && !var12.getShape(this.f_a.level, var11).isEmpty()) {
+         if (var12 != null && !var12.canBeReplaced() && var12.getFluidState().isEmpty() && !var12.getShape(this.mc.level, var11).isEmpty()) {
             Vec3 var13 = Vec3.atCenterOf(var2).add(var10.getStepX() * 0.5, var10.getStepY() * 0.5, var10.getStepZ() * 0.5);
             if (!(var6.distanceToSqr(var13) > 19.360000000000003)) {
                BlockHitResult var14 = new BlockHitResult(var13, var10.getOpposite(), var11, false);
@@ -3420,9 +3420,9 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
                   return true;
                }
 
-               this.f_ca = var3 + (long)this.f_ay.get().a();
+               this.f_ca = var3 + (long)this.f_ay.get().randomDouble();
                return InventoryUtil.a(var5, var3x -> {
-                  this.f_a.gameMode.useItemOn(var1, var3x, var14);
+                  this.mc.gameMode.useItemOn(var1, var3x, var14);
                   com.duelsenjoyer.client.util.EntityUtil.a(var1, var3x);
                });
             }
@@ -3454,7 +3454,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
       LivingEntity var2 = null;
       double var3 = this.f_Y.get() * this.f_Y.get();
 
-      for (Entity var6 : this.f_a.level.entitiesForRendering()) {
+      for (Entity var6 : this.mc.level.entitiesForRendering()) {
          if (var6 instanceof Enemy && var6 instanceof LivingEntity var7 && var7.isAlive() && !(var6 instanceof Ghast)) {
             boolean var8 = var6 instanceof Mob var9 && var9.isAggressive();
             if ((!(var6 instanceof ZombifiedPiglin) && !(var6 instanceof Enderman) || var8)
@@ -3501,7 +3501,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
          && var1.getEyePosition().distanceToSqr(var2.getBoundingBox().getCenter()) <= var11 * var11
          && var1.getAttackStrengthScale(0.5F) >= 0.92F
          && var1.hasLineOfSight(var2)) {
-         this.f_a.gameMode.attack(var1, var2);
+         this.mc.gameMode.attack(var1, var2);
          com.duelsenjoyer.client.util.EntityUtil.a(var1);
       }
 
@@ -3535,9 +3535,9 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
             || this.f_aR - this.f_bV > 100L
             || var1.isInLava() && !var7;
          if (!var8 && CombatTimingUtil.a(this, 50, 3)) {
-            com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyUse, true);
+            com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyUse, true);
             if (!var1.isUsingItem() && (this.f_aR - this.f_bV) % 5L == 0L) {
-               this.f_a.gameMode.useItem(var1, InteractionHand.MAIN_HAND);
+               this.mc.gameMode.useItem(var1, InteractionHand.MAIN_HAND);
             }
 
             return true;
@@ -3599,8 +3599,8 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
          this.f_bW = -1;
       }
 
-      com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyUse, true);
-      this.f_a.gameMode.useItem(var1, InteractionHand.MAIN_HAND);
+      com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyUse, true);
+      this.mc.gameMode.useItem(var1, InteractionHand.MAIN_HAND);
       return true;
    }
 
@@ -3657,11 +3657,11 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
 
    private void B() {
       this.f_bS = false;
-      com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyUse, a(this.f_a.options.keyUse));
-      LocalPlayer var1 = this.f_a.player;
-      if (var1 != null && this.f_a.gameMode != null) {
+      com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyUse, a(this.mc.options.keyUse));
+      LocalPlayer var1 = this.mc.player;
+      if (var1 != null && this.mc.gameMode != null) {
          if (var1.isUsingItem()) {
-            this.f_a.gameMode.releaseUsingItem(var1);
+            this.mc.gameMode.releaseUsingItem(var1);
          }
 
          if (this.f_bT >= 0) {
@@ -3748,12 +3748,12 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
    private void a(String var1) {
       this.a(com.duelsenjoyer.client.Lang.a("Debris farmer stopped"), var1, -42418);
       this.a(var1);
-      this.m();
+      this.disable();
    }
 
    private void b(String var1) {
       if (!var1.equals(this.f_aV) || System.currentTimeMillis() > this.f_aW) {
-         this.a(this.f_d, var1, -42418);
+         this.a(this.title, var1, -42418);
       }
 
       this.f_aV = var1;
@@ -3762,17 +3762,17 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
 
    private void a(String var1, String var2, int var3) {
       if (this.f_aE.get()) {
-         com.duelsenjoyer.client.module.social.ClassV.a(var1, var2, var3);
+         com.duelsenjoyer.client.module.social.NotificationToastRenderer.a(var1, var2, var3);
       }
    }
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderWorldEvent var1) {
-      if (this.f_a.player != null) {
+      if (this.mc.player != null) {
          this.f_aI.d();
       }
 
-      if (this.f_v.get() && this.f_a.player != null) {
+      if (this.f_v.get() && this.mc.player != null) {
          if (this.f_bh != null) {
             for (int var2 = this.f_bi; var2 < this.f_bh.size() && var2 < this.f_bi + 24; var2++) {
                com.duelsenjoyer.client.util.world.WorldC.I_f var3 = this.f_bh.get(var2);
@@ -3799,7 +3799,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_aA.get() && !this.f_a.gui.hud.isHidden() && this.f_a.player != null) {
+      if (this.f_aA.get() && !this.mc.gui.hud.isHidden() && this.mc.player != null) {
          GuiGraphicsExtractor var2 = var1.f_a;
          long var3 = (System.currentTimeMillis() - this.f_aT) / 1000L;
          String var5 = com.duelsenjoyer.client.Lang.a(this.f_aU);
@@ -3838,10 +3838,10 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
             + com.duelsenjoyer.client.Lang.a("mined")
             + ": "
             + this.f_cz;
-         ItemStack var15 = this.f_a.player.getMainHandItem();
+         ItemStack var15 = this.mc.player.getMainHandItem();
          if (!var15.is(ItemTags.PICKAXES)) {
-            int var16 = this.c(this.f_a.player, Blocks.NETHERRACK.defaultBlockState());
-            var15 = var16 >= 0 ? this.f_a.player.getInventory().getItem(var16) : ItemStack.EMPTY;
+            int var16 = this.c(this.mc.player, Blocks.NETHERRACK.defaultBlockState());
+            var15 = var16 >= 0 ? this.mc.player.getInventory().getItem(var16) : ItemStack.EMPTY;
          }
 
          String var28 = null;
@@ -3863,7 +3863,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
          }
 
          boolean var29 = this.f_aV != null && var8 < this.f_aW;
-         float var19 = Math.max(Math.max(Render2DUtil.a(this.f_d), Render2DUtil.a(var5)), Math.max(Math.max(Render2DUtil.a(var6), Render2DUtil.a(var7)), Render2DUtil.a(var14)) * 0.85F);
+         float var19 = Math.max(Math.max(Render2DUtil.a(this.title), Render2DUtil.a(var5)), Math.max(Math.max(Render2DUtil.a(var6), Render2DUtil.a(var7)), Render2DUtil.a(var14)) * 0.85F);
          if (var28 != null) {
             var19 = Math.max(var19, Render2DUtil.a(var28) * 0.85F);
          }
@@ -3883,7 +3883,7 @@ public final class AncientDebrisFarmer extends com.duelsenjoyer.client.module.Mo
          int var27 = var29 ? -42418 : com.duelsenjoyer.client.theme.ThemeManager.k() | 0xFF000000;
          Render2DUtil.b(var2, var25, var26, var25 + var19, var26 + var21, 6.0F, var27, 0.92F);
          Render2DUtil.a(var2, var25 + 8.0F, var26 + 8.5F, 2.2F, var27);
-         Render2DUtil.b(var2, this.f_d, var25 + 14.0F, var26 + 4.5F, 1.0F, -723976);
+         Render2DUtil.b(var2, this.title, var25 + 14.0F, var26 + 4.5F, 1.0F, -723976);
          Render2DUtil.b(var2, var5, var25 + 8.0F, var26 + 16.0F, 0.9F, -723976);
          Render2DUtil.b(var2, var6, var25 + 8.0F, var26 + 26.0F, 0.85F, -6514261);
          Render2DUtil.b(var2, var7, var25 + 8.0F, var26 + 35.5F, 0.85F, -6514261);

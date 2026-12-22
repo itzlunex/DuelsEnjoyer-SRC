@@ -9,42 +9,42 @@ public final class StaticFov extends com.duelsenjoyer.client.module.Module {
 
    public StaticFov() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "static-fov",
          "Static FOV",
          "A fixed field of view up to 140 - no more FOV changes from sprinting, effects or bows."
       );
       f_m = this;
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("fov")
-            .c("FOV")
-            .d("Field of view in degrees (vanilla allows 30 - 110).")
-            .a(Double.valueOf(100.0))
-            .a(30.0, 140.0)
-            .b(30.0, 140.0)
-            .a(0)
-            .c()
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("fov")
+            .title("FOV")
+            .description("Field of view in degrees (vanilla allows 30 - 110).")
+            .defaultValue(Double.valueOf(100.0))
+            .range(30.0, 140.0)
+            .sliderRange(30.0, 140.0)
+            .decimalPlaces(0)
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("underwater-squeeze")
-            .d("Keeps the slight vanilla FOV squeeze under water / in lava. Off = always exactly the value above.")
-            .a(false)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("underwater-squeeze")
+            .description("Keeps the slight vanilla FOV squeeze under water / in lava. Off = always exactly the value above.")
+            .defaultValue(false)
+            .build()
       );
    }
 
    public static float a(float var0) {
       StaticFov var1 = f_m;
-      if (var1 != null && var1.i()) {
+      if (var1 != null && var1.isActive()) {
          float var2 = var1.f_n.get().floatValue();
-         if (var1.f_o.get() && var1.f_a.gameRenderer != null) {
-            FogType var3 = var1.f_a.gameRenderer.mainCamera().getFluidInCamera();
+         if (var1.f_o.get() && var1.mc.gameRenderer != null) {
+            FogType var3 = var1.mc.gameRenderer.mainCamera().getFluidInCamera();
             if (var3 == FogType.WATER || var3 == FogType.LAVA) {
-               double var4 = (Double)var1.f_a.options.fovEffectScale().get();
+               double var4 = (Double)var1.mc.options.fovEffectScale().get();
                var2 *= (float)(1.0 + -0.14285713 * var4);
             }
          }

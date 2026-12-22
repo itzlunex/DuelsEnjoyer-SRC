@@ -26,29 +26,29 @@ public final class Hitboxes extends com.duelsenjoyer.client.module.Module {
 
    public Hitboxes() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "hitboxes",
          "Makes other players' hitboxes bigger so they are easier to hit. Everything (F3+B, ESP, aim) uses the bigger box."
       );
       f_m = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("expand")
-            .d("Extra size on every side, in blocks. Servers check the real distance, so keep it small (0.1 - 0.3).")
-            .a(Double.valueOf(0.15))
-            .a(0.0, 1.0)
-            .b(0.0, 0.6)
-            .a(2)
-            .c()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("expand")
+            .description("Extra size on every side, in blocks. Servers check the real distance, so keep it small (0.1 - 0.3).")
+            .defaultValue(Double.valueOf(0.15))
+            .range(0.0, 1.0)
+            .sliderRange(0.0, 0.6)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_o = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("players").d("Grow the hitboxes of other players.").a(true).a());
-      this.f_p = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("mobs").d("Also grow the hitboxes of mobs and animals.").a(false).a());
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("only-with-weapon").d("Only while you hold a sword, axe, mace, spear or trident.").a(false).a()
+      this.f_o = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("players").description("Grow the hitboxes of other players.").defaultValue(true).build());
+      this.f_p = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("mobs").description("Also grow the hitboxes of mobs and animals.").defaultValue(false).build());
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("only-with-weapon").description("Only while you hold a sword, axe, mace, spear or trident.").defaultValue(false).build()
       );
-      this.f_r = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-hitbox").d("Draws the grown hitbox around players and mobs.").a(false).a());
-      this.f_s = var1.a(new com.duelsenjoyer.client.setting.ColorSetting.I_a().b("color").d("Color of the shown hitbox.").a(255, 50, 50, 255).a(() -> this.f_r.get()).a());
+      this.f_r = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-hitbox").description("Draws the grown hitbox around players and mobs.").defaultValue(false).build());
+      this.f_s = var1.add(new com.duelsenjoyer.client.setting.ColorSetting.Builder().name("color").description("Color of the shown hitbox.").defaultValue(255, 50, 50, 255).visible(() -> this.f_r.get()).build());
    }
 
    private static Hitboxes a() {
@@ -62,7 +62,7 @@ public final class Hitboxes extends com.duelsenjoyer.client.module.Module {
 
    public static double a(Entity var0) {
       Hitboxes var1 = a();
-      if (var1 != null && var1.i() && var0 != null && var0 instanceof LivingEntity && !(var0 instanceof ArmorStand)) {
+      if (var1 != null && var1.isActive() && var0 != null && var0 instanceof LivingEntity && !(var0 instanceof ArmorStand)) {
          Minecraft var2 = Minecraft.getInstance();
          if (var0 != var2.player && var2.player != null && var0.level().isClientSide()) {
             if (var0 instanceof Player var3) {
@@ -105,7 +105,7 @@ public final class Hitboxes extends com.duelsenjoyer.client.module.Module {
    public static void a(Frustum var0, float var1) {
       Hitboxes var2 = a();
       Minecraft var3 = Minecraft.getInstance();
-      if (var2 != null && var2.i() && var2.f_r.get() && var3.level != null) {
+      if (var2 != null && var2.isActive() && var2.f_r.get() && var3.level != null) {
          GizmoStyle var4 = GizmoStyle.stroke(var2.f_s.get().b());
          LocalPlayer var5 = var3.player;
          GizmoStyle var6 = null;

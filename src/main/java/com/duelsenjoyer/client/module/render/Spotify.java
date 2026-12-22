@@ -36,7 +36,7 @@ public final class Spotify extends com.duelsenjoyer.client.module.Module {
    private float f_B;
    private float f_C;
    private long f_D;
-   private final ClassAK.I_c f_E = new ClassAK.I_c();
+   private final SkyLabelRenderer.I_c f_E = new SkyLabelRenderer.I_c();
    private float f_F = 0.0F / 0.0F;
    private float f_G;
    private int f_H;
@@ -73,125 +73,125 @@ public final class Spotify extends com.duelsenjoyer.client.module.Module {
    }
 
    public Spotify() {
-      super(com.duelsenjoyer.client.module.Category.f_e, "spotify", "Spotify", "Spotify song lyrics in the sky, synced word by word.");
+      super(com.duelsenjoyer.client.module.Category.VISUALS, "spotify", "Spotify", "Spotify song lyrics in the sky, synced word by word.");
       f_n = this;
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a("Spotify");
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Lyrics Style");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Lyrics Placement");
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("online-lyrics")
-            .d(
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.createGroup("Spotify");
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Lyrics Style");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Lyrics Placement");
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("online-lyrics")
+            .description(
                "Sends the song title, artist, album and length to lrclib.net (free lyrics database) to download the synced lyrics. Nothing else is sent. Without it nothing is shown."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("audio-latency")
-            .d(
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("audio-latency")
+            .description(
                "The only sync knob you may ever need: the delay of your audio output in milliseconds. Everything else syncs automatically. Leave it at 50 for speakers or wired headphones; set about 150-250 for Bluetooth, if the words feel a touch early."
             )
-            .a(Double.valueOf(50.0))
-            .a(0.0, 400.0)
-            .b(0.0, 300.0)
-            .a(0)
-            .c()
+            .defaultValue(Double.valueOf(50.0))
+            .range(0.0, 400.0)
+            .sliderRange(0.0, 300.0)
+            .decimalPlaces(0)
+            .build()
       );
-      this.f_r = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("lyrics-animation"))
-                  .d(
+      this.f_r = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("lyrics-animation"))
+                  .description(
                      "How the words appear. Every style shows tilted 3D words composed in the sky, each word arriving exactly when it is sung. Word Cloud = words fly and spin into a scattered cluster. Constellation = words are born from stars joined by faint lines. Spiral Galaxy = words orbit in on a tilted disc. Cascade = words tumble down from different depths and bounce. Sticker Pile = words slap down like stickers. Hyperspace = words fly in from behind you with speed lines. Ripple Pond = words rise out of water, every word sends a ripple. Petal Drift = words float down like petals."
                   ))
-               .a(Spotify.I_a.Scatter))
-            .a()
+               .defaultValue(Spotify.I_a.Scatter))
+            .build()
       );
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("lyrics-theme-colour")
-            .c("Match Theme")
-            .d(
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("lyrics-theme-colour")
+            .title("Match Theme")
+            .description(
                "Match your GUI theme: letters, glow, 3D depth, shadows, stars and sparkles use the colours of the active theme (primary, secondary and its dark base) instead of the album cover colour. Off = album cover colour (the theme is used while no cover colour is known)."
             )
-            .a(false)
-            .a()
+            .defaultValue(false)
+            .build()
       );
-      this.f_s = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("spotify-size")
-            .d("How big the lyrics are in the sky.")
-            .a(Double.valueOf(16.0))
-            .a(4.0, 60.0)
-            .b(6.0, 40.0)
-            .a(0)
-            .c()
+      this.f_s = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("spotify-size")
+            .description("How big the lyrics are in the sky.")
+            .defaultValue(Double.valueOf(16.0))
+            .range(4.0, 60.0)
+            .sliderRange(6.0, 40.0)
+            .decimalPlaces(0)
+            .build()
       );
-      this.f_t = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("lyrics-weight"))
-                  .d("Thickness of the letters."))
-               .a(Spotify.I_b.ExtraBold))
-            .a()
+      this.f_t = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("lyrics-weight"))
+                  .description("Thickness of the letters."))
+               .defaultValue(Spotify.I_b.ExtraBold))
+            .build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("spotify-next-line").d("Shows the next line small and faint below the current one.").a(false).a()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("spotify-next-line").description("Shows the next line small and faint below the current one.").defaultValue(false).build()
       );
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("spotify-glow")
-            .d("A soft glow around the letters in the colour of the album cover (or the theme).")
-            .a(true)
-            .a()
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("spotify-glow")
+            .description("A soft glow around the letters in the colour of the album cover (or the theme).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_x = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("spotify-depth").d("Gives the letters a little 3D depth.").a(true).a());
-      this.f_y = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("spotify-follow-camera")
-            .d("Follow my view: the lyrics slowly drift to wherever you look. Off = they hang fixed at one spot in the sky (direction + height below).")
-            .a(false)
-            .a()
+      this.f_x = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("spotify-depth").description("Gives the letters a little 3D depth.").defaultValue(true).build());
+      this.f_y = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("spotify-follow-camera")
+            .description("Follow my view: the lyrics slowly drift to wherever you look. Off = they hang fixed at one spot in the sky (direction + height below).")
+            .defaultValue(false)
+            .build()
       );
-      this.f_z = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("spotify-direction")
-            .d("Compass direction of the lyrics in degrees: 0 = south, 90 = west, 180 = north, 270 = east.")
-            .a(Double.valueOf(180.0))
-            .a(0.0, 360.0)
-            .b(0.0, 360.0)
-            .a(0)
-            .a(() -> !this.f_y.get())
-            .c()
+      this.f_z = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("spotify-direction")
+            .description("Compass direction of the lyrics in degrees: 0 = south, 90 = west, 180 = north, 270 = east.")
+            .defaultValue(Double.valueOf(180.0))
+            .range(0.0, 360.0)
+            .sliderRange(0.0, 360.0)
+            .decimalPlaces(0)
+            .visible(() -> !this.f_y.get())
+            .build()
       );
-      this.f_A = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("spotify-height")
-            .d("How high above the horizon the lyrics hang, in degrees.")
-            .a(Double.valueOf(28.0))
-            .a(0.0, 85.0)
-            .b(0.0, 80.0)
-            .a(0)
-            .c()
+      this.f_A = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("spotify-height")
+            .description("How high above the horizon the lyrics hang, in degrees.")
+            .defaultValue(Double.valueOf(28.0))
+            .range(0.0, 85.0)
+            .sliderRange(0.0, 80.0)
+            .decimalPlaces(0)
+            .build()
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.a(1.0F);
       this.f_F = 0.0F / 0.0F;
       this.f_J = 0L;
       if (this.b() < 0.01F) {
          this.f_G = 0.0F;
-         ClassAK.a();
+         SkyLabelRenderer.a();
       }
 
       com.duelsenjoyer.client.util.SpotifyBridge.a();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a(0.0F);
       com.duelsenjoyer.client.util.SpotifyBridge.b();
    }
@@ -208,11 +208,11 @@ public final class Spotify extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean c() {
-      return !this.i() && this.f_C == 0.0F && System.currentTimeMillis() - this.f_D >= 1200L;
+      return !this.isActive() && this.f_C == 0.0F && System.currentTimeMillis() - this.f_D >= 1200L;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
       com.duelsenjoyer.client.util.SpotifyBridge.a();
    }
 
@@ -272,8 +272,8 @@ public final class Spotify extends com.duelsenjoyer.client.module.Module {
    public static void a() {
       Spotify var0 = f_n;
       if (var0 != null) {
-         if (!var0.i() && var0.c()) {
-            ClassAK.b();
+         if (!var0.isActive() && var0.c()) {
+            SkyLabelRenderer.b();
          } else {
             try {
                var0.d();
@@ -308,7 +308,7 @@ public final class Spotify extends com.duelsenjoyer.client.module.Module {
          boolean var11 = this.b(var14);
          int var12 = var14[0];
          this.f_H = this.f_H == 0 ? var12 : a(this.f_H, var12, 1.0F - (float)Math.exp(-3.0F * var3));
-         ClassAK.I_c var13 = this.f_E;
+         SkyLabelRenderer.I_c var13 = this.f_E;
          var13.f_a = var6.f_b;
          var13.f_b = com.duelsenjoyer.client.util.SpotifyBridge.e() - Math.round(this.f_q.get());
          var13.f_c = this.f_F;
@@ -324,7 +324,7 @@ public final class Spotify extends com.duelsenjoyer.client.module.Module {
          var13.f_m = this.f_v.get();
          var13.f_n = this.f_r.get().ordinal();
          var13.f_o = this.f_t.get() == Spotify.I_b.ExtraBold ? 1 : 0;
-         ClassAK.a(var13);
+         SkyLabelRenderer.a(var13);
       }
    }
 

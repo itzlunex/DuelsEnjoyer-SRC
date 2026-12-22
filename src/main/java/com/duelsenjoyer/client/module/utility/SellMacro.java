@@ -13,34 +13,34 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public final class SellMacro extends com.duelsenjoyer.client.module.Module {
-   private final com.duelsenjoyer.client.setting.SettingGroup f_m = this.f_f.a();
-   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.f_f.a("Menu");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_m = this.settings.getDefaultGroup();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.settings.createGroup("Menu");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_o = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .c("Sell Hotbar Too")
-            .b("include-hotbar")
-            .d("Also sells items from your hotbar. Off by default so your weapons and tools stay.")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .title("Sell Hotbar Too")
+            .name("include-hotbar")
+            .description("Also sells items from your hotbar. Off by default so your weapons and tools stay.")
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<List<Item>> f_p = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.ItemListSetting.I_a()
-            .c("Never Sell")
-            .b("keep-items")
-            .d("These items always stay in your inventory.")
-            .a(Items.TOTEM_OF_UNDYING, Items.ENDER_PEARL, Items.ENCHANTED_GOLDEN_APPLE, Items.GOLDEN_APPLE)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.ItemListSetting.Builder()
+            .title("Never Sell")
+            .name("keep-items")
+            .description("These items always stay in your inventory.")
+            .defaultValue(Items.TOTEM_OF_UNDYING, Items.ENDER_PEARL, Items.ENCHANTED_GOLDEN_APPLE, Items.GOLDEN_APPLE)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_q = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .c("Repeat Automatically")
-            .b("loop")
-            .d("On: sells again every time your inventory fills up. Off: sells once and turns off.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .title("Repeat Automatically")
+            .name("loop")
+            .description("On: sells again every time your inventory fills up. Off: sells once and turns off.")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_r;
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_s;
@@ -62,79 +62,79 @@ public final class SellMacro extends com.duelsenjoyer.client.module.Module {
 
    public SellMacro() {
       super(
-         com.duelsenjoyer.client.module.Category.f_a,
+         com.duelsenjoyer.client.module.Category.DUELS_ENJOYER,
          "sell-macro",
          "Sells your inventory for you: runs /sell, shift-clicks your items into the sell menu and presses the sell button. Can repeat every time your inventory fills up."
       );
       com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_m;
-      com.duelsenjoyer.client.setting.IntSetting.I_a var2 = new com.duelsenjoyer.client.setting.IntSetting.I_a()
-         .c("Sell At (stacks)")
-         .b("min-stacks")
-         .d("With Repeat Automatically on: sells again once at least this many sellable stacks are in your inventory.")
-         .a(Integer.valueOf(18))
-         .a(1)
-         .b(1, 36);
+      com.duelsenjoyer.client.setting.IntSetting.Builder var2 = new com.duelsenjoyer.client.setting.IntSetting.Builder()
+         .title("Sell At (stacks)")
+         .name("min-stacks")
+         .description("With Repeat Automatically on: sells again once at least this many sellable stacks are in your inventory.")
+         .defaultValue(Integer.valueOf(18))
+         .min(1)
+         .sliderRange(1, 36);
       com.duelsenjoyer.client.setting.Setting var3 = this.f_q;
-      this.f_r = var1.a(var2.a(() -> this.f_q.get()).a());
+      this.f_r = var1.add(var2.visible(() -> this.f_q.get()).build());
       this.f_s = this.f_m
-         .a(
-            new com.duelsenjoyer.client.setting.IntSetting.I_a()
-               .c("Stacks Per Tick")
-               .b("moves-per-tick")
-               .d("Stacks shift-clicked per tick. Lower it if the server kicks you or items get stuck.")
-               .a(Integer.valueOf(9))
-               .a(1)
-               .b(1, 36)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.IntSetting.Builder()
+               .title("Stacks Per Tick")
+               .name("moves-per-tick")
+               .description("Stacks shift-clicked per tick. Lower it if the server kicks you or items get stuck.")
+               .defaultValue(Integer.valueOf(9))
+               .min(1)
+               .sliderRange(1, 36)
+               .build()
          );
       this.f_t = this.f_m
-         .a(
-            new com.duelsenjoyer.client.setting.IntSetting.I_a()
-               .c("Menu Settle Time (ticks)")
-               .b("click-delay")
-               .d("How long the menu has to stay unchanged before it gets clicked (20 ticks = 1 second).")
-               .a(Integer.valueOf(2))
-               .a(1)
-               .b(1, 20)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.IntSetting.Builder()
+               .title("Menu Settle Time (ticks)")
+               .name("click-delay")
+               .description("How long the menu has to stay unchanged before it gets clicked (20 ticks = 1 second).")
+               .defaultValue(Integer.valueOf(2))
+               .min(1)
+               .sliderRange(1, 20)
+               .build()
          );
       this.f_u = this.f_m
-         .a(
-            new com.duelsenjoyer.client.setting.IntSetting.I_a()
-               .c("Time Between Commands (ticks)")
-               .b("command-delay")
-               .d("Minimum time between two /sell commands (20 ticks = 1 second). Too low and the server kicks you for spam.")
-               .a(Integer.valueOf(40))
-               .a(20)
-               .b(20, 200)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.IntSetting.Builder()
+               .title("Time Between Commands (ticks)")
+               .name("command-delay")
+               .description("Minimum time between two /sell commands (20 ticks = 1 second). Too low and the server kicks you for spam.")
+               .defaultValue(Integer.valueOf(40))
+               .min(20)
+               .sliderRange(20, 200)
+               .build()
          );
-      this.f_v = this.f_n.a(new StringSetting.I_a().c("Sell Command").b("command").d("Command that opens the sell menu, without /.").a("sell").c());
+      this.f_v = this.f_n.add(new StringSetting.Builder().title("Sell Command").name("command").description("Command that opens the sell menu, without /.").defaultValue("sell").build());
       this.f_w = this.f_n
-         .a(
-            new com.duelsenjoyer.client.setting.ItemSetting.I_a()
-               .c("Button Item")
-               .b("button-item")
-               .d("Item the sell menu uses as the sell button (paper on most servers).")
-               .a(Items.PAPER)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.ItemSetting.Builder()
+               .title("Button Item")
+               .name("button-item")
+               .description("Item the sell menu uses as the sell button (paper on most servers).")
+               .defaultValue(Items.PAPER)
+               .build()
          );
       this.f_x = this.f_n
-         .a(
-            new com.duelsenjoyer.client.setting.IntSetting.I_a()
-               .c("Sell Button #")
-               .b("button-number")
-               .d("Which paper is the sell button, counted left to right, top to bottom.")
-               .a(Integer.valueOf(1))
-               .a(1)
-               .b(1, 9)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.IntSetting.Builder()
+               .title("Sell Button #")
+               .name("button-number")
+               .description("Which paper is the sell button, counted left to right, top to bottom.")
+               .defaultValue(Integer.valueOf(1))
+               .min(1)
+               .sliderRange(1, 9)
+               .build()
          );
       this.f_y = SellMacro.I_a.Idle;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_D = 0;
       this.f_A = 0;
       this.f_H = -1;
@@ -142,8 +142,8 @@ public final class SellMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      if (this.f_a.player != null && this.f_a.getConnection() != null && this.f_a.gameMode != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      if (this.mc.player != null && this.mc.getConnection() != null && this.mc.gameMode != null) {
          if (this.f_A > 0) {
             this.f_A--;
          }
@@ -174,7 +174,7 @@ public final class SellMacro extends com.duelsenjoyer.client.module.Module {
 
                this.b();
                String var6 = this.f_v.get().trim();
-               this.f_a.getConnection().sendCommand(var6.startsWith("/") ? var6.substring(1) : var6);
+               this.mc.getConnection().sendCommand(var6.startsWith("/") ? var6.substring(1) : var6);
                this.f_A = this.f_u.get();
                this.a(SellMacro.I_a.WaitMenu);
                break;
@@ -182,7 +182,7 @@ public final class SellMacro extends com.duelsenjoyer.client.module.Module {
                if (var4) {
                   this.a(SellMacro.I_a.MoveItems);
                } else if (this.f_z >= 60) {
-                  this.b("The sell menu did not open. Trying again.");
+                  this.warning("The sell menu did not open. Trying again.");
                   this.a(SellMacro.I_a.Command);
                }
                break;
@@ -201,7 +201,7 @@ public final class SellMacro extends com.duelsenjoyer.client.module.Module {
                int var8 = Math.min(this.f_s.get(), var7.size());
 
                for (int var12 = 0; var12 < var8; var12++) {
-                  this.f_a.gameMode.handleContainerInput(var2.containerId, (Integer)var7.get(var12), 0, ContainerInput.QUICK_MOVE, this.f_a.player);
+                  this.mc.gameMode.handleContainerInput(var2.containerId, (Integer)var7.get(var12), 0, ContainerInput.QUICK_MOVE, this.mc.player);
                }
 
                if (var7.isEmpty() || this.f_z > 40) {
@@ -222,13 +222,13 @@ public final class SellMacro extends com.duelsenjoyer.client.module.Module {
                List var9 = this.b(var2);
                int var10 = this.f_x.get() - 1;
                if (var10 >= var9.size()) {
-                  this.b("Could not find paper #%d in the sell menu.", this.f_x.get());
+                  this.warning("Could not find paper #%d in the sell menu.", this.f_x.get());
                   this.b();
-                  this.j();
+                  this.toggle();
                   return;
                }
 
-               this.f_a.gameMode.handleContainerInput(var2.containerId, (Integer)var9.get(var10), 0, ContainerInput.PICKUP, this.f_a.player);
+               this.mc.gameMode.handleContainerInput(var2.containerId, (Integer)var9.get(var10), 0, ContainerInput.PICKUP, this.mc.player);
                this.f_D++;
                this.a(SellMacro.I_a.AfterSell);
                break;
@@ -264,10 +264,10 @@ public final class SellMacro extends com.duelsenjoyer.client.module.Module {
       this.f_H = this.a((AbstractContainerMenu)null).size();
       this.a(SellMacro.I_a.Idle);
       if (this.f_q.get()) {
-         this.a("%s Waiting for %d stacks to sell again.", var1, this.f_r.get());
+         this.info("%s Waiting for %d stacks to sell again.", var1, this.f_r.get());
       } else {
-         this.a("%s (%d sells)", var1, this.f_D);
-         this.j();
+         this.info("%s (%d sells)", var1, this.f_D);
+         this.toggle();
       }
    }
 
@@ -278,7 +278,7 @@ public final class SellMacro extends com.duelsenjoyer.client.module.Module {
 
       for (int var5 = 0; var5 < var4; var5++) {
          int var6 = var5 < 27 ? var5 + 9 : var5 - 27;
-         ItemStack var7 = this.f_a.player.getInventory().getItem(var6);
+         ItemStack var7 = this.mc.player.getInventory().getItem(var6);
          if (!var7.isEmpty() && !this.f_p.get().contains(var7.getItem())) {
             var2.add(var1 == null ? var6 : var3 + var5);
          }
@@ -301,8 +301,8 @@ public final class SellMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    private AbstractContainerMenu a() {
-      AbstractContainerMenu var1 = this.f_a.player.containerMenu;
-      return var1 == this.f_a.player.inventoryMenu ? null : var1;
+      AbstractContainerMenu var1 = this.mc.player.containerMenu;
+      return var1 == this.mc.player.inventoryMenu ? null : var1;
    }
 
    private int c(AbstractContainerMenu var1) {
@@ -327,10 +327,10 @@ public final class SellMacro extends com.duelsenjoyer.client.module.Module {
    }
 
    private void b() {
-      if (this.f_a.gui.screen() instanceof AbstractContainerScreen) {
-         this.f_a.gui.screen().onClose();
-      } else if (this.f_a.player != null && this.f_a.player.containerMenu != this.f_a.player.inventoryMenu) {
-         this.f_a.player.closeContainer();
+      if (this.mc.gui.screen() instanceof AbstractContainerScreen) {
+         this.mc.gui.screen().onClose();
+      } else if (this.mc.player != null && this.mc.player.containerMenu != this.mc.player.inventoryMenu) {
+         this.mc.player.closeContainer();
       }
    }
 

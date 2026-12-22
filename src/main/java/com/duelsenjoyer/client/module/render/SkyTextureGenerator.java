@@ -12,7 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 
-final class ClassAO {
+final class SkyTextureGenerator {
    static final float f_a = -20.0F;
    static final int f_b = 2048;
    static final int f_c = 512;
@@ -35,8 +35,8 @@ final class ClassAO {
       return var1;
    }, null, false);
    private static final float f_k = 1.0F;
-   private static ClassAO.I_a f_l;
-   private static ClassAO.I_a f_m;
+   private static SkyTextureGenerator.I_a f_l;
+   private static SkyTextureGenerator.I_a f_m;
    private static long f_n;
    private static volatile com.duelsenjoyer.client.theme.ThemePreset f_o;
    private static volatile com.duelsenjoyer.client.theme.ThemePreset f_p;
@@ -44,22 +44,22 @@ final class ClassAO {
    private static volatile com.duelsenjoyer.client.theme.ThemePreset f_r;
    private static volatile Object[] f_s;
    private static volatile Object[] f_t;
-   private static ClassAO.I_a f_u;
+   private static SkyTextureGenerator.I_a f_u;
    private static Object[] f_v;
    private static int f_w;
 
    static float a(float var0) {
-      return ClassAL.a(var0);
+      return SkyColorMath.a(var0);
    }
 
    static float b(float var0) {
-      return ClassAL.b(var0);
+      return SkyColorMath.b(var0);
    }
 
-   private ClassAO() {
+   private SkyTextureGenerator() {
    }
 
-   static ClassAO.I_a a(com.duelsenjoyer.client.theme.ThemePreset var0) {
+   static SkyTextureGenerator.I_a a(com.duelsenjoyer.client.theme.ThemePreset var0) {
       f_r = var0;
       if (f_u != null) {
          d();
@@ -67,7 +67,7 @@ final class ClassAO {
          Object[] var1 = f_s;
          if (var1 != null) {
             f_s = null;
-            f_u = new ClassAO.I_a((com.duelsenjoyer.client.theme.ThemePreset)var1[0]);
+            f_u = new SkyTextureGenerator.I_a((com.duelsenjoyer.client.theme.ThemePreset)var1[0]);
             f_v = var1;
             f_w = 0;
             d();
@@ -99,7 +99,7 @@ final class ClassAO {
    }
 
    private static void d() {
-      ClassAO.I_a var0 = f_u;
+      SkyTextureGenerator.I_a var0 = f_u;
       Object[] var1 = f_v;
       String var2 = "sky/" + b(var0.f_a) + "/";
       switch (f_w++) {
@@ -113,7 +113,7 @@ final class ClassAO {
             var0.f_e = com.duelsenjoyer.client.util.FxTextureRenderer.a(var2 + "high", (NativeImage[])var1[3], true);
             f_u = null;
             f_v = null;
-            ClassAO.I_a var3 = f_m;
+            SkyTextureGenerator.I_a var3 = f_m;
             f_m = f_l;
             f_l = var0;
             a(var3);
@@ -122,11 +122,11 @@ final class ClassAO {
       }
    }
 
-   static ClassAO.I_a a() {
+   static SkyTextureGenerator.I_a a() {
       if (f_m == null) {
          return null;
       } else if (b() >= 1.0F) {
-         ClassAO.I_a var0 = f_m;
+         SkyTextureGenerator.I_a var0 = f_m;
          f_m = null;
          a(var0);
          return null;
@@ -139,7 +139,7 @@ final class ClassAO {
       return Math.min(1.0F, (float)(System.currentTimeMillis() - f_n) / 1800.0F);
    }
 
-   private static void a(ClassAO.I_a var0) {
+   private static void a(SkyTextureGenerator.I_a var0) {
       if (var0 != null && var0 != f_l && var0 != f_m) {
          TextureManager var1 = Minecraft.getInstance().getTextureManager();
 
@@ -160,7 +160,7 @@ final class ClassAO {
       }
 
       if (f_u != null) {
-         ClassAO.I_a var1 = f_u;
+         SkyTextureGenerator.I_a var1 = f_u;
          Object[] var2 = f_v;
          int var3 = f_w;
          f_u = null;
@@ -184,8 +184,8 @@ final class ClassAO {
 
       f_r = null;
       if (f_l != null || f_m != null) {
-         ClassAO.I_a var10 = f_l;
-         ClassAO.I_a var11 = f_m;
+         SkyTextureGenerator.I_a var10 = f_l;
+         SkyTextureGenerator.I_a var11 = f_m;
          f_l = null;
          f_m = null;
          a(var10);
@@ -201,21 +201,21 @@ final class ClassAO {
       }
    }
 
-   private static boolean a(ClassAO.I_a var0, Identifier var1) {
+   private static boolean a(SkyTextureGenerator.I_a var0, Identifier var1) {
       return var0 != null && (var1.equals(var0.f_c) || var1.equals(var0.f_d) || var1.equals(var0.f_e) || var1.equals(var0.f_f));
    }
 
    private static void c(com.duelsenjoyer.client.theme.ThemePreset var0) {
-      ClassAL.I_a var1;
+      SkyColorMath.I_a var1;
       try {
-         var1 = ClassAL.I_a.a(var0);
+         var1 = SkyColorMath.I_a.a(var0);
          int[] var2 = new int[1048576];
          int[] var3 = new int[4194304];
          int[] var4 = new int[2359296];
          f_j.submit(() -> {
-            IntStream.range(0, 512).parallel().forEach(var2xx -> ClassAL.a(var1, var2, 2048, 512, var2xx));
-            IntStream.range(0, 1024).parallel().forEach(var2xx -> ClassAL.a(var1, var3, 4096, 1024, var2xx, 0.0F));
-            IntStream.range(0, 768).parallel().forEach(var2xx -> ClassAL.b(var1, var4, 3072, 768, var2xx));
+            IntStream.range(0, 512).parallel().forEach(var2xx -> SkyColorMath.a(var1, var2, 2048, 512, var2xx));
+            IntStream.range(0, 1024).parallel().forEach(var2xx -> SkyColorMath.a(var1, var3, 4096, 1024, var2xx, 0.0F));
+            IntStream.range(0, 768).parallel().forEach(var2xx -> SkyColorMath.b(var1, var4, 3072, 768, var2xx));
          }).get();
          f_s = new Object[]{
             var0,
@@ -242,7 +242,7 @@ final class ClassAO {
                }
 
                if (!var8.get()) {
-                  ClassAL.a(var1, var7, 4096, 1024, var4x, 1.0F);
+                  SkyColorMath.a(var1, var7, 4096, 1024, var4x, 1.0F);
                }
             })).get();
             if (!var8.get() && f_r == var0) {
@@ -256,7 +256,7 @@ final class ClassAO {
 
    static final class I_a {
       final com.duelsenjoyer.client.theme.ThemePreset f_a;
-      final ClassAL.I_a f_b;
+      final SkyColorMath.I_a f_b;
       Identifier f_c;
       Identifier f_d;
       Identifier f_e;
@@ -265,7 +265,7 @@ final class ClassAO {
 
       I_a(com.duelsenjoyer.client.theme.ThemePreset var1) {
          this.f_a = var1;
-         this.f_b = ClassAL.I_a.a(var1);
+         this.f_b = SkyColorMath.I_a.a(var1);
       }
    }
 }

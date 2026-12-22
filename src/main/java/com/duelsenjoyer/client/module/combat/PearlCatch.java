@@ -16,82 +16,82 @@ public final class PearlCatch extends com.duelsenjoyer.client.module.Module {
 
    public PearlCatch() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "pearl-catch",
          "Pearl Catch",
          "Catches your own ender pearl in mid-air: throws a wind charge right at the pearl (silent aim), the pearl hits it and you appear exactly there."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Catch");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Visual");
-      this.f_m = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("catch-every-throw")
-            .c("Catch Every Pearl")
-            .d("Every ender pearl you throw while this is on gets caught when it is possible. Off = only pearls thrown with the key below.")
-            .a(true)
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Catch");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Visual");
+      this.f_m = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("catch-every-throw")
+            .title("Catch Every Pearl")
+            .description("Every ender pearl you throw while this is on gets caught when it is possible. Off = only pearls thrown with the key below.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-            .b("catch-key")
-            .c("Throw & Catch Key")
-            .d("Throws an ender pearl where you look and the wind charge right after it.")
-            .a()
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+            .name("catch-key")
+            .title("Throw & Catch Key")
+            .description("Throws an ender pearl where you look and the wind charge right after it.")
+            .build()
       );
-      this.f_o = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("catch-at"))
-                     .c("Catch Point"))
-                  .d(
+      this.f_o = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("catch-at"))
+                     .title("Catch Point"))
+                  .description(
                      "Highest = as high up as possible (near the top of the pearl's flight). Soonest = as early as possible, the most reliable. Distance = after the distance below."
                   ))
-               .a(PearlCatch.I_a.Highest))
-            .a()
+               .defaultValue(PearlCatch.I_a.Highest))
+            .build()
       );
-      this.f_p = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("catch-distance")
-            .c("Catch Distance")
-            .d("Distance: how far from you (blocks, horizontal) the pearl is caught.")
-            .a(Double.valueOf(8.0))
-            .a(2.0, 30.0)
-            .b(2.0, 24.0)
-            .a(1)
-            .a(() -> this.f_o.get() == PearlCatch.I_a.Distance)
-            .c()
+      this.f_p = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("catch-distance")
+            .title("Catch Distance")
+            .description("Distance: how far from you (blocks, horizontal) the pearl is caught.")
+            .defaultValue(Double.valueOf(8.0))
+            .range(2.0, 30.0)
+            .sliderRange(2.0, 24.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_o.get() == PearlCatch.I_a.Distance)
+            .build()
       );
-      this.f_q = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("charges-from-inventory")
-            .c("Items From Inventory")
-            .d("Also uses wind charges (and pearls for the key) from your main inventory, swapped in and back.")
-            .a(true)
-            .a()
+      this.f_q = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("charges-from-inventory")
+            .title("Items From Inventory")
+            .description("Also uses wind charges (and pearls for the key) from your main inventory, swapped in and back.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_r = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("precision-margin")
-            .c("Precision Margin")
-            .d("How sure a catch must be before the wind charge is thrown. Higher = only very sure catches, lower = more attempts.")
-            .a(Double.valueOf(0.1))
-            .a(0.0, 0.35)
-            .b(0.0, 0.3)
-            .a(2)
-            .c()
+      this.f_r = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("precision-margin")
+            .title("Precision Margin")
+            .description("How sure a catch must be before the wind charge is thrown. Higher = only very sure catches, lower = more attempts.")
+            .defaultValue(Double.valueOf(0.1))
+            .range(0.0, 0.35)
+            .sliderRange(0.0, 0.3)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_s = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("show-path")
-            .c("Show Path")
-            .d("Draws the pearl's path, the wind charge's line to it and where you will appear.")
-            .a(true)
-            .a()
+      this.f_s = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("show-path")
+            .title("Show Path")
+            .description("Draws the pearl's path, the wind charge's line to it and where you will appear.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_t = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hints").c("Hints").d("Short messages above the hotbar (caught, missed, no wind charges ...).").a(true).a()
+      this.f_t = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hints").title("Hints").description("Short messages above the hotbar (caught, missed, no wind charges ...).").defaultValue(true).build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    static com.duelsenjoyer.client.util.PlaceHelper.I_h a(PearlCatch.I_a var0) {
@@ -103,13 +103,13 @@ public final class PearlCatch extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_u.d();
       this.f_v = false;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_u.d();
    }
 
@@ -124,11 +124,11 @@ public final class PearlCatch extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
       this.a();
       this.f_u.e();
-      LocalPlayer var2 = this.f_a.player;
-      boolean var3 = var2 != null && this.f_a.gui.screen() == null && this.f_n.get().g();
+      LocalPlayer var2 = this.mc.player;
+      boolean var3 = var2 != null && this.mc.gui.screen() == null && this.f_n.get().g();
       if (var3 && !this.f_v && !var2.isSpectator()) {
          this.f_u.a(var2.getYRot(), var2.getXRot(), false);
       }
@@ -137,7 +137,7 @@ public final class PearlCatch extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_a var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Pre var1) {
       this.f_u.f();
    }
 

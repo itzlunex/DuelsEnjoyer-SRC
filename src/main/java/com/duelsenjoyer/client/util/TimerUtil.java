@@ -116,8 +116,8 @@ public final class TimerUtil {
       return var6 != null && var6.distanceToSqr(var3) <= (var1 - 0.03) * (var1 - 0.03);
    }
 
-   @com.duelsenjoyer.client.event.EventHandler(a = 50)
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+   @com.duelsenjoyer.client.event.EventHandler(priority = 50)
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
       this.f_f++;
       if (this.f_m) {
          c();
@@ -145,8 +145,8 @@ public final class TimerUtil {
       }
    }
 
-   @com.duelsenjoyer.client.event.EventHandler(a = 50)
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
+   @com.duelsenjoyer.client.event.EventHandler(priority = 50)
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
       LocalPlayer var2 = f_b.player;
       Entity var3 = this.f_g;
       if (var2 != null && var3 != null && f_b.gameMode != null && this.f_k && TimerUtil.I_b.a() && this.f_l != null) {
@@ -313,7 +313,7 @@ public final class TimerUtil {
    }
 
    static {
-      com.duelsenjoyer.client.event.EventBus.a(f_c);
+      com.duelsenjoyer.client.event.EventBus.subscribe(f_c);
    }
 
    public record I_a(Entity a, Vec3 b, boolean c) {

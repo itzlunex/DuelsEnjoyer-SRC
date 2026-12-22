@@ -36,103 +36,103 @@ public final class MitteDuels extends com.duelsenjoyer.client.module.Module {
    private ClientLevel f_K;
 
    public MitteDuels() {
-      super(com.duelsenjoyer.client.module.Category.f_e, "mitte-duels", "Shows a light beam at the duels centre (105.5 0 -80.5), visible from far away.");
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Colors");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Animations");
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("x").d("X coordinate of the beam.").a(Double.valueOf(105.5)).a(-3.0E7, 3.0E7).b(-500.0, 500.0).a(1).c()
+      super(com.duelsenjoyer.client.module.Category.VISUALS, "mitte-duels", "Shows a light beam at the duels centre (105.5 0 -80.5), visible from far away.");
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Colors");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Animations");
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("x").description("X coordinate of the beam.").defaultValue(Double.valueOf(105.5)).range(-3.0E7, 3.0E7).sliderRange(-500.0, 500.0).decimalPlaces(1).build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("y")
-            .d("Y coordinate where the beam starts.")
-            .a(Double.valueOf(0.0))
-            .a(-64.0, 320.0)
-            .b(-64.0, 320.0)
-            .a(1)
-            .c()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("y")
+            .description("Y coordinate where the beam starts.")
+            .defaultValue(Double.valueOf(0.0))
+            .range(-64.0, 320.0)
+            .sliderRange(-64.0, 320.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("z").d("Z coordinate of the beam.").a(Double.valueOf(-80.5)).a(-3.0E7, 3.0E7).b(-500.0, 500.0).a(1).c()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("z").description("Z coordinate of the beam.").defaultValue(Double.valueOf(-80.5)).range(-3.0E7, 3.0E7).sliderRange(-500.0, 500.0).decimalPlaces(1).build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a().b("height").d("How many blocks the beam goes up.").a(Integer.valueOf(356)).a(8, 640).b(16, 400).a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder().name("height").description("How many blocks the beam goes up.").defaultValue(Integer.valueOf(356)).range(8, 640).sliderRange(16, 400).build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("width").d("Thickness of the beam in blocks.").a(Double.valueOf(0.6)).a(0.1, 4.0).b(0.1, 2.5).a(2).c()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("width").description("Thickness of the beam in blocks.").defaultValue(Double.valueOf(0.6)).range(0.1, 4.0).sliderRange(0.1, 2.5).decimalPlaces(2).build()
       );
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("glow")
-            .d("How far the soft glow reaches around the beam (x beam width).")
-            .a(Double.valueOf(2.2))
-            .a(1.0, 8.0)
-            .b(1.0, 6.0)
-            .a(1)
-            .c()
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("glow")
+            .description("How far the soft glow reaches around the beam (x beam width).")
+            .defaultValue(Double.valueOf(2.2))
+            .range(1.0, 8.0)
+            .sliderRange(1.0, 6.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a().b("opacity").d("Overall strength of the beam.").a(Integer.valueOf(85)).a(10, 100).b(10, 100).a()
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder().name("opacity").description("Overall strength of the beam.").defaultValue(Integer.valueOf(85)).range(10, 100).sliderRange(10, 100).build()
       );
-      this.f_w = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("fade-top").d("The beam fades out towards its top.").a(true).a());
-      this.f_x = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("label").d("Shows \"Mitte Duels\" and the distance next to the beam.").a(false).a());
-      this.f_y = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("color-mode"))
-                  .d("Theme = colours of your GUI theme. Custom = the two colours below. Rainbow = flowing rainbow."))
-               .a(MitteDuels.I_a.Theme))
-            .a()
+      this.f_w = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("fade-top").description("The beam fades out towards its top.").defaultValue(true).build());
+      this.f_x = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("label").description("Shows \"Mitte Duels\" and the distance next to the beam.").defaultValue(false).build());
+      this.f_y = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("color-mode"))
+                  .description("Theme = colours of your GUI theme. Custom = the two colours below. Rainbow = flowing rainbow."))
+               .defaultValue(MitteDuels.I_a.Theme))
+            .build()
       );
-      this.f_z = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("bottom-color")
-            .d("Beam colour at the bottom (Custom).")
-            .a(139, 92, 246, 255)
-            .a(() -> this.f_y.get() == MitteDuels.I_a.Custom)
-            .a()
+      this.f_z = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("bottom-color")
+            .description("Beam colour at the bottom (Custom).")
+            .defaultValue(139, 92, 246, 255)
+            .visible(() -> this.f_y.get() == MitteDuels.I_a.Custom)
+            .build()
       );
-      this.f_A = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("top-color")
-            .d("Beam colour at the top (Custom).")
-            .a(56, 189, 248, 255)
-            .a(() -> this.f_y.get() == MitteDuels.I_a.Custom)
-            .a()
+      this.f_A = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("top-color")
+            .description("Beam colour at the top (Custom).")
+            .defaultValue(56, 189, 248, 255)
+            .visible(() -> this.f_y.get() == MitteDuels.I_a.Custom)
+            .build()
       );
-      this.f_B = var2.a(new com.duelsenjoyer.client.setting.ColorSetting.I_a().b("core-color").d("Colour of the bright line in the middle.").a(255, 255, 255, 255).a());
-      this.f_C = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("speed").d("Speed of all beam animations.").a(Double.valueOf(1.0)).a(0.1, 4.0).b(0.1, 3.0).a(2).c()
+      this.f_B = var2.add(new com.duelsenjoyer.client.setting.ColorSetting.Builder().name("core-color").description("Colour of the bright line in the middle.").defaultValue(255, 255, 255, 255).build());
+      this.f_C = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("speed").description("Speed of all beam animations.").defaultValue(Double.valueOf(1.0)).range(0.1, 4.0).sliderRange(0.1, 3.0).decimalPlaces(2).build()
       );
-      this.f_D = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("grow-in").d("The beam shoots up from the ground when it appears.").a(true).a());
-      this.f_E = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("pulse").d("The beam softly breathes (width and brightness).").a(false).a());
-      this.f_F = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("flow").d("Soft light waves slowly run up the beam.").a(true).a());
-      this.f_G = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("spiral").d("A few glowing particles drift up around the beam.").a(false).a());
-      this.f_H = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("particles")
-            .d("Number of spiral particles.")
-            .a(Integer.valueOf(16))
-            .a(4, 48)
-            .b(4, 40)
-            .a(() -> this.f_G.get())
-            .a()
+      this.f_D = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("grow-in").description("The beam shoots up from the ground when it appears.").defaultValue(true).build());
+      this.f_E = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("pulse").description("The beam softly breathes (width and brightness).").defaultValue(false).build());
+      this.f_F = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("flow").description("Soft light waves slowly run up the beam.").defaultValue(true).build());
+      this.f_G = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("spiral").description("A few glowing particles drift up around the beam.").defaultValue(false).build());
+      this.f_H = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("particles")
+            .description("Number of spiral particles.")
+            .defaultValue(Integer.valueOf(16))
+            .range(4, 48)
+            .sliderRange(4, 40)
+            .visible(() -> this.f_G.get())
+            .build()
       );
-      this.f_I = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("rings").d("A calm ring expands on the ground around the beam.").a(true).a());
-      this.f_j = false;
+      this.f_I = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("rings").description("A calm ring expands on the ground around the beam.").defaultValue(true).build());
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_J = System.nanoTime();
       this.f_K = null;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_a.player != null && this.f_a.level != null) {
-         if (this.f_a.level != this.f_K) {
-            this.f_K = this.f_a.level;
+      if (this.mc.player != null && this.mc.level != null) {
+         if (this.mc.level != this.f_K) {
+            this.f_K = this.mc.level;
             this.f_J = System.nanoTime();
          }
 
@@ -140,11 +140,11 @@ public final class MitteDuels extends com.duelsenjoyer.client.module.Module {
          double var4 = this.f_C.get();
          double var6 = this.f_D.get() ? a(Math.min(1.0, var2 / 1.4)) : 1.0;
          double var8 = var2 * var4;
-         Camera var10 = this.f_a.gameRenderer.mainCamera();
+         Camera var10 = this.mc.gameRenderer.mainCamera();
          Vec3 var11 = ((CameraAccessor)var10).ismet$getPos();
          double var12 = Math.toRadians(var10.yRot());
          double var14 = Math.toRadians(var10.xRot());
-         MitteDuels.I_b var16 = new MitteDuels.I_b(var11, var12, var14, this.f_a.getWindow().getGuiScaledWidth(), this.f_a.getWindow().getGuiScaledHeight());
+         MitteDuels.I_b var16 = new MitteDuels.I_b(var11, var12, var14, this.mc.getWindow().getGuiScaledWidth(), this.mc.getWindow().getGuiScaledHeight());
          double var17 = this.f_p.get();
          double var19 = this.f_r.get();
          double var21 = this.f_q.get();

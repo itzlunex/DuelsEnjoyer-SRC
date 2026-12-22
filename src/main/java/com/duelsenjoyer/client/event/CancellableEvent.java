@@ -1,17 +1,17 @@
 package com.duelsenjoyer.client.event;
 
 public abstract class CancellableEvent {
-   private boolean f_a;
+   private boolean cancelled;
 
-   public void a() {
-      this.f_a = true;
+   public void cancel() {
+      this.cancelled = true;
    }
 
-   public void a(boolean var1) {
-      this.f_a = var1;
+   public void setCancelled(boolean var1) {
+      this.cancelled = var1;
    }
 
-   public boolean b() {
-      return this.f_a;
+   public boolean isCancelled() {
+      return this.cancelled;
    }
 }

@@ -8,14 +8,14 @@ import net.minecraft.world.entity.player.Player;
 
 public final class FriendsManager {
    private static final FriendsManager f_j = new FriendsManager();
-   public final com.duelsenjoyer.client.setting.StringListSetting f_a = new com.duelsenjoyer.client.setting.StringListSetting.I_a()
-      .b("friends")
-      .d("Players on this list are never attacked or targeted.")
-      .a();
+   public final com.duelsenjoyer.client.setting.StringListSetting f_a = new com.duelsenjoyer.client.setting.StringListSetting.Builder()
+      .name("friends")
+      .description("Players on this list are never attacked or targeted.")
+      .build();
    private static final boolean[] f_k = new boolean[FriendsManager.I_a.values().length];
    public static final com.duelsenjoyer.client.setting.Settings f_b = new com.duelsenjoyer.client.setting.Settings();
-   private static final com.duelsenjoyer.client.setting.SettingGroup f_l = f_b.a("Look");
-   private static final com.duelsenjoyer.client.setting.SettingGroup f_m = f_b.a("Protection");
+   private static final com.duelsenjoyer.client.setting.SettingGroup f_l = f_b.createGroup("Look");
+   private static final com.duelsenjoyer.client.setting.SettingGroup f_m = f_b.createGroup("Protection");
    private static int f_n = -11468886;
    private static int f_o = -11468886;
    private static int f_p = -11468886;
@@ -23,49 +23,49 @@ public final class FriendsManager {
    private static volatile boolean f_r = true;
    private static volatile boolean f_s = true;
    private static volatile boolean f_t = true;
-   public static final com.duelsenjoyer.client.setting.Setting<Boolean> f_c = f_l.a(
-      new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-         .b("friend-glow")
-         .d("Friends get their own glow / outline colour in Player ESP.")
-         .a(true)
-         .a(var0 -> f_q = var0)
-         .a()
+   public static final com.duelsenjoyer.client.setting.Setting<Boolean> f_c = f_l.add(
+      new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+         .name("friend-glow")
+         .description("Friends get their own glow / outline colour in Player ESP.")
+         .defaultValue(true)
+         .onChanged(var0 -> f_q = var0)
+         .build()
    );
-   public static final com.duelsenjoyer.client.setting.Setting<com.duelsenjoyer.client.setting.SettingColor> f_d = f_l.a(
-      new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-         .b("glow-color")
-         .d("Glow / outline colour of friends.")
-         .a(80, 255, 170, 255)
-         .a(var0 -> f_n = var0.b() | 0xFF000000)
-         .a(() -> f_q)
-         .a()
+   public static final com.duelsenjoyer.client.setting.Setting<com.duelsenjoyer.client.setting.SettingColor> f_d = f_l.add(
+      new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+         .name("glow-color")
+         .description("Glow / outline colour of friends.")
+         .defaultValue(80, 255, 170, 255)
+         .onChanged(var0 -> f_n = var0.b() | 0xFF000000)
+         .visible(() -> f_q)
+         .build()
    );
-   public static final com.duelsenjoyer.client.setting.Setting<Boolean> f_e = f_l.a(
-      new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("friend-name").d("Friends' nametags use their own colour.").a(true).a(var0 -> f_r = var0).a()
+   public static final com.duelsenjoyer.client.setting.Setting<Boolean> f_e = f_l.add(
+      new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("friend-name").description("Friends' nametags use their own colour.").defaultValue(true).onChanged(var0 -> f_r = var0).build()
    );
-   public static final com.duelsenjoyer.client.setting.Setting<com.duelsenjoyer.client.setting.SettingColor> f_f = f_l.a(
-      new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-         .b("name-color")
-         .d("Nametag colour of friends.")
-         .a(80, 255, 170, 255)
-         .a(var0 -> f_o = var0.b() | 0xFF000000)
-         .a(() -> f_r)
-         .a()
+   public static final com.duelsenjoyer.client.setting.Setting<com.duelsenjoyer.client.setting.SettingColor> f_f = f_l.add(
+      new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+         .name("name-color")
+         .description("Nametag colour of friends.")
+         .defaultValue(80, 255, 170, 255)
+         .onChanged(var0 -> f_o = var0.b() | 0xFF000000)
+         .visible(() -> f_r)
+         .build()
    );
-   public static final com.duelsenjoyer.client.setting.Setting<Boolean> f_g = f_l.a(
-      new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("friend-hitbox").d("Friends' hitboxes are drawn in their own colour.").a(true).a(var0 -> f_s = var0).a()
+   public static final com.duelsenjoyer.client.setting.Setting<Boolean> f_g = f_l.add(
+      new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("friend-hitbox").description("Friends' hitboxes are drawn in their own colour.").defaultValue(true).onChanged(var0 -> f_s = var0).build()
    );
-   public static final com.duelsenjoyer.client.setting.Setting<com.duelsenjoyer.client.setting.SettingColor> f_h = f_l.a(
-      new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-         .b("hitbox-color")
-         .d("Hitbox colour of friends.")
-         .a(80, 255, 170, 255)
-         .a(var0 -> f_p = var0.b() | 0xFF000000)
-         .a(() -> f_s)
-         .a()
+   public static final com.duelsenjoyer.client.setting.Setting<com.duelsenjoyer.client.setting.SettingColor> f_h = f_l.add(
+      new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+         .name("hitbox-color")
+         .description("Hitbox colour of friends.")
+         .defaultValue(80, 255, 170, 255)
+         .onChanged(var0 -> f_p = var0.b() | 0xFF000000)
+         .visible(() -> f_s)
+         .build()
    );
-   public static final com.duelsenjoyer.client.setting.Setting<Boolean> f_i = f_l.a(
-      new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("friend-marker").d("Small friend marker over their head.").a(true).a(var0 -> f_t = var0).a()
+   public static final com.duelsenjoyer.client.setting.Setting<Boolean> f_i = f_l.add(
+      new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("friend-marker").description("Small friend marker over their head.").defaultValue(true).onChanged(var0 -> f_t = var0).build()
    );
 
    private FriendsManager() {
@@ -80,9 +80,9 @@ public final class FriendsManager {
    }
 
    public static void a(FriendsManager.I_a var0, boolean var1) {
-      com.duelsenjoyer.client.setting.Setting var2 = f_m.a(var0.key);
+      com.duelsenjoyer.client.setting.Setting var2 = f_m.get(var0.key);
       if (var2 != null) {
-         var2.e(var1);
+         var2.set(var1);
       } else {
          f_k[var0.ordinal()] = var1;
       }
@@ -133,19 +133,19 @@ public final class FriendsManager {
    }
 
    public static JsonObject j() {
-      return f_b.c();
+      return f_b.toJson();
    }
 
    public static void a(JsonElement var0) {
       if (var0 != null && var0.isJsonObject()) {
-         f_b.a(var0.getAsJsonObject());
+         f_b.fromJson(var0.getAsJsonObject());
       }
    }
 
    public static void k() {
       for (com.duelsenjoyer.client.setting.SettingGroup var1 : f_b) {
          for (com.duelsenjoyer.client.setting.Setting var3 : var1) {
-            var3.f();
+            var3.reset();
          }
       }
    }
@@ -183,7 +183,7 @@ public final class FriendsManager {
       Arrays.fill(f_k, true);
 
       for (FriendsManager.I_a var3 : FriendsManager.I_a.values()) {
-         f_m.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().c(var3.label).b(var3.key).d(var3.description).a(true).a(var1 -> f_k[var3.ordinal()] = var1).a());
+         f_m.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().title(var3.label).name(var3.key).description(var3.description).defaultValue(true).onChanged(var1 -> f_k[var3.ordinal()] = var1).build());
       }
    }
 

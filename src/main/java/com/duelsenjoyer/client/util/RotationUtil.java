@@ -1319,7 +1319,7 @@ public final class RotationUtil {
    }
 
    static {
-      com.duelsenjoyer.client.event.EventBus.a(f_T);
+      com.duelsenjoyer.client.event.EventBus.subscribe(f_T);
    }
 
    @FunctionalInterface
@@ -1417,7 +1417,7 @@ public final class RotationUtil {
    }
 
    private static final class I_d {
-      @com.duelsenjoyer.client.event.EventHandler(a = -100000)
+      @com.duelsenjoyer.client.event.EventHandler(priority = -100000)
       private void a(com.duelsenjoyer.client.event.PacketReceiveEvent.I_b var1) {
          if (var1.f_a instanceof ServerboundMovePlayerPacket var2) {
             if (var2.hasRotation()) {

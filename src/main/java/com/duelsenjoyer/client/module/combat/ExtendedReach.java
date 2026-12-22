@@ -31,62 +31,62 @@ public final class ExtendedReach extends com.duelsenjoyer.client.module.Module {
 
    public ExtendedReach() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "extended-reach",
          "Extended Reach",
          "Hits with your mace at spear reach: you hold the spear, the mace is swapped in only for the hit and the spear comes right back. Works together with Auto Mace (its range can then go up to 4)."
       );
       f_n = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_o = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("hold"))
-                     .c("Hold"))
-                  .d(
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_o = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("hold"))
+                     .title("Hold"))
+                  .description(
                      "Which item you hold while aiming. Spear = you hold the spear (its crosshair already reaches 4.5 blocks) and the mace only comes out for the hit. Mace = you hold the mace and it reaches further."
                   ))
-               .a(ExtendedReach.I_b.SpearOrMace))
-            .a()
+               .defaultValue(ExtendedReach.I_b.SpearOrMace))
+            .build()
       );
-      this.f_p = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("activation"))
-                     .c("Activation"))
-                  .d("On Click = when you click a player. Auto = by itself the moment your mace smash is ready and a player is on your crosshair in reach."))
-               .a(ExtendedReach.I_a.Both))
-            .a()
+      this.f_p = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("activation"))
+                     .title("Activation"))
+                  .description("On Click = when you click a player. Auto = by itself the moment your mace smash is ready and a player is on your crosshair in reach."))
+               .defaultValue(ExtendedReach.I_a.Both))
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("range")
-            .c("Range")
-            .d(
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("range")
+            .title("Range")
+            .description(
                "How far the mace hit reaches, from your eyes to the hitbox. Up to 5.9 without an anticheat. With an anticheat like Grim: hold the spear and stay at 4.6 or less, every hit beyond that is reported; with the mace in your hand only 3.0 works there."
             )
-            .a(Double.valueOf(4.0))
-            .a(3.0, 5.9)
-            .b(3.0, 5.9)
-            .a(2)
-            .c()
+            .defaultValue(Double.valueOf(4.0))
+            .range(3.0, 5.9)
+            .sliderRange(3.0, 5.9)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-smash")
-            .c("Only Smashes")
-            .d("Clicks: only reaches further while your hit is a mace smash (you fell more than 1.5 blocks). Auto always waits for a smash.")
-            .a(false)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-smash")
+            .title("Only Smashes")
+            .description("Clicks: only reaches further while your hit is a mace smash (you fell more than 1.5 blocks). Auto always waits for a smash.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("face-target")
-            .c("Face Target")
-            .d("Turns your head (server side only) to the target for the hit, like a real click would.")
-            .a(true)
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("face-target")
+            .title("Face Target")
+            .description("Turns your head (server side only) to the target for the hit, like a real click would.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("through-walls").c("Through Walls").d("Also hits when a block is between you and the target.").a(false).a()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("through-walls").title("Through Walls").description("Also hits when a block is between you and the target.").defaultValue(false).build()
       );
    }
 
@@ -96,15 +96,15 @@ public final class ExtendedReach extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       com.duelsenjoyer.client.util.RotationUtil.a(this.f_v);
    }
 
    public static boolean a(HitResult var0) {
       ExtendedReach var1 = c();
-      if (var1 != null && var1.i() && var1.f_p.get() != ExtendedReach.I_a.Auto) {
-         LocalPlayer var2 = var1.f_a.player;
-         if (var2 != null && var1.f_a.gameMode != null && !var2.isSpectator()) {
+      if (var1 != null && var1.isActive() && var1.f_p.get() != ExtendedReach.I_a.Auto) {
+         LocalPlayer var2 = var1.mc.player;
+         if (var2 != null && var1.mc.gameMode != null && !var2.isSpectator()) {
             ItemStack var3 = var2.getMainHandItem();
             boolean var4 = com.duelsenjoyer.client.util.WeaponUtil.a(var3);
             boolean var5 = var3.is(Items.MACE);
@@ -128,9 +128,9 @@ public final class ExtendedReach extends com.duelsenjoyer.client.module.Module {
 
    public static boolean b(HitResult var0) {
       ExtendedReach var1 = c();
-      if (var1 != null && var1.i() && var1.f_p.get() != ExtendedReach.I_a.Auto && var0 != null && var0.getType() == Type.BLOCK) {
-         LocalPlayer var2 = var1.f_a.player;
-         if (var2 != null && var1.f_a.level != null && !var2.isSpectator()) {
+      if (var1 != null && var1.isActive() && var1.f_p.get() != ExtendedReach.I_a.Auto && var0 != null && var0.getType() == Type.BLOCK) {
+         LocalPlayer var2 = var1.mc.player;
+         if (var2 != null && var1.mc.level != null && !var2.isSpectator()) {
             ItemStack var3 = var2.getMainHandItem();
             return var1.a(com.duelsenjoyer.client.util.WeaponUtil.a(var3), var3.is(Items.MACE)) && (!var1.f_r.get() || com.duelsenjoyer.client.util.WeaponUtil.b(var2))
                ? var1.c(var2) != null
@@ -144,13 +144,13 @@ public final class ExtendedReach extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null
-         && this.f_a.level != null
-         && this.f_a.gameMode != null
+         && this.mc.level != null
+         && this.mc.gameMode != null
          && this.f_p.get() != ExtendedReach.I_a.OnClick
-         && (this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen)
+         && (this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen)
          && var2.isAlive()) {
          if (System.currentTimeMillis() >= this.f_u && com.duelsenjoyer.client.util.WeaponUtil.b(var2)) {
             ItemStack var3 = var2.getMainHandItem();
@@ -160,7 +160,7 @@ public final class ExtendedReach extends com.duelsenjoyer.client.module.Module {
                if (var5 != null) {
                   double var6 = com.duelsenjoyer.client.util.WeaponUtil.a(var2, var5.getBoundingBox());
                   com.duelsenjoyer.client.module.utility.AutoMace var8 = com.duelsenjoyer.client.module.ModuleManager.a().a(com.duelsenjoyer.client.module.utility.AutoMace.class);
-                  if (var8 == null || !var8.i()) {
+                  if (var8 == null || !var8.isActive()) {
                      Vec3 var9 = com.duelsenjoyer.client.util.WeaponUtil.a(var5);
                      boolean var10 = com.duelsenjoyer.client.util.WeaponUtil.a(var2, var5.getBoundingBox().move(var9).move(var2.getDeltaMovement().reverse()))
                         > this.f_q.get();
@@ -230,7 +230,7 @@ public final class ExtendedReach extends com.duelsenjoyer.client.module.Module {
       Player var18 = null;
       double var10 = 1.7976931348623157E308;
 
-      for (Player var13 : this.f_a.level.players()) {
+      for (Player var13 : this.mc.level.players()) {
          if (var13 != var1 && CrystalHelper.a(var13, com.duelsenjoyer.client.util.FriendsManager.I_a.TRIGGER, true, false, false, true)) {
             AABB var14 = Hitboxes.c(var13).inflate(0.125);
             double var15;
@@ -257,12 +257,12 @@ public final class ExtendedReach extends com.duelsenjoyer.client.module.Module {
 
    public static boolean a() {
       ExtendedReach var0 = c();
-      return var0 != null && var0.i();
+      return var0 != null && var0.isActive();
    }
 
    public static boolean a(LocalPlayer var0) {
       ExtendedReach var1 = c();
-      return var1 != null && var1.i() && var0 != null && com.duelsenjoyer.client.util.WeaponUtil.a(var0.getMainHandItem()) && var1.f_o.get() != ExtendedReach.I_b.Mace;
+      return var1 != null && var1.isActive() && var0 != null && com.duelsenjoyer.client.util.WeaponUtil.a(var0.getMainHandItem()) && var1.f_o.get() != ExtendedReach.I_b.Mace;
    }
 
    public double b() {
@@ -271,7 +271,7 @@ public final class ExtendedReach extends com.duelsenjoyer.client.module.Module {
 
    public static boolean a(Entity var0) {
       ExtendedReach var1 = c();
-      return var1 != null && var1.i() && var1.f_a.player != null && com.duelsenjoyer.client.util.WeaponUtil.a(var1.f_a.player, var0.getBoundingBox()) <= var1.f_q.get();
+      return var1 != null && var1.isActive() && var1.mc.player != null && com.duelsenjoyer.client.util.WeaponUtil.a(var1.mc.player, var0.getBoundingBox()) <= var1.f_q.get();
    }
 
    public enum I_a {

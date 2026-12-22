@@ -17,28 +17,28 @@ public final class NoRotate extends com.duelsenjoyer.client.module.Module {
    private static double f_u;
    private static double f_v;
    private static double f_w;
-   private final SettingGroup f_x = this.f_f.a();
+   private final SettingGroup f_x = this.settings.getDefaultGroup();
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_y = this.f_x
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("teleports")
-            .d("Keep your rotation when the server teleports you (lag-backs, /tpa, pearls). The new position is still applied.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("teleports")
+            .description("Keep your rotation when the server teleports you (lag-backs, /tpa, pearls). The new position is still applied.")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_z = this.f_x
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("rotate-packets")
-            .c("Look commands")
-            .d("Also keep your rotation when the server only turns your head (e.g. /rotate or plugins).")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("rotate-packets")
+            .title("Look commands")
+            .description("Also keep your rotation when the server only turns your head (e.g. /rotate or plugins).")
+            .defaultValue(true)
+            .build()
       );
 
    public NoRotate() {
       super(
-         com.duelsenjoyer.client.module.Category.f_c,
+         com.duelsenjoyer.client.module.Category.PLAYER,
          "no-rotate",
          "Stops the server from turning your camera on teleports and lag-backs. The teleport itself is still confirmed, so nothing gets out of sync."
       );
@@ -62,7 +62,7 @@ public final class NoRotate extends com.duelsenjoyer.client.module.Module {
             f_u = var3.getX();
             f_v = var3.getY();
             f_w = var3.getZ();
-            boolean var5 = var1.i() && var0 ? var1.f_z.get() : var1.f_y.get();
+            boolean var5 = var1.isActive() && var0 ? var1.f_z.get() : var1.f_y.get();
             if (var5 || !var0) {
                f_s = !var5;
                f_o = var3.getYRot();

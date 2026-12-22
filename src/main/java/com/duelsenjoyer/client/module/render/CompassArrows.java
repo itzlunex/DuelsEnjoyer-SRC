@@ -35,103 +35,103 @@ public final class CompassArrows extends com.duelsenjoyer.client.module.Module {
 
    public CompassArrows() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "compass-arrows",
          "Smooth, glowing arrows around your crosshair that point at players outside your view, with distance labels."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Look");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Colors");
-      this.f_o = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("show"))
-                  .d("Off-screen = only for players you can't see on screen. Always = for every player in range."))
-               .a(CompassArrows.I_d.OffScreen))
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Look");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Colors");
+      this.f_o = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("show"))
+                  .description("Off-screen = only for players you can't see on screen. Always = for every player in range."))
+               .defaultValue(CompassArrows.I_d.OffScreen))
+            .build()
       );
-      this.f_p = var1.a(new com.duelsenjoyer.client.setting.IntSetting.I_a().b("range").d("Maximum distance in blocks.").a(Integer.valueOf(96)).a(8, 1024).b(16, 256).a());
-      this.f_q = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("friends").d("Also point at your friends.").a(true).a());
-      this.f_r = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("mitte-duels").d("Extra arrow to the Mitte Duels centre (105.5 0 -80.5).").a(false).a());
-      this.f_s = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("shape"))
-                  .d("Look of the arrows."))
-               .a(CompassArrows.I_c.Triangle))
-            .a()
+      this.f_p = var1.add(new com.duelsenjoyer.client.setting.IntSetting.Builder().name("range").description("Maximum distance in blocks.").defaultValue(Integer.valueOf(96)).range(8, 1024).sliderRange(16, 256).build());
+      this.f_q = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("friends").description("Also point at your friends.").defaultValue(true).build());
+      this.f_r = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("mitte-duels").description("Extra arrow to the Mitte Duels centre (105.5 0 -80.5).").defaultValue(false).build());
+      this.f_s = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("shape"))
+                  .description("Look of the arrows."))
+               .defaultValue(CompassArrows.I_c.Triangle))
+            .build()
       );
-      this.f_t = var2.a(new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("size").d("Size of the arrows.").a(Double.valueOf(6.0)).a(2.0, 16.0).b(3.0, 12.0).a(1).c());
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("radius")
-            .d("Distance of the arrows from the crosshair.")
-            .a(Double.valueOf(42.0))
-            .a(10.0, 200.0)
-            .b(16.0, 120.0)
-            .a(0)
-            .c()
+      this.f_t = var2.add(new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("size").description("Size of the arrows.").defaultValue(Double.valueOf(6.0)).range(2.0, 16.0).sliderRange(3.0, 12.0).decimalPlaces(1).build());
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("radius")
+            .description("Distance of the arrows from the crosshair.")
+            .defaultValue(Double.valueOf(42.0))
+            .range(10.0, 200.0)
+            .sliderRange(16.0, 120.0)
+            .decimalPlaces(0)
+            .build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a().b("opacity").d("Overall opacity of the arrows.").a(Integer.valueOf(90)).a(10, 100).b(10, 100).a()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder().name("opacity").description("Overall opacity of the arrows.").defaultValue(Integer.valueOf(90)).range(10, 100).sliderRange(10, 100).build()
       );
-      this.f_w = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("glow").d("Soft glow behind each arrow.").a(true).a());
-      this.f_x = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("distance-text").d("Small distance label next to each arrow.").a(true).a());
-      this.f_y = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("pulse-close").d("Arrows of players closer than 8 blocks pulse.").a(true).a());
-      this.f_z = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("track-arc").d("A faint arc on the compass circle under every arrow.").a(true).a());
-      this.f_A = var3.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("color-mode"))
-                  .d("Distance = near colour up close, far colour far away. Theme = your GUI accent. Custom = one colour."))
-               .a(CompassArrows.I_b.Distance))
-            .a()
+      this.f_w = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("glow").description("Soft glow behind each arrow.").defaultValue(true).build());
+      this.f_x = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("distance-text").description("Small distance label next to each arrow.").defaultValue(true).build());
+      this.f_y = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("pulse-close").description("Arrows of players closer than 8 blocks pulse.").defaultValue(true).build());
+      this.f_z = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("track-arc").description("A faint arc on the compass circle under every arrow.").defaultValue(true).build());
+      this.f_A = var3.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("color-mode"))
+                  .description("Distance = near colour up close, far colour far away. Theme = your GUI accent. Custom = one colour."))
+               .defaultValue(CompassArrows.I_b.Distance))
+            .build()
       );
-      this.f_B = var3.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("near-color")
-            .d("Colour of close players (Distance).")
-            .a(255, 77, 94, 255)
-            .a(() -> this.f_A.get() == CompassArrows.I_b.Distance)
-            .a()
+      this.f_B = var3.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("near-color")
+            .description("Colour of close players (Distance).")
+            .defaultValue(255, 77, 94, 255)
+            .visible(() -> this.f_A.get() == CompassArrows.I_b.Distance)
+            .build()
       );
-      this.f_C = var3.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("far-color")
-            .d("Colour of far players (Distance).")
-            .a(255, 209, 102, 255)
-            .a(() -> this.f_A.get() == CompassArrows.I_b.Distance)
-            .a()
+      this.f_C = var3.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("far-color")
+            .description("Colour of far players (Distance).")
+            .defaultValue(255, 209, 102, 255)
+            .visible(() -> this.f_A.get() == CompassArrows.I_b.Distance)
+            .build()
       );
-      this.f_D = var3.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("color")
-            .d("Colour of all arrows (Custom).")
-            .a(255, 255, 255, 255)
-            .a(() -> this.f_A.get() == CompassArrows.I_b.Custom)
-            .a()
+      this.f_D = var3.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("color")
+            .description("Colour of all arrows (Custom).")
+            .defaultValue(255, 255, 255, 255)
+            .visible(() -> this.f_A.get() == CompassArrows.I_b.Custom)
+            .build()
       );
-      this.f_E = var3.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a().b("mitte-color").d("Colour of the Mitte Duels arrow.").a(167, 139, 250, 255).a(() -> this.f_r.get()).a()
+      this.f_E = var3.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder().name("mitte-color").description("Colour of the Mitte Duels arrow.").defaultValue(167, 139, 250, 255).visible(() -> this.f_r.get()).build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_F.clear();
       this.f_H = 0L;
       this.f_G = null;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_F.clear();
    }
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_a.level != null && this.f_a.player != null) {
-         if (this.f_a.level != this.f_G) {
+      if (this.mc.level != null && this.mc.player != null) {
+         if (this.mc.level != this.f_G) {
             this.f_F.clear();
-            this.f_G = this.f_a.level;
+            this.f_G = this.mc.level;
          }
 
          long var2 = System.nanoTime();
@@ -145,10 +145,10 @@ public final class CompassArrows extends com.duelsenjoyer.client.module.Module {
          float var9 = var7 / 2.0F;
          float var10 = var8 / 2.0F;
          double var11 = (double)this.f_p.get().intValue() * this.f_p.get().intValue();
-         Vec3 var13 = this.f_a.player.getPosition(var1.f_b);
+         Vec3 var13 = this.mc.player.getPosition(var1.f_b);
 
-         for (AbstractClientPlayer var15 : this.f_a.level.players()) {
-            if (var15 != this.f_a.player && !var15.isSpectator() && var15.isAlive() && !(this.f_a.player.distanceToSqr(var15) > var11)) {
+         for (AbstractClientPlayer var15 : this.mc.level.players()) {
+            if (var15 != this.mc.player && !var15.isSpectator() && var15.isAlive() && !(this.mc.player.distanceToSqr(var15) > var11)) {
                boolean var16 = com.duelsenjoyer.client.util.FriendsManager.a().b(var15);
                if (!var16 || this.f_q.get()) {
                   Vec3 var17 = var15.getPosition(var1.f_b);

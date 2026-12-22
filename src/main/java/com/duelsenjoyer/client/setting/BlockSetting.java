@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Blocks;
 public final class BlockSetting extends Setting<Block> {
    public final Predicate<Block> f_a;
 
-   private BlockSetting(String var1, String var2, String var3, Block var4, Consumer<Block> var5, Setting.I_a var6, Predicate<Block> var7) {
+   private BlockSetting(String var1, String var2, String var3, Block var4, Consumer<Block> var5, Setting.VisibleCondition var6, Predicate<Block> var7) {
       super(var1, var2, var3, var4, var5, var6);
       this.f_a = var7;
    }
@@ -22,37 +22,37 @@ public final class BlockSetting extends Setting<Block> {
    }
 
    @Override
-   public JsonElement b_() {
-      return new JsonPrimitive(BuiltInRegistries.BLOCK.getKey(this.f_k).toString());
+   public JsonElement toJson() {
+      return new JsonPrimitive(BuiltInRegistries.BLOCK.getKey(this.value).toString());
    }
 
    @Override
-   public void a(JsonElement var1) {
+   public void fromJson(JsonElement var1) {
       Identifier var2 = Identifier.tryParse(var1.getAsString());
       if (var2 != null && BuiltInRegistries.BLOCK.containsKey(var2)) {
-         this.e((Block)BuiltInRegistries.BLOCK.getValue(var2));
+         this.set((Block)BuiltInRegistries.BLOCK.getValue(var2));
       }
    }
 
-   public static final class I_a extends Setting.I_b<BlockSetting.I_a, Block, BlockSetting> {
+   public static final class Builder extends Setting.Builder<BlockSetting.Builder, Block, BlockSetting> {
       private Predicate<Block> f_g;
 
-      public I_a() {
+      public Builder() {
          super(Blocks.AIR);
       }
 
-      public BlockSetting.I_a a(Predicate<Block> var1) {
+      public BlockSetting.Builder filter(Predicate<Block> var1) {
          this.f_g = var1;
          return this;
       }
 
-      public BlockSetting a() {
-         return new BlockSetting(this.f_b, this.f_a, this.f_c, this.f_d, this.f_f, this.f_e, this.f_g);
+      public BlockSetting build() {
+         return new BlockSetting(this.title, this.name, this.description, this.defaultValue, this.onChanged, this.visible, this.f_g);
       }
 
       @Override
-      public BlockSetting b() {
-         return this.a();
+      public BlockSetting buildSetting() {
+         return this.build();
       }
    }
 }

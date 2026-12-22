@@ -39,198 +39,198 @@ public final class ShaderHands extends com.duelsenjoyer.client.module.Module {
 
    public ShaderHands() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "shader-hands",
          "Shader Hands",
          "Gives your hand and held items a glowing outline, a soft glow and stylised colours in your theme. Only visual."
       );
       f_m = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Outline");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Glow");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Colours");
-      com.duelsenjoyer.client.setting.SettingGroup var5 = this.f_f.a("Animation");
-      this.f_n = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("hands"))
-                     .c("Hands"))
-                  .d("Which hands get the effect."))
-               .a(ShaderHands.I_b.Both))
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Outline");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Glow");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Colours");
+      com.duelsenjoyer.client.setting.SettingGroup var5 = this.settings.createGroup("Animation");
+      this.f_n = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("hands"))
+                     .title("Hands"))
+                  .description("Which hands get the effect."))
+               .defaultValue(ShaderHands.I_b.Both))
+            .build()
       );
-      this.f_o = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("items").c("Held Items").d("Items in your hands get the effect.").a(true).a());
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("empty-hand").c("Bare Hand").d("Your bare arm gets the effect when you hold nothing.").a(true).a()
+      this.f_o = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("items").title("Held Items").description("Items in your hands get the effect.").defaultValue(true).build());
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("empty-hand").title("Bare Hand").description("Your bare arm gets the effect when you hold nothing.").defaultValue(true).build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("match-theme")
-            .c("Match Theme")
-            .d("Glow and fill use your theme colours. Off = the colours below.")
-            .a(true)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("match-theme")
+            .title("Match Theme")
+            .description("Glow and fill use your theme colours. Off = the colours below.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_r = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("outline").c("Outline").d("A crisp line around the silhouette of your hand and item.").a(true).a()
+      this.f_r = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("outline").title("Outline").description("A crisp line around the silhouette of your hand and item.").defaultValue(true).build()
       );
-      this.f_s = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("outline-width")
-            .c("Outline Width")
-            .d("Thickness of the outline in pixels.")
-            .a(Double.valueOf(2.5))
-            .a(0.5, 8.0)
-            .b(0.5, 6.0)
-            .a(1)
-            .a(this.f_r::get)
-            .c()
+      this.f_s = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("outline-width")
+            .title("Outline Width")
+            .description("Thickness of the outline in pixels.")
+            .defaultValue(Double.valueOf(2.5))
+            .range(0.5, 8.0)
+            .sliderRange(0.5, 6.0)
+            .decimalPlaces(1)
+            .visible(this.f_r::get)
+            .build()
       );
-      this.f_t = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                           .b("outline-color-mode"))
-                        .c("Outline Colour"))
-                     .d("White = clean white line. Glow = a light version of the glow colour. Custom = the colour below."))
-                  .a(ShaderHands.I_d.White))
-               .a(this.f_r::get))
-            .a()
+      this.f_t = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                           .name("outline-color-mode"))
+                        .title("Outline Colour"))
+                     .description("White = clean white line. Glow = a light version of the glow colour. Custom = the colour below."))
+                  .defaultValue(ShaderHands.I_d.White))
+               .visible(this.f_r::get))
+            .build()
       );
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("outline-color")
-            .c("Custom Outline Colour")
-            .d("Colour of the outline (Custom).")
-            .a(255, 255, 255, 255)
-            .a(() -> this.f_r.get() && this.f_t.get() == ShaderHands.I_d.Custom)
-            .a()
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("outline-color")
+            .title("Custom Outline Colour")
+            .description("Colour of the outline (Custom).")
+            .defaultValue(255, 255, 255, 255)
+            .visible(() -> this.f_r.get() && this.f_t.get() == ShaderHands.I_d.Custom)
+            .build()
       );
-      this.f_v = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("glow-strength")
-            .c("Glow Strength")
-            .d("How bright the glow around your hand is. 0 = no glow.")
-            .a(Double.valueOf(1.2))
-            .a(0.0, 3.0)
-            .b(0.0, 3.0)
-            .a(2)
-            .c()
+      this.f_v = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("glow-strength")
+            .title("Glow Strength")
+            .description("How bright the glow around your hand is. 0 = no glow.")
+            .defaultValue(Double.valueOf(1.2))
+            .range(0.0, 3.0)
+            .sliderRange(0.0, 3.0)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_w = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("glow-radius")
-            .c("Glow Radius")
-            .d("How far the glow reaches, in pixels.")
-            .a(Integer.valueOf(18))
-            .a(4, 64)
-            .b(4, 48)
-            .a()
+      this.f_w = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("glow-radius")
+            .title("Glow Radius")
+            .description("How far the glow reaches, in pixels.")
+            .defaultValue(Integer.valueOf(18))
+            .range(4, 64)
+            .sliderRange(4, 48)
+            .build()
       );
-      this.f_x = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("glow-light")
-            .c("Glow Lightness")
-            .d("0 = the glow tints what is behind it, 1 = it adds light like bloom.")
-            .a(Double.valueOf(0.55))
-            .a(0.0, 1.0)
-            .b(0.0, 1.0)
-            .a(2)
-            .c()
+      this.f_x = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("glow-light")
+            .title("Glow Lightness")
+            .description("0 = the glow tints what is behind it, 1 = it adds light like bloom.")
+            .defaultValue(Double.valueOf(0.55))
+            .range(0.0, 1.0)
+            .sliderRange(0.0, 1.0)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_y = var3.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("glow-color")
-            .c("Glow Colour")
-            .d("First glow colour (when Match Theme is off).")
-            .a(139, 92, 246, 255)
-            .a(() -> !this.f_q.get())
-            .a()
+      this.f_y = var3.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("glow-color")
+            .title("Glow Colour")
+            .description("First glow colour (when Match Theme is off).")
+            .defaultValue(139, 92, 246, 255)
+            .visible(() -> !this.f_q.get())
+            .build()
       );
-      this.f_z = var3.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("glow-color-2")
-            .c("Glow Colour 2")
-            .d("Second glow colour, the glow drifts between both (when Match Theme is off).")
-            .a(244, 114, 182, 255)
-            .a(() -> !this.f_q.get())
-            .a()
+      this.f_z = var3.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("glow-color-2")
+            .title("Glow Colour 2")
+            .description("Second glow colour, the glow drifts between both (when Match Theme is off).")
+            .defaultValue(244, 114, 182, 255)
+            .visible(() -> !this.f_q.get())
+            .build()
       );
-      this.f_A = var4.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("fill-mode"))
-                     .c("Fill"))
-                  .d("None = original colours. Tint = tinted. Solid = flat colour with soft shading. Gradient = flat two-colour gradient."))
-               .a(ShaderHands.I_a.Tint))
-            .a()
+      this.f_A = var4.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("fill-mode"))
+                     .title("Fill"))
+                  .description("None = original colours. Tint = tinted. Solid = flat colour with soft shading. Gradient = flat two-colour gradient."))
+               .defaultValue(ShaderHands.I_a.Tint))
+            .build()
       );
-      this.f_B = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("fill-strength")
-            .c("Fill Strength")
-            .d("How strong the fill is mixed over the original colours.")
-            .a(Double.valueOf(0.3))
-            .a(0.0, 1.0)
-            .b(0.0, 1.0)
-            .a(2)
-            .a(() -> this.f_A.get() != ShaderHands.I_a.None)
-            .c()
+      this.f_B = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("fill-strength")
+            .title("Fill Strength")
+            .description("How strong the fill is mixed over the original colours.")
+            .defaultValue(Double.valueOf(0.3))
+            .range(0.0, 1.0)
+            .sliderRange(0.0, 1.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_A.get() != ShaderHands.I_a.None)
+            .build()
       );
-      this.f_C = var4.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("fill-color")
-            .c("Fill Colour")
-            .d("Fill colour (when Match Theme is off).")
-            .a(139, 92, 246, 255)
-            .a(() -> !this.f_q.get() && this.f_A.get() != ShaderHands.I_a.None)
-            .a()
+      this.f_C = var4.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("fill-color")
+            .title("Fill Colour")
+            .description("Fill colour (when Match Theme is off).")
+            .defaultValue(139, 92, 246, 255)
+            .visible(() -> !this.f_q.get() && this.f_A.get() != ShaderHands.I_a.None)
+            .build()
       );
-      this.f_D = var4.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("fill-color-2")
-            .c("Fill Colour 2")
-            .d("Second colour of the gradient (when Match Theme is off).")
-            .a(34, 211, 238, 255)
-            .a(() -> !this.f_q.get() && this.f_A.get() == ShaderHands.I_a.Gradient)
-            .a()
+      this.f_D = var4.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("fill-color-2")
+            .title("Fill Colour 2")
+            .description("Second colour of the gradient (when Match Theme is off).")
+            .defaultValue(34, 211, 238, 255)
+            .visible(() -> !this.f_q.get() && this.f_A.get() == ShaderHands.I_a.Gradient)
+            .build()
       );
-      this.f_E = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("saturation")
-            .c("Saturation")
-            .d("Colour saturation of your hand and items. 1 = original, higher = more vivid.")
-            .a(Double.valueOf(1.35))
-            .a(0.0, 2.5)
-            .b(0.0, 2.0)
-            .a(2)
-            .c()
+      this.f_E = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("saturation")
+            .title("Saturation")
+            .description("Colour saturation of your hand and items. 1 = original, higher = more vivid.")
+            .defaultValue(Double.valueOf(1.35))
+            .range(0.0, 2.5)
+            .sliderRange(0.0, 2.0)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_F = var5.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("animation-speed")
-            .c("Animation Speed")
-            .d("Speed of the pulse, shimmer and colour drift.")
-            .a(Double.valueOf(1.0))
-            .a(0.1, 3.0)
-            .b(0.1, 3.0)
-            .a(2)
-            .c()
+      this.f_F = var5.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("animation-speed")
+            .title("Animation Speed")
+            .description("Speed of the pulse, shimmer and colour drift.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.1, 3.0)
+            .sliderRange(0.1, 3.0)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_G = var5.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("pulse")
-            .c("Pulse")
-            .d("The glow slowly breathes. 0 = steady.")
-            .a(Double.valueOf(0.25))
-            .a(0.0, 1.0)
-            .b(0.0, 1.0)
-            .a(2)
-            .c()
+      this.f_G = var5.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("pulse")
+            .title("Pulse")
+            .description("The glow slowly breathes. 0 = steady.")
+            .defaultValue(Double.valueOf(0.25))
+            .range(0.0, 1.0)
+            .sliderRange(0.0, 1.0)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_H = var5.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("shimmer").c("Shimmer").d("A soft light band sweeps across your hand now and then.").a(true).a()
+      this.f_H = var5.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("shimmer").title("Shimmer").description("A soft light band sweeps across your hand now and then.").defaultValue(true).build()
       );
-      this.f_I = var5.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("swing-flare").c("Swing Flare").d("The glow flares up when you swing, hit or switch items.").a(true).a()
+      this.f_I = var5.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("swing-flare").title("Swing Flare").description("The glow flares up when you swing, hit or switch items.").defaultValue(true).build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    public static ShaderHands a() {
@@ -238,7 +238,7 @@ public final class ShaderHands extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_M = 0.0F;
       Minecraft.getInstance().execute(com.duelsenjoyer.client.util.sound.SoundA::c);
    }

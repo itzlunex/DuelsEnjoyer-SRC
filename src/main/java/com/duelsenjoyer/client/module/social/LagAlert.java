@@ -8,44 +8,44 @@ import net.minecraft.network.protocol.game.ClientboundSetTimePacket;
 public final class LagAlert extends com.duelsenjoyer.client.module.Module {
    private static final int f_m = -42390;
    private static final int f_n = -15795;
-   private final com.duelsenjoyer.client.setting.SettingGroup f_o = this.f_f.a();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_o = this.settings.getDefaultGroup();
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_p = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("threshold")
-            .d("Milliseconds without any packet from the server before it counts as lag.")
-            .a(Integer.valueOf(1200))
-            .a(250, 10000)
-            .b(500, 5000)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("threshold")
+            .description("Milliseconds without any packet from the server before it counts as lag.")
+            .defaultValue(Integer.valueOf(1200))
+            .range(250, 10000)
+            .sliderRange(500, 5000)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_q = this.f_o
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("low-tps-warning").d("Also shows the badge while the server runs slower than the TPS limit.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("low-tps-warning").description("Also shows the badge while the server runs slower than the TPS limit.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Double> f_r = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("tps-limit")
-            .d("Below this many ticks per second the server counts as slow (20 = perfect).")
-            .a(Double.valueOf(15.0))
-            .a(1.0, 19.5)
-            .b(5.0, 19.5)
-            .a(1)
-            .a(this.f_q::get)
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("tps-limit")
+            .description("Below this many ticks per second the server counts as slow (20 = perfect).")
+            .defaultValue(Double.valueOf(15.0))
+            .range(1.0, 19.5)
+            .sliderRange(5.0, 19.5)
+            .decimalPlaces(1)
+            .visible(this.f_q::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_s = this.f_o
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("chat-note").d("Writes a short note in chat when the server is back after a lag spike.").a(false).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("chat-note").description("Writes a short note in chat when the server is back after a lag spike.").defaultValue(false).build());
    private final com.duelsenjoyer.client.setting.Setting<Double> f_t = this.f_o
-      .a(new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("scale").d("Size of the badge.").a(Double.valueOf(1.0)).a(0.5, 2.0).b(0.5, 2.0).a(2).c());
+      .add(new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("scale").description("Size of the badge.").defaultValue(Double.valueOf(1.0)).range(0.5, 2.0).sliderRange(0.5, 2.0).decimalPlaces(2).build());
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_u = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("y-offset")
-            .d("Distance of the badge from the top of the screen.")
-            .a(Integer.valueOf(6))
-            .a(0, 200)
-            .b(0, 100)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("y-offset")
+            .description("Distance of the badge from the top of the screen.")
+            .defaultValue(Integer.valueOf(6))
+            .range(0, 200)
+            .sliderRange(0, 100)
+            .build()
       );
    private volatile long f_v;
    private volatile float f_w = 20.0F;
@@ -62,12 +62,12 @@ public final class LagAlert extends com.duelsenjoyer.client.module.Module {
    private ClientLevel f_H;
 
    public LagAlert() {
-      super(com.duelsenjoyer.client.module.Category.f_g, "lag-alert", "Shows a badge when the server stops responding, and warns about low TPS.");
-      this.f_j = false;
+      super(com.duelsenjoyer.client.module.Category.MISC, "lag-alert", "Shows a badge when the server stops responding, and warns about low TPS.");
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.b();
       this.f_z = 0.0F;
       this.f_A = 0L;
@@ -104,8 +104,8 @@ public final class LagAlert extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      ClientLevel var2 = this.f_a.level;
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      ClientLevel var2 = this.mc.level;
       if (var2 != this.f_H) {
          this.f_H = var2;
          this.b();
@@ -121,14 +121,14 @@ public final class LagAlert extends com.duelsenjoyer.client.module.Module {
             this.f_F = 0L;
             if (this.f_s.get() && var5 - this.f_G > 10000L) {
                this.f_G = var5;
-               ClassM.a(this.f_d, ClassM.a(com.duelsenjoyer.client.Lang.a("Server is back after %.1fs of lag", var7 / 1000.0), 12566463));
+               ChatSoundHelper.a(this.title, ChatSoundHelper.a(com.duelsenjoyer.client.Lang.a("Server is back after %.1fs of lag", var7 / 1000.0), 12566463));
             }
          }
       }
    }
 
    private boolean c() {
-      return this.f_a.isLocalServer() && this.f_a.isPaused();
+      return this.mc.isLocalServer() && this.mc.isPaused();
    }
 
    @com.duelsenjoyer.client.event.EventHandler
@@ -136,7 +136,7 @@ public final class LagAlert extends com.duelsenjoyer.client.module.Module {
       long var2 = System.nanoTime();
       float var4 = this.f_A == 0L ? 0.016F : Math.min(0.1F, (float)(var2 - this.f_A) / 1.0E9F);
       this.f_A = var2;
-      if (this.f_a.level != null && !this.c()) {
+      if (this.mc.level != null && !this.c()) {
          long var5 = this.a();
          boolean var7 = var5 > this.f_p.get().intValue();
          boolean var8 = !var7 && this.f_q.get() && this.f_w < this.f_r.get();

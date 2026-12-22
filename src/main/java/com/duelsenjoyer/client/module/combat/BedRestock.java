@@ -38,102 +38,102 @@ public final class BedRestock extends com.duelsenjoyer.client.module.Module {
 
    public BedRestock() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "bed-restock",
          "Bed Restock",
          "Bed PvP: after you place a bed, a new bed from your inventory goes into the slot it came from."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_p = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("mode"))
-                     .c("Mode"))
-                  .d(
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_p = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("mode"))
+                     .title("Mode"))
+                  .description(
                      "Auto Open Inventory = opens your inventory, swaps a bed in and closes it. Blatant = swaps it in without opening the inventory. Middle Click = picks the placed bed (middle click) to get a new one into your hand."
                   ))
-               .a(BedRestock.I_b.AutoOpenInventory))
-            .a()
+               .defaultValue(BedRestock.I_b.AutoOpenInventory))
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("prefer-same-color")
-            .c("Prefer Same Color")
-            .d("Takes a bed of the same colour as the one you placed first, otherwise any bed.")
-            .a(true)
-            .a(() -> this.f_p.get() != BedRestock.I_b.MiddleClick)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("prefer-same-color")
+            .title("Prefer Same Color")
+            .description("Takes a bed of the same colour as the one you placed first, otherwise any bed.")
+            .defaultValue(true)
+            .visible(() -> this.f_p.get() != BedRestock.I_b.MiddleClick)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-when-explodes")
-            .c("Only Where Beds Explode")
-            .d("Only restocks in dimensions where beds explode (Nether, End).")
-            .a(false)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-when-explodes")
+            .title("Only Where Beds Explode")
+            .description("Only restocks in dimensions where beds explode (Nether, End).")
+            .defaultValue(false)
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("wait-until-still")
-            .c("Wait Until Still")
-            .d("Auto Open Inventory: clicks only once you stopped moving and sprinting, like a real player with the inventory open.")
-            .a(true)
-            .a(() -> this.f_p.get() == BedRestock.I_b.AutoOpenInventory)
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("wait-until-still")
+            .title("Wait Until Still")
+            .description("Auto Open Inventory: clicks only once you stopped moving and sprinting, like a real player with the inventory open.")
+            .defaultValue(true)
+            .visible(() -> this.f_p.get() == BedRestock.I_b.AutoOpenInventory)
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-when-looking")
-            .c("Only When Looking")
-            .d("Middle Click: only picks the bed while your crosshair is on it.")
-            .a(false)
-            .a(() -> this.f_p.get() == BedRestock.I_b.MiddleClick)
-            .a()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-when-looking")
+            .title("Only When Looking")
+            .description("Middle Click: only picks the bed while your crosshair is on it.")
+            .defaultValue(false)
+            .visible(() -> this.f_p.get() == BedRestock.I_b.MiddleClick)
+            .build()
       );
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Delays");
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("restock-delay")
-            .c("Restock Delay")
-            .d("Time after placing the bed before the restock starts (random inside the span).")
-            .a(0.0, 50.0)
-            .b(0.0, 1000.0)
-            .c(0.0, 500.0)
-            .a("ms")
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Delays");
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("restock-delay")
+            .title("Restock Delay")
+            .description("Time after placing the bed before the restock starts (random inside the span).")
+            .defaultValue(0.0, 50.0)
+            .range(0.0, 1000.0)
+            .sliderRange(0.0, 500.0)
+            .unit("ms")
+            .build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("click-delay")
-            .c("Click Delay")
-            .d("Auto Open Inventory: time the inventory is open before the bed is swapped in (random inside the span).")
-            .a(50.0, 120.0)
-            .b(0.0, 1000.0)
-            .c(0.0, 500.0)
-            .a("ms")
-            .a(() -> this.f_p.get() == BedRestock.I_b.AutoOpenInventory)
-            .a()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("click-delay")
+            .title("Click Delay")
+            .description("Auto Open Inventory: time the inventory is open before the bed is swapped in (random inside the span).")
+            .defaultValue(50.0, 120.0)
+            .range(0.0, 1000.0)
+            .sliderRange(0.0, 500.0)
+            .unit("ms")
+            .visible(() -> this.f_p.get() == BedRestock.I_b.AutoOpenInventory)
+            .build()
       );
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("close-delay")
-            .c("Close Delay")
-            .d("Auto Open Inventory: time after the swap before the inventory closes again (random inside the span).")
-            .a(40.0, 100.0)
-            .b(0.0, 1000.0)
-            .c(0.0, 500.0)
-            .a("ms")
-            .a(() -> this.f_p.get() == BedRestock.I_b.AutoOpenInventory)
-            .a()
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("close-delay")
+            .title("Close Delay")
+            .description("Auto Open Inventory: time after the swap before the inventory closes again (random inside the span).")
+            .defaultValue(40.0, 100.0)
+            .range(0.0, 1000.0)
+            .sliderRange(0.0, 500.0)
+            .unit("ms")
+            .visible(() -> this.f_p.get() == BedRestock.I_b.AutoOpenInventory)
+            .build()
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.a();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.b();
       this.a();
    }
@@ -148,8 +148,8 @@ public final class BedRestock extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.PacketReceiveEvent.I_b var1) {
-      if (var1.f_a instanceof ServerboundUseItemOnPacket var2 && this.f_a.isSameThread() && this.f_a.player != null) {
-         int var7 = var2.hand() == InteractionHand.OFF_HAND ? 40 : this.f_a.player.getInventory().getSelectedSlot();
+      if (var1.f_a instanceof ServerboundUseItemOnPacket var2 && this.mc.isSameThread() && this.mc.player != null) {
+         int var7 = var2.hand() == InteractionHand.OFF_HAND ? 40 : this.mc.player.getInventory().getSelectedSlot();
          Item var4 = this.f_x[var7];
          if (com.duelsenjoyer.client.util.EntityUtil.a(var4)) {
             BlockHitResult var5 = var2.hitResult();
@@ -162,9 +162,9 @@ public final class BedRestock extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null) {
          this.b(var2);
          this.c(var2);
          this.a(var2);
@@ -199,7 +199,7 @@ public final class BedRestock extends com.duelsenjoyer.client.module.Module {
                   this.f_z = null;
                   if (var3.isEmpty() && (!this.f_r.get() || this.b(var5))) {
                      this.f_A.removeIf(var1x -> var1x.f_a == var2.a());
-                     this.f_A.add(new BedRestock.I_a(var2.a(), var2.b(), var5, System.currentTimeMillis() + (long)this.f_u.d()));
+                     this.f_A.add(new BedRestock.I_a(var2.a(), var2.b(), var5, System.currentTimeMillis() + (long)this.f_u.randomDouble()));
                   }
                }
             }
@@ -208,24 +208,24 @@ public final class BedRestock extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean a(BlockPos var1) {
-      return this.f_a.level.getBlockState(var1).getBlock() instanceof BedBlock;
+      return this.mc.level.getBlockState(var1).getBlock() instanceof BedBlock;
    }
 
    private boolean b(BlockPos var1) {
       try {
-         BedRule var2 = (BedRule)this.f_a.level.environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, var1);
+         BedRule var2 = (BedRule)this.mc.level.environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, var1);
          if (var2 != null) {
             return var2.destroyOnUse();
          }
       } catch (RuntimeException var3) {
       }
 
-      return this.f_a.level.dimension() != Level.OVERWORLD;
+      return this.mc.level.dimension() != Level.OVERWORLD;
    }
 
    private void c(LocalPlayer var1) {
       long var2 = System.currentTimeMillis();
-      if (this.f_B != null && this.f_a.gui.screen() != this.f_B) {
+      if (this.f_B != null && this.mc.gui.screen() != this.f_B) {
          this.f_B = null;
          this.f_D = -1L;
       }
@@ -261,7 +261,7 @@ public final class BedRestock extends com.duelsenjoyer.client.module.Module {
    private void a(LocalPlayer var1, long var2) {
       BedRestock.I_a var4 = this.f_A.peekFirst();
       if (var4 != null && var2 >= var4.f_d) {
-         if ((this.f_a.gui.screen() == null || MaceHelper.d() != null) && com.duelsenjoyer.client.util.InventoryUtil.i()) {
+         if ((this.mc.gui.screen() == null || MaceHelper.d() != null) && com.duelsenjoyer.client.util.InventoryUtil.i()) {
             if (this.a(var1, var4)) {
                this.f_A.pollFirst();
             }
@@ -271,14 +271,14 @@ public final class BedRestock extends com.duelsenjoyer.client.module.Module {
 
    private void b(LocalPlayer var1, long var2) {
       BedRestock.I_a var4 = this.f_A.peekFirst();
-      if (var4 != null && var2 >= var4.f_d && this.f_a.gui.screen() == null) {
+      if (var4 != null && var2 >= var4.f_d && this.mc.gui.screen() == null) {
          if (var1.getInventory().getSelectedSlot() == var4.f_a && var1.isWithinBlockInteractionRange(var4.f_c, 1.0)) {
-            BlockState var5 = this.f_a.level.getBlockState(var4.f_c);
+            BlockState var5 = this.mc.level.getBlockState(var4.f_c);
             Item var6 = var5.getBlock().asItem();
             if (!com.duelsenjoyer.client.util.EntityUtil.a(var6) || !this.b(var1, var6)) {
                this.f_A.pollFirst();
             } else if (!this.f_t.get() || this.c(var4.f_c)) {
-               this.f_a.gameMode.handlePickItemFromBlock(var4.f_c, false);
+               this.mc.gameMode.handlePickItemFromBlock(var4.f_c, false);
                this.f_A.pollFirst();
             }
          }
@@ -290,21 +290,21 @@ public final class BedRestock extends com.duelsenjoyer.client.module.Module {
       if (var4 != null && var2 >= var4.f_d) {
          if (MaceHelper.d() != null) {
             if (this.f_D < 0L) {
-               this.f_D = var2 + (long)this.f_v.d();
+               this.f_D = var2 + (long)this.f_v.randomDouble();
             }
 
             boolean var5 = this.f_s.get() ? MaceHelper.e() : com.duelsenjoyer.client.util.InventoryUtil.i();
             if (var2 >= this.f_D && var5 && this.a(var1, var4)) {
                this.f_A.pollFirst();
                this.f_D = -1L;
-               this.f_E = var2 + (long)this.f_w.d();
+               this.f_E = var2 + (long)this.f_w.randomDouble();
             }
-         } else if (this.f_a.gui.screen() == null && this.f_B == null) {
+         } else if (this.mc.gui.screen() == null && this.f_B == null) {
             InventoryScreen var7 = new InventoryScreen(var1);
-            this.f_a.gui.setScreen(var7);
+            this.mc.gui.setScreen(var7);
             this.f_B = var7;
             this.f_C = var2;
-            this.f_D = var2 + (long)this.f_v.d();
+            this.f_D = var2 + (long)this.f_v.randomDouble();
             this.f_E = -1L;
          }
       }
@@ -359,13 +359,13 @@ public final class BedRestock extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean c(BlockPos var1) {
-      if (this.f_a.hitResult instanceof BlockHitResult var2) {
+      if (this.mc.hitResult instanceof BlockHitResult var2) {
          BlockPos var5 = var2.getBlockPos();
          if (var5.equals(var1)) {
             return true;
          }
 
-         BlockState var4 = this.f_a.level.getBlockState(var1);
+         BlockState var4 = this.mc.level.getBlockState(var1);
          return var4.getBlock() instanceof BedBlock && var5.equals(var1.relative(BedBlock.getConnectedDirection(var4)));
       } else {
          return false;
@@ -373,8 +373,8 @@ public final class BedRestock extends com.duelsenjoyer.client.module.Module {
    }
 
    private void b() {
-      LocalPlayer var1 = this.f_a.player;
-      if (this.f_B != null && var1 != null && this.f_a.gui.screen() == this.f_B) {
+      LocalPlayer var1 = this.mc.player;
+      if (this.f_B != null && var1 != null && this.mc.gui.screen() == this.f_B) {
          var1.closeContainer();
       }
 

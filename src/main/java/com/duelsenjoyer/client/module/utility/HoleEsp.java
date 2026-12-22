@@ -108,171 +108,171 @@ public final class HoleEsp extends com.duelsenjoyer.client.module.Module {
 
    public HoleEsp() {
       super(
-         com.duelsenjoyer.client.module.Category.f_a,
+         com.duelsenjoyer.client.module.Category.DUELS_ENJOYER,
          "hole-esp",
          "HoleESP Bypass+",
          "Finds holes players dug: 1x1 and wide shafts, 1x2 tunnels and shafts that were filled or covered again. Every type has its own colour, caves and other natural holes are left out. Optional seed check."
       );
-      this.f_j = false;
+      this.chatFeedback = false;
       f_v = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Hole types");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Seed (optional)");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Look");
-      this.f_x = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("range")
-            .c("Range (chunks)")
-            .d("How far around you chunks are searched. 32 = everything loaded. The server only sends chunks inside its view distance (often 6-12 chunks).")
-            .a(Integer.valueOf(32))
-            .a(1, 32)
-            .b(1, 32)
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Hole types");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Seed (optional)");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Look");
+      this.f_x = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("range")
+            .title("Range (chunks)")
+            .description("How far around you chunks are searched. 32 = everything loaded. The server only sends chunks inside its view distance (often 6-12 chunks).")
+            .defaultValue(Integer.valueOf(32))
+            .range(1, 32)
+            .sliderRange(1, 32)
+            .build()
       );
-      this.f_y = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("min-depth")
-            .c("Min shaft depth")
-            .d("Shortest shaft in blocks that counts as a hole. Lower finds more, but also more natural cracks.")
-            .a(Integer.valueOf(6))
-            .a(3, 64)
-            .b(3, 32)
-            .a()
+      this.f_y = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("min-depth")
+            .title("Min shaft depth")
+            .description("Shortest shaft in blocks that counts as a hole. Lower finds more, but also more natural cracks.")
+            .defaultValue(Integer.valueOf(6))
+            .range(3, 64)
+            .sliderRange(3, 32)
+            .build()
       );
-      this.f_z = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("min-tunnel-length")
-            .c("Min tunnel length")
-            .d("Shortest straight 1x2 tunnel in blocks that counts. Lower finds more, but also more natural gaps.")
-            .a(Integer.valueOf(10))
-            .a(5, 64)
-            .b(5, 32)
-            .a()
+      this.f_z = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("min-tunnel-length")
+            .title("Min tunnel length")
+            .description("Shortest straight 1x2 tunnel in blocks that counts. Lower finds more, but also more natural gaps.")
+            .defaultValue(Integer.valueOf(10))
+            .range(5, 64)
+            .sliderRange(5, 32)
+            .build()
       );
-      this.f_A = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-down-to-y1")
-            .c("Only down to Y 1")
-            .d("Only shows shafts whose bottom is at Y 1 or deeper. Tunnels are not affected.")
-            .a(false)
-            .a()
+      this.f_A = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-down-to-y1")
+            .title("Only down to Y 1")
+            .description("Only shows shafts whose bottom is at Y 1 or deeper. Tunnels are not affected.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_B = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-results")
-            .d("Most holes shown at once (the nearest ones).")
-            .a(Integer.valueOf(400))
-            .a(10, 3000)
-            .b(20, 1500)
-            .a()
+      this.f_B = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-results")
+            .description("Most holes shown at once (the nearest ones).")
+            .defaultValue(Integer.valueOf(400))
+            .range(10, 3000)
+            .sliderRange(20, 1500)
+            .build()
       );
-      this.f_C = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-shafts").c("1x1 shafts").d("Open shafts one block wide, dug straight down.").a(true).a()
+      this.f_C = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-shafts").title("1x1 shafts").description("Open shafts one block wide, dug straight down.").defaultValue(true).build()
       );
-      this.f_D = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("open-color")
-            .c("1x1 shaft colour")
-            .d("Colour of open 1x1 shafts.")
-            .a(70, 220, 255, 255)
-            .a(() -> this.f_C.get())
-            .a()
+      this.f_D = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("open-color")
+            .title("1x1 shaft colour")
+            .description("Colour of open 1x1 shafts.")
+            .defaultValue(70, 220, 255, 255)
+            .visible(() -> this.f_C.get())
+            .build()
       );
-      this.f_E = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-wide-shafts").c("Wide shafts").d("Open shafts two blocks wide (2x1 and 2x2).").a(true).a()
+      this.f_E = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-wide-shafts").title("Wide shafts").description("Open shafts two blocks wide (2x1 and 2x2).").defaultValue(true).build()
       );
-      this.f_F = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("wide-color")
-            .c("Wide shaft colour")
-            .d("Colour of open 2x1 and 2x2 shafts.")
-            .a(170, 120, 255, 255)
-            .a(() -> this.f_E.get())
-            .a()
+      this.f_F = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("wide-color")
+            .title("Wide shaft colour")
+            .description("Colour of open 2x1 and 2x2 shafts.")
+            .defaultValue(170, 120, 255, 255)
+            .visible(() -> this.f_E.get())
+            .build()
       );
-      this.f_G = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("show-tunnels")
-            .c("Tunnels")
-            .d("Straight tunnels one block wide and two blocks tall, like branch mining or travel tunnels.")
-            .a(true)
-            .a()
+      this.f_G = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("show-tunnels")
+            .title("Tunnels")
+            .description("Straight tunnels one block wide and two blocks tall, like branch mining or travel tunnels.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_H = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("tunnel-color")
-            .c("Tunnel colour")
-            .d("Colour of 1x2 tunnels.")
-            .a(90, 255, 140, 255)
-            .a(() -> this.f_G.get())
-            .a()
+      this.f_H = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("tunnel-color")
+            .title("Tunnel colour")
+            .description("Colour of 1x2 tunnels.")
+            .defaultValue(90, 255, 140, 255)
+            .visible(() -> this.f_G.get())
+            .build()
       );
-      this.f_I = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("filled-shafts")
-            .c("Filled & covered shafts")
-            .d(
+      this.f_I = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("filled-shafts")
+            .title("Filled & covered shafts")
+            .description(
                "Shafts that were filled or covered with cobblestone, dirt, gravel, sand, netherrack, planks or other blocks that do not grow in a one-wide column."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_J = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("filled-color")
-            .c("Filled shaft colour")
-            .d("Colour of filled and covered shafts.")
-            .a(255, 150, 60, 255)
-            .a(() -> this.f_I.get())
-            .a()
+      this.f_J = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("filled-color")
+            .title("Filled shaft colour")
+            .description("Colour of filled and covered shafts.")
+            .defaultValue(255, 150, 60, 255)
+            .visible(() -> this.f_I.get())
+            .build()
       );
-      this.f_K = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("use-seed")
-            .d(
+      this.f_K = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("use-seed")
+            .description(
                "Optional, everything works without it. With the world seed the vanilla terrain is generated for every found hole: holes that are natural caves in the seed are hidden. Only the overworld, only servers with vanilla 1.18+ generation."
             )
-            .a(false)
-            .a()
+            .defaultValue(false)
+            .build()
       );
-      this.f_L = var3.a(
-         new StringSetting.I_a()
-            .b("seed")
-            .d("World seed (number or text, like on the world creation screen). The count pill shows how well it fits the caves around you.")
-            .a("")
-            .a(() -> this.f_K.get())
-            .c()
+      this.f_L = var3.add(
+         new StringSetting.Builder()
+            .name("seed")
+            .description("World seed (number or text, like on the world creation screen). The count pill shows how well it fits the caves around you.")
+            .defaultValue("")
+            .visible(() -> this.f_K.get())
+            .build()
       );
-      this.f_M = var4.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("fill-opacity")
-            .d("Strength of the light filling in percent. 0 = outline only.")
-            .a(Integer.valueOf(15))
-            .a(0, 100)
-            .b(0, 60)
-            .a()
+      this.f_M = var4.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("fill-opacity")
+            .description("Strength of the light filling in percent. 0 = outline only.")
+            .defaultValue(Integer.valueOf(15))
+            .range(0, 100)
+            .sliderRange(0, 60)
+            .build()
       );
-      this.f_N = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("line-width").d("Thickness of the lines.").a(Double.valueOf(2.0)).a(0.5, 6.0).b(0.5, 4.0).a(1).c()
+      this.f_N = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("line-width").description("Thickness of the lines.").defaultValue(Double.valueOf(2.0)).range(0.5, 6.0).sliderRange(0.5, 4.0).decimalPlaces(1).build()
       );
-      this.f_O = var4.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("through-walls").d("Holes stay visible behind blocks.").a(true).a());
-      this.f_P = var4.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("tracers").d("Draws a line from your crosshair to the top of every hole.").a(false).a());
+      this.f_O = var4.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("through-walls").description("Holes stay visible behind blocks.").defaultValue(true).build());
+      this.f_P = var4.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("tracers").description("Draws a line from your crosshair to the top of every hole.").defaultValue(false).build());
    }
 
    public static boolean a(long var0) {
       HoleEsp var2 = f_v;
-      return var2 != null && var2.i() && f_w != 0L && f_w >= var0;
+      return var2 != null && var2.isActive() && f_w != 0L && f_w >= var0;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       BlockColorUtil.a(Blocks.STONE);
       f_w = 0L;
       this.a();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a();
       this.f_Q.f();
       this.f_R.a();
@@ -319,9 +319,9 @@ public final class HoleEsp extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      ClientLevel var2 = this.f_a.level;
-      if (var2 != null && this.f_a.player != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      ClientLevel var2 = this.mc.level;
+      if (var2 != null && this.mc.player != null) {
          if (var2 != this.f_ad) {
             this.f_ad = var2;
             this.f_ah = var2.dimension() == Level.OVERWORLD;
@@ -412,8 +412,8 @@ public final class HoleEsp extends com.duelsenjoyer.client.module.Module {
             this.f_Q
                .a(
                   var2,
-                  this.f_a.player.getBlockX() >> 4,
-                  this.f_a.player.getBlockZ() >> 4,
+                  this.mc.player.getBlockX() >> 4,
+                  this.mc.player.getBlockZ() >> 4,
                   this.f_x.get(),
                   var1x -> this.f_S.containsKey(var1x) || this.f_U.containsKey(var1x)
                );
@@ -457,9 +457,9 @@ public final class HoleEsp extends com.duelsenjoyer.client.module.Module {
       }
 
       int var7 = this.f_B.get();
-      if (this.f_Z.size() > var7 && this.f_a.player != null) {
-         double var8 = this.f_a.player.getX();
-         double var9 = this.f_a.player.getZ();
+      if (this.f_Z.size() > var7 && this.mc.player != null) {
+         double var8 = this.mc.player.getX();
+         double var9 = this.mc.player.getZ();
          this.f_Z.sort((var4, var5x) -> Double.compare(var4.a(var8, var9), var5x.a(var8, var9)));
          this.f_Z.subList(var7, this.f_Z.size()).clear();
       }
@@ -499,8 +499,8 @@ public final class HoleEsp extends com.duelsenjoyer.client.module.Module {
 
    private boolean b(long var1) {
       int var3 = this.f_x.get();
-      return Math.abs(ChunkPos.getX(var1) - (this.f_a.player.getBlockX() >> 4)) <= var3
-         && Math.abs(ChunkPos.getZ(var1) - (this.f_a.player.getBlockZ() >> 4)) <= var3;
+      return Math.abs(ChunkPos.getX(var1) - (this.mc.player.getBlockX() >> 4)) <= var3
+         && Math.abs(ChunkPos.getZ(var1) - (this.mc.player.getBlockZ() >> 4)) <= var3;
    }
 
    private void a(ClientLevel var1) {
@@ -647,8 +647,8 @@ public final class HoleEsp extends com.duelsenjoyer.client.module.Module {
       if (this.f_ao < 4000) {
          SeedTerrainUtil var2 = this.f_ak;
          RandomSource var3 = RandomSource.create();
-         int var4 = this.f_a.player.getBlockX() + var3.nextInt(96) - 48;
-         int var5 = this.f_a.player.getBlockZ() + var3.nextInt(96) - 48;
+         int var4 = this.mc.player.getBlockX() + var3.nextInt(96) - 48;
+         int var5 = this.mc.player.getBlockZ() + var3.nextInt(96) - 48;
          LevelChunk var6 = var1.getChunkSource().getChunk(var4 >> 4, var5 >> 4, ChunkStatus.FULL, false);
          if (var6 != null) {
             int var7 = var6.hasPrimedHeightmap(Types.WORLD_SURFACE) ? var6.getHeight(Types.WORLD_SURFACE, var4 & 15, var5 & 15) : 60;
@@ -692,13 +692,13 @@ public final class HoleEsp extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderWorldEvent var1) {
-      if (!this.f_Z.isEmpty() && this.f_a.player != null) {
+      if (!this.f_Z.isEmpty() && this.mc.player != null) {
          boolean var2 = this.f_O.get();
          float var3 = this.f_N.get().floatValue();
          float var4 = this.f_M.get().intValue() / 100.0F;
          Vec3 var5 = null;
          if (this.f_P.get()) {
-            Camera var6 = this.f_a.gameRenderer.mainCamera();
+            Camera var6 = this.mc.gameRenderer.mainCamera();
             var5 = var1.f_b.add(Vec3.directionFromRotation(var6.xRot(), var6.yRot()));
          }
 

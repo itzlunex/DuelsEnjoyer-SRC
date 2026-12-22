@@ -27,63 +27,63 @@ public final class SpearAntiMace extends com.duelsenjoyer.client.module.Module {
 
    public SpearAntiMace() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "spear-anti-mace",
          "Spear Anti Mace",
          "Points your spear at a mace player who is in the air above you and keeps it on him: he falls into it with his own speed."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_m = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("detect-range")
-            .c("Detect Range")
-            .d("How far away (sideways) a player in the air above you may be.")
-            .a(Double.valueOf(8.0))
-            .a(3.0, 16.0)
-            .b(3.0, 16.0)
-            .a(1)
-            .c()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_m = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("detect-range")
+            .title("Detect Range")
+            .description("How far away (sideways) a player in the air above you may be.")
+            .defaultValue(Double.valueOf(8.0))
+            .range(3.0, 16.0)
+            .sliderRange(3.0, 16.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("min-height")
-            .c("Min Height")
-            .d("How many blocks above your feet he has to be.")
-            .a(Double.valueOf(2.0))
-            .a(0.5, 10.0)
-            .b(0.5, 10.0)
-            .a(1)
-            .c()
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("min-height")
+            .title("Min Height")
+            .description("How many blocks above your feet he has to be.")
+            .defaultValue(Double.valueOf(2.0))
+            .range(0.5, 10.0)
+            .sliderRange(0.5, 10.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_o = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("only-mace").c("Only Mace Holders").d("Only players holding a mace.").a(true).a());
-      this.f_p = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("swap-back").c("Swap Back").d("Switches back to your item afterwards.").a(true).a());
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hints")
-            .c("Hints")
-            .d("Short message above the hotbar when it cannot work (no spear, shield or food in use).")
-            .a(true)
-            .a()
+      this.f_o = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("only-mace").title("Only Mace Holders").description("Only players holding a mace.").defaultValue(true).build());
+      this.f_p = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("swap-back").title("Swap Back").description("Switches back to your item afterwards.").defaultValue(true).build());
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hints")
+            .title("Hints")
+            .description("Short message above the hotbar when it cannot work (no spear, shield or food in use).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_r = null;
       this.f_t = false;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a();
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null && var2.isAlive()) {
-         boolean var3 = this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null && var2.isAlive()) {
+         boolean var3 = this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen;
          Player var4 = var3 && (var2.onGround() || this.f_t) && !var2.isPassenger() ? this.a(var2) : null;
          if (var4 != null) {
             this.f_r = var4;
@@ -107,7 +107,7 @@ public final class SpearAntiMace extends com.duelsenjoyer.client.module.Module {
       double var3 = 1.7976931348623157E308;
       double var5 = this.f_m.get();
 
-      for (Player var8 : this.f_a.level.players()) {
+      for (Player var8 : this.mc.level.players()) {
          if (var8 != var1
             && !var8.onGround()
             && !var8.isInWater()
@@ -169,11 +169,11 @@ public final class SpearAntiMace extends com.duelsenjoyer.client.module.Module {
             }
 
             this.f_v = var3;
-            this.f_a.gameMode.useItem(var1, InteractionHand.MAIN_HAND);
+            this.mc.gameMode.useItem(var1, InteractionHand.MAIN_HAND);
             if (var1.isUsingItem()) {
                this.f_t = true;
                if (!this.f_u) {
-                  com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyUse, true);
+                  com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyUse, true);
                   this.f_u = true;
                }
             }
@@ -184,18 +184,18 @@ public final class SpearAntiMace extends com.duelsenjoyer.client.module.Module {
    private void b(LocalPlayer var1) {
       if (this.f_u) {
          this.f_u = false;
-         com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyUse, AutoShoot.a());
+         com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyUse, AutoShoot.a());
       }
 
-      if (var1.isUsingItem() && this.f_a.gameMode != null) {
-         this.f_a.gameMode.releaseUsingItem(var1);
+      if (var1.isUsingItem() && this.mc.gameMode != null) {
+         this.mc.gameMode.releaseUsingItem(var1);
       }
 
       this.f_t = false;
    }
 
    private void a() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       if (this.f_t || this.f_u) {
          if (var1 != null) {
             this.b(var1);
@@ -221,9 +221,9 @@ public final class SpearAntiMace extends com.duelsenjoyer.client.module.Module {
 
    private void a(String var1) {
       long var2 = System.currentTimeMillis();
-      if (this.f_q.get() && var2 - this.f_x >= 2000L && this.f_a.gui != null) {
+      if (this.f_q.get() && var2 - this.f_x >= 2000L && this.mc.gui != null) {
          this.f_x = var2;
-         this.f_a.gui.hud.setOverlayMessage(Component.literal(com.duelsenjoyer.client.Lang.a(var1)).withStyle(ChatFormatting.GOLD), false);
+         this.mc.gui.hud.setOverlayMessage(Component.literal(com.duelsenjoyer.client.Lang.a(var1)).withStyle(ChatFormatting.GOLD), false);
       }
    }
 }

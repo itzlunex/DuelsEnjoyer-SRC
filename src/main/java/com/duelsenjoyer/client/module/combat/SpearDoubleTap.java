@@ -29,52 +29,52 @@ public final class SpearDoubleTap extends com.duelsenjoyer.client.module.Module 
 
    public SpearDoubleTap() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "spear-double-tap",
          "Spear Double Tap",
          "Hold right click with the spear: it aims at the enemy, the spear hits, and right after it the mace from your hotbar hits too. Only when you fall 4 blocks or more. Needs Auto Mace with its option Double Tap turned on."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("silent-aim")
-            .c("Silent Aim")
-            .d("While you charge the spear (hold right click), your server head is kept on the nearest enemy, so the spear hits him. The camera does not move.")
-            .a(true)
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("silent-aim")
+            .title("Silent Aim")
+            .description("While you charge the spear (hold right click), your server head is kept on the nearest enemy, so the spear hits him. The camera does not move.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("aim-range")
-            .c("Aim Range")
-            .d("Silent aim picks enemies this close (blocks, to his hitbox). The spear itself hits at 2 to 4.5 blocks.")
-            .a(Double.valueOf(6.5))
-            .a(3.0, 10.0)
-            .b(3.0, 10.0)
-            .a(1)
-            .a(this.f_o::get)
-            .c()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("aim-range")
+            .title("Aim Range")
+            .description("Silent aim picks enemies this close (blocks, to his hitbox). The spear itself hits at 2 to 4.5 blocks.")
+            .defaultValue(Double.valueOf(6.5))
+            .range(3.0, 10.0)
+            .sliderRange(3.0, 10.0)
+            .decimalPlaces(1)
+            .visible(this.f_o::get)
+            .build()
       );
-      this.f_q = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("mobs").c("Mobs").d("Also works on mobs.").a(false).a());
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hints")
-            .c("Hints")
-            .d("Short message above the hotbar when something is missing (Auto Mace, mace).")
-            .a(true)
-            .a()
+      this.f_q = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("mobs").title("Mobs").description("Also works on mobs.").defaultValue(false).build());
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hints")
+            .title("Hints")
+            .description("Short message above the hotbar when something is missing (Auto Mace, mace).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_s = null;
       this.f_x = -1;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       com.duelsenjoyer.client.util.RotationUtil.a(this);
       this.f_s = null;
    }
@@ -82,8 +82,8 @@ public final class SpearDoubleTap extends com.duelsenjoyer.client.module.Module 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.PacketReceiveEvent.I_a var1) {
       if (var1.f_a instanceof ClientboundDamageEventPacket var2
-         && this.f_a.player != null
-         && var2.sourceCauseId() == this.f_a.player.getId()
+         && this.mc.player != null
+         && var2.sourceCauseId() == this.mc.player.getId()
          && var2.sourceType().is(DamageTypes.SPEAR)) {
          this.f_x = var2.entityId();
       }
@@ -91,10 +91,10 @@ public final class SpearDoubleTap extends com.duelsenjoyer.client.module.Module 
 
    private boolean a(LocalPlayer var1) {
       return var1 != null
-         && this.f_a.level != null
-         && this.f_a.gameMode != null
+         && this.mc.level != null
+         && this.mc.gameMode != null
          && var1.isAlive()
-         && (this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen);
+         && (this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen);
    }
 
    private static boolean b(LocalPlayer var0) {
@@ -102,8 +102,8 @@ public final class SpearDoubleTap extends com.duelsenjoyer.client.module.Module 
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       if (!this.a(var2)) {
          this.f_s = null;
       } else {
@@ -126,7 +126,7 @@ public final class SpearDoubleTap extends com.duelsenjoyer.client.module.Module 
 
                KineticWeapon var5 = com.duelsenjoyer.client.util.WeaponUtil.c(var2.getUseItem());
                if (var2.getTicksUsingItem() > var5.computeDamageUseDuration()) {
-                  this.f_a.gameMode.releaseUsingItem(var2);
+                  this.mc.gameMode.releaseUsingItem(var2);
                }
             }
 
@@ -140,13 +140,13 @@ public final class SpearDoubleTap extends com.duelsenjoyer.client.module.Module 
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_a var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.Pre var1) {
+      LocalPlayer var2 = this.mc.player;
       int var3 = this.f_x;
       this.f_x = -1;
       com.duelsenjoyer.client.module.utility.AutoMace var4 = com.duelsenjoyer.client.module.utility.AutoMace.a();
       if (var4 != null && this.a(var2) && b(var2)) {
-         if (var3 != -1 && this.f_a.level.getEntity(var3) instanceof LivingEntity var5 && this.a(var5)) {
+         if (var3 != -1 && this.mc.level.getEntity(var3) instanceof LivingEntity var5 && this.a(var5)) {
             this.f_s = var5;
             this.f_u = this.f_t;
          }
@@ -165,7 +165,7 @@ public final class SpearDoubleTap extends com.duelsenjoyer.client.module.Module 
                int var10 = var4.a(var11);
                if (var10 >= 0) {
                   if (this.f_s != null && var4.a(var10) > this.f_u + 4.0 || var4.a(var11, var8)) {
-                     this.f_a.gameMode.releaseUsingItem(var2);
+                     this.mc.gameMode.releaseUsingItem(var2);
                      com.duelsenjoyer.client.util.WeaponUtil.a(var10, var11);
                      com.duelsenjoyer.client.util.RotationUtil.a(this);
                      this.f_s = null;
@@ -198,7 +198,7 @@ public final class SpearDoubleTap extends com.duelsenjoyer.client.module.Module 
       LivingEntity var5 = null;
       double var6 = var3 * var3;
 
-      for (Entity var9 : this.f_a.level.getEntities(var1, new AABB(var2, var2).inflate(var3))) {
+      for (Entity var9 : this.mc.level.getEntities(var1, new AABB(var2, var2).inflate(var3))) {
          if (var9 instanceof LivingEntity var10 && this.a(var10)) {
             double var11 = var10.getBoundingBox().distanceToSqr(var2);
             if (var11 <= var6) {
@@ -214,14 +214,14 @@ public final class SpearDoubleTap extends com.duelsenjoyer.client.module.Module 
    private double d(LocalPlayer var1) {
       ExtendedReach var2 = com.duelsenjoyer.client.module.ModuleManager.a().a(ExtendedReach.class);
       double var3 = var1.entityInteractionRange() - 0.02;
-      return var2 != null && var2.i() ? Math.max(var3, var2.b()) : var3;
+      return var2 != null && var2.isActive() ? Math.max(var3, var2.b()) : var3;
    }
 
    private void a(String var1) {
       long var2 = System.currentTimeMillis();
-      if (this.f_r.get() && var2 - this.f_w >= 2000L && this.f_a.gui != null) {
+      if (this.f_r.get() && var2 - this.f_w >= 2000L && this.mc.gui != null) {
          this.f_w = var2;
-         this.f_a.gui.hud.setOverlayMessage(Component.literal(com.duelsenjoyer.client.Lang.a(var1)).withStyle(ChatFormatting.GOLD), false);
+         this.mc.gui.hud.setOverlayMessage(Component.literal(com.duelsenjoyer.client.Lang.a(var1)).withStyle(ChatFormatting.GOLD), false);
       }
    }
 }

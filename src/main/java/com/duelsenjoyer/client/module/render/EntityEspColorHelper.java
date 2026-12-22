@@ -2,8 +2,8 @@ package com.duelsenjoyer.client.module.render;
 
 import net.minecraft.world.entity.Entity;
 
-public final class ClassAD {
-   private ClassAD() {
+public final class EntityEspColorHelper {
+   private EntityEspColorHelper() {
    }
 
    public static int a(Entity var0) {

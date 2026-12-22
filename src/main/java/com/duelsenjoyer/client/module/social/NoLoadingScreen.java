@@ -8,24 +8,24 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 public final class NoLoadingScreen extends com.duelsenjoyer.client.module.Module {
    private static NoLoadingScreen f_m;
    private static Field f_n;
-   private final com.duelsenjoyer.client.setting.Setting<Boolean> f_o = this.f_f
-      .a()
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("skip-chunk-wait")
-            .c("Skip Chunk Wait")
-            .d(
+   private final com.duelsenjoyer.client.setting.Setting<Boolean> f_o = this.settings
+      .getDefaultGroup()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("skip-chunk-wait")
+            .title("Skip Chunk Wait")
+            .description(
                "Does not wait until the chunk you stand in is built: the screen closes as soon as the chunks around you have arrived. Off = only the extra close delay is skipped."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
    private static Object f_p;
    private static long f_q;
 
    public NoLoadingScreen() {
       super(
-         com.duelsenjoyer.client.module.Category.f_g,
+         com.duelsenjoyer.client.module.Category.MISC,
          "no-loading-screen",
          "No Loading Screen",
          "Skips the loading screen on join, respawn and dimension change as far as possible, so you are in the world as fast as possible."
@@ -35,7 +35,7 @@ public final class NoLoadingScreen extends com.duelsenjoyer.client.module.Module
 
    public static boolean a(LevelLoadTracker var0) {
       NoLoadingScreen var1 = f_m;
-      if (var1 != null && var1.i()) {
+      if (var1 != null && var1.isActive()) {
          Object var2;
          try {
             Field var3 = f_n;

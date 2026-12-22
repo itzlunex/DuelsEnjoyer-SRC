@@ -79,98 +79,98 @@ public final class FlightPathPredict extends com.duelsenjoyer.client.module.Modu
 
    public FlightPathPredict() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "flight-path-predict",
          "Flight Path Predict",
          "Draws the exact flight path of bows, crossbows, tridents, pearls and other throwables, and marks where they land."
       );
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Look");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Impact");
-      this.f_o = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("bows").d("Path while drawing a bow.").a(true).a());
-      this.f_p = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("crossbows").d("Path of a loaded crossbow, three paths with Multishot.").a(true).a());
-      this.f_q = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("tridents").d("Path while charging a trident.").a(true).a());
-      this.f_r = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("throwables").d("Ender pearls, snowballs, eggs and wind charges.").a(true).a());
-      this.f_s = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("potions").d("Splash and lingering potions and bottles o' enchanting.").a(true).a());
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("idle-preview")
-            .d("Shows the full power path of bows and tridents while just holding them, not only while drawing.")
-            .a(false)
-            .a()
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Look");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Impact");
+      this.f_o = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("bows").description("Path while drawing a bow.").defaultValue(true).build());
+      this.f_p = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("crossbows").description("Path of a loaded crossbow, three paths with Multishot.").defaultValue(true).build());
+      this.f_q = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("tridents").description("Path while charging a trident.").defaultValue(true).build());
+      this.f_r = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("throwables").description("Ender pearls, snowballs, eggs and wind charges.").defaultValue(true).build());
+      this.f_s = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("potions").description("Splash and lingering potions and bottles o' enchanting.").defaultValue(true).build());
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("idle-preview")
+            .description("Shows the full power path of bows and tridents while just holding them, not only while drawing.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_u = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hit-entities").d("The path stops at players and mobs it would hit.").a(true).a());
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-steps")
-            .d("How many ticks of flight are simulated at most.")
-            .a(Integer.valueOf(250))
-            .a(20, 600)
-            .b(50, 500)
-            .a()
+      this.f_u = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hit-entities").description("The path stops at players and mobs it would hit.").defaultValue(true).build());
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-steps")
+            .description("How many ticks of flight are simulated at most.")
+            .defaultValue(Integer.valueOf(250))
+            .range(20, 600)
+            .sliderRange(50, 500)
+            .build()
       );
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("path-line")
-            .d("Draws the flight path as a line. Off = only the landing marker (and the hit entity).")
-            .a(true)
-            .a()
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("path-line")
+            .description("Draws the flight path as a line. Off = only the landing marker (and the hit entity).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_x = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("render-mode"))
-                  .d("Smooth = anti-aliased line drawn on the screen (no pixel steps, exact position). World = classic 3D lines in the world."))
-               .a(FlightPathPredict.I_c.Screen))
-            .a()
+      this.f_x = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("render-mode"))
+                  .description("Smooth = anti-aliased line drawn on the screen (no pixel steps, exact position). World = classic 3D lines in the world."))
+               .defaultValue(FlightPathPredict.I_c.Screen))
+            .build()
       );
-      this.f_y = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("color-mode"))
-                  .d("Theme = fades between your two accent colours. Custom = the two colours below. Rainbow = flowing rainbow."))
-               .a(FlightPathPredict.I_a.Theme))
-            .a()
+      this.f_y = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("color-mode"))
+                  .description("Theme = fades between your two accent colours. Custom = the two colours below. Rainbow = flowing rainbow."))
+               .defaultValue(FlightPathPredict.I_a.Theme))
+            .build()
       );
-      this.f_z = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("start-color")
-            .d("Colour at the start of the path (Custom).")
-            .a(120, 220, 255, 255)
-            .a(() -> this.f_y.get() == FlightPathPredict.I_a.Custom)
-            .a()
+      this.f_z = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("start-color")
+            .description("Colour at the start of the path (Custom).")
+            .defaultValue(120, 220, 255, 255)
+            .visible(() -> this.f_y.get() == FlightPathPredict.I_a.Custom)
+            .build()
       );
-      this.f_A = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("end-color")
-            .d("Colour at the end of the path (Custom).")
-            .a(190, 110, 255, 255)
-            .a(() -> this.f_y.get() == FlightPathPredict.I_a.Custom)
-            .a()
+      this.f_A = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("end-color")
+            .description("Colour at the end of the path (Custom).")
+            .defaultValue(190, 110, 255, 255)
+            .visible(() -> this.f_y.get() == FlightPathPredict.I_a.Custom)
+            .build()
       );
-      this.f_B = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("line-width").d("Thickness of the path line.").a(Double.valueOf(2.5)).a(0.5, 8.0).b(0.5, 6.0).a(1).c()
+      this.f_B = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("line-width").description("Thickness of the path line.").defaultValue(Double.valueOf(2.5)).range(0.5, 8.0).sliderRange(0.5, 6.0).decimalPlaces(1).build()
       );
-      this.f_C = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("glow").d("A soft wide glow behind the line.").a(true).a());
-      this.f_D = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("flow").d("Bright pulses run along the path.").a(true).a());
-      this.f_E = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("from-hand").d("In first person the line starts at your hand instead of your eyes.").a(true).a()
+      this.f_C = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("glow").description("A soft wide glow behind the line.").defaultValue(true).build());
+      this.f_D = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("flow").description("Bright pulses run along the path.").defaultValue(true).build());
+      this.f_E = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("from-hand").description("In first person the line starts at your hand instead of your eyes.").defaultValue(true).build()
       );
-      this.f_F = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("through-walls").d("The path stays visible behind blocks.").a(false).a());
-      this.f_G = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("landing-marker").d("Rings on the spot where the projectile lands.").a(true).a());
-      this.f_H = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("entity-box").d("Highlights the entity that would be hit.").a(true).a());
-      this.f_I = var3.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a().b("hit-color").d("Colour of the highlighted entity.").a(255, 70, 95, 255).a(() -> this.f_H.get()).a()
+      this.f_F = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("through-walls").description("The path stays visible behind blocks.").defaultValue(false).build());
+      this.f_G = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("landing-marker").description("Rings on the spot where the projectile lands.").defaultValue(true).build());
+      this.f_H = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("entity-box").description("Highlights the entity that would be hit.").defaultValue(true).build());
+      this.f_I = var3.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder().name("hit-color").description("Colour of the highlighted entity.").defaultValue(255, 70, 95, 255).visible(() -> this.f_H.get()).build()
       );
-      this.f_J = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("distance-label").d("Shows how far away the landing spot is.").a(true).a());
+      this.f_J = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("distance-label").description("Shows how far away the landing spot is.").defaultValue(true).build());
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_K.clear();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_K.clear();
 
       for (FlightPathPredict.I_b var4 : this.f_M) {
@@ -179,11 +179,11 @@ public final class FlightPathPredict extends com.duelsenjoyer.client.module.Modu
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
       this.f_K.clear();
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_u.get()) {
-         for (Entity var4 : this.f_a.level.entitiesForRendering()) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.f_u.get()) {
+         for (Entity var4 : this.mc.level.entitiesForRendering()) {
             if (var4 != var2
                && var4.isAlive()
                && var4.isPickable()
@@ -199,8 +199,8 @@ public final class FlightPathPredict extends com.duelsenjoyer.client.module.Modu
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderWorldEvent var1) {
       this.f_Q = 0;
-      LocalPlayer var2 = this.f_a.player;
-      ClientLevel var3 = this.f_a.level;
+      LocalPlayer var2 = this.mc.player;
+      ClientLevel var3 = this.mc.level;
       if (var2 != null && var3 != null) {
          int var4;
          InteractionHand var5;
@@ -239,7 +239,7 @@ public final class FlightPathPredict extends com.duelsenjoyer.client.module.Modu
             }
 
             Vec3 var20 = Vec3.ZERO;
-            if (this.f_E.get() && this.f_a.options.getCameraType().isFirstPerson()) {
+            if (this.f_E.get() && this.mc.options.getCameraType().isFirstPerson()) {
                HumanoidArm var21 = var2.getMainArm();
                boolean var15 = var5 == InteractionHand.MAIN_HAND == (var21 == HumanoidArm.RIGHT);
                double var16 = Math.toRadians(var7);
@@ -568,8 +568,8 @@ public final class FlightPathPredict extends com.duelsenjoyer.client.module.Modu
                this.a(var1, var32, var1.f_l != null ? this.f_I.get().b() | 0xFF000000 : var31, var3, var7);
             }
 
-            if (var5 && this.f_J.get() && var1.f_i != null && this.f_a.player != null) {
-               double var33 = Math.sqrt(var1.f_i.distanceToSqr(this.f_a.player.getEyePosition()));
+            if (var5 && this.f_J.get() && var1.f_i != null && this.mc.player != null) {
+               double var33 = Math.sqrt(var1.f_i.distanceToSqr(this.mc.player.getEyePosition()));
                Vec3 var34 = var1.f_j != null ? Vec3.atLowerCornerOf(var1.f_j.getUnitVec3i()) : new Vec3(0.0, 1.0, 0.0);
                Vec3 var22 = var1.f_i.add(var34.scale(0.25)).add(0.0, 0.45, 0.0);
                float var35 = 0.32F * (float)Math.max(1.0, var33 / 10.0);
@@ -636,7 +636,7 @@ public final class FlightPathPredict extends com.duelsenjoyer.client.module.Modu
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_Q != 0 && this.f_x.get() == FlightPathPredict.I_c.Screen && this.f_a.player != null) {
+      if (this.f_Q != 0 && this.f_x.get() == FlightPathPredict.I_c.Screen && this.mc.player != null) {
          double var2 = System.currentTimeMillis() / 1000.0;
 
          for (int var4 = 0; var4 < this.f_Q; var4++) {
@@ -713,8 +713,8 @@ public final class FlightPathPredict extends com.duelsenjoyer.client.module.Modu
                this.a(var1, var2, var15, var3, var27);
             }
 
-            if (var5 && this.f_J.get() && this.f_a.player != null) {
-               double var28 = Math.sqrt(var2.f_i.distanceToSqr(this.f_a.player.getEyePosition()));
+            if (var5 && this.f_J.get() && this.mc.player != null) {
+               double var28 = Math.sqrt(var2.f_i.distanceToSqr(this.mc.player.getEyePosition()));
                Vec3 var30 = var2.f_j != null ? Vec3.atLowerCornerOf(var2.f_j.getUnitVec3i()) : new Vec3(0.0, 1.0, 0.0);
                double[] var34 = com.duelsenjoyer.client.util.Render2DUtil.a(var2.f_i.add(var30.scale(0.02)));
                if (var34 != null) {

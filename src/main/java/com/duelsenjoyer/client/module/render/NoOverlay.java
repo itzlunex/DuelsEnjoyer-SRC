@@ -8,29 +8,29 @@ public final class NoOverlay extends com.duelsenjoyer.client.module.Module {
 
    public NoOverlay() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "no-overlay",
          "No Overlay",
          "Removes the dark overlay when your head is inside a block, so you can see through it. Optionally also the fire and underwater overlays."
       );
       f_m = this;
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("in-wall")
-            .c("In Wall")
-            .d("Hides the block texture covering your screen when your head is inside a block.")
-            .a(true)
-            .a()
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("in-wall")
+            .title("In Wall")
+            .description("Hides the block texture covering your screen when your head is inside a block.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_o = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("fire").c("Fire").d("Hides the flames on your screen while you burn.").a(false).a());
-      this.f_p = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("water").c("Water").d("Hides the underwater overlay texture.").a(false).a());
+      this.f_o = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("fire").title("Fire").description("Hides the flames on your screen while you burn.").defaultValue(false).build());
+      this.f_p = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("water").title("Water").description("Hides the underwater overlay texture.").defaultValue(false).build());
    }
 
    private static NoOverlay d() {
       NoOverlay var0 = f_m;
-      return var0 != null && var0.i() ? var0 : null;
+      return var0 != null && var0.isActive() ? var0 : null;
    }
 
    public static boolean a() {

@@ -21,16 +21,16 @@ public final class SessionStats extends com.duelsenjoyer.client.module.Module {
    private static final int f_o = 16119285;
    private static boolean f_p;
    private static volatile boolean f_q;
-   private final com.duelsenjoyer.client.setting.SettingGroup f_r = this.f_f.a();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_r = this.settings.getDefaultGroup();
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_s = this.f_r
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("players-only").d("Only counts fights against players, not mobs.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("players-only").description("Only counts fights against players, not mobs.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_t = this.f_r
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("summary-after-leave")
-            .d("After a disconnect, shows the last session's summary when you join again.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("summary-after-leave")
+            .description("After a disconnect, shows the last session's summary when you join again.")
+            .defaultValue(true)
+            .build()
       );
    private long f_u;
    private int f_v;
@@ -45,8 +45,8 @@ public final class SessionStats extends com.duelsenjoyer.client.module.Module {
    private MutableComponent f_E;
 
    public SessionStats() {
-      super(com.duelsenjoyer.client.module.Category.f_g, "session-stats", "Tracks kills, deaths, pops and damage this session. Summary in chat when turned off.");
-      this.f_j = false;
+      super(com.duelsenjoyer.client.module.Category.MISC, "session-stats", "Tracks kills, deaths, pops and damage this session. Summary in chat when turned off.");
+      this.chatFeedback = false;
       if (!f_p) {
          f_p = true;
          ClientPlayConnectionEvents.DISCONNECT.register((Disconnect)(var0, var1) -> f_q = true);
@@ -54,10 +54,10 @@ public final class SessionStats extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       f_q = false;
       if (this.f_E != null) {
-         ClassM.a(this.f_d, ClassM.a(com.duelsenjoyer.client.Lang.a("Last session:") + " ", 9079446).append(this.f_E));
+         ChatSoundHelper.a(this.title, ChatSoundHelper.a(com.duelsenjoyer.client.Lang.a("Last session:") + " ", 9079446).append(this.f_E));
          this.f_E = null;
       }
 
@@ -65,12 +65,12 @@ public final class SessionStats extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       MutableComponent var1 = this.b();
       if (f_q) {
          this.f_E = this.f_t.get() ? var1 : null;
       } else {
-         ClassM.a(this.f_d, var1);
+         ChatSoundHelper.a(this.title, var1);
       }
 
       this.f_C.clear();
@@ -93,7 +93,7 @@ public final class SessionStats extends com.duelsenjoyer.client.module.Module {
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.AttackEntityEvent var1) {
       Entity var2 = var1.f_a;
-      if (var2 instanceof LivingEntity var3 && var2 != this.f_a.player) {
+      if (var2 instanceof LivingEntity var3 && var2 != this.mc.player) {
          if (!this.f_s.get() || var2 instanceof Player) {
             this.f_z++;
             this.f_C.put(var2.getId(), System.currentTimeMillis());
@@ -107,12 +107,12 @@ public final class SessionStats extends com.duelsenjoyer.client.module.Module {
       if (var1.f_a instanceof ClientboundEntityEventPacket var2) {
          byte var4 = var2.getEventId();
          if (var4 == 35 || var4 == 3) {
-            this.f_a.execute(() -> {
-               ClientLevel var3 = this.f_a.level;
-               if (var3 != null && this.i()) {
+            this.mc.execute(() -> {
+               ClientLevel var3 = this.mc.level;
+               if (var3 != null && this.isActive()) {
                   Entity var4x = var2.getEntity(var3);
                   if (var4x != null) {
-                     if (var4x == this.f_a.player) {
+                     if (var4x == this.mc.player) {
                         if (var4 == 35) {
                            this.f_y++;
                         }
@@ -138,9 +138,9 @@ public final class SessionStats extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      LocalPlayer var2 = this.f_a.player;
-      ClientLevel var3 = this.f_a.level;
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      LocalPlayer var2 = this.mc.player;
+      ClientLevel var3 = this.mc.level;
       if (var2 != null && var3 != null) {
          boolean var4 = var2.isDeadOrDying() || var2.getHealth() <= 0.0F;
          if (var4 && !this.f_B) {
@@ -174,7 +174,7 @@ public final class SessionStats extends com.duelsenjoyer.client.module.Module {
       long var1 = System.currentTimeMillis() - this.f_u;
       String var3 = this.f_w == 0 ? Integer.toString(this.f_v) : String.format("%.2f", (double)this.f_v / this.f_w);
       MutableComponent var4 = Component.empty();
-      this.a(var4, com.duelsenjoyer.client.Lang.a("Time"), ClassM.a(var1), false);
+      this.a(var4, com.duelsenjoyer.client.Lang.a("Time"), ChatSoundHelper.a(var1), false);
       this.a(var4, com.duelsenjoyer.client.Lang.a("Kills"), Integer.toString(this.f_v), true);
       this.a(var4, com.duelsenjoyer.client.Lang.a("Deaths"), Integer.toString(this.f_w), true);
       this.a(var4, com.duelsenjoyer.client.Lang.a("K/D"), var3, true);
@@ -187,9 +187,9 @@ public final class SessionStats extends com.duelsenjoyer.client.module.Module {
 
    private void a(MutableComponent var1, String var2, String var3, boolean var4) {
       if (var4) {
-         var1.append(ClassM.a("  ·  ", 5592415));
+         var1.append(ChatSoundHelper.a("  ·  ", 5592415));
       }
 
-      var1.append(ClassM.a(var2 + " ", 9079446)).append(ClassM.a(var3, 16119285));
+      var1.append(ChatSoundHelper.a(var2 + " ", 9079446)).append(ChatSoundHelper.a(var3, 16119285));
    }
 }

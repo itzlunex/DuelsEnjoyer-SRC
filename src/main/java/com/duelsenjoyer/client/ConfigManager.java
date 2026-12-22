@@ -54,7 +54,7 @@ public final class ConfigManager {
          try {
             JsonObject var1 = JsonParser.parseString(Files.readString(var0, StandardCharsets.UTF_8)).getAsJsonObject();
             if (var1.has("friends")) {
-               FriendsManager.a().f_a.a(var1.get("friends"));
+               FriendsManager.a().f_a.fromJson(var1.get("friends"));
             }
 
             if (var1.has("friendSettings")) {
@@ -74,7 +74,7 @@ public final class ConfigManager {
             }
 
             if (var1.has("chatNotifications") && !var1.get("chatNotifications").getAsBoolean()) {
-               com.duelsenjoyer.client.module.ModuleManager.a().a(com.duelsenjoyer.client.module.social.ChatNotifications.class).m();
+               com.duelsenjoyer.client.module.ModuleManager.a().a(com.duelsenjoyer.client.module.social.ChatNotifications.class).disable();
             }
 
             if (var1.has("modules")) {
@@ -84,7 +84,7 @@ public final class ConfigManager {
                   com.duelsenjoyer.client.module.Module var11 = com.duelsenjoyer.client.module.ModuleManager.a().a((String)var10.getKey());
                   if (var11 instanceof com.duelsenjoyer.client.module.theme.Theme || var11 instanceof DuelsGui || var11 instanceof ItemLock || var11 instanceof InventoryPreset) {
                      try {
-                        var11.a(((JsonElement)var10.getValue()).getAsJsonObject(), false);
+                        var11.fromJson(((JsonElement)var10.getValue()).getAsJsonObject(), false);
                      } catch (RuntimeException var7) {
                         f_a.warn("Could not load settings of {}", var10.getKey(), var7);
                      }
@@ -127,14 +127,14 @@ public final class ConfigManager {
 
    private static String e() {
       JsonObject var0 = new JsonObject();
-      var0.add("friends", FriendsManager.a().f_a.b_());
+      var0.add("friends", FriendsManager.a().f_a.toJson());
       var0.add("friendSettings", FriendsManager.j());
       var0.addProperty("language", Lang.a().code);
       var0.add("gui", com.duelsenjoyer.client.theme.ThemeManager.a());
       JsonObject var1 = new JsonObject();
 
       for (com.duelsenjoyer.client.module.Module var3 : com.duelsenjoyer.client.module.ModuleManager.a().b()) {
-         var1.add(var3.f_c, var3.s());
+         var1.add(var3.name, var3.toJson());
       }
 
       var0.add("modules", var1);

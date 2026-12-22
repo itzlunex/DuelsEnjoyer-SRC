@@ -33,82 +33,82 @@ public final class LogoutSpots extends com.duelsenjoyer.client.module.Module {
    private ClientLevel f_C;
 
    public LogoutSpots() {
-      super(com.duelsenjoyer.client.module.Category.f_e, "logout-spots", "Leaves a ghost box where a player logged out, with name, time and distance.");
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Look");
-      this.f_o = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("notify").d("Writes a chat message when a player near you logs out.").a(true).a());
-      this.f_p = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("notify-rejoin").d("Writes a chat message when a marked player comes back.").a(false).a());
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-age")
-            .d("Spots disappear after this many minutes (0 = never).")
-            .a(Integer.valueOf(15))
-            .a(0, 240)
-            .b(0, 60)
-            .a()
+      super(com.duelsenjoyer.client.module.Category.VISUALS, "logout-spots", "Leaves a ghost box where a player logged out, with name, time and distance.");
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Look");
+      this.f_o = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("notify").description("Writes a chat message when a player near you logs out.").defaultValue(true).build());
+      this.f_p = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("notify-rejoin").description("Writes a chat message when a marked player comes back.").defaultValue(false).build());
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-age")
+            .description("Spots disappear after this many minutes (0 = never).")
+            .defaultValue(Integer.valueOf(15))
+            .range(0, 240)
+            .sliderRange(0, 60)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-distance")
-            .d("Spots farther away than this are removed (0 = never).")
-            .a(Integer.valueOf(0))
-            .a(0, 10000)
-            .b(0, 1000)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-distance")
+            .description("Spots farther away than this are removed (0 = never).")
+            .defaultValue(Integer.valueOf(0))
+            .range(0, 10000)
+            .sliderRange(0, 1000)
+            .build()
       );
-      this.f_s = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("color-mode"))
-                  .d("Theme = your GUI accent. Custom = the colour below."))
-               .a(LogoutSpots.I_a.Theme))
-            .a()
+      this.f_s = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("color-mode"))
+                  .description("Theme = your GUI accent. Custom = the colour below."))
+               .defaultValue(LogoutSpots.I_a.Theme))
+            .build()
       );
-      this.f_t = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("custom-color")
-            .d("Spot colour in Custom mode.")
-            .a(255, 196, 64, 255)
-            .a(() -> this.f_s.get() == LogoutSpots.I_a.Custom)
-            .a()
+      this.f_t = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("custom-color")
+            .description("Spot colour in Custom mode.")
+            .defaultValue(255, 196, 64, 255)
+            .visible(() -> this.f_s.get() == LogoutSpots.I_a.Custom)
+            .build()
       );
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("fill-opacity")
-            .d("Strength of the ghost box fill in percent.")
-            .a(Integer.valueOf(16))
-            .a(0, 100)
-            .b(0, 60)
-            .a()
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("fill-opacity")
+            .description("Strength of the ghost box fill in percent.")
+            .defaultValue(Integer.valueOf(16))
+            .range(0, 100)
+            .sliderRange(0, 60)
+            .build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("line-width").d("Thickness of the box outline.").a(Double.valueOf(2.0)).a(0.5, 6.0).b(0.5, 4.0).a(1).c()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("line-width").description("Thickness of the box outline.").defaultValue(Double.valueOf(2.0)).range(0.5, 6.0).sliderRange(0.5, 4.0).decimalPlaces(1).build()
       );
-      this.f_w = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("through-walls").d("Draws the ghost boxes on top of blocks.").a(true).a());
-      this.f_x = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("label").d("Shows a card with name, time since logout and distance.").a(true).a());
-      this.f_y = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("label-scale")
-            .d("Size of the label card.")
-            .a(Double.valueOf(1.0))
-            .a(0.5, 2.5)
-            .b(0.5, 2.0)
-            .a(2)
-            .a(() -> this.f_x.get())
-            .c()
+      this.f_w = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("through-walls").description("Draws the ghost boxes on top of blocks.").defaultValue(true).build());
+      this.f_x = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("label").description("Shows a card with name, time since logout and distance.").defaultValue(true).build());
+      this.f_y = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("label-scale")
+            .description("Size of the label card.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.5, 2.5)
+            .sliderRange(0.5, 2.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_x.get())
+            .build()
       );
-      this.f_z = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-health").d("Adds the health the player had when logging out.").a(true).a(() -> this.f_x.get()).a()
+      this.f_z = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-health").description("Adds the health the player had when logging out.").defaultValue(true).visible(() -> this.f_x.get()).build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.a();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a();
    }
 
@@ -119,21 +119,21 @@ public final class LogoutSpots extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      ClientPacketListener var2 = this.f_a.getConnection();
-      if (this.f_a.player != null && this.f_a.level != null && var2 != null) {
-         if (this.f_a.level != this.f_C) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      ClientPacketListener var2 = this.mc.getConnection();
+      if (this.mc.player != null && this.mc.level != null && var2 != null) {
+         if (this.mc.level != this.f_C) {
             this.f_A.clear();
             this.f_B.clear();
-            this.f_C = this.f_a.level;
+            this.f_C = this.mc.level;
          }
 
          for (LogoutSpots.I_b var4 : this.f_A.values()) {
             var4.f_f = false;
          }
 
-         for (AbstractClientPlayer var14 : this.f_a.level.players()) {
-            if (var14 != this.f_a.player && !com.duelsenjoyer.client.module.utility.PlayerBypass.b(var14)) {
+         for (AbstractClientPlayer var14 : this.mc.level.players()) {
+            if (var14 != this.mc.player && !com.duelsenjoyer.client.module.utility.PlayerBypass.b(var14)) {
                UUID var5 = var14.getUUID();
                LogoutSpots.I_b var6 = this.f_A.computeIfAbsent(var5, var0 -> new LogoutSpots.I_b());
                var6.f_a = var14.getName().getString();
@@ -144,7 +144,7 @@ public final class LogoutSpots extends com.duelsenjoyer.client.module.Module {
                var6.f_g = 0;
                var6.f_e = var6.f_e | var2.getPlayerInfo(var5) != null;
                if (this.f_B.remove(var5) != null && this.f_p.get()) {
-                  this.a(com.duelsenjoyer.client.Lang.a("%s is back."), var6.f_a);
+                  this.info(com.duelsenjoyer.client.Lang.a("%s is back."), var6.f_a);
                }
             }
          }
@@ -174,9 +174,9 @@ public final class LogoutSpots extends com.duelsenjoyer.client.module.Module {
             if (var2.getPlayerInfo(var11.f_a) != null) {
                var10.remove();
                if (this.f_p.get()) {
-                  this.a(com.duelsenjoyer.client.Lang.a("%s is back."), var11.f_b);
+                  this.info(com.duelsenjoyer.client.Lang.a("%s is back."), var11.f_b);
                }
-            } else if (var18 > 0L && var16 - var11.f_g > var18 || var8 > 0.0 && this.f_a.player.distanceToSqr(var11.f_d) > var8 * var8) {
+            } else if (var18 > 0L && var16 - var11.f_g > var18 || var8 > 0.0 && this.mc.player.distanceToSqr(var11.f_d) > var8 * var8) {
                var10.remove();
             }
          }
@@ -193,7 +193,7 @@ public final class LogoutSpots extends com.duelsenjoyer.client.module.Module {
       LogoutSpots.I_c var4 = new LogoutSpots.I_c(var1, var2.f_a, var2.f_b, var2.f_c, var2.f_d, System.currentTimeMillis());
       this.f_B.put(var1, var4);
       if (this.f_o.get()) {
-         this.a(
+         this.info(
             com.duelsenjoyer.client.Lang.a("%s logged out at %d, %d, %d."),
             var2.f_a,
             (int)Math.floor(var4.f_d.x),
@@ -241,12 +241,12 @@ public final class LogoutSpots extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_x.get() && !this.f_B.isEmpty() && this.f_a.player != null) {
+      if (this.f_x.get() && !this.f_B.isEmpty() && this.mc.player != null) {
          GuiGraphicsExtractor var2 = var1.f_a;
          long var3 = System.currentTimeMillis();
          int var5 = this.b();
          float var6 = this.f_y.get().floatValue();
-         Vec3 var7 = this.f_a.player.getEyePosition(var1.f_b);
+         Vec3 var7 = this.mc.player.getEyePosition(var1.f_b);
 
          for (LogoutSpots.I_c var9 : this.f_B.values()) {
             double[] var10 = com.duelsenjoyer.client.util.Render2DUtil.a(new Vec3(var9.f_d.x, var9.f_c.maxY + 0.45, var9.f_d.z));

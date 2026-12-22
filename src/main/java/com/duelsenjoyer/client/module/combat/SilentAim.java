@@ -47,161 +47,161 @@ public final class SilentAim extends com.duelsenjoyer.client.module.Module {
 
    public SilentAim() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "silent-aim",
          "Turns your head to the best opponent for the server only. Your camera stays still, others (and you in third person) see the head turn. Your clicks hit the aimed target."
       );
       f_m = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Rotation");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Targets");
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("range")
-            .d("Aims at targets up to this far away (blocks).")
-            .a(Double.valueOf(4.5))
-            .a(1.0, 8.0)
-            .b(1.0, 8.0)
-            .a(1)
-            .c()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Rotation");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Targets");
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("range")
+            .description("Aims at targets up to this far away (blocks).")
+            .defaultValue(Double.valueOf(4.5))
+            .range(1.0, 8.0)
+            .sliderRange(1.0, 8.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("fov")
-            .d("Only targets within this angle around your crosshair (360 = all around).")
-            .a(Double.valueOf(180.0))
-            .a(10.0, 360.0)
-            .b(10.0, 360.0)
-            .a(0)
-            .c()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("fov")
+            .description("Only targets within this angle around your crosshair (360 = all around).")
+            .defaultValue(Double.valueOf(180.0))
+            .range(10.0, 360.0)
+            .sliderRange(10.0, 360.0)
+            .decimalPlaces(0)
+            .build()
       );
-      this.f_p = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("priority"))
-                  .d("Which target is picked first: closest, lowest health, or closest to your crosshair."))
-               .a(SilentAim.I_c.Distance))
-            .a()
+      this.f_p = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("priority"))
+                  .description("Which target is picked first: closest, lowest health, or closest to your crosshair."))
+               .defaultValue(SilentAim.I_c.Distance))
+            .build()
       );
-      this.f_q = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("aim-at"))
-                  .d("Closest = the nearest point of the hitbox (smallest head turn), Eyes = head height, Chest = upper body."))
-               .a(SilentAim.I_a.Closest))
-            .a()
+      this.f_q = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("aim-at"))
+                  .description("Closest = the nearest point of the hitbox (smallest head turn), Eyes = head height, Chest = upper body."))
+               .defaultValue(SilentAim.I_a.Closest))
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("prediction")
-            .d(
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("prediction")
+            .description(
                "Aims ahead of moving targets by this many ticks (velocity, acceleration, jumps and gravity are simulated). A new value inside the span is picked for every target and drifts slowly."
             )
-            .a(0.5, 1.5)
-            .b(0.0, 6.0)
-            .c(0.0, 4.0)
-            .a(1)
-            .a("ticks")
-            .a()
+            .defaultValue(0.5, 1.5)
+            .range(0.0, 6.0)
+            .sliderRange(0.0, 4.0)
+            .decimalPlaces(1)
+            .unit("ticks")
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("ping-prediction")
-            .d("Adds half of your ping on top of the prediction (what the server sees when your rotation arrives).")
-            .a(true)
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("ping-prediction")
+            .description("Adds half of your ping on top of the prediction (what the server sees when your rotation arrives).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("reaction-time")
-            .d("Pause before the head starts turning to a NEW target, like a human reaction. Random inside the span. 0 = instant.")
-            .a(50.0, 120.0)
-            .b(0.0, 500.0)
-            .c(0.0, 300.0)
-            .a("ms")
-            .a()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("reaction-time")
+            .description("Pause before the head starts turning to a NEW target, like a human reaction. Random inside the span. 0 = instant.")
+            .defaultValue(50.0, 120.0)
+            .range(0.0, 500.0)
+            .sliderRange(0.0, 300.0)
+            .unit("ms")
+            .build()
       );
-      this.f_u = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("line-of-sight").d("Only targets you can see (no aiming through walls).").a(true).a());
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("only-with-weapon").d("Only while you hold a sword, axe, mace, spear or trident.").a(false).a()
+      this.f_u = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("line-of-sight").description("Only targets you can see (no aiming through walls).").defaultValue(true).build());
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("only-with-weapon").description("Only while you hold a sword, axe, mace, spear or trident.").defaultValue(false).build()
       );
-      this.f_w = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("only-when-close").d("Only turns your head when the target is really close.").a(false).a());
-      this.f_x = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("close-range")
-            .d("Distance for \"only when close\" (blocks).")
-            .a(Double.valueOf(3.5))
-            .a(1.0, 6.0)
-            .b(1.0, 6.0)
-            .a(1)
-            .a(() -> this.f_w.get())
-            .c()
+      this.f_w = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("only-when-close").description("Only turns your head when the target is really close.").defaultValue(false).build());
+      this.f_x = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("close-range")
+            .description("Distance for \"only when close\" (blocks).")
+            .defaultValue(Double.valueOf(3.5))
+            .range(1.0, 6.0)
+            .sliderRange(1.0, 6.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_w.get())
+            .build()
       );
-      this.f_y = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("redirect-clicks")
-            .d("Your left click hits the aimed target when it is in reach, even if your crosshair is next to it.")
-            .a(true)
-            .a()
+      this.f_y = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("redirect-clicks")
+            .description("Your left click hits the aimed target when it is in reach, even if your crosshair is next to it.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_z = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("mode"))
-                  .d("Legit = turns smoothly like a real mouse. Instant = snaps to the target every tick."))
-               .a(SilentAim.I_b.Legit))
-            .a()
+      this.f_z = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("mode"))
+                  .description("Legit = turns smoothly like a real mouse. Instant = snaps to the target every tick."))
+               .defaultValue(SilentAim.I_b.Legit))
+            .build()
       );
-      this.f_A = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("turn-speed")
-            .d("Fastest head turn in degrees per tick (Legit). Big turns still speed up and slow down smoothly like a hand; small ones are short corrections.")
-            .a(Double.valueOf(45.0))
-            .a(5.0, 180.0)
-            .b(5.0, 180.0)
-            .a(0)
-            .a(() -> this.f_z.get() == SilentAim.I_b.Legit)
-            .c()
+      this.f_A = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("turn-speed")
+            .description("Fastest head turn in degrees per tick (Legit). Big turns still speed up and slow down smoothly like a hand; small ones are short corrections.")
+            .defaultValue(Double.valueOf(45.0))
+            .range(5.0, 180.0)
+            .sliderRange(5.0, 180.0)
+            .decimalPlaces(0)
+            .visible(() -> this.f_z.get() == SilentAim.I_b.Legit)
+            .build()
       );
-      this.f_B = var2.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("randomize")
-            .d("Hand tremor in degrees (Legit): a slow, natural wobble, not jitter. Random inside the span for each target. 0 = none.")
-            .a(0.15, 0.4)
-            .b(0.0, 2.0)
-            .c(0.0, 2.0)
-            .a(2)
-            .a("°")
-            .a(() -> this.f_z.get() == SilentAim.I_b.Legit)
-            .a()
+      this.f_B = var2.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("randomize")
+            .description("Hand tremor in degrees (Legit): a slow, natural wobble, not jitter. Random inside the span for each target. 0 = none.")
+            .defaultValue(0.15, 0.4)
+            .range(0.0, 2.0)
+            .sliderRange(0.0, 2.0)
+            .decimalPlaces(2)
+            .unit("°")
+            .visible(() -> this.f_z.get() == SilentAim.I_b.Legit)
+            .build()
       );
-      this.f_C = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("move-fix")
-            .d("Keeps you walking where you look while the head points elsewhere (needed on strict anti-cheats).")
-            .a(false)
-            .a()
+      this.f_C = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("move-fix")
+            .description("Keeps you walking where you look while the head points elsewhere (needed on strict anti-cheats).")
+            .defaultValue(false)
+            .build()
       );
-      this.f_D = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("free-camera")
-            .c("Free Camera While Locked")
-            .d(
+      this.f_D = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("free-camera")
+            .title("Free Camera While Locked")
+            .description(
                "While the aim is locked on a target, your mouse only turns your view: your body follows the aim and WASD still walks where you look (the keys are turned into the aimed direction, so the server sees normal movement and you do not rubberband). When the lock ends, the aim turns back to your view without the view jumping."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_E = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("players").d("Aim at players (never at friends).").a(true).a());
-      this.f_F = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hostiles").d("Aim at hostile mobs.").a(false).a());
-      this.f_G = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("animals").d("Aim at animals and other passive mobs.").a(false).a());
-      this.f_H = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("invisibles").d("Also aim at invisible targets.").a(true).a());
+      this.f_E = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("players").description("Aim at players (never at friends).").defaultValue(true).build());
+      this.f_F = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hostiles").description("Aim at hostile mobs.").defaultValue(false).build());
+      this.f_G = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("animals").description("Aim at animals and other passive mobs.").defaultValue(false).build());
+      this.f_H = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("invisibles").description("Also aim at invisible targets.").defaultValue(true).build());
    }
 
    public static LivingEntity a() {
       SilentAim var0 = f_m != null ? f_m : com.duelsenjoyer.client.module.ModuleManager.a().a(SilentAim.class);
-      return var0 != null && var0.i() ? var0.f_I : null;
+      return var0 != null && var0.isActive() ? var0.f_I : null;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_I = null;
       this.f_K = null;
       this.f_J.a();
@@ -212,12 +212,12 @@ public final class SilentAim extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null
-         && this.f_a.level != null
+         && this.mc.level != null
          && !var2.isSpectator()
-         && !(this.f_a.gui.screen() instanceof AbstractContainerScreen)
+         && !(this.mc.gui.screen() instanceof AbstractContainerScreen)
          && (!this.f_v.get() || Hitboxes.a(var2))) {
          this.f_I = this.e();
          if (this.f_I == null) {
@@ -226,14 +226,14 @@ public final class SilentAim extends com.duelsenjoyer.client.module.Module {
             long var3 = System.currentTimeMillis();
             if (this.f_I != this.f_K) {
                this.f_K = this.f_I;
-               this.f_L = var3 + (this.f_z.get() == SilentAim.I_b.Legit ? (long)this.f_t.d() : 0L);
-               this.f_M = this.f_r.d();
+               this.f_L = var3 + (this.f_z.get() == SilentAim.I_b.Legit ? (long)this.f_t.randomDouble() : 0L);
+               this.f_M = this.f_r.randomDouble();
                this.f_N = this.f_M;
-               this.f_O = (float)this.f_B.d();
+               this.f_O = (float)this.f_B.randomDouble();
                this.f_P = 20 + (int)(Math.random() * 30.0);
                this.f_J.a();
             } else if (--this.f_P <= 0) {
-               this.f_M = this.f_r.d();
+               this.f_M = this.f_r.randomDouble();
                this.f_P = 20 + (int)(Math.random() * 30.0);
             }
 
@@ -280,7 +280,7 @@ public final class SilentAim extends com.duelsenjoyer.client.module.Module {
       LivingEntity var1 = null;
       double var2 = 1.7976931348623157E308;
 
-      for (Entity var5 : this.f_a.level.entitiesForRendering()) {
+      for (Entity var5 : this.mc.level.entitiesForRendering()) {
          if (var5 instanceof LivingEntity var6 && this.d(var6)) {
             double var7 = this.c(var6);
             if (var7 < var2) {
@@ -316,7 +316,7 @@ public final class SilentAim extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean d(LivingEntity var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       if (var1 != var2 && var1.isAlive() && !var1.isRemoved() && !(var1.getHealth() <= 0.0F) && !(var1 instanceof ArmorStand)) {
          if (var1 instanceof Player var3) {
             if (!this.f_E.get() || var3.isSpectator() || var3.isCreative() || com.duelsenjoyer.client.util.FriendsManager.a(var3, com.duelsenjoyer.client.util.FriendsManager.I_a.AIM)) {
@@ -354,8 +354,8 @@ public final class SilentAim extends com.duelsenjoyer.client.module.Module {
 
    public static SilentAim.I_d a(HitResult var0) {
       SilentAim var1 = f_m;
-      LocalPlayer var2 = var1 == null ? null : var1.f_a.player;
-      if (var1 == null || var2 == null || !var1.i() || !var1.f_y.get() || var1.f_a.gameMode == null) {
+      LocalPlayer var2 = var1 == null ? null : var1.mc.player;
+      if (var1 == null || var2 == null || !var1.isActive() || !var1.f_y.get() || var1.mc.gameMode == null) {
          return null;
       }
 
@@ -398,9 +398,9 @@ public final class SilentAim extends com.duelsenjoyer.client.module.Module {
             0.5F,
             2,
             () -> {
-               LocalPlayer var2x = var1.f_a.player;
+               LocalPlayer var2x = var1.mc.player;
                if (var2x != null
-                  && var1.f_a.gameMode != null
+                  && var1.mc.gameMode != null
                   && var3.isAlive()
                   && !var3.isRemoved()
                   && Math.sqrt(Hitboxes.c(var3).distanceToSqr(var2x.getEyePosition())) <= var2x.entityInteractionRange()) {

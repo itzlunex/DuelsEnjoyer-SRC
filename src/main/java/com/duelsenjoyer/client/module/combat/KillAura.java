@@ -58,228 +58,228 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
 
    public KillAura() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "kill-aura",
          "Kill Aura",
          "Attacks enemies around you whenever your attack is charged. Your head turns to them for the server only, your camera never moves."
       );
       f_n = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Timing");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Rotation");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Targets");
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("range")
-            .c("Range")
-            .d("Max distance from your eyes to the target's hitbox (blocks). Vanilla reach is 3.0.")
-            .a(Double.valueOf(3.0))
-            .a(1.0, 6.0)
-            .b(1.0, 6.0)
-            .a(2)
-            .c()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Timing");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Rotation");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Targets");
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("range")
+            .title("Range")
+            .description("Max distance from your eyes to the target's hitbox (blocks). Vanilla reach is 3.0.")
+            .defaultValue(Double.valueOf(3.0))
+            .range(1.0, 6.0)
+            .sliderRange(1.0, 6.0)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("wall-range")
-            .c("Range Through Walls")
-            .d("Max distance for targets you cannot see (behind blocks). 0 = only visible targets.")
-            .a(Double.valueOf(3.0))
-            .a(0.0, 6.0)
-            .b(0.0, 6.0)
-            .a(2)
-            .c()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("wall-range")
+            .title("Range Through Walls")
+            .description("Max distance for targets you cannot see (behind blocks). 0 = only visible targets.")
+            .defaultValue(Double.valueOf(3.0))
+            .range(0.0, 6.0)
+            .sliderRange(0.0, 6.0)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_q = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("target-mode"))
-                     .c("Target Mode"))
-                  .d("Single = stays on one target until it is gone. Switch = hits the next target after every hit (spreads damage)."))
-               .a(KillAura.I_e.Single))
-            .a()
+      this.f_q = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("target-mode"))
+                     .title("Target Mode"))
+                  .description("Single = stays on one target until it is gone. Switch = hits the next target after every hit (spreads damage)."))
+               .defaultValue(KillAura.I_e.Single))
+            .build()
       );
-      this.f_r = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("priority"))
-                     .c("Priority"))
-                  .d("Which target is picked first: closest, lowest health, or closest to your crosshair."))
-               .a(KillAura.I_c.Distance))
-            .a()
+      this.f_r = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("priority"))
+                     .title("Priority"))
+                  .description("Which target is picked first: closest, lowest health, or closest to your crosshair."))
+               .defaultValue(KillAura.I_c.Distance))
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("auto-weapon")
-            .c("Auto Weapon")
-            .d("Selects your best sword or axe from the hotbar when a target is in range (normal switch, the attack then recharges).")
-            .a(false)
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("auto-weapon")
+            .title("Auto Weapon")
+            .description("Selects your best sword or axe from the hotbar when a target is in range (normal switch, the attack then recharges).")
+            .defaultValue(false)
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-with-weapon")
-            .c("Only With Weapon")
-            .d("Only attacks while you hold a sword, axe, mace, spear or trident.")
-            .a(false)
-            .a()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-with-weapon")
+            .title("Only With Weapon")
+            .description("Only attacks while you hold a sword, axe, mace, spear or trident.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("pause-while-using")
-            .c("Pause While Using Items")
-            .d("No attacks while you eat, drink, block or draw a bow.")
-            .a(true)
-            .a()
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("pause-while-using")
+            .title("Pause While Using Items")
+            .description("No attacks while you eat, drink, block or draw a bow.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("pause-in-menus")
-            .c("Pause In Menus")
-            .d("No attacks while an inventory or menu is open (chat does not pause).")
-            .a(true)
-            .a()
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("pause-in-menus")
+            .title("Pause In Menus")
+            .description("No attacks while an inventory or menu is open (chat does not pause).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_w = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("catch-riptide")
-            .c("Catch Riptide")
-            .d(
+      this.f_w = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("catch-riptide")
+            .title("Catch Riptide")
+            .description(
                "Players riptiding at you are hit on their predicted flight (launch speed of their trident, drag, gravity, your ping) instead of where you still see them. Uses your normal range."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_x = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("attack-at")
-            .c("Attack At Charge %")
-            .d("Attacks when your attack charge reaches this percent. 100 = full damage. Lower = faster but weaker hits.")
-            .a(Integer.valueOf(100))
-            .a(50, 100)
-            .b(50, 100)
-            .a()
+      this.f_x = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("attack-at")
+            .title("Attack At Charge %")
+            .description("Attacks when your attack charge reaches this percent. 100 = full damage. Lower = faster but weaker hits.")
+            .defaultValue(Integer.valueOf(100))
+            .range(50, 100)
+            .sliderRange(50, 100)
+            .build()
       );
-      this.f_y = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("crit-timing"))
-                     .c("Crit Timing"))
-                  .d(
+      this.f_y = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("crit-timing"))
+                     .title("Crit Timing"))
+                  .description(
                      "Off = attack whenever charged. Smart = when you jump, waits until you fall so the hit is a critical (on the ground it attacks normally). Only = only critical hits (you have to jump). Crits also need you not sprinting."
                   ))
-               .a(KillAura.I_b.Smart))
-            .a()
+               .defaultValue(KillAura.I_b.Smart))
+            .build()
       );
-      this.f_z = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("web-crits")
-            .c("Crits In Cobwebs")
-            .d(
+      this.f_z = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("web-crits")
+            .title("Crits In Cobwebs")
+            .description(
                "Inside a cobweb every charged hit is a critical: right before the hit a tiny hop (up and back down) is sent so the server counts a fall. Only while you are in a cobweb."
             )
-            .a(false)
-            .a()
+            .defaultValue(false)
+            .build()
       );
-      this.f_A = var2.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("random-delay")
-            .c("Extra Delay")
-            .d("Extra ticks waited after each hit before the next one (random inside the span) so the rhythm is not perfect. 0 = none.")
-            .a(0.0, 1.0)
-            .b(0.0, 10.0)
-            .c(0.0, 6.0)
-            .a("ticks")
-            .a()
+      this.f_A = var2.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("random-delay")
+            .title("Extra Delay")
+            .description("Extra ticks waited after each hit before the next one (random inside the span) so the rhythm is not perfect. 0 = none.")
+            .defaultValue(0.0, 1.0)
+            .range(0.0, 10.0)
+            .sliderRange(0.0, 6.0)
+            .unit("ticks")
+            .build()
       );
-      this.f_B = var3.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("rotation"))
-                     .c("Rotation Mode"))
-                  .d(
+      this.f_B = var3.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("rotation"))
+                     .title("Rotation Mode"))
+                  .description(
                      "Blatant = head snaps to the target for every hit (always hits). Legit = head turns smoothly like a mouse and only hits once it is on the target. None = no head turn (vanilla servers do not check it)."
                   ))
-               .a(KillAura.I_d.Blatant))
-            .a()
+               .defaultValue(KillAura.I_d.Blatant))
+            .build()
       );
-      this.f_C = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("turn-speed")
-            .c("Turn Speed")
-            .d("Fastest head turn in degrees per tick (Legit). Turns speed up and slow down smoothly like a hand.")
-            .a(Double.valueOf(40.0))
-            .a(5.0, 180.0)
-            .b(5.0, 180.0)
-            .a(0)
-            .a(() -> this.f_B.get() == KillAura.I_d.Legit)
-            .c()
+      this.f_C = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("turn-speed")
+            .title("Turn Speed")
+            .description("Fastest head turn in degrees per tick (Legit). Turns speed up and slow down smoothly like a hand.")
+            .defaultValue(Double.valueOf(40.0))
+            .range(5.0, 180.0)
+            .sliderRange(5.0, 180.0)
+            .decimalPlaces(0)
+            .visible(() -> this.f_B.get() == KillAura.I_d.Legit)
+            .build()
       );
-      this.f_D = var3.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("randomize")
-            .c("Randomize")
-            .d("Hand tremor in degrees (Legit): a slow natural wobble, random inside the span for each target. 0 = none.")
-            .a(0.15, 0.4)
-            .b(0.0, 2.0)
-            .c(0.0, 2.0)
-            .a(2)
-            .a("°")
-            .a(() -> this.f_B.get() == KillAura.I_d.Legit)
-            .a()
+      this.f_D = var3.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("randomize")
+            .title("Randomize")
+            .description("Hand tremor in degrees (Legit): a slow natural wobble, random inside the span for each target. 0 = none.")
+            .defaultValue(0.15, 0.4)
+            .range(0.0, 2.0)
+            .sliderRange(0.0, 2.0)
+            .decimalPlaces(2)
+            .unit("°")
+            .visible(() -> this.f_B.get() == KillAura.I_d.Legit)
+            .build()
       );
-      this.f_E = var3.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("prediction")
-            .c("Prediction")
-            .d("Legit: aims this many ticks ahead of moving targets (plus half your ping). Random inside the span for each target.")
-            .a(0.5, 1.5)
-            .b(0.0, 4.0)
-            .c(0.0, 4.0)
-            .a(1)
-            .a("ticks")
-            .a(() -> this.f_B.get() == KillAura.I_d.Legit)
-            .a()
+      this.f_E = var3.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("prediction")
+            .title("Prediction")
+            .description("Legit: aims this many ticks ahead of moving targets (plus half your ping). Random inside the span for each target.")
+            .defaultValue(0.5, 1.5)
+            .range(0.0, 4.0)
+            .sliderRange(0.0, 4.0)
+            .decimalPlaces(1)
+            .unit("ticks")
+            .visible(() -> this.f_B.get() == KillAura.I_d.Legit)
+            .build()
       );
-      this.f_F = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("fov")
-            .c("Aim FOV")
-            .d("Legit: only targets within this angle around your crosshair (360 = all around).")
-            .a(Double.valueOf(180.0))
-            .a(10.0, 360.0)
-            .b(10.0, 360.0)
-            .a(0)
-            .a(() -> this.f_B.get() == KillAura.I_d.Legit)
-            .c()
+      this.f_F = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("fov")
+            .title("Aim FOV")
+            .description("Legit: only targets within this angle around your crosshair (360 = all around).")
+            .defaultValue(Double.valueOf(180.0))
+            .range(10.0, 360.0)
+            .sliderRange(10.0, 360.0)
+            .decimalPlaces(0)
+            .visible(() -> this.f_B.get() == KillAura.I_d.Legit)
+            .build()
       );
-      this.f_G = var3.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                           .b("aim-at"))
-                        .c("Aim At"))
-                     .d("Closest = nearest point of the hitbox (smallest head turn), Chest = upper body, Eyes = head."))
-                  .a(KillAura.I_a.Closest))
-               .a(() -> this.f_B.get() != KillAura.I_d.None))
-            .a()
+      this.f_G = var3.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                           .name("aim-at"))
+                        .title("Aim At"))
+                     .description("Closest = nearest point of the hitbox (smallest head turn), Chest = upper body, Eyes = head."))
+                  .defaultValue(KillAura.I_a.Closest))
+               .visible(() -> this.f_B.get() != KillAura.I_d.None))
+            .build()
       );
-      this.f_H = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("move-fix")
-            .c("Movement Fix")
-            .d("Keeps you walking where your camera looks while the head points elsewhere (for strict anti-cheats).")
-            .a(true)
-            .a(() -> this.f_B.get() != KillAura.I_d.None)
-            .a()
+      this.f_H = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("move-fix")
+            .title("Movement Fix")
+            .description("Keeps you walking where your camera looks while the head points elsewhere (for strict anti-cheats).")
+            .defaultValue(true)
+            .visible(() -> this.f_B.get() != KillAura.I_d.None)
+            .build()
       );
-      this.f_I = var4.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("players").c("Players").d("Attack players (never friends).").a(true).a());
-      this.f_J = var4.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hostiles").c("Hostile Mobs").d("Attack hostile mobs.").a(false).a());
-      this.f_K = var4.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("animals").c("Animals").d("Attack animals and other passive mobs.").a(false).a());
-      this.f_L = var4.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("invisibles").c("Invisible").d("Also attack invisible targets.").a(true).a());
+      this.f_I = var4.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("players").title("Players").description("Attack players (never friends).").defaultValue(true).build());
+      this.f_J = var4.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hostiles").title("Hostile Mobs").description("Attack hostile mobs.").defaultValue(false).build());
+      this.f_K = var4.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("animals").title("Animals").description("Attack animals and other passive mobs.").defaultValue(false).build());
+      this.f_L = var4.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("invisibles").title("Invisible").description("Also attack invisible targets.").defaultValue(true).build());
    }
 
    public static LivingEntity a() {
       KillAura var0 = f_n != null ? f_n : com.duelsenjoyer.client.module.ModuleManager.a().a(KillAura.class);
-      return var0 != null && var0.i() ? var0.f_R : null;
+      return var0 != null && var0.isActive() ? var0.f_R : null;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_R = null;
       this.f_S = null;
       this.f_T = 0;
@@ -287,7 +287,7 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_R = null;
       this.f_W = null;
       this.f_O = null;
@@ -299,10 +299,10 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
       this.f_W = null;
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null) {
          if (this.f_U && com.duelsenjoyer.client.util.InventoryUtil.b() - this.f_V > 4L) {
             this.f_U = false;
          }
@@ -335,8 +335,8 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
                if (!this.f_t.get() || CrystalHelper.b(var2.getMainHandItem())) {
                   if (var8 != this.f_O) {
                      this.f_O = var8;
-                     this.f_P = (float)this.f_D.d();
-                     this.f_Q = this.f_E.d();
+                     this.f_P = (float)this.f_D.randomDouble();
+                     this.f_Q = this.f_E.randomDouble();
                      this.f_N.a();
                   }
 
@@ -372,8 +372,8 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
                                     2,
                                     () -> {
                                        this.f_U = false;
-                                       LocalPlayer var2x = this.f_a.player;
-                                       if (this.i()
+                                       LocalPlayer var2x = this.mc.player;
+                                       if (this.isActive()
                                           && var2x != null
                                           && !this.b(var2x)
                                           && this.c(var2x)
@@ -407,7 +407,7 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
       Player var3 = null;
       double var4 = this.b() + 4.0;
 
-      for (Player var7 : this.f_a.level.players()) {
+      for (Player var7 : this.mc.level.players()) {
          if (var7 != var1
             && com.duelsenjoyer.client.util.PlayerMotionUtil.c(var7)
             && !com.duelsenjoyer.client.module.utility.AutoMace.b(var7)
@@ -443,15 +443,15 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_a var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Pre var1) {
       LivingEntity var2 = this.f_W;
       this.f_W = null;
-      LocalPlayer var3 = this.f_a.player;
+      LocalPlayer var3 = this.mc.player;
       if (var2 != null
          && var3 != null
-         && this.f_a.level != null
-         && this.f_a.gameMode != null
-         && this.i()
+         && this.mc.level != null
+         && this.mc.gameMode != null
+         && this.isActive()
          && !this.b(var3)
          && var2.isAlive()
          && !var2.isRemoved()) {
@@ -479,7 +479,7 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean b(LocalPlayer var1) {
-      return this.f_u.get() && OffhandUse.b(var1) ? true : this.f_v.get() && this.f_a.gui.screen() != null && !(this.f_a.gui.screen() instanceof ChatScreen);
+      return this.f_u.get() && OffhandUse.b(var1) ? true : this.f_v.get() && this.mc.gui.screen() != null && !(this.mc.gui.screen() instanceof ChatScreen);
    }
 
    private boolean c(LocalPlayer var1) {
@@ -502,12 +502,12 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(LivingEntity var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.gameMode != null && var1.isAlive() && !var1.isRemoved()) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.gameMode != null && var1.isAlive() && !var1.isRemoved()) {
          if (com.duelsenjoyer.client.util.WeaponUtil.a(var2.getMainHandItem())) {
             if (CrystalHelper.a(var2, var1)) {
                this.f_S = var1;
-               this.f_T = this.f_A.e();
+               this.f_T = this.f_A.randomInt();
             }
          } else {
             boolean var3 = CrystalHelper.c(var2) > 90.0F && this.d(var2);
@@ -516,14 +516,14 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
                var4 = this.f(var2);
             }
 
-            this.f_a.gameMode.attack(var2, var1);
+            this.mc.gameMode.attack(var2, var1);
             com.duelsenjoyer.client.util.EntityUtil.a(var2);
             if (var3) {
                this.a(var2, var4);
             }
 
             this.f_S = var1;
-            this.f_T = this.f_A.e();
+            this.f_T = this.f_A.randomInt();
          }
       }
    }
@@ -538,7 +538,7 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
             && !var1.getAbilities().flying
             && !var1.isFallFlying()
             && e(var1)
-         ? this.f_a.level.noCollision(var1, var1.getBoundingBox().expandTowards(0.0, 0.0625, 0.0))
+         ? this.mc.level.noCollision(var1, var1.getBoundingBox().expandTowards(0.0, 0.0625, 0.0))
          : false;
    }
 
@@ -557,7 +557,7 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean f(LocalPlayer var1) {
-      ClientPacketListener var2 = this.f_a.getConnection();
+      ClientPacketListener var2 = this.mc.getConnection();
       if (var2 == null) {
          return false;
       }
@@ -576,7 +576,7 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(LocalPlayer var1, boolean var2) {
-      ClientPacketListener var3 = this.f_a.getConnection();
+      ClientPacketListener var3 = this.mc.getConnection();
       if (var3 != null) {
          if (var1.onGround()) {
             var3.send(new StatusOnly(true, var1.horizontalCollision));
@@ -648,7 +648,7 @@ public final class KillAura extends com.duelsenjoyer.client.module.Module {
       double var4 = 1.7976931348623157E308;
       LivingEntity var6 = null;
 
-      for (Entity var8 : this.f_a.level.entitiesForRendering()) {
+      for (Entity var8 : this.mc.level.entitiesForRendering()) {
          if (var8 instanceof LivingEntity var9 && var8 != var1 && this.d(var9)) {
             if (!var2 && var9 == this.f_S) {
                var6 = var9;

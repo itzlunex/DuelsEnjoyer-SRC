@@ -6,75 +6,75 @@ import com.duelsenjoyer.client.setting.SettingGroup;
 import net.minecraft.client.player.LocalPlayer;
 
 public final class AutoJump extends com.duelsenjoyer.client.module.Module {
-   private final SettingGroup f_m = this.f_f.a();
+   private final SettingGroup f_m = this.settings.getDefaultGroup();
    private final RangeSetting f_n = this.f_m
-      .a(
-         new RangeSetting.I_a()
-            .b("delay")
-            .c("Pause Between Jumps")
-            .d("Ticks between landing and the next jump (20 ticks = 1 second), random inside the span. 0 = jump again right when you land.")
-            .a(0.0, 4.0)
-            .b(0.0, 200.0)
-            .c(0.0, 100.0)
-            .a("ticks")
-            .a()
+      .add(
+         new RangeSetting.Builder()
+            .name("delay")
+            .title("Pause Between Jumps")
+            .description("Ticks between landing and the next jump (20 ticks = 1 second), random inside the span. 0 = jump again right when you land.")
+            .defaultValue(0.0, 4.0)
+            .range(0.0, 200.0)
+            .sliderRange(0.0, 100.0)
+            .unit("ticks")
+            .build()
       );
    private final Setting<Boolean> f_o = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-on-ground")
-            .c("Only On Ground")
-            .d("Only jumps while you stand on the ground. Off = also presses jump in water, lava and on ladders (swims / climbs up).")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-on-ground")
+            .title("Only On Ground")
+            .description("Only jumps while you stand on the ground. Off = also presses jump in water, lava and on ladders (swims / climbs up).")
+            .defaultValue(true)
+            .build()
       );
    private final Setting<Boolean> f_p = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("sprint-jump")
-            .c("Sprint Jump")
-            .d("Starts sprinting right before each jump while you walk forward (faster, like sprint-jumping by hand).")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("sprint-jump")
+            .title("Sprint Jump")
+            .description("Starts sprinting right before each jump while you walk forward (faster, like sprint-jumping by hand).")
+            .defaultValue(false)
+            .build()
       );
    private final Setting<Boolean> f_q = this.f_m
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("pause-in-menus").c("Pause In Menus").d("No jumping while a menu or inventory is open.").a(false).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("pause-in-menus").title("Pause In Menus").description("No jumping while a menu or inventory is open.").defaultValue(false).build());
    private final Setting<Boolean> f_r = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("pause-while-typing")
-            .c("Pause While Typing")
-            .d("No jumping while you type in chat, on a sign, in a book or any text field.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("pause-while-typing")
+            .title("Pause While Typing")
+            .description("No jumping while you type in chat, on a sign, in a book or any text field.")
+            .defaultValue(true)
+            .build()
       );
    private boolean f_s;
    private int f_t;
    private int f_u;
 
    public AutoJump() {
-      super(com.duelsenjoyer.client.module.Category.f_d, "auto-jump", "Auto Jump", "Jumps for you again and again (AFK), with a random pause between jumps.");
-      this.f_j = false;
+      super(com.duelsenjoyer.client.module.Category.MOVEMENT, "auto-jump", "Auto Jump", "Jumps for you again and again (AFK), with a random pause between jumps.");
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_s = false;
       this.f_t = 0;
-      this.f_u = this.f_n.e();
+      this.f_u = this.f_n.randomInt();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a();
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       this.a();
       if (var2 != null && !var2.isSpectator() && !var2.getAbilities().flying && !var2.isPassenger()) {
-         if (this.f_a.gui.screen() == null || !this.f_q.get() && (!this.f_r.get() || !ClassF.a(this.f_a.gui.screen()))) {
+         if (this.mc.gui.screen() == null || !this.f_q.get() && (!this.f_r.get() || !MovementKeyHelper.a(this.mc.gui.screen()))) {
             boolean var3 = var2.onGround() || !this.f_o.get() && (var2.isInWater() || var2.isInLava() || var2.onClimbable());
             if (var3) {
                if (this.f_t++ >= this.f_u) {
@@ -82,10 +82,10 @@ public final class AutoJump extends com.duelsenjoyer.client.module.Module {
                      var2.setSprinting(true);
                   }
 
-                  this.f_a.options.keyJump.setDown(true);
+                  this.mc.options.keyJump.setDown(true);
                   this.f_s = true;
                   this.f_t = 0;
-                  this.f_u = this.f_n.e();
+                  this.f_u = this.f_n.randomInt();
                }
             }
          } else {
@@ -99,7 +99,7 @@ public final class AutoJump extends com.duelsenjoyer.client.module.Module {
    private void a() {
       if (this.f_s) {
          this.f_s = false;
-         ClassF.b(this.f_a.options.keyJump);
+         MovementKeyHelper.b(this.mc.options.keyJump);
       }
    }
 }

@@ -15,48 +15,48 @@ public final class StreamerMode extends com.duelsenjoyer.client.module.Module {
 
    public StreamerMode() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "streamer-mode",
          "Hides your identity on stream: your name becomes an alias everywhere it appears, optionally no scoreboard and no coordinates."
       );
       f_m = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Hide");
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.StringSetting.I_a()
-            .b("alias")
-            .d("Name shown instead of yours. Use & for colours, e.g. &dSecret.")
-            .a("Player")
-            .a(var1x -> this.b(var1x))
-            .c()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Hide");
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.StringSetting.Builder()
+            .name("alias")
+            .description("Name shown instead of yours. Use & for colours, e.g. &dSecret.")
+            .defaultValue("Player")
+            .onChanged(var1x -> this.b(var1x))
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("replace-everywhere")
-            .c("Replace Everywhere")
-            .d(
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("replace-everywhere")
+            .title("Replace Everywhere")
+            .description(
                "Replaces your name in every text the game draws: chat, tab list, scoreboard, titles, boss bars, signs, nametags, server menus and the client's own menus."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("show-own-tag")
-            .d("Shows your own nametag with the alias in third person, so you can check it.")
-            .a(false)
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("show-own-tag")
+            .description("Shows your own nametag with the alias in third person, so you can check it.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_q = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hide-scoreboard")
-            .d("Hides the scoreboard sidebar (it often shows your name, balance or coordinates).")
-            .a(true)
-            .a()
+      this.f_q = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hide-scoreboard")
+            .description("Hides the scoreboard sidebar (it often shows your name, balance or coordinates).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_r = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hide-coords").d("Client HUD elements stop showing your coordinates.").a(true).a());
+      this.f_r = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hide-coords").description("Client HUD elements stop showing your coordinates.").defaultValue(true).build());
       this.b(this.f_n.get());
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    private void b(String var1) {
@@ -68,7 +68,7 @@ public final class StreamerMode extends com.duelsenjoyer.client.module.Module {
 
    private static StreamerMode e() {
       StreamerMode var0 = f_m;
-      return var0 != null && var0.i() ? var0 : null;
+      return var0 != null && var0.isActive() ? var0 : null;
    }
 
    public static boolean a() {
@@ -87,7 +87,7 @@ public final class StreamerMode extends com.duelsenjoyer.client.module.Module {
 
    public static String a(String var0) {
       StreamerMode var1 = f_m;
-      if (var1 != null && var0 != null && var1.i() && var1.f_o.get()) {
+      if (var1 != null && var0 != null && var1.isActive() && var1.f_o.get()) {
          Minecraft var2 = Minecraft.getInstance();
          return var2.getUser() == null ? var0 : a(var0, var2.getUser().getName(), var1.f_t);
       } else {

@@ -102,7 +102,7 @@ public final class DiscordPanel extends BaseGuiScreen {
    protected void a(GuiGraphicsExtractor var1, double var2, double var4, float var6) {
       if (this.f_O) {
          com.duelsenjoyer.client.module.social.Discord var7 = com.duelsenjoyer.client.module.social.Discord.w();
-         com.duelsenjoyer.client.setting.Setting var8 = var7 == null ? null : var7.f_f.b("overlay-key");
+         com.duelsenjoyer.client.setting.Setting var8 = var7 == null ? null : var7.settings.get("overlay-key");
          this.f_O = var8 != null && var8.get() instanceof Keybind var9 && var9.g();
       }
 
@@ -191,7 +191,7 @@ public final class DiscordPanel extends BaseGuiScreen {
       if (this.f_j == null) {
          com.duelsenjoyer.client.module.social.Discord var2 = com.duelsenjoyer.client.module.social.Discord.w();
          if (var2 != null) {
-            com.duelsenjoyer.client.setting.Setting var3 = var2.f_f.b("overlay-key");
+            com.duelsenjoyer.client.setting.Setting var3 = var2.settings.get("overlay-key");
             if (var3 != null && var3.get() instanceof Keybind var4 && var4.a(true, var1.key())) {
                if (this.f_O) {
                   return true;
@@ -547,7 +547,7 @@ public final class DiscordPanel extends BaseGuiScreen {
             float var15 = 120.0F;
             this.a(var1, var9 - var15 / 2.0F, var10 + 54.0F, var15, 22.0F, "power", com.duelsenjoyer.client.Lang.a("Turn on"), 1, var8 != null, () -> {
                if (var8 != null) {
-                  var8.l();
+                  var8.enable();
                }
             });
             return true;
@@ -1250,11 +1250,11 @@ public final class DiscordPanel extends BaseGuiScreen {
    }
 
    private float a(GuiGraphicsExtractor var1, com.duelsenjoyer.client.module.social.Discord var2, String var3, String var4, float var5, float var6, float var7) {
-      com.duelsenjoyer.client.setting.Setting var8 = var2.f_f.b(var3);
+      com.duelsenjoyer.client.setting.Setting var8 = var2.settings.get(var3);
       if (var8 != null && var8.get() instanceof Boolean) {
          com.duelsenjoyer.client.setting.Setting var9 = var8;
          this.b(var1, var5, var6, var7, var4, (Boolean)var9.get(), () -> {
-            var9.e(!(Boolean)var9.get());
+            var9.set(!(Boolean)var9.get());
             this.k();
          });
          return var6 + 18.0F;
@@ -1275,7 +1275,7 @@ public final class DiscordPanel extends BaseGuiScreen {
       Render2DUtil.a(var1, var3, var9, var5, var10, com.duelsenjoyer.client.theme.ThemeManager.b(10.0F), 0.6F, Render2DUtil.a(-1, 0.08F));
       Render2DUtil.a(var1, var3, var9, var5, var9 + 14.0F, com.duelsenjoyer.client.theme.ThemeManager.b(10.0F), Render2DUtil.a(m(), 0.85F));
       Render2DUtil.a(var1, var3, var9 + 8.0F, var5, var9 + 14.0F, Render2DUtil.a(-15658476, 0.92F));
-      boolean var11 = var2 != null && var2.i() && Boolean.TRUE.equals(var2.f_f.b("rich-presence") == null ? null : var2.f_f.b("rich-presence").get());
+      boolean var11 = var2 != null && var2.isActive() && Boolean.TRUE.equals(var2.settings.get("rich-presence") == null ? null : var2.settings.get("rich-presence").get());
       JsonObject var12 = var11 && var2 != null ? var2.x() : null;
       String var13 = com.duelsenjoyer.client.Lang.a("PLAYING A GAME");
       this.a(var1, var13, var3 + 10.0F, var9 + 20.0F, Render2DUtil.a(h(), 0.9F));
@@ -1300,7 +1300,7 @@ public final class DiscordPanel extends BaseGuiScreen {
       if (var12 == null) {
          this.a(
             var1,
-            this.a(var2 != null && !var2.i() ? com.duelsenjoyer.client.Lang.a("Module is off") : com.duelsenjoyer.client.Lang.a("Rich Presence is off"), var28),
+            this.a(var2 != null && !var2.isActive() ? com.duelsenjoyer.client.Lang.a("Module is off") : com.duelsenjoyer.client.Lang.a("Rich Presence is off"), var28),
             var27,
             var16 + 14.0F,
             h()
@@ -1568,8 +1568,8 @@ public final class DiscordPanel extends BaseGuiScreen {
          } else {
             var1.a(var2);
             this.b(var2.isEmpty() ? com.duelsenjoyer.client.Lang.a("App ID cleared.") : com.duelsenjoyer.client.Lang.a("App ID saved. Connecting…"), false);
-            if (!var1.i() && !var2.isEmpty()) {
-               var1.l();
+            if (!var1.isActive() && !var2.isEmpty()) {
+               var1.enable();
             }
          }
       }

@@ -21,14 +21,14 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
    private static Macro f_m;
    private static final int f_n = 36000;
    private static final int f_o = -42390;
-   private final com.duelsenjoyer.client.setting.SettingGroup f_p = this.f_f.a();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_p = this.settings.getDefaultGroup();
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_q;
    private final com.duelsenjoyer.client.setting.Setting<com.duelsenjoyer.client.util.Keybind> f_r;
    private final com.duelsenjoyer.client.setting.Setting<com.duelsenjoyer.client.util.Keybind> f_s;
    private final com.duelsenjoyer.client.setting.Setting<String> f_t;
-   private final com.duelsenjoyer.client.setting.SettingGroup f_u = this.f_f.a("Recording");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_u = this.settings.createGroup("Recording");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_v;
-   private final com.duelsenjoyer.client.setting.SettingGroup f_w = this.f_f.a("Playback");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_w = this.settings.createGroup("Playback");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_x;
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_y;
    private final com.duelsenjoyer.client.setting.Setting<Double> f_z;
@@ -64,109 +64,109 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
    private long f_ad;
 
    public Macro() {
-      super(com.duelsenjoyer.client.module.Category.f_g, "macro", "Record what you do and let the client repeat it perfectly.");
+      super(com.duelsenjoyer.client.module.Category.MISC, "macro", "Record what you do and let the client repeat it perfectly.");
       f_m = this;
-      this.f_j = false;
+      this.chatFeedback = false;
       this.f_q = this.f_p
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("open-editor")
-               .c("Open Macro Editor")
-               .d("Click to open the macro editor: record, play, rename and delete your macros.")
-               .a(false)
-               .a(var1 -> {
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("open-editor")
+               .title("Open Macro Editor")
+               .description("Click to open the macro editor: record, play, rename and delete your macros.")
+               .defaultValue(false)
+               .onChanged(var1 -> {
                   if (var1) {
-                     this.f_a.execute(() -> {
-                        this.F().e(false);
+                     this.mc.execute(() -> {
+                        this.F().set(false);
                         com.duelsenjoyer.client.gui.MacrosPanel.l();
                      });
                   }
                })
-               .a()
+               .build()
          );
       this.f_r = this.f_p
-         .a(
-            new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-               .b("record-key")
-               .c("Record key")
-               .d("Starts a new recording; press again to stop and save it.")
-               .a(com.duelsenjoyer.client.util.Keybind.a())
-               .a(this::G)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+               .name("record-key")
+               .title("Record key")
+               .description("Starts a new recording; press again to stop and save it.")
+               .defaultValue(com.duelsenjoyer.client.util.Keybind.a())
+               .onPress(this::G)
+               .build()
          );
       this.f_s = this.f_p
-         .a(
-            new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-               .b("play-key")
-               .c("Play key")
-               .d("Plays the selected macro; press again to stop.")
-               .a(com.duelsenjoyer.client.util.Keybind.a())
-               .a(this::H)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+               .name("play-key")
+               .title("Play key")
+               .description("Plays the selected macro; press again to stop.")
+               .defaultValue(com.duelsenjoyer.client.util.Keybind.a())
+               .onPress(this::H)
+               .build()
          );
-      this.f_t = this.f_p.a(new com.duelsenjoyer.client.setting.StringSetting.I_a().b("selected-macro").d("Name of the macro the play key starts.").a("").a(() -> false).c());
+      this.f_t = this.f_p.add(new com.duelsenjoyer.client.setting.StringSetting.Builder().name("selected-macro").description("Name of the macro the play key starts.").defaultValue("").visible(() -> false).build());
       this.f_v = this.f_u
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("record-commands")
-               .c("Record commands")
-               .d("Also records chat commands (/...) you type while recording and sends them again on playback.")
-               .a(true)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("record-commands")
+               .title("Record commands")
+               .description("Also records chat commands (/...) you type while recording and sends them again on playback.")
+               .defaultValue(true)
+               .build()
          );
       this.f_x = this.f_w
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("relative-camera")
-               .c("Relative camera")
-               .d("On: the camera turns by the recorded amounts from where you look now. Off: it looks exactly where you looked while recording.")
-               .a(false)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("relative-camera")
+               .title("Relative camera")
+               .description("On: the camera turns by the recorded amounts from where you look now. Off: it looks exactly where you looked while recording.")
+               .defaultValue(false)
+               .build()
          );
       this.f_y = this.f_w
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("position-check")
-               .c("Start position check")
-               .d("Before every run, stops when you are too far away from where the macro was recorded.")
-               .a(true)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("position-check")
+               .title("Start position check")
+               .description("Before every run, stops when you are too far away from where the macro was recorded.")
+               .defaultValue(true)
+               .build()
          );
       this.f_z = this.f_w
-         .a(
-            new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-               .b("max-drift")
-               .c("Max distance")
-               .d("Blocks you may be away from the recorded start position.")
-               .a(Double.valueOf(1.5))
-               .a(0.1, 64.0)
-               .b(0.25, 10.0)
-               .a(2)
-               .a(this.f_y::get)
-               .c()
+         .add(
+            new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+               .name("max-drift")
+               .title("Max distance")
+               .description("Blocks you may be away from the recorded start position.")
+               .defaultValue(Double.valueOf(1.5))
+               .range(0.1, 64.0)
+               .sliderRange(0.25, 10.0)
+               .decimalPlaces(2)
+               .visible(this.f_y::get)
+               .build()
          );
       this.f_A = this.f_w
-         .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("stop-on-damage").c("Stop on damage").d("Stops the macro as soon as you take damage.").a(true).a());
+         .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("stop-on-damage").title("Stop on damage").description("Stops the macro as soon as you take damage.").defaultValue(true).build());
       this.f_B = this.f_w
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("stop-on-input")
-               .c("Stop on input")
-               .d("Stops the macro when you press any key or mouse button yourself.")
-               .a(true)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("stop-on-input")
+               .title("Stop on input")
+               .description("Stops the macro when you press any key or mouse button yourself.")
+               .defaultValue(true)
+               .build()
          );
       this.f_C = this.f_w
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("stop-on-screen")
-               .c("Stop when a screen opens")
-               .d("Stops the macro when a menu, chat or inventory opens.")
-               .a(true)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("stop-on-screen")
+               .title("Stop when a screen opens")
+               .description("Stops the macro when a menu, chat or inventory opens.")
+               .defaultValue(true)
+               .build()
          );
       this.f_D = this.f_w
-         .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hud-indicator").c("HUD indicator").d("Shows a small badge while recording or playing.").a(true).a());
+         .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hud-indicator").title("HUD indicator").description("Shows a small badge while recording or playing.").defaultValue(true).build());
    }
 
    public static Macro a() {
@@ -215,7 +215,7 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
    }
 
    public void a(com.duelsenjoyer.client.util.macro.MacroA var1) {
-      this.f_t.e(var1 == null ? "" : var1.f_j);
+      this.f_t.set(var1 == null ? "" : var1.f_j);
    }
 
    public String x() {
@@ -251,8 +251,8 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
    }
 
    public void a(int var1) {
-      if (!this.i()) {
-         this.j();
+      if (!this.isActive()) {
+         this.toggle();
       }
 
       this.a((String)null);
@@ -265,8 +265,8 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
 
    public void a(com.duelsenjoyer.client.util.macro.MacroA var1, int var2) {
       if (var1 != null && var1.a() != 0) {
-         if (!this.i()) {
-            this.j();
+         if (!this.isActive()) {
+            this.toggle();
          }
 
          this.a((String)null);
@@ -312,18 +312,18 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_E = Macro.I_a.Idle;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a((String)null);
       this.f_ac = 0.0F;
    }
 
    private void I() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       if (var1 == null) {
          this.f_E = Macro.I_a.Idle;
       } else {
@@ -339,15 +339,15 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
          }
 
          this.f_M = -1;
-         ClassM.b("on", 1.0F, 0.8F);
+         ChatSoundHelper.b("on", 1.0F, 0.8F);
       }
    }
 
    private void a(LocalPlayer var1) {
       com.duelsenjoyer.client.util.macro.MacroA var2 = this.f_G;
       if (var2 != null) {
-         Options var3 = this.f_a.options;
-         boolean var4 = this.f_a.gui.screen() == null;
+         Options var3 = this.mc.options;
+         boolean var4 = this.mc.gui.screen() == null;
          if (!var4 && this.f_M < 0) {
             this.f_M = var2.a();
          } else if (var4) {
@@ -418,7 +418,7 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
       com.duelsenjoyer.client.util.macro.MacroA var1 = this.f_G;
       this.f_G = null;
       if (var1 != null) {
-         if (this.f_a.gui.screen() != null && this.f_M >= 0 && this.f_M < var1.a()) {
+         if (this.mc.gui.screen() != null && this.f_M >= 0 && this.f_M < var1.a()) {
             int var2 = this.f_M;
             var1.f_l.subList(var2, var1.f_l.size()).clear();
             var1.f_m.removeIf(var1x -> var1x.f_a >= var2);
@@ -426,12 +426,12 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
 
          if (var1.a() < 2) {
             this.a(Component.literal(com.duelsenjoyer.client.Lang.a("Recording was too short and was not saved.")));
-            ClassM.b("off", 1.0F, 0.8F);
+            ChatSoundHelper.b("off", 1.0F, 0.8F);
          } else {
             com.duelsenjoyer.client.util.macro.MacroB.a(var1);
             this.a(var1);
             this.a(Component.literal(com.duelsenjoyer.client.Lang.a("Saved macro '%s' (%.1fs).", var1.f_j, var1.b())));
-            ClassM.b("off", 1.0F, 0.8F);
+            ChatSoundHelper.b("off", 1.0F, 0.8F);
          }
       }
    }
@@ -440,8 +440,8 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
    private void a(com.duelsenjoyer.client.event.MouseButtonEvent var1) {
       if (var1.f_d == 1) {
          boolean var2 = this.f_r.get().a(var1.f_a, var1.f_b) || this.f_s.get().a(var1.f_a, var1.f_b);
-         if (this.f_E == Macro.I_a.Recording && this.f_a.gui.screen() == null && !var2) {
-            Options var3 = this.f_a.options;
+         if (this.f_E == Macro.I_a.Recording && this.mc.gui.screen() == null && !var2) {
+            Options var3 = this.mc.options;
             if (a(var3.keyAttack, var1)) {
                this.f_H++;
             }
@@ -459,7 +459,7 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
             }
          }
 
-         if (this.d() && this.f_B.get() && !var2 && this.f_a.gui.screen() == null) {
+         if (this.d() && this.f_B.get() && !var2 && this.mc.gui.screen() == null) {
             this.a(com.duelsenjoyer.client.Lang.a("You pressed a key"));
          }
       }
@@ -493,8 +493,8 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       if (var2 == null) {
          if (this.f_E != Macro.I_a.Idle) {
             this.a(com.duelsenjoyer.client.Lang.a("You left the world"));
@@ -505,7 +505,7 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
             default:
                break;
             case RecordWait:
-               if (this.f_a.gui.screen() == null && --this.f_F <= 0) {
+               if (this.mc.gui.screen() == null && --this.f_F <= 0) {
                   this.f_E = Macro.I_a.Recording;
                   this.I();
                }
@@ -514,7 +514,7 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
                this.a(var2);
                break;
             case PlayWait:
-               if (this.f_a.gui.screen() == null && --this.f_F <= 0) {
+               if (this.mc.gui.screen() == null && --this.f_F <= 0) {
                   this.a(var2, true);
                }
                break;
@@ -537,7 +537,7 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
          }
 
          if (var2) {
-            ClassM.b("on", 1.1F, 0.8F);
+            ChatSoundHelper.b("on", 1.1F, 0.8F);
          }
 
          com.duelsenjoyer.client.util.macro.MacroA.I_b var6 = var3.f_l.get(0);
@@ -572,7 +572,7 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
    }
 
    private void b(LocalPlayer var1) {
-      if (this.f_C.get() && this.f_a.gui.screen() != null) {
+      if (this.f_C.get() && this.mc.gui.screen() != null) {
          this.a(com.duelsenjoyer.client.Lang.a("A screen opened"));
       } else {
          if (this.f_A.get()) {
@@ -621,8 +621,8 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
             var1.getInventory().setSelectedSlot(var3.f_d);
          }
 
-         Options var4 = this.f_a.options;
-         boolean var5 = this.f_a.gui.screen() == null;
+         Options var4 = this.mc.options;
+         boolean var5 = this.mc.gui.screen() == null;
          this.f_aa = var5 && var3.a(128);
          this.f_ab = var5 && var3.a(256);
          com.duelsenjoyer.client.util.EntityUtil.a(var4.keyAttack, this.f_aa);
@@ -646,8 +646,8 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
          }
 
          for (com.duelsenjoyer.client.util.macro.MacroA.I_a var7 : var8.f_m) {
-            if (var7.f_a == this.f_O && this.f_a.getConnection() != null) {
-               this.f_a.getConnection().sendCommand(var7.f_b);
+            if (var7.f_a == this.f_O && this.mc.getConnection() != null) {
+               this.mc.getConnection().sendCommand(var7.f_b);
             }
          }
 
@@ -675,7 +675,7 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
    }
 
    private void K() {
-      Options var1 = this.f_a.options;
+      Options var1 = this.mc.options;
       if (this.f_aa || this.f_ab) {
          com.duelsenjoyer.client.util.EntityUtil.a(var1.keyAttack, false);
          com.duelsenjoyer.client.util.EntityUtil.a(var1.keyUse, false);
@@ -691,22 +691,22 @@ public final class Macro extends com.duelsenjoyer.client.module.Module {
       String var3 = var2 == null ? "" : var2.f_j;
       if ("done".equals(var1)) {
          this.a(Component.literal(com.duelsenjoyer.client.Lang.a("Macro '%s' finished.", var3)));
-         ClassM.b("off", 1.0F, 0.8F);
+         ChatSoundHelper.b("off", 1.0F, 0.8F);
       } else if (var1 != null) {
          this.a(Component.literal(com.duelsenjoyer.client.Lang.a("Macro '%s' stopped: %s", var3, var1)).withColor(16734826));
-         ClassM.b("off", 0.8F, 0.8F);
+         ChatSoundHelper.b("off", 0.8F, 0.8F);
       }
 
       this.f_N = null;
    }
 
    private void a(Component var1) {
-      ClassM.a(com.duelsenjoyer.client.Lang.a(this.f_d), var1);
+      ChatSoundHelper.a(com.duelsenjoyer.client.Lang.a(this.title), var1);
    }
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderPassEvent var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null && this.f_N != null) {
          float var3 = Mth.clamp(var1.f_a, 0.0F, 1.0F);
          if (this.f_E == Macro.I_a.Align) {

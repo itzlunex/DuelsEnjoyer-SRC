@@ -18,55 +18,55 @@ public final class PlayerAlert extends com.duelsenjoyer.client.module.Module {
    private static final int f_n = 16739179;
    private static final int f_o = 12566463;
    private static final int f_p = 4;
-   private final com.duelsenjoyer.client.setting.SettingGroup f_q = this.f_f.a();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_q = this.settings.getDefaultGroup();
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_r = this.f_q
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("announce-leave").d("Also tells you when a player leaves your render distance or logs out.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("announce-leave").description("Also tells you when a player leaves your render distance or logs out.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_s = this.f_q
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("ignore-friends").d("No alerts for players on your friends list.").a(false).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("ignore-friends").description("No alerts for players on your friends list.").defaultValue(false).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_t = this.f_q
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("ignore-npcs").d("Skips players that are not on the tab list (server NPCs and bots).").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("ignore-npcs").description("Skips players that are not on the tab list (server NPCs and bots).").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_u = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("cooldown")
-            .d("Seconds before the same player can trigger another alert.")
-            .a(Integer.valueOf(10))
-            .a(0, 600)
-            .b(0, 60)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("cooldown")
+            .description("Seconds before the same player can trigger another alert.")
+            .defaultValue(Integer.valueOf(10))
+            .range(0, 600)
+            .sliderRange(0, 60)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_v = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("coordinates")
-            .d("Adds the player's coordinates to the message. Careful when streaming or sharing screenshots.")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("coordinates")
+            .description("Adds the player's coordinates to the message. Careful when streaming or sharing screenshots.")
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_w = this.f_q
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("toast").d("Also shows a small card in the top right corner of the screen.").a(true).a());
-   private final com.duelsenjoyer.client.setting.SettingGroup f_x = this.f_f.a("Sound");
-   private final com.duelsenjoyer.client.setting.Setting<ClassH> f_y = this.f_x
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("sound"))
-                  .d("Sound played when a player enters. Client uses the menu sound pack."))
-               .a(ClassH.Client))
-            .a()
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("toast").description("Also shows a small card in the top right corner of the screen.").defaultValue(true).build());
+   private final com.duelsenjoyer.client.setting.SettingGroup f_x = this.settings.createGroup("Sound");
+   private final com.duelsenjoyer.client.setting.Setting<MentionSound> f_y = this.f_x
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("sound"))
+                  .description("Sound played when a player enters. Client uses the menu sound pack."))
+               .defaultValue(MentionSound.Client))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_z = this.f_x
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("friend-sound").d("Also plays the sound for friends (brighter pitch).").a(false).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("friend-sound").description("Also plays the sound for friends (brighter pitch).").defaultValue(false).build());
    private final com.duelsenjoyer.client.setting.Setting<Double> f_A = this.f_x
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("volume")
-            .d("Volume of the alert sound.")
-            .a(Double.valueOf(0.8))
-            .a(0.0, 1.0)
-            .b(0.0, 1.0)
-            .a(2)
-            .a(() -> this.f_y.get() != ClassH.None)
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("volume")
+            .description("Volume of the alert sound.")
+            .defaultValue(Double.valueOf(0.8))
+            .range(0.0, 1.0)
+            .sliderRange(0.0, 1.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_y.get() != MentionSound.None)
+            .build()
       );
    private final Map<UUID, String> f_B = new HashMap<>();
    private final Set<UUID> f_C = new HashSet<>();
@@ -75,17 +75,17 @@ public final class PlayerAlert extends com.duelsenjoyer.client.module.Module {
    private int f_F;
 
    public PlayerAlert() {
-      super(com.duelsenjoyer.client.module.Category.f_g, "player-alert", "Chat alert, on-screen toast and sound when a player enters or leaves your render distance.");
-      this.f_j = false;
+      super(com.duelsenjoyer.client.module.Category.MISC, "player-alert", "Chat alert, on-screen toast and sound when a player enters or leaves your render distance.");
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.a();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a();
    }
 
@@ -98,9 +98,9 @@ public final class PlayerAlert extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      ClientLevel var2 = this.f_a.level;
-      if (var2 != null && this.f_a.player != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      ClientLevel var2 = this.mc.level;
+      if (var2 != null && this.mc.player != null) {
          if (++this.f_F >= 5) {
             this.f_F = 0;
             boolean var3 = var2 != this.f_E;
@@ -109,14 +109,14 @@ public final class PlayerAlert extends com.duelsenjoyer.client.module.Module {
                this.f_E = var2;
             }
 
-            ClientPacketListener var4 = this.f_a.getConnection();
+            ClientPacketListener var4 = this.mc.getConnection();
             long var5 = System.currentTimeMillis();
             int var7 = 0;
             int var8 = 0;
             this.f_C.clear();
 
             for (AbstractClientPlayer var10 : var2.players()) {
-               if (var10 != this.f_a.player) {
+               if (var10 != this.mc.player) {
                   UUID var11 = var10.getUUID();
                   if ((!this.f_t.get() || var4 == null || var4.getPlayerInfo(var11) != null) && !com.duelsenjoyer.client.module.utility.PlayerBypass.b(var10)) {
                      this.f_C.add(var11);
@@ -129,11 +129,11 @@ public final class PlayerAlert extends com.duelsenjoyer.client.module.Module {
                            } else {
                               boolean var13 = com.duelsenjoyer.client.util.FriendsManager.a().a(var12);
                               MutableComponent var14 = this.a(var12, var13)
-                                 .append(ClassM.a(" " + com.duelsenjoyer.client.Lang.a("entered your render distance") + " ", 12566463))
-                                 .append(ClassM.a("(" + Math.round(Math.sqrt(this.f_a.player.distanceToSqr(var10))) + "m)", -7697770));
+                                 .append(ChatSoundHelper.a(" " + com.duelsenjoyer.client.Lang.a("entered your render distance") + " ", 12566463))
+                                 .append(ChatSoundHelper.a("(" + Math.round(Math.sqrt(this.mc.player.distanceToSqr(var10))) + "m)", -7697770));
                               if (this.f_v.get()) {
                                  var14.append(
-                                    ClassM.a(
+                                    ChatSoundHelper.a(
                                        " "
                                           + com.duelsenjoyer.client.Lang.a("at")
                                           + " "
@@ -147,13 +147,13 @@ public final class PlayerAlert extends com.duelsenjoyer.client.module.Module {
                                  );
                               }
 
-                              ClassM.a(this.f_d, var14);
+                              ChatSoundHelper.a(this.title, var14);
                               if (this.f_w.get()) {
-                                 ClassV.a(
+                                 NotificationToastRenderer.a(
                                     var12,
                                     com.duelsenjoyer.client.Lang.a("entered your render distance")
                                        + " · "
-                                       + Math.round(Math.sqrt(this.f_a.player.distanceToSqr(var10)))
+                                       + Math.round(Math.sqrt(this.mc.player.distanceToSqr(var10)))
                                        + "m",
                                     var13 ? 6094730 : 16739179
                                  );
@@ -170,7 +170,7 @@ public final class PlayerAlert extends com.duelsenjoyer.client.module.Module {
             }
 
             if (var8 > 0) {
-               ClassM.a(this.f_d, ClassM.a(com.duelsenjoyer.client.Lang.a("+%d more players entered", var8), 12566463));
+               ChatSoundHelper.a(this.title, ChatSoundHelper.a(com.duelsenjoyer.client.Lang.a("+%d more players entered", var8), 12566463));
             }
 
             Iterator var15 = this.f_B.entrySet().iterator();
@@ -182,13 +182,13 @@ public final class PlayerAlert extends com.duelsenjoyer.client.module.Module {
                   if (this.f_r.get() && !var3 && this.a((UUID)var16.getKey(), (String)var16.getValue(), var5)) {
                      boolean var18 = var4 != null && var4.getPlayerInfo((UUID)var16.getKey()) == null;
                      boolean var19 = com.duelsenjoyer.client.util.FriendsManager.a().a((String)var16.getValue());
-                     ClassM.a(
-                        this.f_d,
+                     ChatSoundHelper.a(
+                        this.title,
                         this.a((String)var16.getValue(), var19)
-                           .append(ClassM.a(" " + com.duelsenjoyer.client.Lang.a(var18 ? "logged out" : "left your render distance"), 12566463))
+                           .append(ChatSoundHelper.a(" " + com.duelsenjoyer.client.Lang.a(var18 ? "logged out" : "left your render distance"), 12566463))
                      );
                      if (this.f_w.get()) {
-                        ClassV.a(
+                        NotificationToastRenderer.a(
                            (String)var16.getValue(),
                            com.duelsenjoyer.client.Lang.a(var18 ? "logged out" : "left your render distance"),
                            var19 ? 6094730 : 10262955
@@ -223,7 +223,7 @@ public final class PlayerAlert extends com.duelsenjoyer.client.module.Module {
    private MutableComponent a(String var1, boolean var2) {
       MutableComponent var3 = Component.literal(var1).withColor(var2 ? 6094730 : 16739179);
       if (var2) {
-         var3.append(ClassM.a(" [" + com.duelsenjoyer.client.Lang.a("friend") + "]", 6094730));
+         var3.append(ChatSoundHelper.a(" [" + com.duelsenjoyer.client.Lang.a("friend") + "]", 6094730));
       }
 
       return var3;

@@ -21,15 +21,15 @@ public final class XRay extends com.duelsenjoyer.client.module.Module {
    private int f_u = -1;
 
    public XRay() {
-      super(com.duelsenjoyer.client.module.Category.f_e, "xray", "X-Ray", "See only the blocks you choose (ores, chests, ...) - everything else becomes invisible.");
+      super(com.duelsenjoyer.client.module.Category.VISUALS, "xray", "X-Ray", "See only the blocks you choose (ores, chests, ...) - everything else becomes invisible.");
       f_n = this;
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BlockListSetting.I_a()
-            .b("blocks")
-            .d("Blocks that stay visible. Every other block is hidden.")
-            .a(
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BlockListSetting.Builder()
+            .name("blocks")
+            .description("Blocks that stay visible. Every other block is hidden.")
+            .defaultValue(
                Blocks.DIAMOND_ORE,
                Blocks.DEEPSLATE_DIAMOND_ORE,
                Blocks.ANCIENT_DEBRIS,
@@ -57,48 +57,48 @@ public final class XRay extends com.duelsenjoyer.client.module.Module {
                Blocks.LAVA,
                Blocks.WATER
             )
-            .a()
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("full-bright")
-            .d("Visible blocks are lit at full brightness, even deep in dark caves.")
-            .a(true)
-            .a(var1x -> this.e())
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("full-bright")
+            .description("Visible blocks are lit at full brightness, even deep in dark caves.")
+            .defaultValue(true)
+            .onChanged(var1x -> this.e())
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-fluids").d("Water and lava stay visible when they are in the list.").a(true).a(var1x -> this.e()).a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-fluids").description("Water and lava stay visible when they are in the list.").defaultValue(true).onChanged(var1x -> this.e()).build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("no-cave-culling")
-            .d("Keeps rendering chunks behind solid stone (needed to see ores through the ground). Costs a little FPS.")
-            .a(true)
-            .a(var1x -> this.e())
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("no-cave-culling")
+            .description("Keeps rendering chunks behind solid stone (needed to see ores through the ground). Costs a little FPS.")
+            .defaultValue(true)
+            .onChanged(var1x -> this.e())
+            .build()
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.t();
       this.u();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.u();
    }
 
    private void e() {
-      if (this.i()) {
+      if (this.isActive()) {
          this.f_u = 4;
       }
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
       int var2 = this.f_o.get().hashCode();
       if (var2 != this.f_t) {
          this.t();
@@ -119,14 +119,14 @@ public final class XRay extends com.duelsenjoyer.client.module.Module {
    }
 
    private void u() {
-      if (this.f_a.levelRenderer != null && this.f_a.level != null) {
-         this.f_a.levelRenderer.invalidateCompiledGeometry(this.f_a.level, this.f_a.options, this.f_a.gameRenderer.mainCamera(), this.f_a.getBlockColors());
+      if (this.mc.levelRenderer != null && this.mc.level != null) {
+         this.mc.levelRenderer.invalidateCompiledGeometry(this.mc.level, this.mc.options, this.mc.gameRenderer.mainCamera(), this.mc.getBlockColors());
       }
    }
 
    private static XRay v() {
       XRay var0 = f_n;
-      return var0 != null && var0.i() ? var0 : null;
+      return var0 != null && var0.isActive() ? var0 : null;
    }
 
    private static XRay w() {
@@ -135,7 +135,7 @@ public final class XRay extends com.duelsenjoyer.client.module.Module {
    }
 
    public static void a() {
-      if (f_n != null && f_n.i()) {
+      if (f_n != null && f_n.isActive()) {
          f_m.set(Boolean.TRUE);
       }
    }

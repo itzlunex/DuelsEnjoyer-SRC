@@ -24,70 +24,70 @@ public final class ShieldBreaker extends com.duelsenjoyer.client.module.Module {
 
    public ShieldBreaker() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "shield-breaker",
          "Breaks raised shields with an axe: any hit on a blocking opponent (your click, Kill Aura, Trigger Bot) becomes a silent axe hit that disables the shield for 5 seconds."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Automatic");
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("axe-from-inventory")
-            .c("Axe From Inventory")
-            .d("Also uses an axe from your main inventory (swapped in and back for the hit). Off = hotbar only.")
-            .a(true)
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Automatic");
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("axe-from-inventory")
+            .title("Axe From Inventory")
+            .description("Also uses an axe from your main inventory (swapped in and back for the hit). Off = hotbar only.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_q = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("follow-up"))
-                     .c("Follow-Up Hit"))
-                  .d(
+      this.f_q = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("follow-up"))
+                     .title("Follow-Up Hit"))
+                  .description(
                      "After the shield is down: Off = nothing; Instant = hits again with your weapon right away (low damage, attack not recharged); When Charged = hits with your weapon as soon as it is recharged (only when Kill Aura / Trigger Bot are off, they do it themselves)."
                   ))
-               .a(ShieldBreaker.I_a.WhenCharged))
-            .a()
+               .defaultValue(ShieldBreaker.I_a.WhenCharged))
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("rotate")
-            .c("Silent Rotate")
-            .d("Turns your head to the target (server only, camera stays) before automatic axe hits.")
-            .a(true)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("rotate")
+            .title("Silent Rotate")
+            .description("Turns your head to the target (server only, camera stays) before automatic axe hits.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_m = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("auto-break")
-            .c("Break By Itself")
-            .d("Also breaks shields of blocking players in range without you clicking.")
-            .a(false)
-            .a()
+      this.f_m = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("auto-break")
+            .title("Break By Itself")
+            .description("Also breaks shields of blocking players in range without you clicking.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_n = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("range")
-            .c("Range")
-            .d("Max distance from your eyes to the opponent's hitbox for automatic breaks (blocks).")
-            .a(Double.valueOf(3.0))
-            .a(1.0, 4.5)
-            .b(1.0, 4.5)
-            .a(1)
-            .a(() -> this.f_m.get())
-            .c()
+      this.f_n = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("range")
+            .title("Range")
+            .description("Max distance from your eyes to the opponent's hitbox for automatic breaks (blocks).")
+            .defaultValue(Double.valueOf(3.0))
+            .range(1.0, 4.5)
+            .sliderRange(1.0, 4.5)
+            .decimalPlaces(1)
+            .visible(() -> this.f_m.get())
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_r.clear();
       this.f_t = null;
       this.f_s = false;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_r.clear();
       this.f_t = null;
       com.duelsenjoyer.client.util.RotationUtil.a(this);
@@ -95,14 +95,14 @@ public final class ShieldBreaker extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    void a(com.duelsenjoyer.client.event.AttackEntityEvent var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.gameMode != null && var1.f_a instanceof LivingEntity var3) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.gameMode != null && var1.f_a instanceof LivingEntity var3) {
          if (CrystalHelper.a(var2.getMainHandItem()) > 0.0F) {
             this.b(var3);
          } else if (!this.f_s && !CrystalHelper.a() && !com.duelsenjoyer.client.util.FriendsManager.a(var3, com.duelsenjoyer.client.util.FriendsManager.I_a.TRIGGER) && this.a(var3)) {
             int var5 = this.a();
             if (var5 >= 0) {
-               var1.a();
+               var1.cancel();
                this.a(var5, var3, false);
             }
          }
@@ -123,13 +123,13 @@ public final class ShieldBreaker extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(int var1, LivingEntity var2, boolean var3) {
-      LocalPlayer var4 = this.f_a.player;
+      LocalPlayer var4 = this.mc.player;
       this.f_s = true;
 
       try {
          boolean[] var5 = new boolean[1];
          CrystalHelper.a(() -> var5[0] = com.duelsenjoyer.client.util.InventoryUtil.a(var1, var4xx -> {
-            this.f_a.gameMode.attack(var4, var2);
+            this.mc.gameMode.attack(var4, var2);
             if (var3) {
                com.duelsenjoyer.client.util.EntityUtil.a(var4);
             } else {
@@ -155,7 +155,7 @@ public final class ShieldBreaker extends com.duelsenjoyer.client.module.Module {
    }
 
    private int a() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       if (var1 == null) {
          return -1;
       }
@@ -174,9 +174,9 @@ public final class ShieldBreaker extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null) {
          if (!this.f_r.isEmpty()) {
             long var3 = com.duelsenjoyer.client.util.InventoryUtil.b();
             Iterator var5 = this.f_r.entrySet().iterator();
@@ -188,13 +188,13 @@ public final class ShieldBreaker extends com.duelsenjoyer.client.module.Module {
             }
          }
 
-         if (!(this.f_a.gui.screen() instanceof AbstractContainerScreen) && !var2.isUsingItem() && !var2.isSpectator()) {
+         if (!(this.mc.gui.screen() instanceof AbstractContainerScreen) && !var2.isUsingItem() && !var2.isSpectator()) {
             this.a(var2);
             if (this.f_m.get()) {
                Player var11 = null;
                double var4 = 1.7976931348623157E308;
 
-               for (Entity var7 : this.f_a.level.entitiesForRendering()) {
+               for (Entity var7 : this.mc.level.entitiesForRendering()) {
                   if (var7 instanceof Player var8 && CrystalHelper.a(var8, com.duelsenjoyer.client.util.FriendsManager.I_a.TRIGGER, true, false, false, true) && this.a(var8)) {
                      double var9 = com.duelsenjoyer.client.util.RotationUtil.a(var8, 0.0);
                      if (var9 <= Math.min(this.f_n.get(), var2.entityInteractionRange()) && var9 < var4) {
@@ -210,9 +210,9 @@ public final class ShieldBreaker extends com.duelsenjoyer.client.module.Module {
                      Player var13 = var11;
                      this.b(var13);
                      Runnable var14 = () -> {
-                        LocalPlayer var2x = this.f_a.player;
+                        LocalPlayer var2x = this.mc.player;
                         if (var2x != null
-                           && this.f_a.gameMode != null
+                           && this.mc.gameMode != null
                            && var13.isAlive()
                            && !var13.isRemoved()
                            && !(com.duelsenjoyer.client.util.RotationUtil.a(var13, 0.0) > var2x.entityInteractionRange())) {
@@ -276,7 +276,7 @@ public final class ShieldBreaker extends com.duelsenjoyer.client.module.Module {
 
    private static boolean a(Class<? extends com.duelsenjoyer.client.module.Module> var0) {
       com.duelsenjoyer.client.module.Module var1 = com.duelsenjoyer.client.module.ModuleManager.a().a(var0);
-      return var1 != null && var1.i();
+      return var1 != null && var1.isActive();
    }
 
    public enum I_a {

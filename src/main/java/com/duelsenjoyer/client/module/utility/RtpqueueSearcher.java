@@ -34,71 +34,71 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 
 public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Module {
-   private final com.duelsenjoyer.client.setting.SettingGroup f_m = this.f_f.a();
-   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.f_f.a("Commands");
-   private final com.duelsenjoyer.client.setting.SettingGroup f_o = this.f_f.a("Webhook");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_m = this.settings.getDefaultGroup();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.settings.createGroup("Commands");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_o = this.settings.createGroup("Webhook");
    private final com.duelsenjoyer.client.setting.Setting<List<Item>> f_p = this.f_m
-      .a(new com.duelsenjoyer.client.setting.ItemListSetting.I_a().b("wanted-items").d("Stops when the opponent has at least one of these items.").b());
+      .add(new com.duelsenjoyer.client.setting.ItemListSetting.Builder().name("wanted-items").description("Stops when the opponent has at least one of these items.").buildSetting());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_q = this.f_m
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("check-shulkers").d("Also looks inside shulker boxes in the opponent's inventory.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("check-shulkers").description("Also looks inside shulker boxes in the opponent's inventory.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Item> f_r = this.f_m
-      .a(new com.duelsenjoyer.client.setting.ItemSetting.I_a().b("queue-click-item").d("Item clicked in the queue menu (the first one found).").a(Items.PAPER).a());
+      .add(new com.duelsenjoyer.client.setting.ItemSetting.Builder().name("queue-click-item").description("Item clicked in the queue menu (the first one found).").defaultValue(Items.PAPER).build());
    private final com.duelsenjoyer.client.setting.Setting<String> f_s = this.f_m
-      .a(new StringSetting.I_a().b("queue-click-name").d("Only click a queue item whose name contains this text (e.g. Normal World). Empty = first one.").a("").c());
+      .add(new StringSetting.Builder().name("queue-click-name").description("Only click a queue item whose name contains this text (e.g. Normal World). Empty = first one.").defaultValue("").build());
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_t = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("queue-timeout")
-            .d("Seconds to wait for an opponent before queueing again. 0 waits forever.")
-            .a(Integer.valueOf(120))
-            .a(0)
-            .b(0, 600)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("queue-timeout")
+            .description("Seconds to wait for an opponent before queueing again. 0 waits forever.")
+            .defaultValue(Integer.valueOf(120))
+            .min(0)
+            .sliderRange(0, 600)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_u = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("invsee-delay")
-            .d("Ticks to wait after the opponent was found before running /invsee (20 ticks = 1 second). The server teleports after 3 seconds, so keep it low.")
-            .a(Integer.valueOf(2))
-            .a(0)
-            .b(0, 100)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("invsee-delay")
+            .description("Ticks to wait after the opponent was found before running /invsee (20 ticks = 1 second). The server teleports after 3 seconds, so keep it low.")
+            .defaultValue(Integer.valueOf(2))
+            .min(0)
+            .sliderRange(0, 100)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_v = this.f_m
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("sound").d("Plays a sound when a matching opponent is found.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("sound").description("Plays a sound when a matching opponent is found.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<String> f_w = this.f_n
-      .a(new StringSetting.I_a().b("queue-command").d("Command used to join the queue (without /).").a("rtpqueue").c());
+      .add(new StringSetting.Builder().name("queue-command").description("Command used to join the queue (without /).").defaultValue("rtpqueue").build());
    private final com.duelsenjoyer.client.setting.Setting<String> f_x = this.f_n
-      .a(new StringSetting.I_a().b("invsee-command").d("Command used to view the opponent's inventory. {name} is replaced with the opponent.").a("invsee {name}").c());
+      .add(new StringSetting.Builder().name("invsee-command").description("Command used to view the opponent's inventory. {name} is replaced with the opponent.").defaultValue("invsee {name}").build());
    private final com.duelsenjoyer.client.setting.Setting<String> f_y = this.f_n
-      .a(
-         new StringSetting.I_a()
-            .b("cancel-command")
-            .d("Sent right after an opponent without the wanted item, to cancel the match before queueing again. Empty = none.")
-            .a("rtpqueue")
-            .c()
+      .add(
+         new StringSetting.Builder()
+            .name("cancel-command")
+            .description("Sent right after an opponent without the wanted item, to cancel the match before queueing again. Empty = none.")
+            .defaultValue("rtpqueue")
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<String> f_z = this.f_n
-      .a(
-         new StringSetting.I_a()
-            .b("opponent-regex")
-            .d("Chat pattern announcing the opponent. Group 1 must be the player name.")
-            .a("(?i)opponent found:?\\s*([A-Za-z0-9_]{3,16})")
-            .c()
+      .add(
+         new StringSetting.Builder()
+            .name("opponent-regex")
+            .description("Chat pattern announcing the opponent. Group 1 must be the player name.")
+            .defaultValue("(?i)opponent found:?\\s*([A-Za-z0-9_]{3,16})")
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_A = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("command-delay")
-            .d("Minimum ticks between commands (20 ticks = 1 second). Too low gets you kicked for spamming.")
-            .a(Integer.valueOf(30))
-            .a(20)
-            .b(20, 100)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("command-delay")
+            .description("Minimum ticks between commands (20 ticks = 1 second). Too low gets you kicked for spamming.")
+            .defaultValue(Integer.valueOf(30))
+            .min(20)
+            .sliderRange(20, 100)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_B = this.f_o
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("webhook-enabled").d("Sends a Discord message when a matching opponent is found.").a(false).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("webhook-enabled").description("Sends a Discord message when a matching opponent is found.").defaultValue(false).build());
    private final com.duelsenjoyer.client.setting.Setting<String> f_C;
    private final com.duelsenjoyer.client.setting.Setting<String> f_D;
    private final HttpClient f_E;
@@ -113,15 +113,15 @@ public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Modul
    private int f_N;
 
    public RtpqueueSearcher() {
-      super(com.duelsenjoyer.client.module.Category.f_a, "rtpqueue-searcher", "RTPQueue Searcher", "Queues /rtpqueue until an opponent carries one of the wanted items.");
+      super(com.duelsenjoyer.client.module.Category.DUELS_ENJOYER, "rtpqueue-searcher", "RTPQueue Searcher", "Queues /rtpqueue until an opponent carries one of the wanted items.");
       com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_o;
-      StringSetting.I_a var2 = new StringSetting.I_a().b("webhook-url").d("Discord webhook URL.").a("");
+      StringSetting.Builder var2 = new StringSetting.Builder().name("webhook-url").description("Discord webhook URL.").defaultValue("");
       com.duelsenjoyer.client.setting.Setting var3 = this.f_B;
-      this.f_C = var1.a(var2.a(() -> this.f_B.get()).a().c());
+      this.f_C = var1.add(var2.visible(() -> this.f_B.get()).multiline().build());
       var1 = this.f_o;
-      var2 = new StringSetting.I_a().b("discord-id").d("Discord user ID to mention. Empty = no ping.").a("");
+      var2 = new StringSetting.Builder().name("discord-id").description("Discord user ID to mention. Empty = no ping.").defaultValue("");
       var3 = this.f_B;
-      this.f_D = var1.a(var2.a(() -> this.f_B.get()).c());
+      this.f_D = var1.add(var2.visible(() -> this.f_B.get()).build());
       this.f_E = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10L)).build();
       this.f_G = RtpqueueSearcher.I_a.Queue;
       this.f_H = "";
@@ -129,19 +129,19 @@ public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Modul
    }
 
    @Override
-   public void g() {
-      if (this.f_a.player == null) {
-         this.c("Join a server first.");
-         this.j();
+   public void onActivate() {
+      if (this.mc.player == null) {
+         this.error("Join a server first.");
+         this.toggle();
       } else if (this.f_p.get().isEmpty()) {
-         this.c("Select at least one wanted item.");
-         this.j();
+         this.error("Select at least one wanted item.");
+         this.toggle();
       } else {
          try {
             this.f_F = Pattern.compile(this.f_z.get());
          } catch (PatternSyntaxException var2) {
-            this.c("Invalid opponent-regex: %s", var2.getDescription());
-            this.j();
+            this.error("Invalid opponent-regex: %s", var2.getDescription());
+            this.toggle();
             return;
          }
 
@@ -153,8 +153,8 @@ public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Modul
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      if (this.f_a.player != null && this.f_a.getConnection() != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      if (this.mc.player != null && this.mc.getConnection() != null) {
          if (this.f_J > 0) {
             this.f_J--;
          }
@@ -189,7 +189,7 @@ public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Modul
                if (var3 != null) {
                   int var6 = this.a(var3, this.f_r.get());
                   if (var6 >= 0) {
-                     this.f_a.gameMode.handleContainerInput(var3.containerId, var6, 0, ContainerInput.PICKUP, this.f_a.player);
+                     this.mc.gameMode.handleContainerInput(var3.containerId, var6, 0, ContainerInput.PICKUP, this.mc.player);
                      this.a(RtpqueueSearcher.I_a.WaitOpponent);
                      return;
                   }
@@ -202,7 +202,7 @@ public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Modul
             case WaitOpponent:
                int var4 = this.f_t.get();
                if (var4 > 0 && this.f_I >= var4 * 20) {
-                  this.a("No opponent after %d seconds, queueing again.", var4);
+                  this.info("No opponent after %d seconds, queueing again.", var4);
                   this.a(RtpqueueSearcher.I_a.Queue);
                }
                break;
@@ -226,7 +226,7 @@ public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Modul
                }
 
                if (this.f_I >= 40) {
-                  this.b("Could not open the inventory of %s, queueing again.", this.f_H);
+                  this.warning("Could not open the inventory of %s, queueing again.", this.f_H);
                   this.a(RtpqueueSearcher.I_a.Queue);
                }
                break;
@@ -240,7 +240,7 @@ public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Modul
 
                if (this.f_N >= 5 || this.f_I >= 60) {
                   this.a(RtpqueueSearcher.I_a.Done);
-                  this.j();
+                  this.toggle();
                }
             case Done:
          }
@@ -258,11 +258,11 @@ public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Modul
    private void a(com.duelsenjoyer.client.event.ActionEvent var1) {
       if (this.f_G == RtpqueueSearcher.I_a.WaitOpponent || this.f_G == RtpqueueSearcher.I_a.WaitQueueMenu) {
          String var2 = var1.c().getString();
-         if (!var2.contains("[" + this.f_d + "]")) {
+         if (!var2.contains("[" + this.title + "]")) {
             Matcher var3 = this.f_F.matcher(var2);
             if (var3.find() && var3.groupCount() >= 1) {
                String var4 = var3.group(1);
-               if (this.f_a.player != null && var4.equalsIgnoreCase(this.f_a.player.getName().getString())) {
+               if (this.mc.player != null && var4.equalsIgnoreCase(this.mc.player.getName().getString())) {
                   return;
                }
 
@@ -299,9 +299,9 @@ public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Modul
          this.a(RtpqueueSearcher.I_a.Queue);
       } else {
          String var9 = String.join(", ", var2);
-         this.a("Found %s with: %s", this.f_H, var9);
-         if (this.f_v.get() && this.f_a.level != null) {
-            this.f_a.level.playSound(this.f_a.player, this.f_a.player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1.0F, 1.0F);
+         this.info("Found %s with: %s", this.f_H, var9);
+         if (this.f_v.get() && this.mc.level != null) {
+            this.mc.level.playSound(this.mc.player, this.mc.player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1.0F, 1.0F);
          }
 
          this.a(this.f_H, var9);
@@ -311,8 +311,8 @@ public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Modul
    }
 
    private AbstractContainerMenu a() {
-      AbstractContainerMenu var1 = this.f_a.player.containerMenu;
-      return var1 == this.f_a.player.inventoryMenu ? null : var1;
+      AbstractContainerMenu var1 = this.mc.player.containerMenu;
+      return var1 == this.mc.player.inventoryMenu ? null : var1;
    }
 
    private int b(AbstractContainerMenu var1) {
@@ -343,7 +343,7 @@ public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Modul
    private String a(ItemStack var1) {
       StringBuilder var2 = new StringBuilder(var1.getHoverName().getString());
 
-      for (Component var4 : var1.getTooltipLines(TooltipContext.of(this.f_a.level), this.f_a.player, TooltipFlag.NORMAL)) {
+      for (Component var4 : var1.getTooltipLines(TooltipContext.of(this.mc.level), this.mc.player, TooltipFlag.NORMAL)) {
          var2.append('\n').append(var4.getString());
       }
 
@@ -381,20 +381,20 @@ public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Modul
          var2 = var2.substring(1);
       }
 
-      this.f_a.getConnection().sendCommand(var2);
+      this.mc.getConnection().sendCommand(var2);
       this.f_J = this.f_A.get();
    }
 
    private void b() {
-      if (this.f_a.gui.screen() instanceof AbstractContainerScreen) {
-         this.f_a.gui.screen().onClose();
-      } else if (this.f_a.player != null && this.f_a.player.containerMenu != this.f_a.player.inventoryMenu) {
-         this.f_a.player.closeContainer();
+      if (this.mc.gui.screen() instanceof AbstractContainerScreen) {
+         this.mc.gui.screen().onClose();
+      } else if (this.mc.player != null && this.mc.player.containerMenu != this.mc.player.inventoryMenu) {
+         this.mc.player.closeContainer();
       }
    }
 
    private boolean c() {
-      return this.f_a.gui.screen() instanceof AbstractContainerScreen || this.a() != null;
+      return this.mc.gui.screen() instanceof AbstractContainerScreen || this.a() != null;
    }
 
    private void a(RtpqueueSearcher.I_a var1) {
@@ -426,7 +426,7 @@ public final class RtpqueueSearcher extends com.duelsenjoyer.client.module.Modul
                .build();
             this.f_E.sendAsync(var7, BodyHandlers.discarding());
          } catch (IllegalArgumentException var8) {
-            this.c("Invalid webhook URL.");
+            this.error("Invalid webhook URL.");
          }
       }
    }

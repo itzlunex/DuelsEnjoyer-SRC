@@ -26,75 +26,75 @@ public final class InventoryHud extends com.duelsenjoyer.client.module.Module im
 
    public InventoryHud() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "inventory-hud",
          "Inventory HUD",
          "Shows your inventory on the screen as a clean glass panel with icons and counts. Move it in the HUD editor."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Position");
-      this.f_s = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-hotbar").d("Adds your hotbar as an extra row below the inventory.").a(false).a());
-      this.f_t = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-armor").d("Adds a row with your armor and offhand.").a(false).a());
-      this.f_r = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-title").d("Small header with the number of used slots.").a(true).a());
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("slot-backgrounds").d("Faint squares behind the slots, so empty slots are visible.").a(true).a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Position");
+      this.f_s = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-hotbar").description("Adds your hotbar as an extra row below the inventory.").defaultValue(false).build());
+      this.f_t = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-armor").description("Adds a row with your armor and offhand.").defaultValue(false).build());
+      this.f_r = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-title").description("Small header with the number of used slots.").defaultValue(true).build());
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("slot-backgrounds").description("Faint squares behind the slots, so empty slots are visible.").defaultValue(true).build()
       );
-      this.f_p = var1.a(new com.duelsenjoyer.client.setting.IntSetting.I_a().b("scale").d("Size of the panel in percent.").a(Integer.valueOf(100)).a(50, 200).b(50, 150).a());
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("background-opacity")
-            .d("Opacity of the glass panel in percent (0 = items only).")
-            .a(Integer.valueOf(70))
-            .a(0, 100)
-            .b(0, 100)
-            .a()
+      this.f_p = var1.add(new com.duelsenjoyer.client.setting.IntSetting.Builder().name("scale").description("Size of the panel in percent.").defaultValue(Integer.valueOf(100)).range(50, 200).sliderRange(50, 150).build());
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("background-opacity")
+            .description("Opacity of the glass panel in percent (0 = items only).")
+            .defaultValue(Integer.valueOf(70))
+            .range(0, 100)
+            .sliderRange(0, 100)
+            .build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hide-in-inventories")
-            .d("Hides the panel while an inventory or chest is open (you see the real slots there).")
-            .a(true)
-            .a()
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hide-in-inventories")
+            .description("Hides the panel while an inventory or chest is open (you see the real slots there).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_y = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("open-hud-editor")
-            .c("Open HUD Editor")
-            .d("Click to open the HUD editor and drag the panel anywhere.")
-            .a(false)
-            .a(var1x -> {
+      this.f_y = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("open-hud-editor")
+            .title("Open HUD Editor")
+            .description("Click to open the HUD editor and drag the panel anywhere.")
+            .defaultValue(false)
+            .onChanged(var1x -> {
                if (var1x) {
-                  this.f_a.execute(() -> {
-                     this.t().e(false);
-                     if (this.f_a.player != null) {
-                        this.f_a.gui.setScreen(new com.duelsenjoyer.client.gui.HudEditorScreen());
+                  this.mc.execute(() -> {
+                     this.t().set(false);
+                     if (this.mc.player != null) {
+                        this.mc.gui.setScreen(new com.duelsenjoyer.client.gui.HudEditorScreen());
                      }
                   });
                }
             })
-            .a()
+            .build()
       );
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("position-x")
-            .d("Horizontal anchor in percent of the screen (left half: grows right, right half: grows left).")
-            .a(Double.valueOf(0.6))
-            .a(0.0, 100.0)
-            .b(0.0, 100.0)
-            .a(1)
-            .c()
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("position-x")
+            .description("Horizontal anchor in percent of the screen (left half: grows right, right half: grows left).")
+            .defaultValue(Double.valueOf(0.6))
+            .range(0.0, 100.0)
+            .sliderRange(0.0, 100.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_x = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("position-y")
-            .d("Vertical anchor in percent of the screen (top half: grows down, bottom half: grows up).")
-            .a(Double.valueOf(40.0))
-            .a(0.0, 100.0)
-            .b(0.0, 100.0)
-            .a(1)
-            .c()
+      this.f_x = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("position-y")
+            .description("Vertical anchor in percent of the screen (top half: grows down, bottom half: grows up).")
+            .defaultValue(Double.valueOf(40.0))
+            .range(0.0, 100.0)
+            .sliderRange(0.0, 100.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
       com.duelsenjoyer.client.gui.HudEditorScreen.a(this);
    }
 
@@ -103,22 +103,22 @@ public final class InventoryHud extends com.duelsenjoyer.client.module.Module im
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_z[0] = this.f_z[1] = this.f_z[2] = this.f_z[3] = 0;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_a.player != null && !this.f_a.gui.hud.isHidden() && !(this.f_a.gui.screen() instanceof com.duelsenjoyer.client.gui.HudEditorScreen)) {
-         if (!this.f_v.get() || !(this.f_a.gui.screen() instanceof AbstractContainerScreen)) {
-            this.a(var1.f_a, this.f_a.player);
+      if (this.mc.player != null && !this.mc.gui.hud.isHidden() && !(this.mc.gui.screen() instanceof com.duelsenjoyer.client.gui.HudEditorScreen)) {
+         if (!this.f_v.get() || !(this.mc.gui.screen() instanceof AbstractContainerScreen)) {
+            this.a(var1.f_a, this.mc.player);
          }
       }
    }
 
    @Override
    public boolean a() {
-      return this.i();
+      return this.isActive();
    }
 
    @Override
@@ -128,8 +128,8 @@ public final class InventoryHud extends com.duelsenjoyer.client.module.Module im
 
    @Override
    public void a(GuiGraphicsExtractor var1) {
-      if (this.f_a.player != null) {
-         this.a(var1, this.f_a.player);
+      if (this.mc.player != null) {
+         this.a(var1, this.mc.player);
       }
    }
 
@@ -146,14 +146,14 @@ public final class InventoryHud extends com.duelsenjoyer.client.module.Module im
       var3 = Math.max(0.0, Math.min(var6 - var9, var3));
       double var11 = var1 + var7 / 2.0 > var5 / 2.0 ? var1 + var7 : var1;
       double var13 = var3 + var9 / 2.0 > var6 / 2.0 ? var3 + var9 : var3;
-      this.f_w.e(Math.max(0.0, Math.min(100.0, var11 * 100.0 / Math.max(1, var5))));
-      this.f_x.e(Math.max(0.0, Math.min(100.0, var13 * 100.0 / Math.max(1, var6))));
+      this.f_w.set(Math.max(0.0, Math.min(100.0, var11 * 100.0 / Math.max(1, var5))));
+      this.f_x.set(Math.max(0.0, Math.min(100.0, var13 * 100.0 / Math.max(1, var6))));
    }
 
    @Override
    public void d() {
-      this.f_w.f();
-      this.f_x.f();
+      this.f_w.reset();
+      this.f_x.reset();
    }
 
    @Override
@@ -170,8 +170,8 @@ public final class InventoryHud extends com.duelsenjoyer.client.module.Module im
       float var8 = var4 ? 12.0F : 0.0F;
       float var9 = 172.0F;
       float var10 = 5.0F + var8 + 54.0F + (var5 ? 22.0F : 0.0F) + (var6 ? 22.0F : 0.0F) + 5.0F;
-      int var11 = this.f_a.getWindow().getGuiScaledWidth();
-      int var12 = this.f_a.getWindow().getGuiScaledHeight();
+      int var11 = this.mc.getWindow().getGuiScaledWidth();
+      int var12 = this.mc.getWindow().getGuiScaledHeight();
       float var13 = var9 * var7;
       float var14 = var10 * var7;
       double var15 = this.f_w.get() / 100.0;
@@ -276,7 +276,7 @@ public final class InventoryHud extends com.duelsenjoyer.client.module.Module im
          int var8 = Math.round(var3 + 1.0F);
          int var7 = Math.round(var4 + 1.0F);
          var1.item(var2, var8, var7);
-         var1.itemDecorations(this.f_a.font, var2, var8, var7);
+         var1.itemDecorations(this.mc.font, var2, var8, var7);
       }
    }
 }

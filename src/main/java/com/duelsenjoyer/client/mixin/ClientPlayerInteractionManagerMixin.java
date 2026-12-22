@@ -35,7 +35,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
    @Inject(method = "attack", at = @At("HEAD"), cancellable = true)
    private void ismet$onAttack(Player var1, Entity var2, CallbackInfo var3) {
-      if (EventBus.c(new AttackEntityEvent(var2)).b()) {
+      if (EventBus.post(new AttackEntityEvent(var2)).isCancelled()) {
          var3.cancel();
       } else {
          try {

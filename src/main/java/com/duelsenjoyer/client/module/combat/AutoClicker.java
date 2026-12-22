@@ -11,149 +11,149 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.HitResult.Type;
 
 public final class AutoClicker extends com.duelsenjoyer.client.module.Module {
-   private final com.duelsenjoyer.client.setting.SettingGroup f_m = this.f_f.a();
-   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.f_f.a("Left Click");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_m = this.settings.getDefaultGroup();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.settings.createGroup("Left Click");
    private final com.duelsenjoyer.client.setting.Setting<AutoClicker.I_a> f_o = this.f_m
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("button"))
-                     .c("Button"))
-                  .d("Which mouse button is clicked."))
-               .a(AutoClicker.I_a.Left))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("button"))
+                     .title("Button"))
+                  .description("Which mouse button is clicked."))
+               .defaultValue(AutoClicker.I_a.Left))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<AutoClicker.I_b> f_p = this.f_m
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("mode"))
-                     .c("Mode"))
-                  .d("While Held = clicks while you hold the button. Always = clicks the whole time the module is on."))
-               .a(AutoClicker.I_b.WhileHeld))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("mode"))
+                     .title("Mode"))
+                  .description("While Held = clicks while you hold the button. Always = clicks the whole time the module is on."))
+               .defaultValue(AutoClicker.I_b.WhileHeld))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.RangeSetting f_q = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("cps")
-            .c("Clicks Per Second")
-            .d("Click rate, a new random value inside the span for every click.")
-            .a(9.0, 13.0)
-            .b(1.0, 40.0)
-            .c(1.0, 25.0)
-            .a(1)
-            .a("CPS")
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("cps")
+            .title("Clicks Per Second")
+            .description("Click rate, a new random value inside the span for every click.")
+            .defaultValue(9.0, 13.0)
+            .range(1.0, 40.0)
+            .sliderRange(1.0, 25.0)
+            .decimalPlaces(1)
+            .unit("CPS")
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_r = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-with-items")
-            .c("Only With Chosen Items")
-            .d("Only clicks while your main hand holds one of the items in the list.")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-with-items")
+            .title("Only With Chosen Items")
+            .description("Only clicks while your main hand holds one of the items in the list.")
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<List<Item>> f_s = this.f_m
-      .a(new com.duelsenjoyer.client.setting.ItemListSetting.I_a().b("items").c("Items").d("Auto Clicker only clicks while you hold one of these.").a(() -> this.f_r.get()).a());
+      .add(new com.duelsenjoyer.client.setting.ItemListSetting.Builder().name("items").title("Items").description("Auto Clicker only clicks while you hold one of these.").visible(() -> this.f_r.get()).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_t = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("jitter")
-            .c("Jitter")
-            .d("Shakes your aim a tiny bit with every click, like jitter clicking by hand (moves your camera).")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("jitter")
+            .title("Jitter")
+            .description("Shakes your aim a tiny bit with every click, like jitter clicking by hand (moves your camera).")
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_u = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("jitter-strength")
-            .c("Jitter Strength")
-            .d("How far (degrees) a click may shake your aim.")
-            .a(Double.valueOf(0.6))
-            .a(0.05, 5.0)
-            .b(0.1, 3.0)
-            .a(2)
-            .a(() -> this.f_t.get())
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("jitter-strength")
+            .title("Jitter Strength")
+            .description("How far (degrees) a click may shake your aim.")
+            .defaultValue(Double.valueOf(0.6))
+            .range(0.05, 5.0)
+            .sliderRange(0.1, 3.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_t.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_v = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("respect-cooldown")
-            .c("Respect Attack Cooldown")
-            .d("1.9+ combat: left clicks wait until your attack is charged (full damage) instead of spamming weak hits.")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("respect-cooldown")
+            .title("Respect Attack Cooldown")
+            .description("1.9+ combat: left clicks wait until your attack is charged (full damage) instead of spamming weak hits.")
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_w = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("min-charge")
-            .c("Min Charge %")
-            .d("Attack charge (percent) a left click waits for.")
-            .a(Integer.valueOf(92))
-            .a(10, 100)
-            .b(50, 100)
-            .a(() -> this.f_v.get())
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("min-charge")
+            .title("Min Charge %")
+            .description("Attack charge (percent) a left click waits for.")
+            .defaultValue(Integer.valueOf(92))
+            .range(10, 100)
+            .sliderRange(50, 100)
+            .visible(() -> this.f_v.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_x = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("skip-air")
-            .c("Don't Click Air")
-            .d("No left clicks into air: in survival a miss blocks attacks for half a second (vanilla miss cooldown).")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("skip-air")
+            .title("Don't Click Air")
+            .description("No left clicks into air: in survival a miss blocks attacks for half a second (vanilla miss cooldown).")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_y = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("skip-blocks")
-            .c("Don't Click Blocks")
-            .d("No extra left clicks while you aim at a block, so mining is not interrupted.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("skip-blocks")
+            .title("Don't Click Blocks")
+            .description("No extra left clicks while you aim at a block, so mining is not interrupted.")
+            .defaultValue(true)
+            .build()
       );
    private long f_z;
    private long f_A;
 
    public AutoClicker() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "auto-clicker",
          "Auto Clicker",
          "Clicks for you at a random CPS while you hold the mouse button (or always). Optional jitter, cooldown and item filter."
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_z = 0L;
       this.f_A = 0L;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null
-         && this.f_a.level != null
-         && this.f_a.gameMode != null
+         && this.mc.level != null
+         && this.mc.gameMode != null
          && !var2.isSpectator()
-         && this.f_a.gui.screen() == null
+         && this.mc.gui.screen() == null
          && (!this.f_r.get() || this.f_s.get().contains(var2.getMainHandItem().getItem()))) {
          long var3 = System.currentTimeMillis();
          AutoClicker.I_a var5 = this.f_o.get();
          if (var5 != AutoClicker.I_a.Right) {
-            this.f_z = this.a(this.f_a.options.keyAttack, this.f_z, var3, this.a(var2));
+            this.f_z = this.a(this.mc.options.keyAttack, this.f_z, var3, this.a(var2));
          } else {
             this.f_z = 0L;
          }
 
          if (var5 != AutoClicker.I_a.Left) {
-            this.f_A = this.a(this.f_a.options.keyUse, this.f_A, var3, true);
+            this.f_A = this.a(this.mc.options.keyUse, this.f_A, var3, true);
          } else {
             this.f_A = 0L;
          }
@@ -168,7 +168,7 @@ public final class AutoClicker extends com.duelsenjoyer.client.module.Module {
          return false;
       }
 
-      HitResult var2 = WebHit.b(this.f_a.hitResult);
+      HitResult var2 = WebHit.b(this.mc.hitResult);
       Type var3 = var2 == null ? Type.MISS : var2.getType();
       return var3 == Type.MISS && this.f_x.get() ? false : var3 != Type.BLOCK || !this.f_y.get();
    }
@@ -202,7 +202,7 @@ public final class AutoClicker extends com.duelsenjoyer.client.module.Module {
 
       KeyPressCountAccessor var9 = (KeyPressCountAccessor)var1;
       var9.duelsenjoyer$setTimesPressed(var9.duelsenjoyer$getTimesPressed() + var8);
-      LocalPlayer var10 = this.f_a.player;
+      LocalPlayer var10 = this.mc.player;
       if (this.f_t.get() && var10 != null) {
          ThreadLocalRandom var11 = ThreadLocalRandom.current();
          double var12 = this.f_u.get();
@@ -214,7 +214,7 @@ public final class AutoClicker extends com.duelsenjoyer.client.module.Module {
    }
 
    private long a() {
-      double var1 = Math.max(0.5, this.f_q.d());
+      double var1 = Math.max(0.5, this.f_q.randomDouble());
       return Math.max(1L, Math.round(1000.0 / var1));
    }
 

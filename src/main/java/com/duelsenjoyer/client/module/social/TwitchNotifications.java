@@ -49,52 +49,52 @@ public final class TwitchNotifications extends com.duelsenjoyer.client.module.Mo
 
    public TwitchNotifications() {
       super(
-         com.duelsenjoyer.client.module.Category.f_g,
+         com.duelsenjoyer.client.module.Category.MISC,
          "twitch-notifications",
          "Twitch Notifications",
          "Tells you when streamers on your list go live on Twitch, with a big notification that also shows on your stream."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.StringListSetting.I_a()
-            .b("streamers")
-            .c("Streamers")
-            .d("Twitch names to watch. Type the channel name (as in twitch.tv/name) and add as many as you like.")
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.StringListSetting.Builder()
+            .name("streamers")
+            .title("Streamers")
+            .description("Twitch names to watch. Type the channel name (as in twitch.tv/name) and add as many as you like.")
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("check-every")
-            .c("Check Every")
-            .d("Seconds between two checks of the same streamer.")
-            .a(Integer.valueOf(60))
-            .a(20, 600)
-            .b(20, 300)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("check-every")
+            .title("Check Every")
+            .description("Seconds between two checks of the same streamer.")
+            .defaultValue(Integer.valueOf(60))
+            .range(20, 600)
+            .sliderRange(20, 300)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("already-live")
-            .c("Show Already Live")
-            .d("When you turn the module on or add a streamer who is live right now, shows a small notice too.")
-            .a(true)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("already-live")
+            .title("Show Already Live")
+            .description("When you turn the module on or add a streamer who is live right now, shows a small notice too.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("chat-link")
-            .c("Chat Link")
-            .d("Also writes a chat line with a clickable link to the stream (only you see it).")
-            .a(true)
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("chat-link")
+            .title("Chat Link")
+            .description("Also writes a chat line with a clickable link to the stream (only you see it).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_t = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("sound").c("Sound").d("Plays the announcement sound.").a(true).a());
-      this.f_j = false;
+      this.f_t = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("sound").title("Sound").description("Plays the announcement sound.").defaultValue(true).build());
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
-      if (this.f_l) {
+   public void onActivate() {
+      if (this.toggling) {
          this.f_u.clear();
          this.f_v.clear();
          this.f_w.clear();
@@ -126,7 +126,7 @@ public final class TwitchNotifications extends com.duelsenjoyer.client.module.Mo
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
       String[] var2;
       while ((var2 = this.f_w.poll()) != null) {
          this.a(var2[0], var2[1], var2.length > 2 ? var2[2] : null);
@@ -204,7 +204,7 @@ public final class TwitchNotifications extends com.duelsenjoyer.client.module.Mo
    }
 
    private void a(String var1, String var2, String var3) {
-      if (this.i() && !"error".equals(var2)) {
+      if (this.isActive() && !"error".equals(var2)) {
          boolean var4 = false;
 
          for (String var6 : this.f_p.get()) {
@@ -230,7 +230,7 @@ public final class TwitchNotifications extends com.duelsenjoyer.client.module.Mo
                   com.duelsenjoyer.client.util.HudToast.a(var1 + " · " + com.duelsenjoyer.client.Lang.a("live on Twitch"), var7, this.f_t.get());
                }
 
-               if (this.f_s.get() && this.f_a.gui != null) {
+               if (this.f_s.get() && this.mc.gui != null) {
                   String var8 = "https://twitch.tv/" + var1;
                   MutableComponent var9 = Component.literal(var8)
                      .setStyle(
@@ -240,7 +240,7 @@ public final class TwitchNotifications extends com.duelsenjoyer.client.module.Mo
                            .withClickEvent(new OpenUrl(URI.create(var8)))
                            .withHoverEvent(new ShowText(Component.literal(var8)))
                      );
-                  this.f_a
+                  this.mc
                      .gui
                      .hud
                      .getChat()

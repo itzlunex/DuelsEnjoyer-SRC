@@ -4,19 +4,19 @@ public final class TickEvent {
    private TickEvent() {
    }
 
-   public static final class I_a {
-      public static final TickEvent.I_a f_a = new TickEvent.I_a();
+   public static final class Pre {
+      public static final TickEvent.Pre INSTANCE = new TickEvent.Pre();
    }
 
-   public static final class I_b {
-      public static final TickEvent.I_b f_a = new TickEvent.I_b();
+   public static final class PlayerPre {
+      public static final TickEvent.PlayerPre INSTANCE = new TickEvent.PlayerPre();
    }
 
-   public static final class I_c {
-      public static final TickEvent.I_c f_a = new TickEvent.I_c();
+   public static final class Post {
+      public static final TickEvent.Post INSTANCE = new TickEvent.Post();
    }
 
-   public static final class I_d {
-      public static final TickEvent.I_d f_a = new TickEvent.I_d();
+   public static final class PreInventory {
+      public static final TickEvent.PreInventory INSTANCE = new TickEvent.PreInventory();
    }
 }

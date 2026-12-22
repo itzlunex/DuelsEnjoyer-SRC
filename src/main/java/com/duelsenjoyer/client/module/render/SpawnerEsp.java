@@ -75,96 +75,96 @@ public final class SpawnerEsp extends com.duelsenjoyer.client.module.Module {
 
    public SpawnerEsp() {
       super(
-         com.duelsenjoyer.client.module.Category.f_a,
+         com.duelsenjoyer.client.module.Category.DUELS_ENJOYER,
          "spawner-esp",
          "Spawner ESP",
          "Shows every monster spawner like the WindSMP bypass shows storage: found the moment its chunk loads, sorted by mob (zombie, skeleton, silverfish, ...), each type on / off with its own or the theme colour, and still shown after the chunk unloads."
       );
       f_p = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Spawner types");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Colors");
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("render-distance")
-            .c("Render distance")
-            .d("Cached spawners are drawn up to this many chunks away, also when the chunk is not loaded any more.")
-            .a(Integer.valueOf(32))
-            .a(4, 64)
-            .b(4, 64)
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Spawner types");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Colors");
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("render-distance")
+            .title("Render distance")
+            .description("Cached spawners are drawn up to this many chunks away, also when the chunk is not loaded any more.")
+            .defaultValue(Integer.valueOf(32))
+            .range(4, 64)
+            .sliderRange(4, 64)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("fill-opacity")
-            .c("Fill opacity")
-            .d("Opacity of the box fill in percent (0 = outline only).")
-            .a(Double.valueOf(18.0))
-            .a(0.0, 80.0)
-            .b(0.0, 80.0)
-            .a(0)
-            .c()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("fill-opacity")
+            .title("Fill opacity")
+            .description("Opacity of the box fill in percent (0 = outline only).")
+            .defaultValue(Double.valueOf(18.0))
+            .range(0.0, 80.0)
+            .sliderRange(0.0, 80.0)
+            .decimalPlaces(0)
+            .build()
       );
-      this.f_s = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("tracers").c("Tracers").d("Lines from your crosshair to each shown spawner.").a(false).a());
-      this.f_t = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("tags").c("Tags").d("Name of the mob and distance above each spawner.").a(true).a());
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("announce")
-            .c("Announce")
-            .d("Small message at the top of the screen when a new spawner of a shown type is found.")
-            .a(true)
-            .a()
+      this.f_s = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("tracers").title("Tracers").description("Lines from your crosshair to each shown spawner.").defaultValue(false).build());
+      this.f_t = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("tags").title("Tags").description("Name of the mob and distance above each spawner.").defaultValue(true).build());
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("announce")
+            .title("Announce")
+            .description("Small message at the top of the screen when a new spawner of a shown type is found.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("clear-cache")
-            .c("Clear cache")
-            .d("Forgets every saved spawner of this server and dimension.")
-            .a(false)
-            .a(var1x -> {
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("clear-cache")
+            .title("Clear cache")
+            .description("Forgets every saved spawner of this server and dimension.")
+            .defaultValue(false)
+            .onChanged(var1x -> {
                if (var1x) {
                   this.b();
-                  this.a().e(false);
+                  this.a().set(false);
                }
             })
-            .a()
+            .build()
       );
 
       for (SpawnerEsp.I_a var7 : SpawnerEsp.I_a.VALUES) {
          this.f_x
             .add(
-               var2.a(
-                  new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-                     .b("show-" + var7.key)
-                     .c(var7.label)
-                     .d("Shows " + var7.label.toLowerCase(Locale.ROOT) + " spawners.")
-                     .a(true)
-                     .a()
+               var2.add(
+                  new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+                     .name("show-" + var7.key)
+                     .title(var7.label)
+                     .description("Shows " + var7.label.toLowerCase(Locale.ROOT) + " spawners.")
+                     .defaultValue(true)
+                     .build()
                )
             );
       }
 
-      this.f_w = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("match-theme")
-            .c("Match Theme")
-            .d("Colours every type in shades of the theme (primary to secondary). Off = your own colour per type below.")
-            .a(true)
-            .a()
+      this.f_w = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("match-theme")
+            .title("Match Theme")
+            .description("Colours every type in shades of the theme (primary to secondary). Off = your own colour per type below.")
+            .defaultValue(true)
+            .build()
       );
 
       for (SpawnerEsp.I_a var12 : SpawnerEsp.I_a.VALUES) {
          int var8 = var12.rgb;
          this.f_y
             .add(
-               var3.a(
-                  new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-                     .b(var12.key + "-color")
-                     .c(var12.label + " colour")
-                     .d("Colour of " + var12.label.toLowerCase(Locale.ROOT) + " spawners.")
-                     .a(var8 >> 16 & 0xFF, var8 >> 8 & 0xFF, var8 & 0xFF, 255)
-                     .a(() -> !this.f_w.get())
-                     .a()
+               var3.add(
+                  new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+                     .name(var12.key + "-color")
+                     .title(var12.label + " colour")
+                     .description("Colour of " + var12.label.toLowerCase(Locale.ROOT) + " spawners.")
+                     .defaultValue(var8 >> 16 & 0xFF, var8 >> 8 & 0xFF, var8 & 0xFF, 255)
+                     .visible(() -> !this.f_w.get())
+                     .build()
                )
             );
       }
@@ -172,7 +172,7 @@ public final class SpawnerEsp extends com.duelsenjoyer.client.module.Module {
       if (f_n.compareAndSet(false, true)) {
          ClientChunkEvents.CHUNK_LOAD.register((Load)(var0, var1x) -> {
             SpawnerEsp var2x = f_p;
-            if (var2x != null && var2x.i()) {
+            if (var2x != null && var2x.isActive()) {
                try {
                   var2x.a(var0, var1x);
                } catch (Throwable var4) {
@@ -188,13 +188,13 @@ public final class SpawnerEsp extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.d();
       this.f_I = 0;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.t();
    }
 
@@ -273,7 +273,7 @@ public final class SpawnerEsp extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.BlockUpdateEvent var1) {
-      if (this.f_F != null && this.f_a.level == this.f_D && !var1.f_b.is(Blocks.SPAWNER)) {
+      if (this.f_F != null && this.mc.level == this.f_D && !var1.f_b.is(Blocks.SPAWNER)) {
          long var2 = var1.f_a.asLong();
          if (this.f_F.containsKey(var2)) {
             this.f_F.remove(var2);
@@ -283,9 +283,9 @@ public final class SpawnerEsp extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(long var1, SpawnerEsp.I_a var3) {
-      if (this.f_u.get() && this.f_x.get(var3.ordinal()).get() && this.f_a.player != null && this.f_J.add(var1)) {
+      if (this.f_u.get() && this.f_x.get(var3.ordinal()).get() && this.mc.player != null && this.f_J.add(var1)) {
          BlockPos var4 = BlockPos.of(var1);
-         double var5 = Math.sqrt(a(var4.getX() + 0.5 - this.f_a.player.getX()) + a(var4.getZ() + 0.5 - this.f_a.player.getZ()));
+         double var5 = Math.sqrt(a(var4.getX() + 0.5 - this.mc.player.getX()) + a(var4.getZ() + 0.5 - this.mc.player.getZ()));
          com.duelsenjoyer.client.util.HudToast.a(
             com.duelsenjoyer.client.Lang.a(var3.label) + " " + com.duelsenjoyer.client.Lang.a("Spawner") + " · " + Math.round(var5) + "m",
             new ItemStack(Items.SPAWNER)
@@ -323,16 +323,16 @@ public final class SpawnerEsp extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      ClientLevel var2 = this.f_a.level;
-      if (var2 != null && this.f_a.player != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      ClientLevel var2 = this.mc.level;
+      if (var2 != null && this.mc.player != null) {
          this.e();
          if (this.b(var2)) {
             if (--this.f_I <= 0) {
                this.f_I = 10;
-               int var3 = this.f_a.player.getBlockX() >> 4;
-               int var4 = this.f_a.player.getBlockZ() >> 4;
-               int var5 = this.f_a.options.getEffectiveRenderDistance() + 1;
+               int var3 = this.mc.player.getBlockX() >> 4;
+               int var4 = this.mc.player.getBlockZ() >> 4;
+               int var5 = this.mc.options.getEffectiveRenderDistance() + 1;
 
                for (int var6 = -var5; var6 <= var5; var6++) {
                   for (int var7 = -var5; var7 <= var5; var7++) {
@@ -368,13 +368,13 @@ public final class SpawnerEsp extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderWorldEvent var1) {
-      if (this.f_a.player != null && this.f_F != null && !this.f_F.isEmpty()) {
+      if (this.mc.player != null && this.f_F != null && !this.f_F.isEmpty()) {
          Vec3 var2 = var1.f_b;
          double var3 = this.f_q.get().intValue() * 16.0;
          float var5 = (float)(this.f_r.get() / 100.0);
          Vec3 var6 = null;
          if (this.f_s.get()) {
-            Camera var7 = this.f_a.gameRenderer.mainCamera();
+            Camera var7 = this.mc.gameRenderer.mainCamera();
             var6 = var2.add(Vec3.directionFromRotation(var7.xRot(), var7.yRot()));
          }
 
@@ -419,7 +419,7 @@ public final class SpawnerEsp extends com.duelsenjoyer.client.module.Module {
                         Vec3 var27 = new Vec3(var14 + 0.5, var16 + 1.6, var18 + 0.5);
                         double var28 = Math.sqrt(var27.distanceToSqr(var2));
                         float var30 = 0.3F * (float)Math.max(1.0, var28 / 9.0);
-                        double var31 = Math.sqrt(a(var14 + 0.5 - this.f_a.player.getX()) + a(var18 + 0.5 - this.f_a.player.getZ()));
+                        double var31 = Math.sqrt(a(var14 + 0.5 - this.mc.player.getX()) + a(var18 + 0.5 - this.mc.player.getZ()));
                         String var33 = com.duelsenjoyer.client.Lang.a(SpawnerEsp.I_a.VALUES[var37].label) + " · " + Math.round(var31) + "m";
                         com.duelsenjoyer.client.util.Render3DUtil.a(
                            var33, var27, com.duelsenjoyer.client.util.Render2DUtil.a(com.duelsenjoyer.client.util.Render2DUtil.a(var22, -1, 0.45F), 0.95F * var23), var30, true

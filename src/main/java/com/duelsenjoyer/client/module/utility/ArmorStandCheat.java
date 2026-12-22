@@ -40,102 +40,102 @@ public final class ArmorStandCheat extends com.duelsenjoyer.client.module.Module
 
    public ArmorStandCheat() {
       super(
-         com.duelsenjoyer.client.module.Category.f_a,
+         com.duelsenjoyer.client.module.Category.DUELS_ENJOYER,
          "armor-stand-cheat",
          "Armor Stand Cheat",
          "Places armor stands right in front of players holding chosen items (crystals, mace, ...). Silent aim, your camera never moves."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Placing");
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.ItemListSetting.I_a()
-            .b("items")
-            .c("Trigger items")
-            .d("Place in front of players holding one of these.")
-            .a(Items.END_CRYSTAL, Items.MACE)
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Placing");
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.ItemListSetting.Builder()
+            .name("items")
+            .title("Trigger items")
+            .description("Place in front of players holding one of these.")
+            .defaultValue(Items.END_CRYSTAL, Items.MACE)
+            .build()
       );
-      this.f_o = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("check-offhand").c("Check offhand").d("Also react to the item in their offhand.").a(true).a());
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("target-range")
-            .c("Target range")
-            .d("Players further away than this (blocks) are ignored.")
-            .a(Double.valueOf(6.0))
-            .a(1.0, 10.0)
-            .b(1.0, 10.0)
-            .a(1)
-            .c()
+      this.f_o = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("check-offhand").title("Check offhand").description("Also react to the item in their offhand.").defaultValue(true).build());
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("target-range")
+            .title("Target range")
+            .description("Players further away than this (blocks) are ignored.")
+            .defaultValue(Double.valueOf(6.0))
+            .range(1.0, 10.0)
+            .sliderRange(1.0, 10.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("instant-scan")
-            .c("Instant reaction")
-            .d("Reacts the moment a player switches to a trigger item (equipment packet) instead of on the next tick.")
-            .a(true)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("instant-scan")
+            .title("Instant reaction")
+            .description("Reacts the moment a player switches to a trigger item (equipment packet) instead of on the next tick.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_r = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("both-blocks")
-            .c("Cover both blocks")
-            .d("Player stands between two blocks: place in front of both.")
-            .a(true)
-            .a()
+      this.f_r = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("both-blocks")
+            .title("Cover both blocks")
+            .description("Player stands between two blocks: place in front of both.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_s = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("place-range")
-            .c("Place range")
-            .d("Your reach for placing (blocks). Vanilla allows about 4.5.")
-            .a(Double.valueOf(4.5))
-            .a(1.0, 6.0)
-            .b(1.0, 6.0)
-            .a(1)
-            .c()
+      this.f_s = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("place-range")
+            .title("Place range")
+            .description("Your reach for placing (blocks). Vanilla allows about 4.5.")
+            .defaultValue(Double.valueOf(4.5))
+            .range(1.0, 6.0)
+            .sliderRange(1.0, 6.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_t = var2.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("delay")
-            .c("Delay")
-            .d("Ticks between two placements (20 = 1 second), random inside the span. 0 = as fast as possible.")
-            .a(0.0, 0.0)
-            .b(0.0, 40.0)
-            .c(0.0, 20.0)
-            .a("ticks")
-            .a()
+      this.f_t = var2.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("delay")
+            .title("Delay")
+            .description("Ticks between two placements (20 = 1 second), random inside the span. 0 = as fast as possible.")
+            .defaultValue(0.0, 0.0)
+            .range(0.0, 40.0)
+            .sliderRange(0.0, 20.0)
+            .unit("ticks")
+            .build()
       );
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("target-cooldown")
-            .c("Same player again after (ticks)")
-            .d("Ticks before placing in front of the same player again.")
-            .a(Integer.valueOf(5))
-            .a(0, 100)
-            .b(0, 60)
-            .a()
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("target-cooldown")
+            .title("Same player again after (ticks)")
+            .description("Ticks before placing in front of the same player again.")
+            .defaultValue(Integer.valueOf(5))
+            .range(0, 100)
+            .sliderRange(0, 60)
+            .build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("from-inventory")
-            .c("Take from inventory")
-            .d("Also use armor stands from the main inventory (swapped into your hand for the click and back).")
-            .a(true)
-            .a()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("from-inventory")
+            .title("Take from inventory")
+            .description("Also use armor stands from the main inventory (swapped into your hand for the click and back).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("rotate")
-            .c("Rotate")
-            .d("Silently looks at the spot for the placement (server only, camera stays). Off = no rotation at all (more obvious to anti-cheats).")
-            .a(true)
-            .a()
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("rotate")
+            .title("Rotate")
+            .description("Silently looks at the spot for the placement (server only, camera stays). Off = no rotation at all (more obvious to anti-cheats).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_x.clear();
       this.f_A = 0L;
       this.f_B = -1L;
@@ -143,7 +143,7 @@ public final class ArmorStandCheat extends com.duelsenjoyer.client.module.Module
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
       this.a();
    }
 
@@ -151,7 +151,7 @@ public final class ArmorStandCheat extends com.duelsenjoyer.client.module.Module
    private void a(com.duelsenjoyer.client.event.PacketReceiveEvent.I_a var1) {
       if (this.f_q.get() && !this.f_D && var1.f_a instanceof ClientboundSetEquipmentPacket) {
          this.f_D = true;
-         this.f_a.execute(() -> this.f_a.execute(() -> {
+         this.mc.execute(() -> this.mc.execute(() -> {
             this.f_D = false;
             this.a();
          }));
@@ -159,13 +159,13 @@ public final class ArmorStandCheat extends com.duelsenjoyer.client.module.Module
    }
 
    private void a() {
-      LocalPlayer var1 = this.f_a.player;
-      if (this.i() && var1 != null && this.f_a.level != null && this.f_a.gameMode != null && this.f_a.gui.screen() == null) {
+      LocalPlayer var1 = this.mc.player;
+      if (this.isActive() && var1 != null && this.mc.level != null && this.mc.gameMode != null && this.mc.gui.screen() == null) {
          long var2 = InventoryUtil.b();
          if (var2 >= this.f_A && (this.f_B == -1L || var2 > this.f_B)) {
             this.f_B = -1L;
             if ((var2 & 255L) == 0L && !this.f_x.isEmpty()) {
-               ClientLevel var4 = this.f_a.level;
+               ClientLevel var4 = this.mc.level;
                this.f_x.keySet().removeIf(var1x -> var4.getEntity(var1x) == null);
             }
 
@@ -173,18 +173,18 @@ public final class ArmorStandCheat extends com.duelsenjoyer.client.module.Module
             if (!var9.a()) {
                if (!this.f_C) {
                   this.f_C = true;
-                  this.b("No armor stands found.");
+                  this.warning("No armor stands found.");
                }
             } else {
                this.f_C = false;
                double var5 = this.f_p.get() * this.f_p.get();
 
-               for (Player var8 : this.f_a.level.players()) {
+               for (Player var8 : this.mc.level.players()) {
                   if (this.a(var1, var8, var5, var2)) {
                      this.a(var1, var8);
                      if (this.f_z != 0) {
                         this.f_x.put(var8.getId(), var2);
-                        this.f_A = var2 + this.f_t.e();
+                        this.f_A = var2 + this.f_t.randomInt();
                         this.a(var9);
                         return;
                      }
@@ -260,10 +260,10 @@ public final class ArmorStandCheat extends com.duelsenjoyer.client.module.Module
       Vec3 var4 = new Vec3(var3.getX() + 0.5, var3.getY() + 1.0, var3.getZ() + 0.5);
       double var5 = this.f_s.get();
       if (!(var1.getEyePosition().distanceToSqr(var4) > var5 * var5)) {
-         if (this.f_a.level.getBlockState(var3).isRedstoneConductor(this.f_a.level, var3)) {
-            if (var1.isShiftKeyDown() || !com.duelsenjoyer.client.util.ChunkCacheUtil.a(this.f_a.level.getBlockState(var3).getBlock())) {
+         if (this.mc.level.getBlockState(var3).isRedstoneConductor(this.mc.level, var3)) {
+            if (var1.isShiftKeyDown() || !com.duelsenjoyer.client.util.ChunkCacheUtil.a(this.mc.level.getBlockState(var3).getBlock())) {
                AABB var7 = EntityTypes.ARMOR_STAND.getDimensions().makeBoundingBox(Vec3.atBottomCenterOf(var2));
-               if (this.f_a.level.noCollision(null, var7) && this.f_a.level.getEntities(null, var7).isEmpty()) {
+               if (this.mc.level.noCollision(null, var7) && this.mc.level.getEntities(null, var7).isEmpty()) {
                   this.f_y[this.f_z++] = var3;
                }
             }
@@ -277,7 +277,7 @@ public final class ArmorStandCheat extends com.duelsenjoyer.client.module.Module
       BlockPos var4 = var2 > 1 ? this.f_y[1] : null;
       Runnable var5 = () -> {
          this.f_B = -1L;
-         if (this.i() && this.f_a.player != null && this.f_a.gameMode != null) {
+         if (this.isActive() && this.mc.player != null && this.mc.gameMode != null) {
             com.duelsenjoyer.client.util.SlotRef var3x = this.b();
             if (var3x.a()) {
                InventoryUtil.b(var3x.h(), var3xx -> {
@@ -304,7 +304,7 @@ public final class ArmorStandCheat extends com.duelsenjoyer.client.module.Module
 
    private void a(InteractionHand var1, BlockPos var2) {
       BlockHitResult var3 = new BlockHitResult(new Vec3(var2.getX() + 0.5, var2.getY() + 1.0, var2.getZ() + 0.5), Direction.UP, var2, false);
-      this.f_a.gameMode.useItemOn(this.f_a.player, var1, var3);
-      com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.player, var1);
+      this.mc.gameMode.useItemOn(this.mc.player, var1, var3);
+      com.duelsenjoyer.client.util.EntityUtil.a(this.mc.player, var1);
    }
 }

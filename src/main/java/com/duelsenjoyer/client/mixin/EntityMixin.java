@@ -3,7 +3,7 @@ package com.duelsenjoyer.client.mixin;
 import com.duelsenjoyer.client.module.ModuleManager;
 import com.duelsenjoyer.client.module.combat.Hitboxes;
 import com.duelsenjoyer.client.module.movement.NoPush;
-import com.duelsenjoyer.client.module.render.ClassAD;
+import com.duelsenjoyer.client.module.render.EntityEspColorHelper;
 import com.duelsenjoyer.client.module.render.Freelook;
 import com.duelsenjoyer.client.module.render.Freecam;
 import net.minecraft.client.Minecraft;
@@ -25,7 +25,7 @@ public abstract class EntityMixin {
             var5.cancel();
          } else {
             Freelook var7 = ModuleManager.a().a(Freelook.class);
-            if (var7 != null && var7.i()) {
+            if (var7 != null && var7.isActive()) {
                var7.a(var1, var3);
                var5.cancel();
             }
@@ -65,7 +65,7 @@ public abstract class EntityMixin {
 
    @Inject(method = "getTeamColor", at = @At("HEAD"), cancellable = true)
    private void ismet$espColor(CallbackInfoReturnable<Integer> var1) {
-      int var2 = ClassAD.a((Entity)(Object)this);
+      int var2 = EntityEspColorHelper.a((Entity)(Object)this);
       if (var2 != -1) {
          var1.setReturnValue(var2);
       }

@@ -104,121 +104,121 @@ public final class HudModule extends com.duelsenjoyer.client.module.Module {
 
    public HudModule() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "hud",
          "Clean, minimal in-game HUD: watermark, stats, module list, armor and effects as glass cards. Drag every block in the HUD editor."
       );
-      this.f();
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Watermark");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Info");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Module List");
-      com.duelsenjoyer.client.setting.SettingGroup var5 = this.f_f.a("Armor");
-      com.duelsenjoyer.client.setting.SettingGroup var6 = this.f_f.a("Effects");
-      this.f_E = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a().b("scale").d("Size of the whole HUD in percent.").a(Integer.valueOf(100)).a(50, 200).b(60, 160).a()
+      this.setActiveDirect();
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Watermark");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Info");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Module List");
+      com.duelsenjoyer.client.setting.SettingGroup var5 = this.settings.createGroup("Armor");
+      com.duelsenjoyer.client.setting.SettingGroup var6 = this.settings.createGroup("Effects");
+      this.f_E = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder().name("scale").description("Size of the whole HUD in percent.").defaultValue(Integer.valueOf(100)).range(50, 200).sliderRange(60, 160).build()
       );
-      this.f_F = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("background-opacity")
-            .d("Opacity of the panels behind each block in percent (0 = text only).")
-            .a(Integer.valueOf(70))
-            .a(0, 100)
-            .b(0, 100)
-            .a()
+      this.f_F = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("background-opacity")
+            .description("Opacity of the panels behind each block in percent (0 = text only).")
+            .defaultValue(Integer.valueOf(70))
+            .range(0, 100)
+            .sliderRange(0, 100)
+            .build()
       );
-      this.f_G = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("text-shadow").d("Draws a soft shadow under every text.").a(true).a());
-      this.f_H = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("animations").d("Smooth slide-ins and size changes. Off = everything snaps instantly.").a(true).a()
+      this.f_G = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("text-shadow").description("Draws a soft shadow under every text.").defaultValue(true).build());
+      this.f_H = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("animations").description("Smooth slide-ins and size changes. Off = everything snaps instantly.").defaultValue(true).build()
       );
-      this.f_I = var1.a(new com.duelsenjoyer.client.setting.StringSetting.I_a().b("layout").d("Saved block positions. Change them in the HUD editor.").a(f_v).a((java.util.function.Consumer<String>)HudModule::a).c());
-      var1.a(
-         new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-            .b("editor-key")
-            .d("Opens the drag-and-drop HUD editor.")
-            .a(com.duelsenjoyer.client.util.Keybind.a())
-            .a(() -> Minecraft.getInstance().gui.setScreen(new com.duelsenjoyer.client.gui.HudEditorScreen()))
-            .a()
+      this.f_I = var1.add(new com.duelsenjoyer.client.setting.StringSetting.Builder().name("layout").description("Saved block positions. Change them in the HUD editor.").defaultValue(f_v).onChanged((java.util.function.Consumer<String>)HudModule::a).build());
+      var1.add(
+         new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+            .name("editor-key")
+            .description("Opens the drag-and-drop HUD editor.")
+            .defaultValue(com.duelsenjoyer.client.util.Keybind.a())
+            .onPress(() -> Minecraft.getInstance().gui.setScreen(new com.duelsenjoyer.client.gui.HudEditorScreen()))
+            .build()
       );
-      this.f_J = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("watermark").d("Client name with an animated accent gradient.").a(true).a());
-      this.f_K = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("version").d("Shows the client version next to the name.").a(true).a(() -> this.f_J.get()).a()
+      this.f_J = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("watermark").description("Client name with an animated accent gradient.").defaultValue(true).build());
+      this.f_K = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("version").description("Shows the client version next to the name.").defaultValue(true).visible(() -> this.f_J.get()).build()
       );
-      this.f_L = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("clock").d("Shows the current time in the watermark.").a(true).a(() -> this.f_J.get()).a());
-      this.f_M = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("info-panel").d("Panel with the stats below.").a(true).a());
-      this.f_N = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("fps").d("Frames per second.").a(true).a(() -> this.f_M.get()).a());
-      this.f_O = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("ping").d("Your latency to the server.").a(true).a(() -> this.f_M.get()).a());
-      this.f_P = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("tps").d("Estimated server ticks per second (20 = no lag).").a(true).a(() -> this.f_M.get()).a()
+      this.f_L = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("clock").description("Shows the current time in the watermark.").defaultValue(true).visible(() -> this.f_J.get()).build());
+      this.f_M = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("info-panel").description("Panel with the stats below.").defaultValue(true).build());
+      this.f_N = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("fps").description("Frames per second.").defaultValue(true).visible(() -> this.f_M.get()).build());
+      this.f_O = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("ping").description("Your latency to the server.").defaultValue(true).visible(() -> this.f_M.get()).build());
+      this.f_P = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("tps").description("Estimated server ticks per second (20 = no lag).").defaultValue(true).visible(() -> this.f_M.get()).build()
       );
-      this.f_Q = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("speed").d("Your horizontal speed in blocks per second.").a(true).a(() -> this.f_M.get()).a());
-      this.f_R = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("direction").d("The direction you are facing and its axis.").a(true).a(() -> this.f_M.get()).a()
+      this.f_Q = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("speed").description("Your horizontal speed in blocks per second.").defaultValue(true).visible(() -> this.f_M.get()).build());
+      this.f_R = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("direction").description("The direction you are facing and its axis.").defaultValue(true).visible(() -> this.f_M.get()).build()
       );
-      this.f_S = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("coordinates").d("Your position.").a(true).a(() -> this.f_M.get()).a());
-      this.f_T = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("nether-coords")
-            .d("Adds the matching Nether (or Overworld) coordinates.")
-            .a(true)
-            .a(() -> this.f_M.get() && this.f_S.get())
-            .a()
+      this.f_S = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("coordinates").description("Your position.").defaultValue(true).visible(() -> this.f_M.get()).build());
+      this.f_T = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("nether-coords")
+            .description("Adds the matching Nether (or Overworld) coordinates.")
+            .defaultValue(true)
+            .visible(() -> this.f_M.get() && this.f_S.get())
+            .build()
       );
-      this.f_U = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("streamer-safe")
-            .d("Masks all coordinates, so you can record or stream safely.")
-            .a(false)
-            .a(() -> this.f_M.get() && this.f_S.get())
-            .a()
+      this.f_U = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("streamer-safe")
+            .description("Masks all coordinates, so you can record or stream safely.")
+            .defaultValue(false)
+            .visible(() -> this.f_M.get() && this.f_S.get())
+            .build()
       );
-      this.f_V = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("combat-target")
-            .d("Name, health and totem pops of the current Kill Aura / Silent Aim target (only while there is one).")
-            .a(true)
-            .a(() -> this.f_M.get())
-            .a()
+      this.f_V = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("combat-target")
+            .description("Name, health and totem pops of the current Kill Aura / Silent Aim target (only while there is one).")
+            .defaultValue(true)
+            .visible(() -> this.f_M.get())
+            .build()
       );
-      this.f_W = var4.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("module-list").d("Every enabled module, sorted by width, sliding in and out.").a(true).a());
-      this.f_X = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hide-client-modules")
-            .d("Hides theme, HUD and menu modules from the list.")
-            .a(true)
-            .a(() -> this.f_W.get())
-            .a()
+      this.f_W = var4.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("module-list").description("Every enabled module, sorted by width, sliding in and out.").defaultValue(true).build());
+      this.f_X = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hide-client-modules")
+            .description("Hides theme, HUD and menu modules from the list.")
+            .defaultValue(true)
+            .visible(() -> this.f_W.get())
+            .build()
       );
-      this.f_Y = var5.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("armor").d("Your armor pieces with durability bars.").a(true).a());
-      this.f_Z = var5.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("durability-percent")
-            .d("Shows the durability in percent under each piece.")
-            .a(false)
-            .a(() -> this.f_Y.get())
-            .a()
+      this.f_Y = var5.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("armor").description("Your armor pieces with durability bars.").defaultValue(true).build());
+      this.f_Z = var5.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("durability-percent")
+            .description("Shows the durability in percent under each piece.")
+            .defaultValue(false)
+            .visible(() -> this.f_Y.get())
+            .build()
       );
-      this.f_aa = var5.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("totems").d("How many totems you carry.").a(true).a(() -> this.f_Y.get()).a());
-      this.f_ab = var6.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("effects").d("Active potion effects with their remaining time.").a(true).a());
-      this.f_ac = var6.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("effect-bars")
-            .d("A thin bar under each effect that drains with the time.")
-            .a(true)
-            .a(() -> this.f_ab.get())
-            .a()
+      this.f_aa = var5.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("totems").description("How many totems you carry.").defaultValue(true).visible(() -> this.f_Y.get()).build());
+      this.f_ab = var6.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("effects").description("Active potion effects with their remaining time.").defaultValue(true).build());
+      this.f_ac = var6.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("effect-bars")
+            .description("A thin bar under each effect that drains with the time.")
+            .defaultValue(true)
+            .visible(() -> this.f_ab.get())
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       a(this.f_I.get());
       this.d();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.d();
    }
 
@@ -287,7 +287,7 @@ public final class HudModule extends com.duelsenjoyer.client.module.Module {
    }
 
    public void b() {
-      this.f_I.e(a());
+      this.f_I.set(a());
    }
 
    public static void c() {
@@ -340,8 +340,8 @@ public final class HudModule extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null) {
          if (!Double.isNaN(this.f_ar)) {
             double var3 = var2.getX() - this.f_ar;
@@ -357,11 +357,11 @@ public final class HudModule extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_a.player != null
-         && this.f_a.level != null
-         && !this.f_a.gui.hud.isHidden()
-         && !(this.f_a.gui.screen() instanceof com.duelsenjoyer.client.gui.HudEditorScreen)) {
-         this.a(var1.f_a, this.f_a, false);
+      if (this.mc.player != null
+         && this.mc.level != null
+         && !this.mc.gui.hud.isHidden()
+         && !(this.mc.gui.screen() instanceof com.duelsenjoyer.client.gui.HudEditorScreen)) {
+         this.a(var1.f_a, this.mc, false);
       }
    }
 
@@ -422,8 +422,8 @@ public final class HudModule extends com.duelsenjoyer.client.module.Module {
       float var6 = this.f_af[var2];
       float var7 = this.f_ag[var2];
       if (!(var6 < 0.5F) && !(var7 < 0.5F)) {
-         int var8 = this.f_a.getWindow().getGuiScaledWidth();
-         int var9 = this.f_a.getWindow().getGuiScaledHeight();
+         int var8 = this.mc.getWindow().getGuiScaledWidth();
+         int var9 = this.mc.getWindow().getGuiScaledHeight();
          float var10 = var6 * var5;
          float var11 = var7 * var5;
          float var12 = (float)(f_w[var2][0] * var8);
@@ -474,7 +474,7 @@ public final class HudModule extends com.duelsenjoyer.client.module.Module {
          Matrix3x2fStack var6 = var1.pose();
          var6.pushMatrix();
          var6.translate(var3, var4);
-         var1.text(this.f_a.font, var2, 0, 0, var5, this.f_G.get() && this.e() < 0.35F);
+         var1.text(this.mc.font, var2, 0, 0, var5, this.f_G.get() && this.e() < 0.35F);
          var6.popMatrix();
       }
    }
@@ -682,7 +682,7 @@ public final class HudModule extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean a(com.duelsenjoyer.client.module.Module var1) {
-      return var1 != this && var1.i() ? !this.f_X.get() || var1.f_b != com.duelsenjoyer.client.module.Category.f_f && !"duels-gui".equals(var1.f_c) : false;
+      return var1 != this && var1.isActive() ? !this.f_X.get() || var1.category != com.duelsenjoyer.client.module.Category.GUI_AND_THEME && !"duels-gui".equals(var1.name) : false;
    }
 
    private void a(GuiGraphicsExtractor var1, float var2, boolean var3) {
@@ -708,12 +708,12 @@ public final class HudModule extends com.duelsenjoyer.client.module.Module {
          }
 
          if (!(var8.f_b <= 0.0F)) {
-            var8.f_c = b(var8.f_a.f_d);
+            var8.f_c = b(var8.f_a.title);
             this.f_ai.add(var8);
          }
       }
 
-      this.f_ai.sort((var0, var1x) -> var0.f_c != var1x.f_c ? Float.compare(var1x.f_c, var0.f_c) : var0.f_a.f_d.compareTo(var1x.f_a.f_d));
+      this.f_ai.sort((var0, var1x) -> var0.f_c != var1x.f_c ? Float.compare(var1x.f_c, var0.f_c) : var0.f_a.title.compareTo(var1x.f_a.title));
       boolean var32 = c(2);
       boolean var33 = f_w[2][1] > 0.5;
       int var34 = this.f_ai.size();
@@ -775,7 +775,7 @@ public final class HudModule extends com.duelsenjoyer.client.module.Module {
                float var31 = var32 ? var25 + var36 : var25 + var36 + var10 + 1.0F;
                this.a(
                   var1,
-                  var21.f_a.f_d,
+                  var21.f_a.title,
                   var31,
                   var18 + (var35 - 8.0F) / 2.0F + 0.5F,
                   com.duelsenjoyer.client.util.Render2DUtil.a(com.duelsenjoyer.client.util.Render2DUtil.a(-723976, var28, 0.25F), var29)

@@ -90,222 +90,222 @@ public final class AutoSlowfall extends com.duelsenjoyer.client.module.Module {
 
    public AutoSlowfall() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "auto-slowfall",
          "Auto Slowfall",
          "Aims your loaded crossbow with slow falling arrows at enemies: predicts where they will be (also moving and jumping players) and only shoots when the arrow is sure to hit. Only while the crossbow is loaded with slow falling arrows."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Aim");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Human Movement");
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("range")
-            .c("Range")
-            .d("Max distance to targets (blocks).")
-            .a(Double.valueOf(50.0))
-            .a(5.0, 120.0)
-            .b(10.0, 90.0)
-            .a(0)
-            .c()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Aim");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Human Movement");
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("range")
+            .title("Range")
+            .description("Max distance to targets (blocks).")
+            .defaultValue(Double.valueOf(50.0))
+            .range(5.0, 120.0)
+            .sliderRange(10.0, 90.0)
+            .decimalPlaces(0)
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("fov")
-            .c("FOV")
-            .d("Only targets within this many degrees of your crosshair (180 = all around you).")
-            .a(Double.valueOf(70.0))
-            .a(5.0, 180.0)
-            .b(10.0, 180.0)
-            .a(0)
-            .c()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("fov")
+            .title("FOV")
+            .description("Only targets within this many degrees of your crosshair (180 = all around you).")
+            .defaultValue(Double.valueOf(70.0))
+            .range(5.0, 180.0)
+            .sliderRange(10.0, 180.0)
+            .decimalPlaces(0)
+            .build()
       );
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-players")
-            .c("Only Players")
-            .d("Only target players (no mobs). Protected friends are never targeted.")
-            .a(true)
-            .a()
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-players")
+            .title("Only Players")
+            .description("Only target players (no mobs). Protected friends are never targeted.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("auto-shoot")
-            .c("Auto Shoot")
-            .d("Fires by itself once the shot is sure to hit (see Hit Confidence).")
-            .a(true)
-            .a()
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("auto-shoot")
+            .title("Auto Shoot")
+            .description("Fires by itself once the shot is sure to hit (see Hit Confidence).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_w = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("hit-confidence")
-            .c("Hit Confidence %")
-            .d(
+      this.f_w = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("hit-confidence")
+            .title("Hit Confidence %")
+            .description(
                "Fires only when at least this share of simulated shots hits: the target's possible movements (keeps going, strafes, slows down) and the crossbow's random spread are all tried. Higher = fewer but surer shots."
             )
-            .a(Integer.valueOf(80))
-            .a(30, 100)
-            .b(50, 100)
-            .a(this.f_v::get)
-            .a()
+            .defaultValue(Integer.valueOf(80))
+            .range(30, 100)
+            .sliderRange(50, 100)
+            .visible(this.f_v::get)
+            .build()
       );
-      this.f_x = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("wall-check")
-            .c("Wall Check")
-            .d("Only shoots when the arrow's whole flight path is free of blocks.")
-            .a(true)
-            .a()
+      this.f_x = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("wall-check")
+            .title("Wall Check")
+            .description("Only shoots when the arrow's whole flight path is free of blocks.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_y = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("ping-compensation")
-            .c("Ping Compensation")
-            .d("Leads the target by your real ping (where it really is when the server spawns your arrow).")
-            .a(true)
-            .a()
+      this.f_y = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("ping-compensation")
+            .title("Ping Compensation")
+            .description("Leads the target by your real ping (where it really is when the server spawns your arrow).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_z = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("prediction")
-            .c("Extra Prediction")
-            .d("Extra ticks of lead on top of flight time and ping (random inside the span per target). 0 = only the physics.")
-            .a(0.0, 0.0)
-            .b(0.0, 5.0)
-            .c(0.0, 3.0)
-            .a(1)
-            .a("ticks")
-            .a()
+      this.f_z = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("prediction")
+            .title("Extra Prediction")
+            .description("Extra ticks of lead on top of flight time and ping (random inside the span per target). 0 = only the physics.")
+            .defaultValue(0.0, 0.0)
+            .range(0.0, 5.0)
+            .sliderRange(0.0, 3.0)
+            .decimalPlaces(1)
+            .unit("ticks")
+            .build()
       );
-      this.f_A = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("show-prediction")
-            .c("Show Prediction")
-            .d("Marks the predicted hit point on the target (full marker = ready to fire).")
-            .a(true)
-            .a()
+      this.f_A = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("show-prediction")
+            .title("Show Prediction")
+            .description("Marks the predicted hit point on the target (full marker = ready to fire).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_B = var1.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("prediction-color")
-            .c("Prediction Color")
-            .d("Color of the prediction marker.")
-            .a(120, 220, 255, 255)
-            .a(() -> this.f_A.get())
-            .a()
+      this.f_B = var1.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("prediction-color")
+            .title("Prediction Color")
+            .description("Color of the prediction marker.")
+            .defaultValue(120, 220, 255, 255)
+            .visible(() -> this.f_A.get())
+            .build()
       );
-      this.f_C = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("aim-mode"))
-                     .c("Aim Mode"))
-                  .d("Aim Assist = your camera turns to the target (visible). Silent Aim = only your head turns for the server, your camera stays."))
-               .a(AutoSlowfall.I_a.Visible))
-            .a()
+      this.f_C = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("aim-mode"))
+                     .title("Aim Mode"))
+                  .description("Aim Assist = your camera turns to the target (visible). Silent Aim = only your head turns for the server, your camera stays."))
+               .defaultValue(AutoSlowfall.I_a.Visible))
+            .build()
       );
-      this.f_D = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("speed")
-            .c("Turn Speed (deg/s)")
-            .d("Max camera turning speed in degrees per second (Aim Assist).")
-            .a(Double.valueOf(420.0))
-            .a(30.0, 2000.0)
-            .b(60.0, 1200.0)
-            .a(0)
-            .a(() -> this.f_C.get() == AutoSlowfall.I_a.Visible)
-            .c()
+      this.f_D = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("speed")
+            .title("Turn Speed (deg/s)")
+            .description("Max camera turning speed in degrees per second (Aim Assist).")
+            .defaultValue(Double.valueOf(420.0))
+            .range(30.0, 2000.0)
+            .sliderRange(60.0, 1200.0)
+            .decimalPlaces(0)
+            .visible(() -> this.f_C.get() == AutoSlowfall.I_a.Visible)
+            .build()
       );
-      this.f_E = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("smoothness")
-            .c("Smoothness")
-            .d("How softly the aim slows down near the target (higher = softer, 0 = constant speed). Aim Assist.")
-            .a(Double.valueOf(4.0))
-            .a(0.0, 10.0)
-            .b(0.0, 10.0)
-            .a(1)
-            .a(() -> this.f_C.get() == AutoSlowfall.I_a.Visible)
-            .c()
+      this.f_E = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("smoothness")
+            .title("Smoothness")
+            .description("How softly the aim slows down near the target (higher = softer, 0 = constant speed). Aim Assist.")
+            .defaultValue(Double.valueOf(4.0))
+            .range(0.0, 10.0)
+            .sliderRange(0.0, 10.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_C.get() == AutoSlowfall.I_a.Visible)
+            .build()
       );
-      this.f_F = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("silent-speed")
-            .c("Head Turn Speed (deg/tick)")
-            .d("Fastest server head turn per tick (Silent Aim); turns still ease in and out like a hand. 180 = instant.")
-            .a(Double.valueOf(40.0))
-            .a(5.0, 180.0)
-            .b(5.0, 180.0)
-            .a(0)
-            .a(() -> this.f_C.get() == AutoSlowfall.I_a.Silent)
-            .c()
+      this.f_F = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("silent-speed")
+            .title("Head Turn Speed (deg/tick)")
+            .description("Fastest server head turn per tick (Silent Aim); turns still ease in and out like a hand. 180 = instant.")
+            .defaultValue(Double.valueOf(40.0))
+            .range(5.0, 180.0)
+            .sliderRange(5.0, 180.0)
+            .decimalPlaces(0)
+            .visible(() -> this.f_C.get() == AutoSlowfall.I_a.Silent)
+            .build()
       );
-      this.f_G = var2.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("shoot-delay")
-            .c("Shoot Delay")
-            .d("How long the aim must sit on the target before firing (random inside the span).")
-            .a(50.0, 110.0)
-            .b(0.0, 400.0)
-            .c(0.0, 250.0)
-            .a("ms")
-            .a()
+      this.f_G = var2.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("shoot-delay")
+            .title("Shoot Delay")
+            .description("How long the aim must sit on the target before firing (random inside the span).")
+            .defaultValue(50.0, 110.0)
+            .range(0.0, 400.0)
+            .sliderRange(0.0, 250.0)
+            .unit("ms")
+            .build()
       );
-      this.f_H = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("human-movement")
-            .c("Human Movement")
-            .d("Aim Assist moves like a human hand: reaction time, curved paths, small overshoot, varying speed, slight shaking, mouse-step rounding.")
-            .a(true)
-            .a(() -> this.f_C.get() == AutoSlowfall.I_a.Visible)
-            .a()
+      this.f_H = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("human-movement")
+            .title("Human Movement")
+            .description("Aim Assist moves like a human hand: reaction time, curved paths, small overshoot, varying speed, slight shaking, mouse-step rounding.")
+            .defaultValue(true)
+            .visible(() -> this.f_C.get() == AutoSlowfall.I_a.Visible)
+            .build()
       );
-      this.f_I = var3.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("reaction-time")
-            .c("Reaction Time")
-            .d("Delay before the aim starts moving to a new target (random inside the span).")
-            .a(90.0, 160.0)
-            .b(0.0, 500.0)
-            .c(0.0, 350.0)
-            .a("ms")
-            .a((com.duelsenjoyer.client.setting.Setting.I_a)this::a)
-            .a()
+      this.f_I = var3.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("reaction-time")
+            .title("Reaction Time")
+            .description("Delay before the aim starts moving to a new target (random inside the span).")
+            .defaultValue(90.0, 160.0)
+            .range(0.0, 500.0)
+            .sliderRange(0.0, 350.0)
+            .unit("ms")
+            .visible((com.duelsenjoyer.client.setting.Setting.VisibleCondition)this::a)
+            .build()
       );
-      this.f_J = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("curve")
-            .c("Curve")
-            .d("How curved the aim path is instead of a straight line.")
-            .a(Double.valueOf(1.0))
-            .a(0.0, 3.0)
-            .b(0.0, 3.0)
-            .a(1)
-            .a((com.duelsenjoyer.client.setting.Setting.I_a)this::a)
-            .c()
+      this.f_J = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("curve")
+            .title("Curve")
+            .description("How curved the aim path is instead of a straight line.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.0, 3.0)
+            .sliderRange(0.0, 3.0)
+            .decimalPlaces(1)
+            .visible((com.duelsenjoyer.client.setting.Setting.VisibleCondition)this::a)
+            .build()
       );
-      this.f_K = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("overshoot")
-            .c("Overshoot")
-            .d("How far big flicks go a bit past the target before correcting.")
-            .a(Double.valueOf(1.0))
-            .a(0.0, 3.0)
-            .b(0.0, 3.0)
-            .a(1)
-            .a((com.duelsenjoyer.client.setting.Setting.I_a)this::a)
-            .c()
+      this.f_K = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("overshoot")
+            .title("Overshoot")
+            .description("How far big flicks go a bit past the target before correcting.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.0, 3.0)
+            .sliderRange(0.0, 3.0)
+            .decimalPlaces(1)
+            .visible((com.duelsenjoyer.client.setting.Setting.VisibleCondition)this::a)
+            .build()
       );
-      this.f_L = var3.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("shake")
-            .c("Shake")
-            .d("Slight hand shaking in degrees (random inside the span per target).")
-            .a(0.08, 0.16)
-            .b(0.0, 1.0)
-            .c(0.0, 0.6)
-            .a(2)
-            .a("°")
-            .a((com.duelsenjoyer.client.setting.Setting.I_a)this::a)
-            .a()
+      this.f_L = var3.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("shake")
+            .title("Shake")
+            .description("Slight hand shaking in degrees (random inside the span per target).")
+            .defaultValue(0.08, 0.16)
+            .range(0.0, 1.0)
+            .sliderRange(0.0, 0.6)
+            .decimalPlaces(2)
+            .unit("°")
+            .visible((com.duelsenjoyer.client.setting.Setting.VisibleCondition)this::a)
+            .build()
       );
    }
 
@@ -314,12 +314,12 @@ public final class AutoSlowfall extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.b();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.b();
       com.duelsenjoyer.client.util.RotationUtil.a(this);
    }
@@ -381,18 +381,18 @@ public final class AutoSlowfall extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null) {
          InteractionHand var3 = this.a(var2);
-         if (var3 != null && b(var2.getItemInHand(var3)) && this.f_a.gui.screen() == null) {
+         if (var3 != null && b(var2.getItemInHand(var3)) && this.mc.gui.screen() == null) {
             LivingEntity var4 = this.b(var2);
             if (var4 != this.f_N) {
                this.f_N = var4;
-               this.f_Z = System.nanoTime() + (this.a() ? (long)(this.f_I.d() * 1000000.0) : 0L);
+               this.f_Z = System.nanoTime() + (this.a() ? (long)(this.f_I.randomDouble() * 1000000.0) : 0L);
                this.f_ac = this.f_M.nextBoolean() ? 1 : -1;
-               this.f_ae = this.f_L.d();
-               this.f_W = this.f_z.d();
+               this.f_ae = this.f_L.randomDouble();
+               this.f_W = this.f_z.randomDouble();
                this.f_aa = 0L;
                this.f_aj = false;
             }
@@ -415,7 +415,7 @@ public final class AutoSlowfall extends com.duelsenjoyer.client.module.Module {
                      if (this.f_aj && this.f_v.get()) {
                         this.f_aj = false;
                         if (this.c()) {
-                           this.f_a.gameMode.useItem(var2, var3);
+                           this.mc.gameMode.useItem(var2, var3);
                            com.duelsenjoyer.client.util.EntityUtil.a(var2, var3);
                            this.f_aa = 0L;
                         }
@@ -435,7 +435,7 @@ public final class AutoSlowfall extends com.duelsenjoyer.client.module.Module {
 
    private com.duelsenjoyer.client.util.RotationUtil.I_a a(LivingEntity var1) {
       return var2 -> {
-         AutoSlowfall.I_b var3 = this.b(this.f_a.player, var1, var2.add(0.0, -0.1, 0.0));
+         AutoSlowfall.I_b var3 = this.b(this.mc.player, var1, var2.add(0.0, -0.1, 0.0));
          return var3 == null ? null : new float[]{var3.a, var3.b};
       };
    }
@@ -460,7 +460,7 @@ public final class AutoSlowfall extends com.duelsenjoyer.client.module.Module {
          } else {
             if (this.f_aa == 0L) {
                this.f_aa = var7;
-               this.f_ab = (long)(this.f_G.d() * 1000000.0);
+               this.f_ab = (long)(this.f_G.randomDouble() * 1000000.0);
             }
 
             if (var7 - this.f_aa >= this.f_ab) {
@@ -469,11 +469,11 @@ public final class AutoSlowfall extends com.duelsenjoyer.client.module.Module {
                com.duelsenjoyer.client.util.RotationUtil.a(new Object(), this.a(var5), 70, com.duelsenjoyer.client.util.RotationUtil.I_f.f_a, 0.1F, 3, () -> {
                   this.f_ak = false;
                   this.f_aa = 0L;
-                  LocalPlayer var2x = this.f_a.player;
-                  if (var2x != null && this.f_a.gameMode != null && this.i()) {
+                  LocalPlayer var2x = this.mc.player;
+                  if (var2x != null && this.mc.gameMode != null && this.isActive()) {
                      ItemStack var3x = var2x.getItemInHand(var2);
                      if (var3x.is(Items.CROSSBOW) && b(var3x)) {
-                        this.f_a.gameMode.useItem(var2x, var2);
+                        this.mc.gameMode.useItem(var2x, var2);
                         com.duelsenjoyer.client.util.EntityUtil.a(var2x, var2);
                      }
                   }
@@ -490,7 +490,7 @@ public final class AutoSlowfall extends com.duelsenjoyer.client.module.Module {
       double var3 = 1.7976931348623157E308;
       double var5 = this.f_s.get();
 
-      for (Entity var8 : this.f_a.level.entitiesForRendering()) {
+      for (Entity var8 : this.mc.level.entitiesForRendering()) {
          if (var8 instanceof LivingEntity var9
             && CrystalHelper.a(var9, com.duelsenjoyer.client.util.FriendsManager.I_a.PROJECTILES, true, !this.f_u.get(), !this.f_u.get(), var9 instanceof Player)) {
             double var10 = var1.distanceTo(var9);
@@ -727,7 +727,7 @@ public final class AutoSlowfall extends com.duelsenjoyer.client.module.Module {
       for (int var20 = 0; var20 < var18; var20++) {
          double var21 = var20 == var18 - 1 ? var9 - var20 : 1.0;
          Vec3 var23 = new Vec3(var19.x + var12 * var21, var19.y + var14 * var21, var19.z + var16 * var21);
-         BlockHitResult var24 = this.f_a.level.clip(new ClipContext(var19, var23, Block.COLLIDER, Fluid.NONE, this.f_a.player));
+         BlockHitResult var24 = this.mc.level.clip(new ClipContext(var19, var23, Block.COLLIDER, Fluid.NONE, this.mc.player));
          if (var24.getType() != Type.MISS) {
             return false;
          }
@@ -743,7 +743,7 @@ public final class AutoSlowfall extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_a.player != null && this.f_N != null && this.f_Q && this.f_a.gui.screen() == null && this.f_A.get()) {
+      if (this.mc.player != null && this.f_N != null && this.f_Q && this.mc.gui.screen() == null && this.f_A.get()) {
          this.a(var1.f_a);
       }
    }
@@ -753,8 +753,8 @@ public final class AutoSlowfall extends com.duelsenjoyer.client.module.Module {
       long var2 = System.nanoTime();
       float var4 = this.f_Y == 0L ? 0.0F : Math.min(0.05F, (float)(var2 - this.f_Y) / 1.0E9F);
       this.f_Y = var2;
-      LocalPlayer var5 = this.f_a.player;
-      if (var5 != null && this.f_N != null && this.f_Q && this.f_a.gui.screen() == null) {
+      LocalPlayer var5 = this.mc.player;
+      if (var5 != null && this.f_N != null && this.f_Q && this.mc.gui.screen() == null) {
          if (this.f_C.get() == AutoSlowfall.I_a.Visible && var2 >= this.f_Z && !(var4 <= 0.0F)) {
             double var6 = Mth.clamp((var2 - this.f_as) / 5.0E7, 0.0, 1.5);
             double var8 = Mth.wrapDegrees((float)(this.f_O + this.f_aq * var6) - var5.getYRot());
@@ -822,7 +822,7 @@ public final class AutoSlowfall extends com.duelsenjoyer.client.module.Module {
             if (this.f_v.get() && this.c()) {
                if (this.f_aa == 0L) {
                   this.f_aa = var2;
-                  this.f_ab = (long)(this.f_G.d() * 1000000.0);
+                  this.f_ab = (long)(this.f_G.randomDouble() * 1000000.0);
                }
 
                if (var2 - this.f_aa >= this.f_ab) {

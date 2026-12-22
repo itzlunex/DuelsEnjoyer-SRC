@@ -18,7 +18,7 @@ public final class DoubleSetting extends Setting<Double> {
       String var3,
       Double var4,
       Consumer<Double> var5,
-      Setting.I_a var6,
+      Setting.VisibleCondition var6,
       double var7,
       double var9,
       double var11,
@@ -40,16 +40,16 @@ public final class DoubleSetting extends Setting<Double> {
    }
 
    @Override
-   public JsonElement b_() {
-      return new JsonPrimitive(this.f_k);
+   public JsonElement toJson() {
+      return new JsonPrimitive(this.value);
    }
 
    @Override
-   public void a(JsonElement var1) {
-      this.e(Math.max(this.f_a, Math.min(this.f_b, var1.getAsDouble())));
+   public void fromJson(JsonElement var1) {
+      this.set(Math.max(this.f_a, Math.min(this.f_b, var1.getAsDouble())));
    }
 
-   public static final class I_a extends Setting.I_b<DoubleSetting.I_a, Double, DoubleSetting> {
+   public static final class Builder extends Setting.Builder<DoubleSetting.Builder, Double, DoubleSetting> {
       private double f_g = -1.0 / 0.0;
       private double f_h = 1.0 / 0.0;
       private double f_i = 0.0;
@@ -57,60 +57,60 @@ public final class DoubleSetting extends Setting<Double> {
       private int f_k = 2;
       private boolean f_l;
 
-      public I_a() {
+      public Builder() {
          super(0.0);
       }
 
-      public DoubleSetting.I_a a(double var1) {
+      public DoubleSetting.Builder min(double var1) {
          this.f_g = var1;
          return this;
       }
 
-      public DoubleSetting.I_a b(double var1) {
+      public DoubleSetting.Builder max(double var1) {
          this.f_h = var1;
          return this;
       }
 
-      public DoubleSetting.I_a a(double var1, double var3) {
+      public DoubleSetting.Builder range(double var1, double var3) {
          this.f_g = Math.min(var1, var3);
          this.f_h = Math.max(var1, var3);
          return this;
       }
 
-      public DoubleSetting.I_a c(double var1) {
+      public DoubleSetting.Builder sliderMin(double var1) {
          this.f_i = var1;
          return this;
       }
 
-      public DoubleSetting.I_a d(double var1) {
+      public DoubleSetting.Builder sliderMax(double var1) {
          this.f_j = var1;
          return this;
       }
 
-      public DoubleSetting.I_a b(double var1, double var3) {
+      public DoubleSetting.Builder sliderRange(double var1, double var3) {
          this.f_i = var1;
          this.f_j = var3;
          return this;
       }
 
-      public DoubleSetting.I_a a(int var1) {
+      public DoubleSetting.Builder decimalPlaces(int var1) {
          this.f_k = var1;
          return this;
       }
 
-      public DoubleSetting.I_a a() {
+      public DoubleSetting.Builder percentage() {
          this.f_l = true;
          return this;
       }
 
-      public DoubleSetting c() {
+      public DoubleSetting build() {
          return new DoubleSetting(
-            this.f_b,
-            this.f_a,
-            this.f_c,
-            this.f_d,
-            this.f_f,
-            this.f_e,
+            this.title,
+            this.name,
+            this.description,
+            this.defaultValue,
+            this.onChanged,
+            this.visible,
             this.f_g,
             this.f_h,
             Math.max(this.f_i, this.f_g),
@@ -121,8 +121,8 @@ public final class DoubleSetting extends Setting<Double> {
       }
 
       @Override
-      public DoubleSetting b() {
-         return this.c();
+      public DoubleSetting buildSetting() {
+         return this.build();
       }
    }
 }

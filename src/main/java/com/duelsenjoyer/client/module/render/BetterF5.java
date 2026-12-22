@@ -9,28 +9,28 @@ public final class BetterF5 extends com.duelsenjoyer.client.module.Module {
 
    public BetterF5() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "better-f5",
          "Better F5",
          "Third person camera goes through blocks, e.g. to watch yourself while building or digging down."
       );
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a("Camera");
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("distance")
-            .d("Camera distance in blocks in third person. 4 = vanilla.")
-            .a(Double.valueOf(4.0))
-            .a(1.0, 20.0)
-            .b(1.0, 20.0)
-            .a(1)
-            .c()
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.createGroup("Camera");
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("distance")
+            .description("Camera distance in blocks in third person. 4 = vanilla.")
+            .defaultValue(Double.valueOf(4.0))
+            .range(1.0, 20.0)
+            .sliderRange(1.0, 20.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_o = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("only-with-freelook").d("Only works while FreeLook controls the camera.").a(false).a());
+      this.f_o = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("only-with-freelook").description("Only works while FreeLook controls the camera.").defaultValue(false).build());
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_p = (float)(this.f_n.get() / 4.0);
       this.f_q = System.nanoTime();
    }
@@ -41,7 +41,7 @@ public final class BetterF5 extends com.duelsenjoyer.client.module.Module {
 
    private static BetterF5 c() {
       BetterF5 var0 = com.duelsenjoyer.client.module.ModuleManager.a().a(BetterF5.class);
-      return var0 != null && var0.i() && var0.b() ? var0 : null;
+      return var0 != null && var0.isActive() && var0.b() ? var0 : null;
    }
 
    public static boolean a() {

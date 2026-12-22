@@ -5,7 +5,7 @@ public final class PortalGui extends com.duelsenjoyer.client.module.Module {
 
    public PortalGui() {
       super(
-         com.duelsenjoyer.client.module.Category.f_c,
+         com.duelsenjoyer.client.module.Category.PLAYER,
          "portal-gui",
          "Portal GUI",
          "Lets you keep your inventory, chests and chat open while standing in a nether portal (vanilla closes them)."
@@ -14,6 +14,6 @@ public final class PortalGui extends com.duelsenjoyer.client.module.Module {
    }
 
    public static boolean a() {
-      return f_m != null && f_m.i();
+      return f_m != null && f_m.isActive();
    }
 }

@@ -9,7 +9,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.phys.Vec3;
 
-public final class CombatTargetHelper extends ClassN {
+public final class CombatTargetHelper extends CrystalCombatUtil {
    public CombatTargetHelper() {
       super(
          "xbow-cart",
@@ -19,7 +19,7 @@ public final class CombatTargetHelper extends ClassN {
    }
 
    @Override
-   protected ClassN.I_b a(LocalPlayer var1, com.duelsenjoyer.client.event.PacketReceiveEvent.I_b var2) {
+   protected CrystalCombatUtil.I_b a(LocalPlayer var1, com.duelsenjoyer.client.event.PacketReceiveEvent.I_b var2) {
       if (!(var2.f_a instanceof ServerboundUseItemPacket var3)) {
          return null;
       } else {
@@ -29,7 +29,7 @@ public final class CombatTargetHelper extends ClassN {
             if (var5 != null && !var5.contains(Items.FIREWORK_ROCKET)) {
                Vec3 var6 = a(var3.yRot(), var3.xRot()).scale(3.1500000953674316);
                Vec3 var7 = new Vec3(var1.getX(), var1.getEyeY() - 0.10000000149011612, var1.getZ());
-               return new ClassN.I_b(var7, var6, a(var8) || var1.isOnFire());
+               return new CrystalCombatUtil.I_b(var7, var6, a(var8) || var1.isOnFire());
             } else {
                return null;
             }

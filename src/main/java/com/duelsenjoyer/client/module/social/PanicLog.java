@@ -12,54 +12,54 @@ import net.minecraft.network.chat.Component;
 public final class PanicLog extends com.duelsenjoyer.client.module.Module {
    private static volatile boolean f_m;
    private static boolean f_n;
-   private final com.duelsenjoyer.client.setting.SettingGroup f_o = this.f_f.a("Health");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_o = this.settings.createGroup("Health");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_p = this.f_o
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("low-health").d("Disconnects when your health drops to the threshold or below.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("low-health").description("Disconnects when your health drops to the threshold or below.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Double> f_q = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("health")
-            .d("Health threshold in half-hearts (20 = full health).")
-            .a(Double.valueOf(6.0))
-            .a(1.0, 19.0)
-            .b(1.0, 19.0)
-            .a(1)
-            .a(this.f_p::get)
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("health")
+            .description("Health threshold in half-hearts (20 = full health).")
+            .defaultValue(Double.valueOf(6.0))
+            .range(1.0, 19.0)
+            .sliderRange(1.0, 19.0)
+            .decimalPlaces(1)
+            .visible(this.f_p::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_r = this.f_o
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("count-absorption").d("Counts golden absorption hearts as health.").a(true).a(this.f_p::get).a());
-   private final com.duelsenjoyer.client.setting.SettingGroup f_s = this.f_f.a("Players");
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("count-absorption").description("Counts golden absorption hearts as health.").defaultValue(true).visible(this.f_p::get).build());
+   private final com.duelsenjoyer.client.setting.SettingGroup f_s = this.settings.createGroup("Players");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_t = this.f_s
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("player-nearby").d("Disconnects when a player who is not your friend comes close.").a(false).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("player-nearby").description("Disconnects when a player who is not your friend comes close.").defaultValue(false).build());
    private final com.duelsenjoyer.client.setting.Setting<Double> f_u = this.f_s
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("range")
-            .d("Distance in blocks that counts as close.")
-            .a(Double.valueOf(8.0))
-            .a(1.0, 128.0)
-            .b(2.0, 64.0)
-            .a(0)
-            .a(this.f_t::get)
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("range")
+            .description("Distance in blocks that counts as close.")
+            .defaultValue(Double.valueOf(8.0))
+            .range(1.0, 128.0)
+            .sliderRange(2.0, 64.0)
+            .decimalPlaces(0)
+            .visible(this.f_t::get)
+            .build()
       );
-   private final com.duelsenjoyer.client.setting.SettingGroup f_v = this.f_f.a("Totems");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_v = this.settings.createGroup("Totems");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_w = this.f_v
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("no-totems")
-            .d("Disconnects when your last totem is used up (only after you had at least one).")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("no-totems")
+            .description("Disconnects when your last totem is used up (only after you had at least one).")
+            .defaultValue(false)
+            .build()
       );
    private int f_x;
    private boolean f_y;
    private ClientLevel f_z;
 
    public PanicLog() {
-      super(com.duelsenjoyer.client.module.Category.f_g, "panic-log", "Disconnects on low health, a nearby enemy or no totems left, then turns itself off.");
-      this.f_j = false;
+      super(com.duelsenjoyer.client.module.Category.MISC, "panic-log", "Disconnects on low health, a nearby enemy or no totems left, then turns itself off.");
+      this.chatFeedback = false;
       if (!f_n) {
          f_n = true;
          ClientPlayConnectionEvents.JOIN.register((Join)(var0, var1, var2) -> f_m = false);
@@ -71,17 +71,17 @@ public final class PanicLog extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_x = 40;
       this.f_y = false;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && !this.f_a.isLocalServer()) {
-         if (this.f_a.level != this.f_z) {
-            this.f_z = this.f_a.level;
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && !this.mc.isLocalServer()) {
+         if (this.mc.level != this.f_z) {
+            this.f_z = this.mc.level;
             this.f_x = 40;
             this.f_y = false;
          }
@@ -100,7 +100,7 @@ public final class PanicLog extends com.duelsenjoyer.client.module.Module {
             if (this.f_t.get()) {
                double var7 = this.f_u.get() * this.f_u.get();
 
-               for (AbstractClientPlayer var6 : this.f_a.level.players()) {
+               for (AbstractClientPlayer var6 : this.mc.level.players()) {
                   if (var6 != var2
                      && !var6.isSpectator()
                      && !com.duelsenjoyer.client.util.FriendsManager.a().b(var6)
@@ -125,11 +125,11 @@ public final class PanicLog extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(String var1) {
-      ClientPacketListener var2 = this.f_a.getConnection();
+      ClientPacketListener var2 = this.mc.getConnection();
       if (var2 != null) {
          f_m = true;
          var2.getConnection().disconnect(Component.literal("[DuelsEnjoyer] " + com.duelsenjoyer.client.Lang.a("Panic Log") + ": " + var1));
-         this.m();
+         this.disable();
       }
    }
 }

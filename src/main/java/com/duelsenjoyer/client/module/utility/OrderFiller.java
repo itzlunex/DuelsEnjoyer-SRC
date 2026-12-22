@@ -17,120 +17,120 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public final class OrderFiller extends com.duelsenjoyer.client.module.Module {
-   private final com.duelsenjoyer.client.setting.SettingGroup f_m = this.f_f.a();
-   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.f_f.a("Menu");
+   private final com.duelsenjoyer.client.setting.SettingGroup f_m = this.settings.getDefaultGroup();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.settings.createGroup("Menu");
    private final com.duelsenjoyer.client.setting.Setting<Item> f_o = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.ItemSetting.I_a()
-            .c("Item To Deliver")
-            .b("item")
-            .d("The item you deliver to orders. It has to be in your inventory.")
-            .a(Items.AIR)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.ItemSetting.Builder()
+            .title("Item To Deliver")
+            .name("item")
+            .description("The item you deliver to orders. It has to be in your inventory.")
+            .defaultValue(Items.AIR)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_p = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .c("Stop When Out Of Items")
-            .b("stop-when-empty")
-            .d("Turns the module off once none of the item is left in your inventory.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .title("Stop When Out Of Items")
+            .name("stop-when-empty")
+            .description("Turns the module off once none of the item is left in your inventory.")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_q = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .c("Max Deliveries")
-            .b("max-runs")
-            .d("Turns off after this many deliveries. 0 = no limit.")
-            .a(Integer.valueOf(0))
-            .a(0)
-            .b(0, 100)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .title("Max Deliveries")
+            .name("max-runs")
+            .description("Turns off after this many deliveries. 0 = no limit.")
+            .defaultValue(Integer.valueOf(0))
+            .min(0)
+            .sliderRange(0, 100)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_r = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .c("Menu Settle Time (ticks)")
-            .b("click-delay")
-            .d("How long a menu has to stay unchanged before it gets clicked (20 ticks = 1 second). Raise it if the server lags.")
-            .a(Integer.valueOf(2))
-            .a(1)
-            .b(1, 20)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .title("Menu Settle Time (ticks)")
+            .name("click-delay")
+            .description("How long a menu has to stay unchanged before it gets clicked (20 ticks = 1 second). Raise it if the server lags.")
+            .defaultValue(Integer.valueOf(2))
+            .min(1)
+            .sliderRange(1, 20)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_s = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .c("Pause After Delivery (ticks)")
-            .b("loop-delay")
-            .d("Wait after a finished delivery before the next /order (20 ticks = 1 second).")
-            .a(Integer.valueOf(5))
-            .a(0)
-            .b(0, 60)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .title("Pause After Delivery (ticks)")
+            .name("loop-delay")
+            .description("Wait after a finished delivery before the next /order (20 ticks = 1 second).")
+            .defaultValue(Integer.valueOf(5))
+            .min(0)
+            .sliderRange(0, 60)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_t = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .c("Time Between Commands (ticks)")
-            .b("command-delay")
-            .d("Minimum time between two /order commands (20 ticks = 1 second). Too low and the server kicks you for spam.")
-            .a(Integer.valueOf(25))
-            .a(20)
-            .b(20, 100)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .title("Time Between Commands (ticks)")
+            .name("command-delay")
+            .description("Minimum time between two /order commands (20 ticks = 1 second). Too low and the server kicks you for spam.")
+            .defaultValue(Integer.valueOf(25))
+            .min(20)
+            .sliderRange(20, 100)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<String> f_u = this.f_n
-      .a(
-         new StringSetting.I_a()
-            .c("Order Command")
-            .b("command")
-            .d("Command that opens the order list, without /. {item} = item name with spaces (diamond sword), {id} = item id (diamond_sword).")
-            .a("order {item}")
-            .c()
+      .add(
+         new StringSetting.Builder()
+            .title("Order Command")
+            .name("command")
+            .description("Command that opens the order list, without /. {item} = item name with spaces (diamond sword), {id} = item id (diamond_sword).")
+            .defaultValue("order {item}")
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_v = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .c("Order Slot")
-            .b("order-slot")
-            .d("Which slot of the order list gets clicked. 0 = top left, counted left to right.")
-            .a(Integer.valueOf(0))
-            .a(0)
-            .b(0, 53)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .title("Order Slot")
+            .name("order-slot")
+            .description("Which slot of the order list gets clicked. 0 = top left, counted left to right.")
+            .defaultValue(Integer.valueOf(0))
+            .min(0)
+            .sliderRange(0, 53)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Item> f_w = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.ItemSetting.I_a()
-            .c("Button Item")
-            .b("button-item")
-            .d("Item the order menu uses as buttons (paper on most servers).")
-            .a(Items.PAPER)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.ItemSetting.Builder()
+            .title("Button Item")
+            .name("button-item")
+            .description("Item the order menu uses as buttons (paper on most servers).")
+            .defaultValue(Items.PAPER)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_x = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .c("First Button #")
-            .b("first-paper")
-            .d("Which button to click first in the order menu, counted left to right, top to bottom.")
-            .a(Integer.valueOf(3))
-            .a(1)
-            .b(1, 9)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .title("First Button #")
+            .name("first-paper")
+            .description("Which button to click first in the order menu, counted left to right, top to bottom.")
+            .defaultValue(Integer.valueOf(3))
+            .min(1)
+            .sliderRange(1, 9)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_y = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .c("Confirm Button #")
-            .b("second-paper")
-            .d("Confirm button clicked next. A button that just appeared is preferred; otherwise this position is used.")
-            .a(Integer.valueOf(4))
-            .a(1)
-            .b(1, 9)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .title("Confirm Button #")
+            .name("second-paper")
+            .description("Confirm button clicked next. A button that just appeared is preferred; otherwise this position is used.")
+            .defaultValue(Integer.valueOf(4))
+            .min(1)
+            .sliderRange(1, 9)
+            .build()
       );
    private OrderFiller.I_a f_z = OrderFiller.I_a.Command;
    private int f_A;
@@ -144,20 +144,20 @@ public final class OrderFiller extends com.duelsenjoyer.client.module.Module {
 
    public OrderFiller() {
       super(
-         com.duelsenjoyer.client.module.Category.f_a,
+         com.duelsenjoyer.client.module.Category.DUELS_ENJOYER,
          "order-filler",
          "Fills /order requests for you: opens /order for your item, picks the order, clicks through the confirm buttons and repeats until you run out or reach the limit."
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       if (this.f_o.get() == Items.AIR) {
-         this.c("Select an item first.");
-         this.j();
+         this.error("Select an item first.");
+         this.toggle();
       } else if (this.f_p.get() && this.b() == 0) {
-         this.c("You have no %s in your inventory.", this.c());
-         this.j();
+         this.error("You have no %s in your inventory.", this.c());
+         this.toggle();
       } else {
          this.f_H = 0;
          this.f_B = 0;
@@ -166,8 +166,8 @@ public final class OrderFiller extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      if (this.f_a.player != null && this.f_a.getConnection() != null && this.f_a.gameMode != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      if (this.mc.player != null && this.mc.getConnection() != null && this.mc.gameMode != null) {
          if (this.f_B > 0) {
             this.f_B--;
          }
@@ -186,8 +186,8 @@ public final class OrderFiller extends com.duelsenjoyer.client.module.Module {
 
                if (this.f_H > 0 && this.f_p.get() && this.b() == 0) {
                   this.d();
-                  this.a("No %s left after %d deliveries.", this.c(), this.f_H);
-                  this.j();
+                  this.info("No %s left after %d deliveries.", this.c(), this.f_H);
+                  this.toggle();
                   return;
                }
 
@@ -198,7 +198,7 @@ public final class OrderFiller extends com.duelsenjoyer.client.module.Module {
                   var6 = var6.substring(1);
                }
 
-               this.f_a.getConnection().sendCommand(var6);
+               this.mc.getConnection().sendCommand(var6);
                this.f_B = this.f_t.get();
                this.a(OrderFiller.I_a.WaitOrders);
                break;
@@ -209,7 +209,7 @@ public final class OrderFiller extends com.duelsenjoyer.client.module.Module {
                   this.a(var2, this.d(var2));
                   this.a(OrderFiller.I_a.WaitDetails);
                } else if (this.f_A >= 60) {
-                  this.b("The order menu did not open (or the order slot is empty). Trying again.");
+                  this.warning("The order menu did not open (or the order slot is empty). Trying again.");
                   this.a(OrderFiller.I_a.Command);
                }
                break;
@@ -227,7 +227,7 @@ public final class OrderFiller extends com.duelsenjoyer.client.module.Module {
                }
 
                if (this.f_A >= 60) {
-                  this.b("Could not find paper #%d in the order menu. Trying again.", this.f_x.get());
+                  this.warning("Could not find paper #%d in the order menu. Trying again.", this.f_x.get());
                   this.a(OrderFiller.I_a.Command);
                }
                break;
@@ -237,14 +237,14 @@ public final class OrderFiller extends com.duelsenjoyer.client.module.Module {
                   if (var8 >= 0) {
                      this.c(var2, var8);
                      this.f_H++;
-                     this.a("Delivered to order #%d.", this.f_H);
+                     this.info("Delivered to order #%d.", this.f_H);
                      this.a(OrderFiller.I_a.AfterDelivery);
                      return;
                   }
                }
 
                if (this.f_A >= 60) {
-                  this.b("Paper #%d did not appear. Trying again.", this.f_y.get());
+                  this.warning("Paper #%d did not appear. Trying again.", this.f_y.get());
                   this.a(OrderFiller.I_a.Command);
                }
                break;
@@ -255,15 +255,15 @@ public final class OrderFiller extends com.duelsenjoyer.client.module.Module {
 
                if (this.f_q.get() > 0 && this.f_H >= this.f_q.get()) {
                   this.d();
-                  this.a("Done: %d deliveries.", this.f_H);
-                  this.j();
+                  this.info("Done: %d deliveries.", this.f_H);
+                  this.toggle();
                   return;
                }
 
                if (this.f_p.get() && this.b() == 0) {
                   this.d();
-                  this.a("No %s left after %d deliveries.", this.c(), this.f_H);
-                  this.j();
+                  this.info("No %s left after %d deliveries.", this.c(), this.f_H);
+                  this.toggle();
                   return;
                }
 
@@ -277,8 +277,8 @@ public final class OrderFiller extends com.duelsenjoyer.client.module.Module {
       String var2 = var1.c().getString().toLowerCase(Locale.ROOT);
       if (var2.contains("no matching items") && !a(var2)) {
          this.d();
-         this.a("No %s left after %d deliveries.", this.c(), this.f_H);
-         this.j();
+         this.info("No %s left after %d deliveries.", this.c(), this.f_H);
+         this.toggle();
       }
    }
 
@@ -335,12 +335,12 @@ public final class OrderFiller extends com.duelsenjoyer.client.module.Module {
    }
 
    private void c(AbstractContainerMenu var1, int var2) {
-      this.f_a.gameMode.handleContainerInput(var1.containerId, var2, 0, ContainerInput.PICKUP, this.f_a.player);
+      this.mc.gameMode.handleContainerInput(var1.containerId, var2, 0, ContainerInput.PICKUP, this.mc.player);
    }
 
    private AbstractContainerMenu a() {
-      AbstractContainerMenu var1 = this.f_a.player.containerMenu;
-      return var1 == this.f_a.player.inventoryMenu ? null : var1;
+      AbstractContainerMenu var1 = this.mc.player.containerMenu;
+      return var1 == this.mc.player.inventoryMenu ? null : var1;
    }
 
    private int c(AbstractContainerMenu var1) {
@@ -368,8 +368,8 @@ public final class OrderFiller extends com.duelsenjoyer.client.module.Module {
    private int b() {
       int var1 = 0;
 
-      for (int var2 = 0; var2 < this.f_a.player.getInventory().getContainerSize(); var2++) {
-         ItemStack var3 = this.f_a.player.getInventory().getItem(var2);
+      for (int var2 = 0; var2 < this.mc.player.getInventory().getContainerSize(); var2++) {
+         ItemStack var3 = this.mc.player.getInventory().getItem(var2);
          if (var3.is(this.f_o.get())) {
             var1 += var3.getCount();
          }
@@ -383,10 +383,10 @@ public final class OrderFiller extends com.duelsenjoyer.client.module.Module {
    }
 
    private void d() {
-      if (this.f_a.gui.screen() instanceof AbstractContainerScreen) {
-         this.f_a.gui.screen().onClose();
-      } else if (this.f_a.player.containerMenu != this.f_a.player.inventoryMenu) {
-         this.f_a.player.closeContainer();
+      if (this.mc.gui.screen() instanceof AbstractContainerScreen) {
+         this.mc.gui.screen().onClose();
+      } else if (this.mc.player.containerMenu != this.mc.player.inventoryMenu) {
+         this.mc.player.closeContainer();
       }
    }
 

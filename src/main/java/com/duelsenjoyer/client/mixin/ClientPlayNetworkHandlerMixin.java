@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ClientPlayNetworkHandlerMixin {
    @Inject(method = "handleContainerContent", at = @At("TAIL"))
    private void ismet$onInventory(ClientboundContainerSetContentPacket var1, CallbackInfo var2) {
-      EventBus.c(new ContainerContentEvent(var1));
+      EventBus.post(new ContainerContentEvent(var1));
    }
 
    @Inject(method = "sendChat", at = @At("HEAD"), cancellable = true)

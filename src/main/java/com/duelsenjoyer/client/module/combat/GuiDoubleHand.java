@@ -17,64 +17,64 @@ public final class GuiDoubleHand extends com.duelsenjoyer.client.module.Module i
 
    public GuiDoubleHand() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "gui-double-hand",
          "Doublehand on GUI",
          "While your inventory or a container is open, keeps a totem in your offhand AND your main hand."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("offhand")
-            .c("Offhand totem")
-            .d("Keep a totem in the offhand while your inventory or a container is open.")
-            .a(true)
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("offhand")
+            .title("Offhand totem")
+            .description("Keep a totem in the offhand while your inventory or a container is open.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("main-hand")
-            .c("Main-hand totem")
-            .d("Keep a totem in the main hand while your inventory or a container is open.")
-            .a(true)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("main-hand")
+            .title("Main-hand totem")
+            .description("Keep a totem in the main hand while your inventory or a container is open.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("from-inventory")
-            .c("Take from inventory")
-            .d("Swap a totem from your inventory or hotbar into the slot you are holding.")
-            .a(true)
-            .a(this.f_o::get)
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("from-inventory")
+            .title("Take from inventory")
+            .description("Swap a totem from your inventory or hotbar into the slot you are holding.")
+            .defaultValue(true)
+            .visible(this.f_o::get)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("switch-back")
-            .c("Switch back on close")
-            .d("When you close the screen, your previous item is swapped back into your hand first.")
-            .a(true)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("switch-back")
+            .title("Switch back on close")
+            .description("When you close the screen, your previous item is swapped back into your hand first.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
       f_m = this;
       MaceHelper.a(this);
    }
 
    public static void c() {
-      if (f_m != null && f_m.i() && f_m.f_s != -1) {
+      if (f_m != null && f_m.isActive() && f_m.f_s != -1) {
          f_m.u();
       }
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_r = false;
       this.d();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       if (this.f_r) {
          this.u();
       }
@@ -96,7 +96,7 @@ public final class GuiDoubleHand extends com.duelsenjoyer.client.module.Module i
 
    @Override
    public boolean a() {
-      return this.i() && this.e();
+      return this.isActive() && this.e();
    }
 
    @Override
@@ -105,8 +105,8 @@ public final class GuiDoubleHand extends com.duelsenjoyer.client.module.Module i
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      if (this.f_a.player != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      if (this.mc.player != null) {
          boolean var2 = this.e();
          if (var2) {
             this.t();
@@ -120,7 +120,7 @@ public final class GuiDoubleHand extends com.duelsenjoyer.client.module.Module i
    }
 
    private void t() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       if (var1 != null && MaceHelper.e() && !CombatHelper.a()) {
          int var2 = var1.getInventory().getSelectedSlot();
          if (this.f_n.get() && !MaceHelper.a(var1.getOffhandItem()) && !AutoInventoryTotem.c()) {
@@ -152,7 +152,7 @@ public final class GuiDoubleHand extends com.duelsenjoyer.client.module.Module i
    }
 
    private void u() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       int var2 = this.f_s;
       int var3 = this.f_t;
       Item var4 = this.f_u;

@@ -74,110 +74,110 @@ public final class OreRadar extends com.duelsenjoyer.client.module.Module {
    private final LongOpenHashSet f_W = new LongOpenHashSet();
 
    public OreRadar() {
-      super(com.duelsenjoyer.client.module.Category.f_e, "ore-radar", "Finds valuable blocks around you and shows them through walls with smooth glowing boxes.");
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Look");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Tracers");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Labels");
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BlockListSetting.I_a()
-            .b("blocks")
-            .d("Blocks the radar looks for.")
-            .a(Blocks.ANCIENT_DEBRIS, Blocks.DIAMOND_ORE, Blocks.DEEPSLATE_DIAMOND_ORE, Blocks.SPAWNER)
-            .a()
+      super(com.duelsenjoyer.client.module.Category.VISUALS, "ore-radar", "Finds valuable blocks around you and shows them through walls with smooth glowing boxes.");
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Look");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Tracers");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Labels");
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BlockListSetting.Builder()
+            .name("blocks")
+            .description("Blocks the radar looks for.")
+            .defaultValue(Blocks.ANCIENT_DEBRIS, Blocks.DIAMOND_ORE, Blocks.DEEPSLATE_DIAMOND_ORE, Blocks.SPAWNER)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("range")
-            .d("How far around you blocks are searched and shown.")
-            .a(Integer.valueOf(96))
-            .a(16, 512)
-            .b(16, 256)
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("range")
+            .description("How far around you blocks are searched and shown.")
+            .defaultValue(Integer.valueOf(96))
+            .range(16, 512)
+            .sliderRange(16, 256)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("exposed-only")
-            .d("Only show blocks that touch air or a liquid. Use this on anti-xray servers, which hide or fake buried ores.")
-            .a(false)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("exposed-only")
+            .description("Only show blocks that touch air or a liquid. Use this on anti-xray servers, which hide or fake buried ores.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-results")
-            .d("Most blocks shown at once, keeps the frame rate stable.")
-            .a(Integer.valueOf(600))
-            .a(16, 5000)
-            .b(50, 2000)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-results")
+            .description("Most blocks shown at once, keeps the frame rate stable.")
+            .defaultValue(Integer.valueOf(600))
+            .range(16, 5000)
+            .sliderRange(50, 2000)
+            .build()
       );
-      this.f_s = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("color-mode"))
-                  .d("Per Block = a fitting colour for every block. Theme = your GUI accent colour. Custom = the colour below."))
-               .a(OreRadar.I_a.PerBlock))
-            .a()
+      this.f_s = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("color-mode"))
+                  .description("Per Block = a fitting colour for every block. Theme = your GUI accent colour. Custom = the colour below."))
+               .defaultValue(OreRadar.I_a.PerBlock))
+            .build()
       );
-      this.f_t = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("custom-color")
-            .d("Colour used in Custom mode.")
-            .a(255, 140, 60, 255)
-            .a(() -> this.f_s.get() == OreRadar.I_a.Custom)
-            .a()
+      this.f_t = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("custom-color")
+            .description("Colour used in Custom mode.")
+            .defaultValue(255, 140, 60, 255)
+            .visible(() -> this.f_s.get() == OreRadar.I_a.Custom)
+            .build()
       );
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a().b("fill-opacity").d("Strength of the box filling in percent.").a(Integer.valueOf(22)).a(0, 100).b(0, 80).a()
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder().name("fill-opacity").description("Strength of the box filling in percent.").defaultValue(Integer.valueOf(22)).range(0, 100).sliderRange(0, 80).build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("line-width").d("Thickness of the box outline.").a(Double.valueOf(2.0)).a(0.5, 6.0).b(0.5, 4.0).a(1).c()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("line-width").description("Thickness of the box outline.").defaultValue(Double.valueOf(2.0)).range(0.5, 6.0).sliderRange(0.5, 4.0).decimalPlaces(1).build()
       );
-      this.f_w = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("pulse").d("Boxes gently breathe.").a(true).a());
-      this.f_x = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("distance-fade").d("Far away blocks get softer.").a(true).a());
-      this.f_y = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("tracers").d("Draws a line from your crosshair to every block.").a(false).a());
-      this.f_z = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("tracer-width")
-            .d("Thickness of the tracer lines.")
-            .a(Double.valueOf(1.5))
-            .a(0.5, 5.0)
-            .b(0.5, 4.0)
-            .a(1)
-            .a(() -> this.f_y.get())
-            .c()
+      this.f_w = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("pulse").description("Boxes gently breathe.").defaultValue(true).build());
+      this.f_x = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("distance-fade").description("Far away blocks get softer.").defaultValue(true).build());
+      this.f_y = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("tracers").description("Draws a line from your crosshair to every block.").defaultValue(false).build());
+      this.f_z = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("tracer-width")
+            .description("Thickness of the tracer lines.")
+            .defaultValue(Double.valueOf(1.5))
+            .range(0.5, 5.0)
+            .sliderRange(0.5, 4.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_y.get())
+            .build()
       );
-      this.f_A = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("tracer-opacity")
-            .d("Strength of the tracer lines in percent.")
-            .a(Integer.valueOf(60))
-            .a(5, 100)
-            .b(5, 100)
-            .a(() -> this.f_y.get())
-            .a()
+      this.f_A = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("tracer-opacity")
+            .description("Strength of the tracer lines in percent.")
+            .defaultValue(Integer.valueOf(60))
+            .range(5, 100)
+            .sliderRange(5, 100)
+            .visible(() -> this.f_y.get())
+            .build()
       );
-      this.f_B = var4.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("labels").d("Shows the block name and count above every group of blocks.").a(true).a());
-      this.f_C = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("label-scale")
-            .d("Size of the labels.")
-            .a(Double.valueOf(1.0))
-            .a(0.4, 3.0)
-            .b(0.5, 2.0)
-            .a(1)
-            .a(() -> this.f_B.get())
-            .c()
+      this.f_B = var4.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("labels").description("Shows the block name and count above every group of blocks.").defaultValue(true).build());
+      this.f_C = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("label-scale")
+            .description("Size of the labels.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.4, 3.0)
+            .sliderRange(0.5, 2.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_B.get())
+            .build()
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.a();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a();
       this.f_G.clear();
       this.f_R = null;
@@ -220,7 +220,7 @@ public final class OreRadar extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.BlockUpdateEvent var1) {
-      if (!this.f_N.isEmpty() && this.f_a.level == this.f_R) {
+      if (!this.f_N.isEmpty() && this.mc.level == this.f_R) {
          int var2 = var1.f_a.getX();
          int var3 = var1.f_a.getY();
          int var4 = var1.f_a.getZ();
@@ -283,9 +283,9 @@ public final class OreRadar extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      ClientLevel var2 = this.f_a.level;
-      if (var2 != null && this.f_a.player != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      ClientLevel var2 = this.mc.level;
+      if (var2 != null && this.mc.player != null) {
          if (var2 != this.f_R) {
             this.f_R = var2;
             this.a();
@@ -379,8 +379,8 @@ public final class OreRadar extends com.duelsenjoyer.client.module.Module {
    }
 
    private void b(ClientLevel var1) {
-      int var2 = this.f_a.player.getBlockX() >> 4;
-      int var3 = this.f_a.player.getBlockZ() >> 4;
+      int var2 = this.mc.player.getBlockX() >> 4;
+      int var3 = this.mc.player.getBlockZ() >> 4;
       int var4 = this.f_p.get() + 15 >> 4;
       ObjectIterator var5 = this.f_D.long2ObjectEntrySet().fastIterator();
 
@@ -436,8 +436,8 @@ public final class OreRadar extends com.duelsenjoyer.client.module.Module {
          return 0;
       }
 
-      int var7 = this.f_a.player.getBlockX() >> 4;
-      int var8 = this.f_a.player.getBlockZ() >> 4;
+      int var7 = this.mc.player.getBlockX() >> 4;
+      int var8 = this.mc.player.getBlockZ() >> 4;
       int var9 = this.f_p.get() + 15 >> 4;
       if (Math.abs(var4 - var7) <= var9 + 1 && Math.abs(var5 - var8) <= var9 + 1) {
          ArrayList var10 = new ArrayList(0);
@@ -548,7 +548,7 @@ public final class OreRadar extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderWorldEvent var1) {
-      if (!this.f_K.isEmpty() && this.f_a.player != null) {
+      if (!this.f_K.isEmpty() && this.mc.player != null) {
          long var2 = System.currentTimeMillis();
          double var4 = var2 / 1000.0;
          Vec3 var6 = var1.f_b;
@@ -559,7 +559,7 @@ public final class OreRadar extends com.duelsenjoyer.client.module.Module {
          boolean var12 = this.f_x.get();
          Vec3 var13 = null;
          if (this.f_y.get()) {
-            Camera var14 = this.f_a.gameRenderer.mainCamera();
+            Camera var14 = this.mc.gameRenderer.mainCamera();
             var13 = var6.add(Vec3.directionFromRotation(var14.xRot(), var14.yRot()));
          }
 

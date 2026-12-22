@@ -54,135 +54,135 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
 
    public AutoLever() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "auto-lever",
          "Auto Lever",
          "Places a lever into your opponent's head block (their crosshair then hits the lever instead of you) and re-places levers by washing the old one away with water."
       );
       f_m = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Placing");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Re-place");
-      this.f_n = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("trigger"))
-                     .c("Trigger"))
-                  .d("Keybind = places when you press the key below. Auto = places by itself when an enemy is close (and looks at you). Both = either."))
-               .a(AutoLever.I_b.Keybind))
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Placing");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Re-place");
+      this.f_n = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("trigger"))
+                     .title("Trigger"))
+                  .description("Keybind = places when you press the key below. Auto = places by itself when an enemy is close (and looks at you). Both = either."))
+               .defaultValue(AutoLever.I_b.Keybind))
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-            .b("place-key")
-            .c("Place Key")
-            .d("Press to put a lever into the head of the enemy closest to your crosshair.")
-            .a(() -> this.f_z = true)
-            .a(() -> this.f_n.get() != AutoLever.I_b.Auto)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+            .name("place-key")
+            .title("Place Key")
+            .description("Press to put a lever into the head of the enemy closest to your crosshair.")
+            .visible(() -> this.f_z = true)
+            .visible(() -> this.f_n.get() != AutoLever.I_b.Auto)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("auto-distance")
-            .c("Auto Distance")
-            .d("Auto: places when an enemy is this close to you (blocks, eyes to hitbox). Placing also needs the block in your reach.")
-            .a(Double.valueOf(3.5))
-            .a(1.0, 6.0)
-            .b(1.0, 6.0)
-            .a(1)
-            .a(() -> this.f_n.get() != AutoLever.I_b.Keybind)
-            .c()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("auto-distance")
+            .title("Auto Distance")
+            .description("Auto: places when an enemy is this close to you (blocks, eyes to hitbox). Placing also needs the block in your reach.")
+            .defaultValue(Double.valueOf(3.5))
+            .range(1.0, 6.0)
+            .sliderRange(1.0, 6.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_n.get() != AutoLever.I_b.Keybind)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-when-looking")
-            .c("Only When They Look At You")
-            .d("Auto: only when the enemy's view points at you.")
-            .a(true)
-            .a(() -> this.f_n.get() != AutoLever.I_b.Keybind)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-when-looking")
+            .title("Only When They Look At You")
+            .description("Auto: only when the enemy's view points at you.")
+            .defaultValue(true)
+            .visible(() -> this.f_n.get() != AutoLever.I_b.Keybind)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("reaction-time")
-            .c("Reaction Time")
-            .d("Auto: waits this long after an enemy qualifies before placing (random inside the span), like a human reacting.")
-            .a(60.0, 140.0)
-            .b(0.0, 1000.0)
-            .c(0.0, 500.0)
-            .a("ms")
-            .a(() -> this.f_n.get() != AutoLever.I_b.Keybind)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("reaction-time")
+            .title("Reaction Time")
+            .description("Auto: waits this long after an enemy qualifies before placing (random inside the span), like a human reacting.")
+            .defaultValue(60.0, 140.0)
+            .range(0.0, 1000.0)
+            .sliderRange(0.0, 500.0)
+            .unit("ms")
+            .visible(() -> this.f_n.get() != AutoLever.I_b.Keybind)
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("cooldown")
-            .c("Cooldown")
-            .d("Ticks between two levers on the same enemy (random inside the span).")
-            .a(10.0, 14.0)
-            .b(0.0, 60.0)
-            .c(0.0, 40.0)
-            .a("ticks")
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("cooldown")
+            .title("Cooldown")
+            .description("Ticks between two levers on the same enemy (random inside the span).")
+            .defaultValue(10.0, 14.0)
+            .range(0.0, 60.0)
+            .sliderRange(0.0, 40.0)
+            .unit("ticks")
+            .build()
       );
-      this.f_t = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-if-it-blocks")
-            .c("Only If It Blocks Their View")
-            .d("Only places when the lever would cover the enemy's eyes or the line from their eyes to you. Off = places on any free side.")
-            .a(false)
-            .a()
+      this.f_t = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-if-it-blocks")
+            .title("Only If It Blocks Their View")
+            .description("Only places when the lever would cover the enemy's eyes or the line from their eyes to you. Off = places on any free side.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("silent-aim")
-            .c("Silent Aim")
-            .d("Turns your head to the placement for the server first (camera stays), so the placement looks legit.")
-            .a(true)
-            .a()
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("silent-aim")
+            .title("Silent Aim")
+            .description("Turns your head to the placement for the server first (camera stays), so the placement looks legit.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("from-inventory")
-            .c("Levers From Inventory")
-            .d("Also takes levers (and buckets) from your main inventory, not only the hotbar. Everything is switched back.")
-            .a(true)
-            .a()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("from-inventory")
+            .title("Levers From Inventory")
+            .description("Also takes levers (and buckets) from your main inventory, not only the hotbar. Everything is switched back.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("lever-water-replace")
-            .c("Place Into Water")
-            .d("Also places when the enemy's head is in water: the lever simply replaces the water there.")
-            .a(true)
-            .a()
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("lever-water-replace")
+            .title("Place Into Water")
+            .description("Also places when the enemy's head is in water: the lever simply replaces the water there.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_x = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("re-place")
-            .c("Re-place Levers")
-            .d(
+      this.f_x = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("re-place")
+            .title("Re-place Levers")
+            .description(
                "Hold a lever and right-click a wall whose spot in front already has a lever: the old lever is washed away with your water bucket, the water is picked up again and your lever goes where you aimed. Needs a water bucket."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_y = var3.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("wash-delay")
-            .c("Step Delay")
-            .d("Ticks between water, pick-up and new lever (random inside the span). Keep it short: water starts flowing after 5 ticks.")
-            .a(0.0, 1.0)
-            .b(0.0, 4.0)
-            .c(0.0, 4.0)
-            .a("ticks")
-            .a(this.f_x::get)
-            .a()
+      this.f_y = var3.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("wash-delay")
+            .title("Step Delay")
+            .description("Ticks between water, pick-up and new lever (random inside the span). Keep it short: water starts flowing after 5 ticks.")
+            .defaultValue(0.0, 1.0)
+            .range(0.0, 4.0)
+            .sliderRange(0.0, 4.0)
+            .unit("ticks")
+            .visible(this.f_x::get)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_z = false;
       this.f_A.clear();
       this.f_B.clear();
@@ -192,17 +192,17 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       com.duelsenjoyer.client.util.RotationUtil.a(this);
       this.f_E = 0;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       boolean var3 = this.f_z;
       this.f_z = false;
-      if (var2 == null || this.f_a.level == null || this.f_a.gameMode == null || var2.isSpectator()) {
+      if (var2 == null || this.mc.level == null || this.mc.gameMode == null || var2.isSpectator()) {
          this.f_E = 0;
       } else if (this.f_E != 0) {
          this.a(var2);
@@ -211,7 +211,7 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
             this.a();
          }
 
-         if ((this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen) && com.duelsenjoyer.client.util.InventoryUtil.b() >= this.f_D) {
+         if ((this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen) && com.duelsenjoyer.client.util.InventoryUtil.b() >= this.f_D) {
             AutoLever.I_b var4 = this.f_n.get();
             boolean var5 = var4 != AutoLever.I_b.Keybind;
             if (var3 && var4 != AutoLever.I_b.Auto || var5) {
@@ -220,7 +220,7 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
                AutoLever.I_a var9 = null;
                double var10 = 1.7976931348623157E308;
 
-               for (Entity var13 : this.f_a.level.entitiesForRendering()) {
+               for (Entity var13 : this.mc.level.entitiesForRendering()) {
                   if (var13 instanceof Player var14 && CrystalHelper.a(var14, com.duelsenjoyer.client.util.FriendsManager.I_a.BLOCKING, true, false, false, true)) {
                      boolean var15 = var3 && var4 != AutoLever.I_b.Auto;
                      if (!var15) {
@@ -230,7 +230,7 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
                         }
 
                         long var16 = this.f_B.computeIfAbsent(var14.getId(), var2x -> var6);
-                        long var18 = this.f_C.computeIfAbsent(var14.getId(), var1x -> (long)this.f_r.d());
+                        long var18 = this.f_C.computeIfAbsent(var14.getId(), var1x -> (long)this.f_r.randomDouble());
                         if (var6 - var16 < var18) {
                            continue;
                         }
@@ -254,7 +254,7 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
                }
 
                if (var8 != null) {
-                  this.f_A.put(var8.getId(), com.duelsenjoyer.client.util.InventoryUtil.b() + this.f_s.e());
+                  this.f_A.put(var8.getId(), com.duelsenjoyer.client.util.InventoryUtil.b() + this.f_s.randomInt());
                   this.f_B.remove(var8.getId());
                   this.f_C.remove(var8.getId());
                   this.f_D = com.duelsenjoyer.client.util.InventoryUtil.b() + 2L;
@@ -266,7 +266,7 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a() {
-      ClientLevel var1 = this.f_a.level;
+      ClientLevel var1 = this.mc.level;
       Predicate<Integer> var2 = var1x -> var1 == null || var1.getEntity(var1x.intValue()) == null;
       this.f_A.keySet().removeIf(var2);
       this.f_B.keySet().removeIf(var2);
@@ -290,7 +290,7 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
          return null;
       }
 
-      BlockState var5 = this.f_a.level.getBlockState(var4);
+      BlockState var5 = this.mc.level.getBlockState(var4);
       if (var5.getBlock() instanceof LeverBlock) {
          return null;
       }
@@ -315,9 +315,9 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
 
       for (Direction var13 : Direction.values()) {
          BlockPos var14 = var2.relative(var13);
-         BlockState var15 = this.f_a.level.getBlockState(var14);
+         BlockState var15 = this.mc.level.getBlockState(var14);
          Direction var16 = var13.getOpposite();
-         if (var15.isFaceSturdy(this.f_a.level, var14, var16) && (var1.isShiftKeyDown() || !a(var15)) && !(new AABB(var14).distanceToSqr(var4) > var5 * var5)) {
+         if (var15.isFaceSturdy(this.mc.level, var14, var16) && (var1.isShiftKeyDown() || !a(var15)) && !(new AABB(var14).distanceToSqr(var4) > var5 * var5)) {
             Vec3 var17 = Vec3.atCenterOf(var14).add(var16.getStepX() * 0.5, var16.getStepY() * 0.5, var16.getStepZ() * 0.5);
             byte var18 = 0;
             if (var3 != null) {
@@ -379,19 +379,19 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
    }
 
    private void b(AutoLever.I_a var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.gameMode != null && this.f_a.level != null) {
-         BlockState var3 = this.f_a.level.getBlockState(var1.a);
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.gameMode != null && this.mc.level != null) {
+         BlockState var3 = this.mc.level.getBlockState(var1.a);
          FluidState var4 = var3.getFluidState();
          if (var3.canBeReplaced()
             && !(var3.getBlock() instanceof LeverBlock)
             && (var4.isEmpty() || var4.is(FluidTags.WATER))
-            && this.f_a.level.getBlockState(var1.b).isFaceSturdy(this.f_a.level, var1.b, var1.c)) {
+            && this.mc.level.getBlockState(var1.b).isFaceSturdy(this.mc.level, var1.b, var1.c)) {
             com.duelsenjoyer.client.util.SlotRef var5 = this.a(Items.LEVER);
             if (var5.a()) {
                BlockHitResult var6 = new BlockHitResult(var1.d, var1.c, var1.b, false);
                com.duelsenjoyer.client.util.InventoryUtil.a(var5.h(), var3x -> {
-                  this.f_a.gameMode.useItemOn(var2, var3x, var6);
+                  this.mc.gameMode.useItemOn(var2, var3x, var6);
                   com.duelsenjoyer.client.util.EntityUtil.a(var2, var3x);
                });
             }
@@ -401,23 +401,23 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
 
    public static boolean a(HitResult var0) {
       AutoLever var1 = f_m;
-      if (var1 != null && var1.i() && var1.f_E != 0) {
-         ((MinecraftClientAccessor)var1.f_a).ismet$setItemUseCooldown(4);
+      if (var1 != null && var1.isActive() && var1.f_E != 0) {
+         ((MinecraftClientAccessor)var1.mc).ismet$setItemUseCooldown(4);
          return true;
       }
 
-      if (var1 != null && var1.i() && var1.f_x.get() && var1.f_E == 0 && var0 instanceof BlockHitResult var2 && var2.getType() == Type.BLOCK) {
-         LocalPlayer var3 = var1.f_a.player;
-         if (var3 != null && var1.f_a.level != null && var1.f_a.gameMode != null && var3.getMainHandItem().is(Items.LEVER)) {
+      if (var1 != null && var1.isActive() && var1.f_x.get() && var1.f_E == 0 && var0 instanceof BlockHitResult var2 && var2.getType() == Type.BLOCK) {
+         LocalPlayer var3 = var1.mc.player;
+         if (var3 != null && var1.mc.level != null && var1.mc.gameMode != null && var3.getMainHandItem().is(Items.LEVER)) {
             BlockPos var4 = var2.getBlockPos();
             Direction var5 = var2.getDirection();
             BlockPos var6 = var4.relative(var5);
-            BlockState var7 = var1.f_a.level.getBlockState(var4);
-            BlockState var8 = var1.f_a.level.getBlockState(var6);
+            BlockState var7 = var1.mc.level.getBlockState(var4);
+            BlockState var8 = var1.mc.level.getBlockState(var6);
             if (var8.getBlock() instanceof LeverBlock
                && !a(var8, var6).equals(var4)
                && !(var7.getBlock() instanceof LeverBlock)
-               && var7.isFaceSturdy(var1.f_a.level, var4, var5)
+               && var7.isFaceSturdy(var1.mc.level, var4, var5)
                && (var3.isShiftKeyDown() || !a(var7))) {
                com.duelsenjoyer.client.util.SlotRef var9 = var1.a(Items.WATER_BUCKET);
                if (!var9.a()) {
@@ -431,7 +431,7 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
                var1.f_I = com.duelsenjoyer.client.util.InventoryUtil.b();
                var1.f_J = com.duelsenjoyer.client.util.InventoryUtil.b() + 40L;
                var1.a(var3);
-               ((MinecraftClientAccessor)var1.f_a).ismet$setItemUseCooldown(4);
+               ((MinecraftClientAccessor)var1.mc).ismet$setItemUseCooldown(4);
                return true;
             } else {
                return false;
@@ -460,8 +460,8 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
             int var3 = this.f_E;
             this.f_E = -var3;
             com.duelsenjoyer.client.util.RotationUtil.a(this, com.duelsenjoyer.client.util.RotationUtil.a(var2), 70, com.duelsenjoyer.client.util.RotationUtil.I_f.f_a, 0.5F, 3, () -> {
-               LocalPlayer var2x = this.f_a.player;
-               if (var2x != null && this.f_a.gameMode != null && this.f_E == -var3) {
+               LocalPlayer var2x = this.mc.player;
+               if (var2x != null && this.mc.gameMode != null && this.f_E == -var3) {
                   boolean var3x = switch (var3) {
                      case 1 -> this.a(var2x, this.f_H, Items.WATER_BUCKET);
                      case 2 -> this.a(var2x, this.f_H, Items.BUCKET);
@@ -469,14 +469,14 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
                         BlockHitResult var4 = new BlockHitResult(this.f_F.getLocation(), this.f_F.getDirection(), this.f_F.getBlockPos(), false);
                         com.duelsenjoyer.client.util.SlotRef var5 = this.a(Items.LEVER);
                         yield var5.a() && com.duelsenjoyer.client.util.InventoryUtil.a(var5.h(), var3xx -> {
-                           this.f_a.gameMode.useItemOn(var2x, var3xx, var4);
+                           this.mc.gameMode.useItemOn(var2x, var3xx, var4);
                            com.duelsenjoyer.client.util.EntityUtil.a(var2x, var3xx);
                         });
                      }
                   };
                   if (var3x && var3 < 3) {
                      this.f_E = var3 + 1;
-                     this.f_I = com.duelsenjoyer.client.util.InventoryUtil.b() + this.f_y.e();
+                     this.f_I = com.duelsenjoyer.client.util.InventoryUtil.b() + this.f_y.randomInt();
                   } else {
                      this.f_E = 0;
                   }
@@ -492,7 +492,7 @@ public final class AutoLever extends com.duelsenjoyer.client.module.Module {
 
    private boolean a(LocalPlayer var1, int var2, Item var3) {
       return var2 >= 0 && var1.getInventory().getItem(var2).is(var3) ? com.duelsenjoyer.client.util.InventoryUtil.a(var2, var2x -> {
-         this.f_a.gameMode.useItem(var1, var2x);
+         this.mc.gameMode.useItem(var1, var2x);
          com.duelsenjoyer.client.util.EntityUtil.a(var1, var2x);
       }) : false;
    }

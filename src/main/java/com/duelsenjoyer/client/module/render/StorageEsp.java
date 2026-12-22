@@ -210,198 +210,198 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
 
    public StorageEsp() {
       super(
-         com.duelsenjoyer.client.module.Category.f_a,
+         com.duelsenjoyer.client.module.Category.DUELS_ENJOYER,
          "storage-esp",
          "WindSMP Bypass",
          "Base finder: remembers every chest, shulker, barrel and other storage block your game has seen, groups them into bases and shows those from far away, even after the chunks unloaded."
       );
-      this.f_j = false;
+      this.chatFeedback = false;
       f_Z = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Containers");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Chunks");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Bases");
-      com.duelsenjoyer.client.setting.SettingGroup var5 = this.f_f.a("Ignore generated structures");
-      com.duelsenjoyer.client.setting.SettingGroup var6 = this.f_f.a("Colors");
-      this.f_ae = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("render-distance")
-            .c("Show distance (chunks)")
-            .d("How far away remembered bases, containers and chunk marks are still drawn. Works for chunks that are no longer loaded.")
-            .a(Integer.valueOf(32))
-            .a(4, 64)
-            .b(4, 64)
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Containers");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Chunks");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Bases");
+      com.duelsenjoyer.client.setting.SettingGroup var5 = this.settings.createGroup("Ignore generated structures");
+      com.duelsenjoyer.client.setting.SettingGroup var6 = this.settings.createGroup("Colors");
+      this.f_ae = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("render-distance")
+            .title("Show distance (chunks)")
+            .description("How far away remembered bases, containers and chunk marks are still drawn. Works for chunks that are no longer loaded.")
+            .defaultValue(Integer.valueOf(32))
+            .range(4, 64)
+            .sliderRange(4, 64)
+            .build()
       );
-      this.f_af = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("min-containers")
-            .c("Containers needed for a base")
-            .d(
+      this.f_af = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("min-containers")
+            .title("Containers needed for a base")
+            .description(
                "This many storage blocks close together (16 blocks) count as a base. Lower = more bases found, but more false alarms. Furnaces and dispensers do not count."
             )
-            .a(Integer.valueOf(10))
-            .a(2, 64)
-            .b(2, 40)
-            .a(var1x -> this.f_bk = true)
-            .a()
+            .defaultValue(Integer.valueOf(10))
+            .range(2, 64)
+            .sliderRange(2, 40)
+            .onChanged(var1x -> this.f_bk = true)
+            .build()
       );
-      this.f_ag = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("stash-shulkers")
-            .c("Shulkers per stash")
-            .d(
+      this.f_ag = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("stash-shulkers")
+            .title("Shulkers per stash")
+            .description(
                "A group of mostly shulker boxes counts as a \"Stash\" from this many shulkers on. Shulker boxes never generate naturally, so this also works inside generated structures."
             )
-            .a(Integer.valueOf(2))
-            .a(1, 16)
-            .b(1, 16)
-            .a(var1x -> this.f_bk = true)
-            .a()
+            .defaultValue(Integer.valueOf(2))
+            .range(1, 16)
+            .sliderRange(1, 16)
+            .onChanged(var1x -> this.f_bk = true)
+            .build()
       );
-      this.f_ah = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("deep-below-y")
-            .c("Keep storage below Y")
-            .d(
+      this.f_ah = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("deep-below-y")
+            .title("Keep storage below Y")
+            .description(
                "Storage below this height stays remembered even when it is later no longer shown to you. It is only forgotten when you stand next to it and see that it is gone. Above this height it is forgotten as soon as the block is gone."
             )
-            .a(Integer.valueOf(0))
-            .a(-64, 320)
-            .b(-64, 128)
-            .a()
+            .defaultValue(Integer.valueOf(0))
+            .range(-64, 320)
+            .sliderRange(-64, 128)
+            .build()
       );
-      this.f_an = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("announce")
-            .c("Announce new bases")
-            .d("Big \"BASE FOUND!\" message on screen (with sound) when a base you did not know is discovered.")
-            .a(true)
-            .a()
+      this.f_an = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("announce")
+            .title("Announce new bases")
+            .description("Big \"BASE FOUND!\" message on screen (with sound) when a base you did not know is discovered.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_ao = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("clear-cache")
-            .c("Clear cache")
-            .d("Click to forget everything this module remembered on this server and dimension (storage, bases, marked chunks).")
-            .a(false)
-            .a(var1x -> {
+      this.f_ao = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("clear-cache")
+            .title("Clear cache")
+            .description("Click to forget everything this module remembered on this server and dimension (storage, bases, marked chunks).")
+            .defaultValue(false)
+            .onChanged(var1x -> {
                if (var1x) {
                   this.w();
-                  this.t().e(false);
+                  this.t().set(false);
                }
             })
-            .a()
+            .build()
       );
-      this.f_ap = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("show-containers")
-            .c("Show single containers")
-            .d("Clean outline with a soft fill around every remembered container, also far away and in unloaded chunks.")
-            .a(true)
-            .a()
+      this.f_ap = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("show-containers")
+            .title("Show single containers")
+            .description("Clean outline with a soft fill around every remembered container, also far away and in unloaded chunks.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_aq = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("container-range")
-            .c("Container distance")
-            .d("Max distance in blocks for single containers (never more than the render distance).")
-            .a(Integer.valueOf(512))
-            .a(16, 1024)
-            .b(16, 1024)
-            .a(() -> this.f_ap.get())
-            .a()
+      this.f_aq = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("container-range")
+            .title("Container distance")
+            .description("Max distance in blocks for single containers (never more than the render distance).")
+            .defaultValue(Integer.valueOf(512))
+            .range(16, 1024)
+            .sliderRange(16, 1024)
+            .visible(() -> this.f_ap.get())
+            .build()
       );
-      this.f_ar = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("container-fill")
-            .c("Fill opacity")
-            .d("Opacity of the soft fill inside each container box in percent (0 = outline only).")
-            .a(Integer.valueOf(12))
-            .a(0, 60)
-            .b(0, 60)
-            .a(() -> this.f_ap.get())
-            .a()
+      this.f_ar = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("container-fill")
+            .title("Fill opacity")
+            .description("Opacity of the soft fill inside each container box in percent (0 = outline only).")
+            .defaultValue(Integer.valueOf(12))
+            .range(0, 60)
+            .sliderRange(0, 60)
+            .visible(() -> this.f_ap.get())
+            .build()
       );
-      this.f_as = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("tracers")
-            .c("Tracers to containers")
-            .d("Draws a line from your crosshair to every shown container.")
-            .a(false)
-            .a(() -> this.f_ap.get())
-            .a()
+      this.f_as = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("tracers")
+            .title("Tracers to containers")
+            .description("Draws a line from your crosshair to every shown container.")
+            .defaultValue(false)
+            .visible(() -> this.f_ap.get())
+            .build()
       );
-      this.f_at = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("mark-chunks")
-            .c("Mark storage chunks")
-            .d(
+      this.f_at = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("mark-chunks")
+            .title("Mark storage chunks")
+            .description(
                "Fills every chunk that ever held remembered storage with a square at the chosen height. The mark stays even when the storage disappears later; only Clear cache removes it."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_ak = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("mark-shulker-chunks")
-            .c("Highlight shulker chunks")
-            .d(
+      this.f_ak = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("mark-shulker-chunks")
+            .title("Highlight shulker chunks")
+            .description(
                "Every chunk that ever held a shulker box (any colour) gets a brighter square in the shulker colour, even when it is no base. Shulker boxes never generate naturally: very likely a stash. Also works with Mark storage chunks off."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_au = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("chunk-y")
-            .c("Mark height (Y)")
-            .d("Height of the chunk squares.")
-            .a(Integer.valueOf(64))
-            .a(-64, 320)
-            .b(-64, 320)
-            .a(() -> this.f_at.get() || this.f_ak.get())
-            .a()
+      this.f_au = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("chunk-y")
+            .title("Mark height (Y)")
+            .description("Height of the chunk squares.")
+            .defaultValue(Integer.valueOf(64))
+            .range(-64, 320)
+            .sliderRange(-64, 320)
+            .visible(() -> this.f_at.get() || this.f_ak.get())
+            .build()
       );
-      this.f_av = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("chunk-opacity")
-            .c("Chunk opacity")
-            .d("Opacity of the chunk fill in percent.")
-            .a(Integer.valueOf(22))
-            .a(2, 80)
-            .b(2, 80)
-            .a(() -> this.f_at.get() || this.f_ak.get())
-            .a()
+      this.f_av = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("chunk-opacity")
+            .title("Chunk opacity")
+            .description("Opacity of the chunk fill in percent.")
+            .defaultValue(Integer.valueOf(22))
+            .range(2, 80)
+            .sliderRange(2, 80)
+            .visible(() -> this.f_at.get() || this.f_ak.get())
+            .build()
       );
-      this.f_aw = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("chunk-outline")
-            .c("Chunk outline")
-            .d("Thin outline around every marked chunk.")
-            .a(true)
-            .a(() -> this.f_at.get() || this.f_ak.get())
-            .a()
+      this.f_aw = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("chunk-outline")
+            .title("Chunk outline")
+            .description("Thin outline around every marked chunk.")
+            .defaultValue(true)
+            .visible(() -> this.f_at.get() || this.f_ak.get())
+            .build()
       );
-      this.f_ax = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("chunk-pulse")
-            .c("Pulse")
-            .d("Lets the chunk squares breathe softly. Chunks whose storage is gone are dimmer and stay still.")
-            .a(true)
-            .a(() -> this.f_at.get() || this.f_ak.get())
-            .a()
+      this.f_ax = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("chunk-pulse")
+            .title("Pulse")
+            .description("Lets the chunk squares breathe softly. Chunks whose storage is gone are dimmer and stay still.")
+            .defaultValue(true)
+            .visible(() -> this.f_at.get() || this.f_ak.get())
+            .build()
       );
-      this.f_ay = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("base-pillar")
-            .c("Light pillar")
-            .d("Beacon-like light pillar and ground rings above every base.")
-            .a(true)
-            .a()
+      this.f_ay = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("base-pillar")
+            .title("Light pillar")
+            .description("Beacon-like light pillar and ground rings above every base.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_az = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("base-tracers").c("Tracers to bases").d("Draws a line from your crosshair to every base.").a(true).a()
+      this.f_az = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("base-tracers").title("Tracers to bases").description("Draws a line from your crosshair to every base.").defaultValue(true).build()
       );
       String[][] var7 = new String[][]{
          {"trial-chambers-bases", "Trial chambers count as bases", "Chests, barrels and dispensers between tuff bricks, copper, trial spawners and vaults."},
@@ -417,45 +417,45 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
       for (String[] var11 : var7) {
          this.f_ai
             .add(
-               var5.a(
-                  new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-                     .b(var11[0])
-                     .c(var11[1])
-                     .d(
+               var5.add(
+                  new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+                     .name(var11[0])
+                     .title(var11[1])
+                     .description(
                         "Off = a group of containers inside this generated structure is no base: no announcement, no base box or pillar and no chunk marks. "
                            + var11[2]
                      )
-                     .a(false)
-                     .a(var1x -> this.f_bk = true)
-                     .a()
+                     .defaultValue(false)
+                     .onChanged(var1x -> this.f_bk = true)
+                     .build()
                )
             );
       }
 
-      this.f_aj = var5.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("show-structure-containers")
-            .c("Show structure containers")
-            .d("Still shows the single containers of ignored structures (dimmer) when Show single containers is on.")
-            .a(true)
-            .a()
+      this.f_aj = var5.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("show-structure-containers")
+            .title("Show structure containers")
+            .description("Still shows the single containers of ignored structures (dimmer) when Show single containers is on.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_aA = var6.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("match-theme")
-            .c("Match Theme")
-            .d("Containers, bases, tracers and labels use your GUI theme colours; every storage type gets its own shade of the theme. Off = the colours below.")
-            .a(true)
-            .a()
+      this.f_aA = var6.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("match-theme")
+            .title("Match Theme")
+            .description("Containers, bases, tracers and labels use your GUI theme colours; every storage type gets its own shade of the theme. Off = the colours below.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_aB = var6.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("theme-chunks")
-            .c("Theme colour for chunks")
-            .d("Also colours the chunk squares in the theme instead of the chunk colour.")
-            .a(false)
-            .a(() -> this.f_aA.get())
-            .a()
+      this.f_aB = var6.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("theme-chunks")
+            .title("Theme colour for chunks")
+            .description("Also colours the chunk squares in the theme instead of the chunk colour.")
+            .defaultValue(false)
+            .visible(() -> this.f_aA.get())
+            .build()
       );
       Object[][] var14 = new Object[][]{
          {"chest-color", "Chest colour", new int[]{255, 170, 60}},
@@ -473,157 +473,157 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
          int[] var13 = (int[])var12[2];
          this.f_am
             .add(
-               var6.a(
-                  new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-                     .b((String)var12[0])
-                     .c((String)var12[1])
-                     .d("Box and tracer colour of this storage type (shulker colour also for shulker chunks).")
-                     .a(var13[0], var13[1], var13[2], 255)
-                     .a(() -> !this.f_aA.get())
-                     .a()
+               var6.add(
+                  new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+                     .name((String)var12[0])
+                     .title((String)var12[1])
+                     .description("Box and tracer colour of this storage type (shulker colour also for shulker chunks).")
+                     .defaultValue(var13[0], var13[1], var13[2], 255)
+                     .visible(() -> !this.f_aA.get())
+                     .build()
                )
             );
       }
 
-      this.f_aC = var6.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("base-color")
-            .c("Base colour")
-            .d("Colour of base box, light pillar, rings and label.")
-            .a(139, 92, 246, 255)
-            .a(() -> !this.f_aA.get())
-            .a()
+      this.f_aC = var6.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("base-color")
+            .title("Base colour")
+            .description("Colour of base box, light pillar, rings and label.")
+            .defaultValue(139, 92, 246, 255)
+            .visible(() -> !this.f_aA.get())
+            .build()
       );
-      this.f_aD = var6.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("tracer-color")
-            .c("Tracer colour")
-            .d("Colour of the tracer lines to bases (container tracers use the type colour).")
-            .a(255, 255, 255, 255)
-            .a(() -> !this.f_aA.get())
-            .a()
+      this.f_aD = var6.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("tracer-color")
+            .title("Tracer colour")
+            .description("Colour of the tracer lines to bases (container tracers use the type colour).")
+            .defaultValue(255, 255, 255, 255)
+            .visible(() -> !this.f_aA.get())
+            .build()
       );
-      this.f_aE = var6.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("tracer-opacity")
-            .c("Tracer opacity")
-            .d("Opacity of the tracer lines in percent.")
-            .a(Integer.valueOf(55))
-            .a(5, 100)
-            .b(5, 100)
-            .a()
+      this.f_aE = var6.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("tracer-opacity")
+            .title("Tracer opacity")
+            .description("Opacity of the tracer lines in percent.")
+            .defaultValue(Integer.valueOf(55))
+            .range(5, 100)
+            .sliderRange(5, 100)
+            .build()
       );
-      this.f_aF = var6.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("chunk-color")
-            .c("Chunk colour")
-            .d("Fill and outline colour of the marked chunks.")
-            .a(255, 40, 40, 255)
-            .a(() -> !this.f_aA.get() || !this.f_aB.get())
-            .a()
+      this.f_aF = var6.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("chunk-color")
+            .title("Chunk colour")
+            .description("Fill and outline colour of the marked chunks.")
+            .defaultValue(255, 40, 40, 255)
+            .visible(() -> !this.f_aA.get() || !this.f_aB.get())
+            .build()
       );
-      com.duelsenjoyer.client.setting.SettingGroup var16 = this.f_f.a("Summary HUD");
-      this.f_aG = var16.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("summary-hud")
-            .c("Summary HUD")
-            .d("Small glass panel with an icon and a count for every kind of storage around you. Move it in the HUD editor.")
-            .a(true)
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var16 = this.settings.createGroup("Summary HUD");
+      this.f_aG = var16.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("summary-hud")
+            .title("Summary HUD")
+            .description("Small glass panel with an icon and a count for every kind of storage around you. Move it in the HUD editor.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_aH = var16.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                           .b("scope"))
-                        .c("Scope"))
-                     .d("Nearby = all remembered storage within the render distance. Nearest Base = only the storage of the closest base."))
-                  .a(StorageEsp.I_g.Nearby))
-               .a(() -> this.f_aG.get()))
-            .a()
+      this.f_aH = var16.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                           .name("scope"))
+                        .title("Scope"))
+                     .description("Nearby = all remembered storage within the render distance. Nearest Base = only the storage of the closest base."))
+                  .defaultValue(StorageEsp.I_g.Nearby))
+               .visible(() -> this.f_aG.get()))
+            .build()
       );
-      this.f_aI = var16.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("show-extras")
-            .c("Show extras")
-            .d("Also counts spawners, beds and brewing stands in the loaded chunks (live, not remembered).")
-            .a(true)
-            .a(() -> this.f_aG.get())
-            .a()
+      this.f_aI = var16.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("show-extras")
+            .title("Show extras")
+            .description("Also counts spawners, beds and brewing stands in the loaded chunks (live, not remembered).")
+            .defaultValue(true)
+            .visible(() -> this.f_aG.get())
+            .build()
       );
-      this.f_aJ = var16.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("show-base-line")
-            .c("Nearest base line")
-            .d("Small second line with distance and direction of the nearest base.")
-            .a(true)
-            .a(() -> this.f_aG.get())
-            .a()
+      this.f_aJ = var16.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("show-base-line")
+            .title("Nearest base line")
+            .description("Small second line with distance and direction of the nearest base.")
+            .defaultValue(true)
+            .visible(() -> this.f_aG.get())
+            .build()
       );
-      this.f_al = var16.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("summary-type-colors")
-            .c("Type colour accents")
-            .d("Small line in the storage type colour under every icon.")
-            .a(true)
-            .a(() -> this.f_aG.get())
-            .a()
+      this.f_al = var16.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("summary-type-colors")
+            .title("Type colour accents")
+            .description("Small line in the storage type colour under every icon.")
+            .defaultValue(true)
+            .visible(() -> this.f_aG.get())
+            .build()
       );
-      this.f_aK = var16.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("scale")
-            .c("Scale")
-            .d("Size of the summary panel in percent.")
-            .a(Integer.valueOf(100))
-            .a(50, 200)
-            .b(50, 150)
-            .a(() -> this.f_aG.get())
-            .a()
+      this.f_aK = var16.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("scale")
+            .title("Scale")
+            .description("Size of the summary panel in percent.")
+            .defaultValue(Integer.valueOf(100))
+            .range(50, 200)
+            .sliderRange(50, 150)
+            .visible(() -> this.f_aG.get())
+            .build()
       );
-      this.f_aL = var16.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("open-hud-editor")
-            .c("Open HUD Editor")
-            .d("Click to open the HUD editor and drag the panel anywhere.")
-            .a(false)
-            .a(() -> this.f_aG.get())
-            .a(var1x -> {
+      this.f_aL = var16.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("open-hud-editor")
+            .title("Open HUD Editor")
+            .description("Click to open the HUD editor and drag the panel anywhere.")
+            .defaultValue(false)
+            .visible(() -> this.f_aG.get())
+            .onChanged(var1x -> {
                if (var1x) {
-                  this.f_a.execute(() -> {
-                     this.u().e(false);
-                     if (this.f_a.player != null) {
-                        this.f_a.gui.setScreen(new com.duelsenjoyer.client.gui.HudEditorScreen());
+                  this.mc.execute(() -> {
+                     this.u().set(false);
+                     if (this.mc.player != null) {
+                        this.mc.gui.setScreen(new com.duelsenjoyer.client.gui.HudEditorScreen());
                      }
                   });
                }
             })
-            .a()
+            .build()
       );
-      this.f_aM = var16.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("position-x")
-            .d("Horizontal anchor in percent of the screen (left third: grows right, middle: centred, right third: grows left).")
-            .a(Double.valueOf(50.0))
-            .a(0.0, 100.0)
-            .b(0.0, 100.0)
-            .a(1)
-            .a(() -> this.f_aG.get())
-            .c()
+      this.f_aM = var16.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("position-x")
+            .description("Horizontal anchor in percent of the screen (left third: grows right, middle: centred, right third: grows left).")
+            .defaultValue(Double.valueOf(50.0))
+            .range(0.0, 100.0)
+            .sliderRange(0.0, 100.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_aG.get())
+            .build()
       );
-      this.f_aN = var16.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("position-y")
-            .d("Vertical anchor in percent of the screen (top half: grows down, bottom half: grows up).")
-            .a(Double.valueOf(7.5))
-            .a(0.0, 100.0)
-            .b(0.0, 100.0)
-            .a(1)
-            .a(() -> this.f_aG.get())
-            .c()
+      this.f_aN = var16.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("position-y")
+            .description("Vertical anchor in percent of the screen (top half: grows down, bottom half: grows up).")
+            .defaultValue(Double.valueOf(7.5))
+            .range(0.0, 100.0)
+            .sliderRange(0.0, 100.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_aG.get())
+            .build()
       );
       com.duelsenjoyer.client.gui.HudEditorScreen.a(this);
       if (f_aa.compareAndSet(false, true)) {
          ClientChunkEvents.CHUNK_LOAD.register((Load)(var0, var1x) -> {
             StorageEsp var2x = f_Z;
-            if (var2x != null && var2x.i()) {
+            if (var2x != null && var2x.isActive()) {
                try {
                   var2x.a(var0, var1x);
                } catch (Throwable var4x) {
@@ -643,7 +643,7 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.F();
       this.f_bu = 0;
       this.f_bv = 0;
@@ -651,7 +651,7 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.b(true);
       this.x();
       this.f_bi = null;
@@ -803,7 +803,7 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
    private boolean a(ClientLevel var1, LevelChunk var2, Long2ByteOpenHashMap var3) {
       boolean var4 = false;
       int var5 = this.f_ah.get();
-      Vec3 var6 = this.f_a.player != null ? this.f_a.player.getEyePosition() : null;
+      Vec3 var6 = this.mc.player != null ? this.mc.player.getEyePosition() : null;
       MutableBlockPos var7 = new MutableBlockPos();
       ObjectIterator var8 = var3.long2ByteEntrySet().iterator();
 
@@ -838,7 +838,7 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
          return false;
       }
 
-      BlockHitResult var5 = var1.clip(new ClipContext(var2, var4, net.minecraft.world.level.ClipContext.Block.COLLIDER, Fluid.NONE, this.f_a.player));
+      BlockHitResult var5 = var1.clip(new ClipContext(var2, var4, net.minecraft.world.level.ClipContext.Block.COLLIDER, Fluid.NONE, this.mc.player));
       return var5.getType() == Type.MISS || var5.getBlockPos().equals(var3);
    }
 
@@ -1096,18 +1096,18 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      ClientLevel var2 = this.f_a.level;
-      if (var2 != null && this.f_a.player != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      ClientLevel var2 = this.mc.level;
+      if (var2 != null && this.mc.player != null) {
          this.G();
          if (this.b(var2)) {
             long var3 = System.currentTimeMillis();
             this.f_bn = 48;
             if (--this.f_bu <= 0) {
                this.f_bu = 10;
-               int var5 = this.f_a.player.getBlockX() >> 4;
-               int var6 = this.f_a.player.getBlockZ() >> 4;
-               int var7 = this.f_a.options.getEffectiveRenderDistance() + 1;
+               int var5 = this.mc.player.getBlockX() >> 4;
+               int var6 = this.mc.player.getBlockZ() >> 4;
+               int var7 = this.mc.options.getEffectiveRenderDistance() + 1;
                boolean var8 = this.f_aG.get() && this.f_aI.get();
                LongArrayList var9 = var8 ? new LongArrayList() : null;
                IntArrayList var10 = var8 ? new IntArrayList() : null;
@@ -1189,8 +1189,8 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
       boolean var1 = this.f_at.get();
       boolean var2 = this.f_ak.get();
       if ((var1 || var2) && this.f_bh != null && (!this.f_bh.f_c.isEmpty() || !this.f_bh.f_d.isEmpty())) {
-         int var3 = this.f_a.player.getBlockX() >> 4;
-         int var4 = this.f_a.player.getBlockZ() >> 4;
+         int var3 = this.mc.player.getBlockX() >> 4;
+         int var4 = this.mc.player.getBlockZ() >> 4;
          int var5 = this.f_ae.get();
          int var6 = this.z();
          byte var7 = (byte)StorageEsp.I_e.SHULKER.ordinal();
@@ -1245,9 +1245,9 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
    private void C() {
       this.B();
       if (this.f_ap.get() && this.f_bh != null) {
-         Vec3 var1 = this.f_a.player.getEyePosition();
-         int var2 = this.f_a.player.getBlockX() >> 4;
-         int var3 = this.f_a.player.getBlockZ() >> 4;
+         Vec3 var1 = this.mc.player.getEyePosition();
+         int var2 = this.mc.player.getBlockX() >> 4;
+         int var3 = this.mc.player.getBlockZ() >> 4;
          double var4 = this.A();
          int var6 = (int)Math.ceil(var4 / 16.0);
          ArrayList<StorageEsp.I_f> var7 = new ArrayList<>();
@@ -1560,9 +1560,9 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
          if (var6.f_c && var4 != null && !this.a(var4, var6.f_a)) {
             var4.f_b.add(var7);
             this.f_be = true;
-            if (this.f_an.get() && this.f_a.player != null) {
-               double var16 = var6.f_a.x - this.f_a.player.getX();
-               double var17 = var6.f_a.z - this.f_a.player.getZ();
+            if (this.f_an.get() && this.mc.player != null) {
+               double var16 = var6.f_a.x - this.mc.player.getX();
+               double var17 = var6.f_a.z - this.mc.player.getZ();
                int var18 = (int)Math.round(Math.sqrt(var16 * var16 + var17 * var17));
                String var14 = var18 + "m · " + com.duelsenjoyer.client.Lang.a(a(var16, var17));
                if (var6.f_d) {
@@ -1645,7 +1645,7 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderWorldEvent var1) {
-      if (this.f_a.player != null) {
+      if (this.mc.player != null) {
          Vec3 var2 = var1.f_b;
          long var3 = System.currentTimeMillis();
          double var5 = var3 / 1000.0;
@@ -1665,7 +1665,7 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
          int var13 = this.f_aD.get().b() | 0xFF000000;
          Vec3 var14 = null;
          if (this.f_as.get() || this.f_az.get()) {
-            Camera var15 = this.f_a.gameRenderer.mainCamera();
+            Camera var15 = this.mc.gameRenderer.mainCamera();
             var14 = var2.add(Vec3.directionFromRotation(var15.xRot(), var15.yRot()));
          }
 
@@ -1777,7 +1777,7 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
                      );
                   }
 
-                  double var77 = Math.sqrt(a(var55.f_a.x - this.f_a.player.getX()) + a(var55.f_a.z - this.f_a.player.getZ()));
+                  double var77 = Math.sqrt(a(var55.f_a.x - this.mc.player.getX()) + a(var55.f_a.z - this.mc.player.getZ()));
                   Vec3 var79 = new Vec3(var71, var74 + 3.0, var73);
                   double var81 = Math.sqrt(var79.distanceToSqr(var2));
                   float var83 = 0.34F * (float)Math.max(1.0, var81 / 9.0);
@@ -1854,9 +1854,9 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
    private void c(ClientLevel var1) {
       int[] var2 = new int[13];
       String var3 = null;
-      if (this.f_aG.get() && this.f_bh != null && this.f_a.player != null) {
-         double var4 = this.f_a.player.getX();
-         double var6 = this.f_a.player.getZ();
+      if (this.f_aG.get() && this.f_bh != null && this.mc.player != null) {
+         double var4 = this.mc.player.getX();
+         double var6 = this.mc.player.getZ();
          StorageEsp.I_a var8 = null;
          double var9 = 1.7976931348623157E308;
 
@@ -1881,8 +1881,8 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
                var15 = (int)Math.floor(var33.minZ) >> 4;
                var16 = (int)Math.floor(var33.maxZ) >> 4;
             } else {
-               int var17 = this.f_a.player.getBlockX() >> 4;
-               int var18 = this.f_a.player.getBlockZ() >> 4;
+               int var17 = this.mc.player.getBlockX() >> 4;
+               int var18 = this.mc.player.getBlockZ() >> 4;
                int var19 = this.f_ae.get();
                var34 = var17 - var19;
                var14 = var17 + var19;
@@ -1992,12 +1992,12 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
    }
 
    private int a(String var1) {
-      return this.f_a.font.width(Component.literal(var1).setStyle(f_q));
+      return this.mc.font.width(Component.literal(var1).setStyle(f_q));
    }
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_a.player != null && !this.f_a.gui.hud.isHidden() && !(this.f_a.gui.screen() instanceof com.duelsenjoyer.client.gui.HudEditorScreen)) {
+      if (this.mc.player != null && !this.mc.gui.hud.isHidden() && !(this.mc.gui.screen() instanceof com.duelsenjoyer.client.gui.HudEditorScreen)) {
          this.a(var1.f_a, false);
       }
    }
@@ -2073,8 +2073,8 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
             float var17 = Math.max(28.0F, 14.0F + Math.max(var12, var60 * var58));
             float var18 = 22.0F + 10.5F * var58;
             float var19 = this.f_aK.get().intValue() / 100.0F;
-            int var20 = this.f_a.getWindow().getGuiScaledWidth();
-            int var21 = this.f_a.getWindow().getGuiScaledHeight();
+            int var20 = this.mc.getWindow().getGuiScaledWidth();
+            int var21 = this.mc.getWindow().getGuiScaledHeight();
             float var22 = var17 * var19;
             float var23 = var18 * var19;
             double var24 = this.f_aM.get() / 100.0;
@@ -2158,7 +2158,7 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
                   if (var68 >>> 24 >= 4) {
                      var33.pushMatrix();
                      var33.translate(18.0F, -3.5F);
-                     var1.text(this.f_a.font, Component.literal(b(var48)).setStyle(f_q), 0, 0, var68, false);
+                     var1.text(this.mc.font, Component.literal(b(var48)).setStyle(f_q), 0, 0, var68, false);
                      var33.popMatrix();
                   }
 
@@ -2184,7 +2184,7 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
 
    @Override
    public boolean a() {
-      return this.i() && this.f_aG.get();
+      return this.isActive() && this.f_aG.get();
    }
 
    @Override
@@ -2211,14 +2211,14 @@ public final class StorageEsp extends com.duelsenjoyer.client.module.Module impl
       double var11 = var1 + var7 / 2.0;
       double var13 = var11 < var5 / 3.0 ? var1 : (var11 > var5 * 2.0 / 3.0 ? var1 + var7 : var11);
       double var15 = var3 + var9 / 2.0 > var6 / 2.0 ? var3 + var9 : var3;
-      this.f_aM.e(Math.max(0.0, Math.min(100.0, var13 * 100.0 / Math.max(1, var5))));
-      this.f_aN.e(Math.max(0.0, Math.min(100.0, var15 * 100.0 / Math.max(1, var6))));
+      this.f_aM.set(Math.max(0.0, Math.min(100.0, var13 * 100.0 / Math.max(1, var5))));
+      this.f_aN.set(Math.max(0.0, Math.min(100.0, var15 * 100.0 / Math.max(1, var6))));
    }
 
    @Override
    public void d() {
-      this.f_aM.f();
-      this.f_aN.f();
+      this.f_aM.reset();
+      this.f_aN.reset();
    }
 
    @Override

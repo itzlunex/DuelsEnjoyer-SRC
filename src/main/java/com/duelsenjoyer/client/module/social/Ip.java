@@ -10,41 +10,41 @@ public final class Ip extends com.duelsenjoyer.client.module.Module {
 
    public Ip() {
       super(
-         com.duelsenjoyer.client.module.Category.f_g,
+         com.duelsenjoyer.client.module.Category.MISC,
          "ip",
          "IP",
          "Shows your own public IP - the one servers like 6b6t see when you connect. With the Proxy module on it shows the proxy's IP. The address stays on your screen and is never uploaded."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_n = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("refresh").c("Refresh").d("Look up your public IP again.").a(false).a(var1x -> {
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_n = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("refresh").title("Refresh").description("Look up your public IP again.").defaultValue(false).onChanged(var1x -> {
          if (var1x) {
             this.a(this.f_n);
             this.a();
          }
-      }).a());
-      this.f_o = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("copy").c("Copy").d("Copy the last looked-up IP to your clipboard.").a(false).a(var1x -> {
+      }).build());
+      this.f_o = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("copy").title("Copy").description("Copy the last looked-up IP to your clipboard.").defaultValue(false).onChanged(var1x -> {
          if (var1x) {
             this.a(this.f_o);
-            if (this.f_p != null && this.f_a.keyboardHandler != null) {
-               this.f_a.keyboardHandler.setClipboard(this.f_p);
-               this.a("Copied %s to clipboard.", this.f_p);
+            if (this.f_p != null && this.mc.keyboardHandler != null) {
+               this.mc.keyboardHandler.setClipboard(this.f_p);
+               this.info("Copied %s to clipboard.", this.f_p);
             } else {
                this.a("No IP yet - press Refresh first.");
             }
          }
-      }).a());
+      }).build());
    }
 
    @Override
-   public void g() {
-      if (this.f_l) {
+   public void onActivate() {
+      if (this.toggling) {
          this.a();
       }
    }
 
    private void a(com.duelsenjoyer.client.setting.Setting<Boolean> var1) {
       this.f_r = true;
-      var1.e(false);
+      var1.set(false);
       this.f_r = false;
    }
 

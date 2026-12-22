@@ -54,109 +54,109 @@ public final class PlayerTags extends com.duelsenjoyer.client.module.Module {
    private final ItemStack[] f_R = new ItemStack[6];
 
    public PlayerTags() {
-      super(com.duelsenjoyer.client.module.Category.f_e, "player-tags", "Clean info cards above players: health, absorption, ping, distance, totem pops and gear.");
+      super(com.duelsenjoyer.client.module.Category.VISUALS, "player-tags", "Clean info cards above players: health, absorption, ping, distance, totem pops and gear.");
       f_m = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Look");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Info");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Gear");
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a().b("range").d("Maximum distance in blocks for a card.").a(Integer.valueOf(128)).a(8, 512).b(16, 256).a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Look");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Info");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Gear");
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder().name("range").description("Maximum distance in blocks for a card.").defaultValue(Integer.valueOf(128)).range(8, 512).sliderRange(16, 256).build()
       );
-      this.f_q = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("self").d("Also show your own card in third person.").a(false).a());
-      this.f_r = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("mobs").d("Also show cards above mobs.").a(false).a());
-      this.f_s = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("invisible").d("Also show cards above invisible players.").a(true).a());
-      this.f_t = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("through-walls").d("Show cards even when the player is behind blocks.").a(true).a());
-      this.f_u = var2.a(new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("scale").d("Base size of the cards.").a(Double.valueOf(1.0)).a(0.4, 3.0).b(0.5, 2.0).a(2).c());
-      this.f_v = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("distance-scaling").d("Cards get smaller the further away the player is.").a(true).a());
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("min-scale")
-            .d("Smallest size far away (x scale).")
-            .a(Double.valueOf(0.55))
-            .a(0.2, 1.0)
-            .b(0.2, 1.0)
-            .a(2)
-            .a(() -> this.f_v.get())
-            .c()
+      this.f_q = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("self").description("Also show your own card in third person.").defaultValue(false).build());
+      this.f_r = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("mobs").description("Also show cards above mobs.").defaultValue(false).build());
+      this.f_s = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("invisible").description("Also show cards above invisible players.").defaultValue(true).build());
+      this.f_t = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("through-walls").description("Show cards even when the player is behind blocks.").defaultValue(true).build());
+      this.f_u = var2.add(new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("scale").description("Base size of the cards.").defaultValue(Double.valueOf(1.0)).range(0.4, 3.0).sliderRange(0.5, 2.0).decimalPlaces(2).build());
+      this.f_v = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("distance-scaling").description("Cards get smaller the further away the player is.").defaultValue(true).build());
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("min-scale")
+            .description("Smallest size far away (x scale).")
+            .defaultValue(Double.valueOf(0.55))
+            .range(0.2, 1.0)
+            .sliderRange(0.2, 1.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_v.get())
+            .build()
       );
-      this.f_x = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("max-scale")
-            .d("Largest size up close (x scale).")
-            .a(Double.valueOf(1.2))
-            .a(1.0, 2.5)
-            .b(1.0, 2.0)
-            .a(2)
-            .a(() -> this.f_v.get())
-            .c()
+      this.f_x = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("max-scale")
+            .description("Largest size up close (x scale).")
+            .defaultValue(Double.valueOf(1.2))
+            .range(1.0, 2.5)
+            .sliderRange(1.0, 2.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_v.get())
+            .build()
       );
-      this.f_y = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a().b("background").d("Opacity of the card background.").a(Integer.valueOf(72)).a(0, 100).b(0, 100).a()
+      this.f_y = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder().name("background").description("Opacity of the card background.").defaultValue(Integer.valueOf(72)).range(0, 100).sliderRange(0, 100).build()
       );
-      this.f_z = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("accent-line").d("Thin line in your theme colour along the card's top edge.").a(true).a());
-      this.f_A = var2.a(new com.duelsenjoyer.client.setting.ColorSetting.I_a().b("name-color").d("Name colour of everyone else.").a(245, 245, 245, 255).a());
-      this.f_B = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("target-highlight")
-            .d("Pulsing frame around the card of your current Kill Aura / Silent Aim target.")
-            .a(true)
-            .a()
+      this.f_z = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("accent-line").description("Thin line in your theme colour along the card's top edge.").defaultValue(true).build());
+      this.f_A = var2.add(new com.duelsenjoyer.client.setting.ColorSetting.Builder().name("name-color").description("Name colour of everyone else.").defaultValue(245, 245, 245, 255).build());
+      this.f_B = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("target-highlight")
+            .description("Pulsing frame around the card of your current Kill Aura / Silent Aim target.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_C = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a().b("target-color").d("Colour of the target frame.").a(255, 77, 94, 255).a(() -> this.f_B.get()).a()
+      this.f_C = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder().name("target-color").description("Colour of the target frame.").defaultValue(255, 77, 94, 255).visible(() -> this.f_B.get()).build()
       );
-      this.f_D = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("health-bar").d("Animated health bar with absorption.").a(true).a());
-      this.f_E = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("health-number").d("Health + absorption as a number next to the name.").a(true).a());
-      this.f_F = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("ping").d("Latency from the tab list.").a(true).a());
-      this.f_G = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("distance").d("Distance to you in blocks.").a(true).a());
-      this.f_H = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("totem-pops").d("Counts how many totems the player popped (resets on death).").a(true).a());
-      this.f_I = var4.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("gear"))
-                  .d("Which items are shown above the card."))
-               .a(PlayerTags.I_a.All))
-            .a()
+      this.f_D = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("health-bar").description("Animated health bar with absorption.").defaultValue(true).build());
+      this.f_E = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("health-number").description("Health + absorption as a number next to the name.").defaultValue(true).build());
+      this.f_F = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("ping").description("Latency from the tab list.").defaultValue(true).build());
+      this.f_G = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("distance").description("Distance to you in blocks.").defaultValue(true).build());
+      this.f_H = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("totem-pops").description("Counts how many totems the player popped (resets on death).").defaultValue(true).build());
+      this.f_I = var4.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("gear"))
+                  .description("Which items are shown above the card."))
+               .defaultValue(PlayerTags.I_a.All))
+            .build()
       );
-      this.f_J = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("durability")
-            .d("Small coloured durability bars under the items.")
-            .a(true)
-            .a(() -> this.f_I.get() != PlayerTags.I_a.None)
-            .a()
+      this.f_J = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("durability")
+            .description("Small coloured durability bars under the items.")
+            .defaultValue(true)
+            .visible(() -> this.f_I.get() != PlayerTags.I_a.None)
+            .build()
       );
-      this.f_K = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("gear-scale")
-            .d("Size of the item icons.")
-            .a(Double.valueOf(0.8))
-            .a(0.4, 1.5)
-            .b(0.4, 1.2)
-            .a(2)
-            .a(() -> this.f_I.get() != PlayerTags.I_a.None)
-            .c()
+      this.f_K = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("gear-scale")
+            .description("Size of the item icons.")
+            .defaultValue(Double.valueOf(0.8))
+            .range(0.4, 1.5)
+            .sliderRange(0.4, 1.2)
+            .decimalPlaces(2)
+            .visible(() -> this.f_I.get() != PlayerTags.I_a.None)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    public static boolean a(Entity var0) {
       PlayerTags var1 = f_m;
-      if (var1 != null && var1.i() && var0 instanceof LivingEntity var2 && var1.f_a.player != null && var1.a(var2)) {
+      if (var1 != null && var1.isActive() && var0 instanceof LivingEntity var2 && var1.mc.player != null && var1.a(var2)) {
          double var3 = var1.f_p.get().intValue();
-         return var1.f_a.player.distanceToSqr(var2) <= var3 * var3;
+         return var1.mc.player.distanceToSqr(var2) <= var3 * var3;
       } else {
          return false;
       }
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.a();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a();
    }
 
@@ -168,7 +168,7 @@ public final class PlayerTags extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean a(LivingEntity var1) {
-      if (var1 == this.f_a.player) {
+      if (var1 == this.mc.player) {
          return this.f_q.get();
       } else {
          return var1 instanceof Player ? !NickHider.a(var1) && !var1.isSpectator() && (this.f_s.get() || !var1.isInvisible()) : this.f_r.get() && var1 instanceof Mob;
@@ -176,18 +176,18 @@ public final class PlayerTags extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      if (this.f_a.level != null && this.f_a.player != null) {
-         if (this.f_a.level != this.f_N) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      if (this.mc.level != null && this.mc.player != null) {
+         if (this.mc.level != this.f_N) {
             this.a();
-            this.f_N = this.f_a.level;
+            this.f_N = this.mc.level;
          }
 
          this.f_P++;
          double var2 = (double)this.f_p.get().intValue() * this.f_p.get().intValue();
 
-         for (Entity var5 : this.f_a.level.entitiesForRendering()) {
-            if (var5 instanceof LivingEntity var6 && this.a(var6) && !(this.f_a.player.distanceToSqr(var6) > var2)) {
+         for (Entity var5 : this.mc.level.entitiesForRendering()) {
+            if (var5 instanceof LivingEntity var6 && this.a(var6) && !(this.mc.player.distanceToSqr(var6) > var2)) {
                PlayerTags.I_b var7 = this.f_L.get(var6.getId());
                if (var7 == null) {
                   var7 = new PlayerTags.I_b(var6);
@@ -212,7 +212,7 @@ public final class PlayerTags extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(PlayerTags.I_b var1, LivingEntity var2) {
-      String var3 = var2 == this.f_a.player && StreamerMode.a(var2) ? StreamerMode.b().getString() : var2.getName().getString();
+      String var3 = var2 == this.mc.player && StreamerMode.a(var2) ? StreamerMode.b().getString() : var2.getName().getString();
       if (var2 instanceof Player var4) {
          String var5 = NickHider.a(var4.getGameProfile().name());
          var3 = var5 == null ? var3 : var5;
@@ -224,11 +224,11 @@ public final class PlayerTags extends com.duelsenjoyer.client.module.Module {
       float var9 = var2.getHealth() + var2.getAbsorptionAmount();
       var1.f_g = this.f_E.get() ? a(var9) : "";
       var1.f_h = com.duelsenjoyer.client.util.Render2DUtil.d(var2.getHealth() / Math.max(1.0F, var2.getMaxHealth()));
-      var1.f_i = this.f_G.get() && var2 != this.f_a.player ? Math.round(this.f_a.player.distanceTo(var2)) + "m" : "";
+      var1.f_i = this.f_G.get() && var2 != this.mc.player ? Math.round(this.mc.player.distanceTo(var2)) + "m" : "";
       var1.f_j = "";
       var1.f_k = -4934464;
-      if (this.f_F.get() && var2 instanceof Player && this.f_a.getConnection() != null) {
-         PlayerInfo var10 = this.f_a.getConnection().getPlayerInfo(var2.getUUID());
+      if (this.f_F.get() && var2 instanceof Player && this.mc.getConnection() != null) {
+         PlayerInfo var10 = this.mc.getConnection().getPlayerInfo(var2.getUUID());
          if (var10 != null) {
             int var6 = var10.getLatency();
             var1.f_j = var6 + "ms";
@@ -253,22 +253,22 @@ public final class PlayerTags extends com.duelsenjoyer.client.module.Module {
       }
 
       var1.f_m = var1.f_j.isEmpty() ? 0 : var1.f_k;
-      var1.f_c = this.f_t.get() || var2 == this.f_a.player || this.f_a.player.hasLineOfSight(var2);
+      var1.f_c = this.f_t.get() || var2 == this.mc.player || this.mc.player.hasLineOfSight(var2);
    }
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_a.level != null && this.f_a.player != null && !this.f_L.isEmpty()) {
+      if (this.mc.level != null && this.mc.player != null && !this.f_L.isEmpty()) {
          long var2 = System.nanoTime();
          float var4 = this.f_O == 0L ? 0.016F : Math.min(0.1F, (float)(var2 - this.f_O) / 1.0E9F);
          this.f_O = var2;
-         boolean var5 = this.f_a.options.getCameraType().isFirstPerson();
+         boolean var5 = this.mc.options.getCameraType().isFirstPerson();
          this.f_Q = this.f_B.get() ? EspRenderHelper.a() : null;
          this.f_M.clear();
 
          for (PlayerTags.I_b var7 : this.f_L.values()) {
             LivingEntity var8 = var7.f_a;
-            boolean var9 = !var8.isRemoved() && this.f_P - var7.f_b <= 1L && var7.f_c && (var8 != this.f_a.player || !var5);
+            boolean var9 = !var8.isRemoved() && this.f_P - var7.f_b <= 1L && var7.f_c && (var8 != this.mc.player || !var5);
             var7.f_p = com.duelsenjoyer.client.util.Render2DUtil.a(var7.f_p, var9 ? 1.0F : 0.0F, var9 ? 9.0F : 14.0F, var4);
             float var10 = Math.max(1.0F, var8.getMaxHealth());
             float var11 = Math.max(0.0F, Math.min(1.0F, var8.getHealth() / var10));
@@ -386,7 +386,7 @@ public final class PlayerTags extends com.duelsenjoyer.client.module.Module {
 
       if (var2.f_e > 0) {
          var1.text(
-            this.f_a.font, com.duelsenjoyer.client.util.BadgeManager.a(var2.f_e), Math.round(var41), Math.round(var43), com.duelsenjoyer.client.util.Render2DUtil.a(-1, var3), false
+            this.mc.font, com.duelsenjoyer.client.util.BadgeManager.a(var2.f_e), Math.round(var41), Math.round(var43), com.duelsenjoyer.client.util.Render2DUtil.a(-1, var3), false
          );
          var41 += 12.0F;
       }

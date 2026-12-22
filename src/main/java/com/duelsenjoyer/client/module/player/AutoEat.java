@@ -21,54 +21,54 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public final class AutoEat extends com.duelsenjoyer.client.module.Module {
-   private final SettingGroup f_m = this.f_f.a();
+   private final SettingGroup f_m = this.settings.getDefaultGroup();
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_n = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("hunger")
-            .c("Eat at hunger")
-            .d("Eats when your food bar is at or below this (20 = full, 1 drumstick = 2). Below 18 you stop regenerating health, below 7 you can't sprint.")
-            .a(Integer.valueOf(16))
-            .a(1, 19)
-            .b(1, 19)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("hunger")
+            .title("Eat at hunger")
+            .description("Eats when your food bar is at or below this (20 = full, 1 drumstick = 2). Below 18 you stop regenerating health, below 7 you can't sprint.")
+            .defaultValue(Integer.valueOf(16))
+            .range(1, 19)
+            .sliderRange(1, 19)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_o = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("on-low-health")
-            .d("Also eats when your health is low and you are not full (eating keeps natural regeneration going).")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("on-low-health")
+            .description("Also eats when your health is low and you are not full (eating keeps natural regeneration going).")
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_p = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("health")
-            .d("Health (in half hearts, 20 = full) at or below which it eats.")
-            .a(Integer.valueOf(10))
-            .a(1, 19)
-            .b(1, 19)
-            .a(this.f_o::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("health")
+            .description("Health (in half hearts, 20 = full) at or below which it eats.")
+            .defaultValue(Integer.valueOf(10))
+            .range(1, 19)
+            .sliderRange(1, 19)
+            .visible(this.f_o::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<AutoEat.I_a> f_q = this.f_m
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("prefer"))
-                  .d(
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("prefer"))
+                  .description(
                      "Saturation = food that keeps you full longest. Hunger = food that fills the bar most. Least Valuable = weakest food first, saves the good stuff."
                   ))
-               .a(AutoEat.I_a.Saturation))
-            .a()
+               .defaultValue(AutoEat.I_a.Saturation))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<List<Item>> f_r = this.f_m
-      .a(
-         new com.duelsenjoyer.client.setting.ItemListSetting.I_a()
-            .b("blacklist")
-            .c("Never eat")
-            .d("Foods that are never eaten (bad effects, or items you want to keep for fights).")
-            .a(
+      .add(
+         new com.duelsenjoyer.client.setting.ItemListSetting.Builder()
+            .name("blacklist")
+            .title("Never eat")
+            .description("Foods that are never eaten (bad effects, or items you want to keep for fights).")
+            .defaultValue(
                Items.ROTTEN_FLESH,
                Items.SPIDER_EYE,
                Items.POISONOUS_POTATO,
@@ -79,39 +79,39 @@ public final class AutoEat extends com.duelsenjoyer.client.module.Module {
                Items.GOLDEN_APPLE,
                Items.ENCHANTED_GOLDEN_APPLE
             )
-            .a((java.util.function.Predicate<Item>)var0 -> var0.components().has(DataComponents.FOOD))
-            .a()
+            .filter((java.util.function.Predicate<Item>)var0 -> var0.components().has(DataComponents.FOOD))
+            .build()
       );
-   private final SettingGroup f_s = this.f_f.a("Behaviour");
+   private final SettingGroup f_s = this.settings.createGroup("Behaviour");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_t = this.f_s
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("from-inventory")
-            .d("If there is no food in your hotbar, temporarily swaps food from the inventory into your hand (and back).")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("from-inventory")
+            .description("If there is no food in your hotbar, temporarily swaps food from the inventory into your hand (and back).")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_u = this.f_s
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("pause-in-combat")
-            .d("Does not start eating while you are fighting (you hit or got hurt recently).")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("pause-in-combat")
+            .description("Does not start eating while you are fighting (you hit or got hurt recently).")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_v = this.f_s
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("combat-time")
-            .d("Seconds after the last hit (dealt or taken) that still count as combat.")
-            .a(Integer.valueOf(3))
-            .a(1, 30)
-            .b(1, 10)
-            .a(this.f_u::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("combat-time")
+            .description("Seconds after the last hit (dealt or taken) that still count as combat.")
+            .defaultValue(Integer.valueOf(3))
+            .range(1, 30)
+            .sliderRange(1, 10)
+            .visible(this.f_u::get)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_w = this.f_s
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("switch-back").d("Go back to the slot you had before eating.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("switch-back").description("Go back to the slot you had before eating.").defaultValue(true).build());
    private boolean f_x;
    private InteractionHand f_y;
    private int f_z = -1;
@@ -125,18 +125,18 @@ public final class AutoEat extends com.duelsenjoyer.client.module.Module {
    private int f_H = -100000;
 
    public AutoEat() {
-      super(com.duelsenjoyer.client.module.Category.f_c, "auto-eat", "Eats automatically when your hunger (or health) is low, then switches back to your previous item.");
+      super(com.duelsenjoyer.client.module.Category.PLAYER, "auto-eat", "Eats automatically when your hunger (or health) is low, then switches back to your previous item.");
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_x = false;
       this.f_z = -1;
       this.f_A = -1;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       if (this.f_x) {
          this.d();
       }
@@ -162,8 +162,8 @@ public final class AutoEat extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.MouseButtonEvent var1) {
-      if (var1.f_d == 1 && this.f_a.player != null && this.f_a.gui.screen() == null) {
-         Options var2 = this.f_a.options;
+      if (var1.f_d == 1 && this.mc.player != null && this.mc.gui.screen() == null) {
+         Options var2 = this.mc.options;
          boolean var3 = a(var2.keyUse, var1);
          boolean var4 = false;
 
@@ -185,7 +185,7 @@ public final class AutoEat extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.MouseScrollEvent var1) {
-      if (this.f_a.player != null && this.f_a.gui.screen() == null) {
+      if (this.mc.player != null && this.mc.gui.screen() == null) {
          this.f_H = this.f_E;
          if (this.f_x) {
             this.a(false);
@@ -194,27 +194,27 @@ public final class AutoEat extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(boolean var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       if (!var1) {
          this.f_z = -1;
       }
 
-      if (var2 != null && this.f_a.gameMode != null && var2.isUsingItem() && var2.getUseItem().has(DataComponents.FOOD)) {
-         this.f_a.gameMode.releaseUsingItem(var2);
+      if (var2 != null && this.mc.gameMode != null && var2.isUsingItem() && var2.getUseItem().has(DataComponents.FOOD)) {
+         this.mc.gameMode.releaseUsingItem(var2);
       }
 
       this.d();
    }
 
    private boolean b() {
-      return this.f_E - this.f_H < 20 || ClassO.a(this.f_a.options.keyUse) || ClassO.a(this.f_a.options.keyAttack);
+      return this.f_E - this.f_H < 20 || PlayerActionHelper.a(this.mc.options.keyUse) || PlayerActionHelper.a(this.mc.options.keyAttack);
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       this.f_E++;
-      if (var2 != null && this.f_a.gameMode != null) {
+      if (var2 != null && this.mc.gameMode != null) {
          if (var2.hurtTime > 0 && var2.getLastDamageSource() != null && var2.getLastDamageSource().getEntity() != null) {
             this.f_D = this.f_E;
          }
@@ -224,7 +224,7 @@ public final class AutoEat extends com.duelsenjoyer.client.module.Module {
          } else if (this.f_A != -1) {
             this.d(var2);
          } else if (--this.f_F <= 0
-            && this.f_a.gui.screen() == null
+            && this.mc.gui.screen() == null
             && !var2.isCreative()
             && !var2.isSpectator()
             && !var2.isUsingItem()
@@ -265,7 +265,7 @@ public final class AutoEat extends com.duelsenjoyer.client.module.Module {
                InventoryUtil.a(var2);
                this.f_y = InteractionHand.MAIN_HAND;
             } else {
-               if (!ClassO.a() || !InventoryUtil.a(var2, var3, ContainerInput.SWAP)) {
+               if (!PlayerActionHelper.a() || !InventoryUtil.a(var2, var3, ContainerInput.SWAP)) {
                   CombatTimingUtil.a(this);
                   return;
                }
@@ -288,8 +288,8 @@ public final class AutoEat extends com.duelsenjoyer.client.module.Module {
       } else {
          ItemStack var2 = var1.getItemInHand(this.f_y);
          boolean var3 = var2.has(DataComponents.FOOD) && !this.f_r.get().contains(var2.getItem());
-         if (var3 && (this.a(var1) || var1.isUsingItem()) && this.f_a.gui.screen() == null) {
-            com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyUse, true);
+         if (var3 && (this.a(var1) || var1.isUsingItem()) && this.mc.gui.screen() == null) {
+            com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyUse, true);
             if (!var1.isUsingItem()) {
                FoodProperties var4 = (FoodProperties)var2.get(DataComponents.FOOD);
                if (var4 == null || !var1.canEat(var4.canAlwaysEat())) {
@@ -297,7 +297,7 @@ public final class AutoEat extends com.duelsenjoyer.client.module.Module {
                   return;
                }
 
-               InteractionResult var5 = this.f_a.gameMode.useItem(var1, this.f_y);
+               InteractionResult var5 = this.mc.gameMode.useItem(var1, this.f_y);
                if (!var5.consumesAction()) {
                   this.d();
                }
@@ -310,12 +310,12 @@ public final class AutoEat extends com.duelsenjoyer.client.module.Module {
 
    private void d() {
       this.f_x = false;
-      boolean var1 = ClassO.a(this.f_a.options.keyUse);
-      com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyUse, var1);
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.gameMode != null) {
+      boolean var1 = PlayerActionHelper.a(this.mc.options.keyUse);
+      com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyUse, var1);
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.gameMode != null) {
          if (var2.isUsingItem() && !var1) {
-            this.f_a.gameMode.releaseUsingItem(var2);
+            this.mc.gameMode.releaseUsingItem(var2);
          }
 
          this.d(var2);
@@ -343,7 +343,7 @@ public final class AutoEat extends com.duelsenjoyer.client.module.Module {
          ItemStack var3 = var1.getInventory().getItem(var2);
          boolean var4 = var3.isEmpty() || var3.has(DataComponents.FOOD) || var3.is(Items.BOWL) || var3.is(Items.GLASS_BOTTLE);
          if (var4 && var1.getInventory().getItem(this.f_A).is(this.f_C)) {
-            if (!ClassO.a() || InventoryUtil.f_b.a() < 1) {
+            if (!PlayerActionHelper.a() || InventoryUtil.f_b.a() < 1) {
                return;
             }
 

@@ -30,131 +30,131 @@ public final class Crosshair extends com.duelsenjoyer.client.module.Module {
 
    public Crosshair() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "crosshair",
          "Custom Crosshair",
          "Paint your own pixel crosshair and place it anywhere on the screen. Theme colour, invert and outline."
       );
       f_m = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Colors");
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("open-editor")
-            .c("Open Crosshair Editor")
-            .d("Click to open the pixel editor: paint your crosshair and drag it to any spot on the screen.")
-            .a(false)
-            .a(var1x -> {
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Colors");
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("open-editor")
+            .title("Open Crosshair Editor")
+            .description("Click to open the pixel editor: paint your crosshair and drag it to any spot on the screen.")
+            .defaultValue(false)
+            .onChanged(var1x -> {
                if (var1x) {
-                  this.f_a.execute(() -> {
-                     this.w().e(false);
-                     this.f_a.gui.setScreen(new com.duelsenjoyer.client.gui.CrosshairEditorScreen(this.f_a.gui.screen(), this));
+                  this.mc.execute(() -> {
+                     this.w().set(false);
+                     this.mc.gui.setScreen(new com.duelsenjoyer.client.gui.CrosshairEditorScreen(this.mc.gui.screen(), this));
                   });
                }
             })
-            .a()
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.StringSetting.I_a()
-            .b("pixels")
-            .d("Your painted crosshair (edited in the pixel editor).")
-            .a(Crosshair.I_a.a("Cross gap", 15).d())
-            .a(() -> false)
-            .c()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.StringSetting.Builder()
+            .name("pixels")
+            .description("Your painted crosshair (edited in the pixel editor).")
+            .defaultValue(Crosshair.I_a.a("Cross gap", 15).d())
+            .visible(() -> false)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("pixel-size")
-            .d("Size of one painted pixel in real screen pixels (the same at every GUI scale).")
-            .a(Integer.valueOf(2))
-            .a(1, 6)
-            .b(1, 6)
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("pixel-size")
+            .description("Size of one painted pixel in real screen pixels (the same at every GUI scale).")
+            .defaultValue(Integer.valueOf(2))
+            .range(1, 6)
+            .sliderRange(1, 6)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("offset-x")
-            .d("Horizontal position in screen pixels from the centre (drag it in the editor).")
-            .a(Integer.valueOf(0))
-            .a(-8000, 8000)
-            .b(-200, 200)
-            .a(() -> false)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("offset-x")
+            .description("Horizontal position in screen pixels from the centre (drag it in the editor).")
+            .defaultValue(Integer.valueOf(0))
+            .range(-8000, 8000)
+            .sliderRange(-200, 200)
+            .visible(() -> false)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("offset-y")
-            .d("Vertical position in screen pixels from the centre (drag it in the editor).")
-            .a(Integer.valueOf(0))
-            .a(-8000, 8000)
-            .b(-200, 200)
-            .a(() -> false)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("offset-y")
+            .description("Vertical position in screen pixels from the centre (drag it in the editor).")
+            .defaultValue(Integer.valueOf(0))
+            .range(-8000, 8000)
+            .sliderRange(-200, 200)
+            .visible(() -> false)
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("reset-position")
-            .d("Click to put the crosshair back into the centre of the screen.")
-            .a(false)
-            .a(() -> this.f_q.get() != 0 || this.f_r.get() != 0)
-            .a(var1x -> {
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("reset-position")
+            .description("Click to put the crosshair back into the centre of the screen.")
+            .defaultValue(false)
+            .visible(() -> this.f_q.get() != 0 || this.f_r.get() != 0)
+            .onChanged(var1x -> {
                if (var1x) {
-                  this.f_a.execute(() -> {
-                     this.x().e(false);
+                  this.mc.execute(() -> {
+                     this.x().set(false);
                      this.a(0, 0);
                   });
                }
             })
-            .a()
+            .build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("invert")
-            .d("Inverts the colours behind the crosshair like the vanilla one - always readable on any background.")
-            .a(false)
-            .a()
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("invert")
+            .description("Inverts the colours behind the crosshair like the vanilla one - always readable on any background.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_w = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("outline")
-            .d("Dark outline so the crosshair is visible on bright blocks.")
-            .a(true)
-            .a(() -> !this.f_v.get())
-            .a()
+      this.f_w = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("outline")
+            .description("Dark outline so the crosshair is visible on bright blocks.")
+            .defaultValue(true)
+            .visible(() -> !this.f_v.get())
+            .build()
       );
-      this.f_t = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("color-mode"))
-                     .d("Theme = your GUI accent colour (match theme). Custom = the colour below."))
-                  .a(Crosshair.I_b.Theme))
-               .a(() -> !this.f_v.get()))
-            .a()
+      this.f_t = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("color-mode"))
+                     .description("Theme = your GUI accent colour (match theme). Custom = the colour below."))
+                  .defaultValue(Crosshair.I_b.Theme))
+               .visible(() -> !this.f_v.get()))
+            .build()
       );
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("color")
-            .d("Crosshair colour (Custom).")
-            .a(255, 255, 255, 255)
-            .a(() -> !this.f_v.get() && this.f_t.get() == Crosshair.I_b.Custom)
-            .a()
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("color")
+            .description("Crosshair colour (Custom).")
+            .defaultValue(255, 255, 255, 255)
+            .visible(() -> !this.f_v.get() && this.f_t.get() == Crosshair.I_b.Custom)
+            .build()
       );
-      this.f_x = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("target-color")
-            .d("Changes colour while you aim at a living entity or Kill Aura / Silent Aim has a target.")
-            .a(true)
-            .a(() -> !this.f_v.get())
-            .a()
+      this.f_x = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("target-color")
+            .description("Changes colour while you aim at a living entity or Kill Aura / Silent Aim has a target.")
+            .defaultValue(true)
+            .visible(() -> !this.f_v.get())
+            .build()
       );
-      this.f_y = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("enemy-color")
-            .d("Colour while aiming at an enemy or mob.")
-            .a(255, 77, 94, 255)
-            .a(() -> !this.f_v.get() && this.f_x.get())
-            .a()
+      this.f_y = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("enemy-color")
+            .description("Colour while aiming at an enemy or mob.")
+            .defaultValue(255, 77, 94, 255)
+            .visible(() -> !this.f_v.get() && this.f_x.get())
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    private com.duelsenjoyer.client.setting.Setting<Boolean> w() {
@@ -167,7 +167,7 @@ public final class Crosshair extends com.duelsenjoyer.client.module.Module {
 
    public static boolean a() {
       Crosshair var0 = f_m;
-      return var0 != null && var0.i();
+      return var0 != null && var0.isActive();
    }
 
    public Crosshair.I_a b() {
@@ -183,7 +183,7 @@ public final class Crosshair extends com.duelsenjoyer.client.module.Module {
    public void a(Crosshair.I_a var1) {
       this.f_D = var1.c();
       this.f_C = var1.d();
-      this.f_o.e(this.f_C);
+      this.f_o.set(this.f_C);
    }
 
    public int c() {
@@ -191,7 +191,7 @@ public final class Crosshair extends com.duelsenjoyer.client.module.Module {
    }
 
    public void a(int var1) {
-      this.f_p.e(Math.max(1, Math.min(6, var1)));
+      this.f_p.set(Math.max(1, Math.min(6, var1)));
    }
 
    public int d() {
@@ -203,8 +203,8 @@ public final class Crosshair extends com.duelsenjoyer.client.module.Module {
    }
 
    public void a(int var1, int var2) {
-      this.f_q.e(Math.max(-8000, Math.min(8000, var1)));
-      this.f_r.e(Math.max(-8000, Math.min(8000, var2)));
+      this.f_q.set(Math.max(-8000, Math.min(8000, var1)));
+      this.f_r.set(Math.max(-8000, Math.min(8000, var2)));
    }
 
    public int t() {
@@ -226,18 +226,18 @@ public final class Crosshair extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_z = 0.0F;
       this.f_B = 0L;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null
-         && this.f_a.options.getCameraType().isFirstPerson()
+         && this.mc.options.getCameraType().isFirstPerson()
          && !var2.isSpectator()
-         && !(this.f_a.gui.screen() instanceof com.duelsenjoyer.client.gui.CrosshairEditorScreen)) {
+         && !(this.mc.gui.screen() instanceof com.duelsenjoyer.client.gui.CrosshairEditorScreen)) {
          long var3 = System.nanoTime();
          float var5 = this.f_B == 0L ? 0.016F : Math.min(0.1F, (float)(var3 - this.f_B) / 1.0E9F);
          this.f_B = var3;
@@ -249,10 +249,10 @@ public final class Crosshair extends com.duelsenjoyer.client.module.Module {
 
          this.f_z = com.duelsenjoyer.client.util.Render2DUtil.a(this.f_z, var7 != 0 ? 1.0F : 0.0F, 14.0F, var5);
          int var8 = this.f_z > 0.001F ? com.duelsenjoyer.client.util.Render2DUtil.a(var6, this.f_A, this.f_z) : var6;
-         int var9 = this.f_a.getWindow().getWidth();
-         int var10 = this.f_a.getWindow().getHeight();
+         int var9 = this.mc.getWindow().getWidth();
+         int var10 = this.mc.getWindow().getHeight();
          int[] var11 = this.b(var9, var10);
-         a(var1.f_a, this.b(), var11[0], var11[1], this.f_a.getWindow().getGuiScale(), this.f_p.get(), var8, this.v(), this.f_v.get());
+         a(var1.f_a, this.b(), var11[0], var11[1], this.mc.getWindow().getGuiScale(), this.f_p.get(), var8, this.v(), this.f_v.get());
       }
    }
 
@@ -296,7 +296,7 @@ public final class Crosshair extends com.duelsenjoyer.client.module.Module {
 
    private int y() {
       if (this.f_x.get() && !this.f_v.get()) {
-         net.minecraft.world.entity.Entity var1 = this.f_a.crosshairPickEntity;
+         net.minecraft.world.entity.Entity var1 = this.mc.crosshairPickEntity;
          if (!(var1 instanceof LivingEntity) || !var1.isAlive()) {
             var1 = EspRenderHelper.a();
             if (var1 == null) {

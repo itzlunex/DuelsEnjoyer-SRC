@@ -35,111 +35,111 @@ public final class SafeSpots extends com.duelsenjoyer.client.module.Module {
    private ClientLevel f_H;
 
    public SafeSpots() {
-      super(com.duelsenjoyer.client.module.Category.f_e, "safe-spots", "Shows nearby holes to hide in as clean glowing floor plates, coloured by how safe they are.");
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Look");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Colors");
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a().b("range").d("How far around you holes are searched.").a(Integer.valueOf(8)).a(2, 24).b(2, 16).a()
+      super(com.duelsenjoyer.client.module.Category.VISUALS, "safe-spots", "Shows nearby holes to hide in as clean glowing floor plates, coloured by how safe they are.");
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Look");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Colors");
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder().name("range").description("How far around you holes are searched.").defaultValue(Integer.valueOf(8)).range(2, 24).sliderRange(2, 16).build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("vertical-range")
-            .d("How many blocks up and down holes are searched.")
-            .a(Integer.valueOf(4))
-            .a(1, 12)
-            .b(1, 8)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("vertical-range")
+            .description("How many blocks up and down holes are searched.")
+            .defaultValue(Integer.valueOf(4))
+            .range(1, 12)
+            .sliderRange(1, 8)
+            .build()
       );
-      this.f_p = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("single-holes").d("Shows 1x1 holes.").a(true).a());
-      this.f_q = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("double-holes").d("Shows 2x2 holes.").a(true).a());
-      this.f_r = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-semi").d("Also shows holes where some walls are not blast resistant.").a(true).a());
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("refresh-ticks")
-            .d("Ticks between searches (20 = once a second).")
-            .a(Integer.valueOf(4))
-            .a(1, 40)
-            .b(1, 20)
-            .a()
+      this.f_p = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("single-holes").description("Shows 1x1 holes.").defaultValue(true).build());
+      this.f_q = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("double-holes").description("Shows 2x2 holes.").defaultValue(true).build());
+      this.f_r = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-semi").description("Also shows holes where some walls are not blast resistant.").defaultValue(true).build());
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("refresh-ticks")
+            .description("Ticks between searches (20 = once a second).")
+            .defaultValue(Integer.valueOf(4))
+            .range(1, 40)
+            .sliderRange(1, 20)
+            .build()
       );
-      this.f_t = var1.a(new com.duelsenjoyer.client.setting.IntSetting.I_a().b("max-holes").d("Most holes shown at once.").a(Integer.valueOf(48)).a(4, 256).b(4, 128).a());
-      this.f_u = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("style"))
-                  .d("Gradient = walls that fade upwards. Lines = stacked fading outlines. Flat = only the floor plate."))
-               .a(SafeSpots.I_d.Gradient))
-            .a()
+      this.f_t = var1.add(new com.duelsenjoyer.client.setting.IntSetting.Builder().name("max-holes").description("Most holes shown at once.").defaultValue(Integer.valueOf(48)).range(4, 256).sliderRange(4, 128).build());
+      this.f_u = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("style"))
+                  .description("Gradient = walls that fade upwards. Lines = stacked fading outlines. Flat = only the floor plate."))
+               .defaultValue(SafeSpots.I_d.Gradient))
+            .build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("height")
-            .d("How high the walls reach in blocks.")
-            .a(Double.valueOf(0.5))
-            .a(0.1, 2.0)
-            .b(0.1, 2.0)
-            .a(2)
-            .a(() -> this.f_u.get() != SafeSpots.I_d.Flat)
-            .c()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("height")
+            .description("How high the walls reach in blocks.")
+            .defaultValue(Double.valueOf(0.5))
+            .range(0.1, 2.0)
+            .sliderRange(0.1, 2.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_u.get() != SafeSpots.I_d.Flat)
+            .build()
       );
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("fill-opacity")
-            .d("Strength of the floor and walls in percent.")
-            .a(Integer.valueOf(35))
-            .a(0, 100)
-            .b(0, 100)
-            .a()
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("fill-opacity")
+            .description("Strength of the floor and walls in percent.")
+            .defaultValue(Integer.valueOf(35))
+            .range(0, 100)
+            .sliderRange(0, 100)
+            .build()
       );
-      this.f_x = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("outline").d("Draws a crisp line around the floor.").a(true).a());
-      this.f_y = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("through-walls").d("Holes stay visible behind blocks.").a(false).a());
-      this.f_z = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("highlight-own").d("The hole you stand in glows brighter and pulses.").a(true).a());
-      this.f_A = var3.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("color-mode"))
-                  .d("Theme = bedrock holes in your accent colour, obsidian holes in your second accent. Safety = the colours below."))
-               .a(SafeSpots.I_a.Theme))
-            .a()
+      this.f_x = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("outline").description("Draws a crisp line around the floor.").defaultValue(true).build());
+      this.f_y = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("through-walls").description("Holes stay visible behind blocks.").defaultValue(false).build());
+      this.f_z = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("highlight-own").description("The hole you stand in glows brighter and pulses.").defaultValue(true).build());
+      this.f_A = var3.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("color-mode"))
+                  .description("Theme = bedrock holes in your accent colour, obsidian holes in your second accent. Safety = the colours below."))
+               .defaultValue(SafeSpots.I_a.Theme))
+            .build()
       );
-      this.f_B = var3.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("bedrock-color")
-            .d("Holes made only of bedrock.")
-            .a(70, 255, 140, 255)
-            .a(() -> this.f_A.get() == SafeSpots.I_a.Safety)
-            .a()
+      this.f_B = var3.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("bedrock-color")
+            .description("Holes made only of bedrock.")
+            .defaultValue(70, 255, 140, 255)
+            .visible(() -> this.f_A.get() == SafeSpots.I_a.Safety)
+            .build()
       );
-      this.f_C = var3.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("safe-color")
-            .d("Holes made of obsidian or other blast resistant blocks.")
-            .a(255, 205, 70, 255)
-            .a(() -> this.f_A.get() == SafeSpots.I_a.Safety)
-            .a()
+      this.f_C = var3.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("safe-color")
+            .description("Holes made of obsidian or other blast resistant blocks.")
+            .defaultValue(255, 205, 70, 255)
+            .visible(() -> this.f_A.get() == SafeSpots.I_a.Safety)
+            .build()
       );
-      this.f_D = var3.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a().b("semi-color").d("Holes where some walls can be blown up.").a(255, 80, 90, 255).a(() -> this.f_r.get()).a()
+      this.f_D = var3.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder().name("semi-color").description("Holes where some walls can be blown up.").defaultValue(255, 80, 90, 255).visible(() -> this.f_r.get()).build()
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_E.clear();
       this.f_F = 0;
       this.f_G = 0L;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_E.clear();
       this.f_H = null;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      ClientLevel var2 = this.f_a.level;
-      if (var2 != null && this.f_a.player != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      ClientLevel var2 = this.mc.level;
+      if (var2 != null && this.mc.player != null) {
          if (var2 != this.f_H) {
             this.f_H = var2;
             this.f_E.clear();
@@ -149,7 +149,7 @@ public final class SafeSpots extends com.duelsenjoyer.client.module.Module {
          if (--this.f_F <= 0) {
             this.f_F = this.f_s.get();
             List<com.duelsenjoyer.client.util.HoleUtil.I_a> var3 = com.duelsenjoyer.client.util.HoleUtil.a(
-               var2, this.f_a.player.blockPosition(), this.f_n.get(), this.f_o.get(), this.f_p.get(), this.f_q.get(), !this.f_r.get(), this.f_t.get()
+               var2, this.mc.player.blockPosition(), this.f_n.get(), this.f_o.get(), this.f_p.get(), this.f_q.get(), !this.f_r.get(), this.f_t.get()
             );
             ObjectIterator var4 = this.f_E.values().iterator();
 
@@ -199,7 +199,7 @@ public final class SafeSpots extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderWorldEvent var1) {
-      if (!this.f_E.isEmpty() && this.f_a.player != null) {
+      if (!this.f_E.isEmpty() && this.mc.player != null) {
          long var2 = System.nanoTime();
          float var4 = this.f_G == 0L ? 0.016F : Math.min(0.1F, (float)(var2 - this.f_G) / 1.0E9F);
          this.f_G = var2;
@@ -211,7 +211,7 @@ public final class SafeSpots extends com.duelsenjoyer.client.module.Module {
          boolean var12 = this.f_x.get();
          boolean var13 = this.f_z.get();
          double var14 = this.f_n.get().intValue() + 1.0;
-         Vec3 var16 = com.duelsenjoyer.client.util.Render3DUtil.b(this.f_a.player, var1.f_c);
+         Vec3 var16 = com.duelsenjoyer.client.util.Render3DUtil.b(this.mc.player, var1.f_c);
          ObjectIterator var17 = this.f_E.values().iterator();
 
          while (var17.hasNext()) {

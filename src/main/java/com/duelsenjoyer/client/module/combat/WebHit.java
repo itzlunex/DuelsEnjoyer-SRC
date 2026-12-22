@@ -27,32 +27,32 @@ public final class WebHit extends com.duelsenjoyer.client.module.Module {
 
    public WebHit() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "web-hit",
          "Web Hit",
          "Hit enemies through cobwebs, tall grass, flowers and other blocks you can walk through, as if they were not there. A plain vanilla click: aim at the enemy, no head turn, no extra packets. Solid blocks still stop the hit."
       );
       f_n = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-with-weapon")
-            .c("Only With Weapon")
-            .d("Only while you hold a sword, axe, mace, spear or trident, so you can still mine with tools.")
-            .a(false)
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-with-weapon")
+            .title("Only With Weapon")
+            .description("Only while you hold a sword, axe, mace, spear or trident, so you can still mine with tools.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("stop-mining")
-            .c("Don't Mine When Enemy Behind")
-            .d("While you hold attack, the block in front is not mined when an enemy stands behind it.")
-            .a(true)
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("stop-mining")
+            .title("Don't Mine When Enemy Behind")
+            .description("While you hold attack, the block in front is not mined when an enemy stands behind it.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_q = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("players").c("Players").d("Hit players through webs and grass (never friends).").a(true).a());
-      this.f_r = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("mobs").c("Mobs").d("Also hit mobs through webs and grass.").a(true).a());
-      this.f_j = false;
+      this.f_q = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("players").title("Players").description("Hit players through webs and grass (never friends).").defaultValue(true).build());
+      this.f_r = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("mobs").title("Mobs").description("Also hit mobs through webs and grass.").defaultValue(true).build());
+      this.chatFeedback = false;
    }
 
    private static WebHit a() {
@@ -81,7 +81,7 @@ public final class WebHit extends com.duelsenjoyer.client.module.Module {
 
    private static EntityHitResult d(HitResult var0) {
       WebHit var1 = a();
-      return var1 != null && var1.i() && f_m.player != null && (!var1.f_o.get() || CrystalHelper.b(f_m.player.getMainHandItem()))
+      return var1 != null && var1.isActive() && f_m.player != null && (!var1.f_o.get() || CrystalHelper.b(f_m.player.getMainHandItem()))
          ? a(var0, var1.f_q.get(), var1.f_r.get())
          : null;
    }

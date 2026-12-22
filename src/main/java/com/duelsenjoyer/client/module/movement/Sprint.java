@@ -8,58 +8,58 @@ import net.minecraft.world.effect.MobEffects;
 
 public final class Sprint extends com.duelsenjoyer.client.module.Module {
    private static Sprint f_m;
-   private final SettingGroup f_n = this.f_f.a();
+   private final SettingGroup f_n = this.settings.getDefaultGroup();
    private final Setting<Sprint.I_a> f_o = this.f_n
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("mode"))
-                  .d("Legit: only while walking forward, with every vanilla rule. Omni: in every direction the client allows."))
-               .a(Sprint.I_a.Legit))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("mode"))
+                  .description("Legit: only while walking forward, with every vanilla rule. Omni: in every direction the client allows."))
+               .defaultValue(Sprint.I_a.Legit))
+            .build()
       );
    private final Setting<Boolean> f_p = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("keep-sprint-after-hits")
-            .d("Sprints again on the very next tick after you hit something. Off: waits a moment first, like a W-tap.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("keep-sprint-after-hits")
+            .description("Sprints again on the very next tick after you hit something. Off: waits a moment first, like a W-tap.")
+            .defaultValue(true)
+            .build()
       );
    private final RangeSetting f_q = this.f_n
-      .a(
-         new RangeSetting.I_a()
-            .b("hit-pause")
-            .d("Ticks to wait before sprinting again after a hit (20 ticks = 1 second), random inside the span.")
-            .a(3.0, 5.0)
-            .b(1.0, 20.0)
-            .c(1.0, 10.0)
-            .a("ticks")
-            .a(() -> !this.f_p.get())
-            .a()
+      .add(
+         new RangeSetting.Builder()
+            .name("hit-pause")
+            .description("Ticks to wait before sprinting again after a hit (20 ticks = 1 second), random inside the span.")
+            .defaultValue(3.0, 5.0)
+            .range(1.0, 20.0)
+            .sliderRange(1.0, 10.0)
+            .unit("ticks")
+            .visible(() -> !this.f_p.get())
+            .build()
       );
    private final Setting<Boolean> f_r = this.f_n
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("pause-while-sneaking").d("Does not start sprinting while you sneak.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("pause-while-sneaking").description("Does not start sprinting while you sneak.").defaultValue(true).build());
    private int f_s;
 
    public Sprint() {
-      super(com.duelsenjoyer.client.module.Category.f_d, "sprint", "Sprints automatically. Respects hunger, blindness, items in use and walls.");
-      this.f_j = false;
+      super(com.duelsenjoyer.client.module.Category.MOVEMENT, "sprint", "Sprints automatically. Respects hunger, blindness, items in use and walls.");
+      this.chatFeedback = false;
       f_m = this;
    }
 
    public static boolean a() {
-      return f_m != null && f_m.i() && f_m.f_o.get() == Sprint.I_a.Omni;
+      return f_m != null && f_m.isActive() && f_m.f_o.get() == Sprint.I_a.Omni;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_s = 0;
    }
 
    @Override
-   public void h() {
-      LocalPlayer var1 = this.f_a.player;
-      if (var1 != null && var1.isSprinting() && !this.f_a.options.keySprint.isDown()) {
+   public void onDeactivate() {
+      LocalPlayer var1 = this.mc.player;
+      if (var1 != null && var1.isSprinting() && !this.mc.options.keySprint.isDown()) {
          var1.setSprinting(false);
       }
    }
@@ -67,13 +67,13 @@ public final class Sprint extends com.duelsenjoyer.client.module.Module {
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.AttackEntityEvent var1) {
       if (!this.f_p.get()) {
-         this.f_s = this.f_q.e();
+         this.f_s = this.f_q.randomInt();
       }
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null && var2.input != null) {
          if (this.f_s > 0) {
             this.f_s--;

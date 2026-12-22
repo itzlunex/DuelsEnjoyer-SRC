@@ -157,270 +157,270 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
 
    public AutoTrap() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "auto-trap",
          "Auto Trap",
          "Boxes an enemy in with obsidian: walls at feet and head height, roof and floor. Runs by itself: every enemy in range is boxed automatically, the server head flicks to each block (also through players)."
       );
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Box");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Cobwebs");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Placement");
-      com.duelsenjoyer.client.setting.SettingGroup var5 = this.f_f.a("Blocks");
-      com.duelsenjoyer.client.setting.SettingGroup var6 = this.f_f.a("Render");
-      this.f_m = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("target"))
-                     .c("Target"))
-                  .d("Which enemy is boxed: the nearest, the one with the lowest health or the one closest to your crosshair."))
-               .a(AutoTrap.I_f.Nearest))
-            .a()
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Box");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Cobwebs");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Placement");
+      com.duelsenjoyer.client.setting.SettingGroup var5 = this.settings.createGroup("Blocks");
+      com.duelsenjoyer.client.setting.SettingGroup var6 = this.settings.createGroup("Render");
+      this.f_m = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("target"))
+                     .title("Target"))
+                  .description("Which enemy is boxed: the nearest, the one with the lowest health or the one closest to your crosshair."))
+               .defaultValue(AutoTrap.I_f.Nearest))
+            .build()
       );
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("trap-range")
-            .c("Target Range")
-            .d("Enemies this close to your eyes (blocks, to their hitbox) are trapped. Up to 3 the whole box is in reach.")
-            .a(Double.valueOf(3.0))
-            .a(1.0, 5.0)
-            .b(1.0, 5.0)
-            .a(1)
-            .c()
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("trap-range")
+            .title("Target Range")
+            .description("Enemies this close to your eyes (blocks, to their hitbox) are trapped. Up to 3 the whole box is in reach.")
+            .defaultValue(Double.valueOf(3.0))
+            .range(1.0, 5.0)
+            .sliderRange(1.0, 5.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_o = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("activation"))
-                     .c("Activation"))
-                  .d("Always = traps while the module is on. Holding Block = only while you hold obsidian (or another trap block) in your main hand."))
-               .a(AutoTrap.I_a.Always))
-            .a()
+      this.f_o = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("activation"))
+                     .title("Activation"))
+                  .description("Always = traps while the module is on. Holding Block = only while you hold obsidian (or another trap block) in your main hand."))
+               .defaultValue(AutoTrap.I_a.Always))
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("disable-when-done")
-            .c("Auto Disable")
-            .d(
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("disable-when-done")
+            .title("Auto Disable")
+            .description(
                "Turns itself off when the box is complete or there is no target (one press = one trap). Off = stays on and traps every enemy that comes into range by itself, re-placing broken blocks."
             )
-            .a(false)
-            .a()
+            .defaultValue(false)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("pause-while-using")
-            .c("Pause While Using")
-            .d("Does not place while you eat, drink, block or draw a bow.")
-            .a(true)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("pause-while-using")
+            .title("Pause While Using")
+            .description("Does not place while you eat, drink, block or draw a bow.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_r = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("roof").c("Roof").d("Also covers the block above the head (stops jumping / pearling up).").a(true).a()
+      this.f_r = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("roof").title("Roof").description("Also covers the block above the head (stops jumping / pearling up).").defaultValue(true).build()
       );
-      this.f_s = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("roof-first")
-            .c("Roof First")
-            .d("Places the roof before the walls. Off = walls first, roof last.")
-            .a(false)
-            .a(this.f_r::get)
-            .a()
+      this.f_s = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("roof-first")
+            .title("Roof First")
+            .description("Places the roof before the walls. Off = walls first, roof last.")
+            .defaultValue(false)
+            .visible(this.f_r::get)
+            .build()
       );
-      this.f_t = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("floor").c("Floor").d("Also fills the block under the feet if it is open.").a(true).a());
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("prefer-escape-cells")
-            .c("Prefer Escape Cells")
-            .d("Closes the side the target is walking towards first.")
-            .a(true)
-            .a()
+      this.f_t = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("floor").title("Floor").description("Also fills the block under the feet if it is open.").defaultValue(true).build());
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("prefer-escape-cells")
+            .title("Prefer Escape Cells")
+            .description("Closes the side the target is walking towards first.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("rtpqueue-trap")
-            .c("RTPQueue Trap")
-            .d(
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("rtpqueue-trap")
+            .title("RTPQueue Trap")
+            .description(
                "For the RTP queue, where you both spawn on the same block: builds the box around both of you, so the enemy is locked in with you. Holds you still and jumps for the roof by itself while it builds."
             )
-            .a(false)
-            .a()
+            .defaultValue(false)
+            .build()
       );
-      this.f_w = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("cobweb-first")
-            .c("Cobwebs")
-            .d(
+      this.f_w = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("cobweb-first")
+            .title("Cobwebs")
+            .description(
                "Also places cobwebs into the enemy (needs cobwebs in your hotbar; without any only the box is built). When they go in: Cobweb Order below. Place Mode Flick is recommended: Legit often cannot see every wall around a moving enemy."
             )
-            .a(false)
-            .a()
+            .defaultValue(false)
+            .build()
       );
-      this.f_x = var3.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                           .b("cobweb-order"))
-                        .c("Cobweb Order"))
-                     .d(
+      this.f_x = var3.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                           .name("cobweb-order"))
+                        .title("Cobweb Order"))
+                     .description(
                         "First = cobwebs into the enemy first, the box once they are stuck. After Box = the box first, then cobwebs into the enemy inside it. RTPQueue Trap always builds the box first and then places two cobwebs (feet and head)."
                      ))
-                  .a(AutoTrap.I_h.First))
-               .a(this.f_w::get))
-            .a()
+                  .defaultValue(AutoTrap.I_h.First))
+               .visible(this.f_w::get))
+            .build()
       );
-      this.f_y = var3.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                           .b("cobweb-height"))
-                        .c("Cobweb Height"))
-                     .d("Feet = one cobweb at the feet (fastest). Body = feet and head."))
-                  .a(AutoTrap.I_g.Body))
-               .a(this.f_w::get))
-            .a()
+      this.f_y = var3.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                           .name("cobweb-height"))
+                        .title("Cobweb Height"))
+                     .description("Feet = one cobweb at the feet (fastest). Body = feet and head."))
+                  .defaultValue(AutoTrap.I_g.Body))
+               .visible(this.f_w::get))
+            .build()
       );
-      this.f_z = var4.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("place-mode"))
-                     .c("Place Mode"))
-                  .d(
+      this.f_z = var4.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("place-mode"))
+                     .title("Place Mode"))
+                  .description(
                      "Flick = flicks the server head to any support face in reach and places, also through players and behind blocks. Legit = only faces that point at you and are visible."
                   ))
-               .a(AutoTrap.I_c.Flick))
-            .a()
+               .defaultValue(AutoTrap.I_c.Flick))
+            .build()
       );
-      this.f_A = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("click-range")
-            .c("Place Range")
-            .d("Max distance from your eyes to the clicked block. 4.5 is vanilla reach. Flick goes a bit further only when a wall cannot be closed otherwise.")
-            .a(Double.valueOf(4.5))
-            .a(2.0, 4.5)
-            .b(2.0, 4.5)
-            .a(2)
-            .c()
+      this.f_A = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("click-range")
+            .title("Place Range")
+            .description("Max distance from your eyes to the clicked block. 4.5 is vanilla reach. Flick goes a bit further only when a wall cannot be closed otherwise.")
+            .defaultValue(Double.valueOf(4.5))
+            .range(2.0, 4.5)
+            .sliderRange(2.0, 4.5)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_B = var4.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("burst")
-            .c("Blocks Per Tick")
-            .d("How many blocks Flick places in a single tick. 9 = walls of a normal box at once.")
-            .a(Integer.valueOf(9))
-            .a(1, 20)
-            .b(1, 20)
-            .a(() -> this.f_z.get() == AutoTrap.I_c.Flick)
-            .a()
+      this.f_B = var4.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("burst")
+            .title("Blocks Per Tick")
+            .description("How many blocks Flick places in a single tick. 9 = walls of a normal box at once.")
+            .defaultValue(Integer.valueOf(9))
+            .range(1, 20)
+            .sliderRange(1, 20)
+            .visible(() -> this.f_z.get() == AutoTrap.I_c.Flick)
+            .build()
       );
-      this.f_C = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("packet-limit")
-            .c("Packet Limit")
-            .d("Never more than 9 blocks in 0.3 seconds: Paper servers ignore everything above that. Off = faster on servers without this limit.")
-            .a(true)
-            .a()
+      this.f_C = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("packet-limit")
+            .title("Packet Limit")
+            .description("Never more than 9 blocks in 0.3 seconds: Paper servers ignore everything above that. Off = faster on servers without this limit.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_D = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("strict-fallback")
-            .c("Strict Fallback")
-            .d("If the server undoes most of the blocks, places one block per tick with an exact rotation for 30 minutes.")
-            .a(true)
-            .a(() -> this.f_z.get() == AutoTrap.I_c.Flick)
-            .a()
+      this.f_D = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("strict-fallback")
+            .title("Strict Fallback")
+            .description("If the server undoes most of the blocks, places one block per tick with an exact rotation for 30 minutes.")
+            .defaultValue(true)
+            .visible(() -> this.f_z.get() == AutoTrap.I_c.Flick)
+            .build()
       );
-      this.f_E = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("jump-for-roof")
-            .c("Jump For Roof")
-            .d("Jumps by itself when the roof cannot be placed from the ground. If a jump is not enough, it puts one block under you.")
-            .a(true)
-            .a(this.f_r::get)
-            .a()
+      this.f_E = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("jump-for-roof")
+            .title("Jump For Roof")
+            .description("Jumps by itself when the roof cannot be placed from the ground. If a jump is not enough, it puts one block under you.")
+            .defaultValue(true)
+            .visible(this.f_r::get)
+            .build()
       );
-      this.f_F = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("step-aside")
-            .c("Step Aside")
-            .d(
+      this.f_F = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("step-aside")
+            .title("Step Aside")
+            .description(
                "Takes a short step by itself when you stand where a wall has to go or a webbed enemy is just out of reach. Only while you press no movement key and never off an edge."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_G = var4.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("delay")
-            .c("Place Delay")
-            .d("Pause between two placements (random inside the span).")
-            .a(0.0, 0.0)
-            .b(0.0, 500.0)
-            .c(0.0, 250.0)
-            .a("ms")
-            .a()
+      this.f_G = var4.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("delay")
+            .title("Place Delay")
+            .description("Pause between two placements (random inside the span).")
+            .defaultValue(0.0, 0.0)
+            .range(0.0, 500.0)
+            .sliderRange(0.0, 250.0)
+            .unit("ms")
+            .build()
       );
-      this.f_H = var4.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("rotation"))
-                     .c("Rotation"))
-                  .d("Snap = turns the server head in one tick (fastest). Smooth = human-like turn with the speed below. The camera never moves."))
-               .a(AutoTrap.I_e.Snap))
-            .a()
+      this.f_H = var4.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("rotation"))
+                     .title("Rotation"))
+                  .description("Snap = turns the server head in one tick (fastest). Smooth = human-like turn with the speed below. The camera never moves."))
+               .defaultValue(AutoTrap.I_e.Snap))
+            .build()
       );
-      this.f_I = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("turn-speed")
-            .c("Turn Speed")
-            .d("Max degrees per tick for the smooth rotation.")
-            .a(Double.valueOf(90.0))
-            .a(20.0, 180.0)
-            .b(20.0, 180.0)
-            .a(0)
-            .a(() -> this.f_H.get() == AutoTrap.I_e.Smooth)
-            .c()
+      this.f_I = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("turn-speed")
+            .title("Turn Speed")
+            .description("Max degrees per tick for the smooth rotation.")
+            .defaultValue(Double.valueOf(90.0))
+            .range(20.0, 180.0)
+            .sliderRange(20.0, 180.0)
+            .decimalPlaces(0)
+            .visible(() -> this.f_H.get() == AutoTrap.I_e.Smooth)
+            .build()
       );
-      this.f_J = var4.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("setback-pause")
-            .c("Setback Pause")
-            .d("After the server teleports you back (rubberband), waits this long (ms) before placing again.")
-            .a(Integer.valueOf(600))
-            .a(0, 3000)
-            .b(0, 2000)
-            .a()
+      this.f_J = var4.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("setback-pause")
+            .title("Setback Pause")
+            .description("After the server teleports you back (rubberband), waits this long (ms) before placing again.")
+            .defaultValue(Integer.valueOf(600))
+            .range(0, 3000)
+            .sliderRange(0, 2000)
+            .build()
       );
-      this.f_K = var5.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("crying-obsidian")
-            .c("Crying Obsidian")
-            .d("Also uses crying obsidian when you have no obsidian.")
-            .a(true)
-            .a()
+      this.f_K = var5.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("crying-obsidian")
+            .title("Crying Obsidian")
+            .description("Also uses crying obsidian when you have no obsidian.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_L = var5.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("ender-chest").c("Ender Chest").d("Uses ender chests as a last resort.").a(false).a());
-      this.f_M = var5.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("switch-back")
-            .c("Switch Back")
-            .d("Switches to the block only for the click and straight back to your slot. Off = keeps it in hand.")
-            .a(true)
-            .a()
+      this.f_L = var5.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("ender-chest").title("Ender Chest").description("Uses ender chests as a last resort.").defaultValue(false).build());
+      this.f_M = var5.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("switch-back")
+            .title("Switch Back")
+            .description("Switches to the block only for the click and straight back to your slot. Off = keeps it in hand.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_N = var5.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("from-inventory")
-            .c("From Inventory")
-            .d("Also takes blocks from your main inventory, not only the hotbar (inventory clicks, always switched back).")
-            .a(false)
-            .a()
+      this.f_N = var5.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("from-inventory")
+            .title("From Inventory")
+            .description("Also takes blocks from your main inventory, not only the hotbar (inventory clicks, always switched back).")
+            .defaultValue(false)
+            .build()
       );
-      this.f_O = var6.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("render")
-            .c("Render")
-            .d("Shows the planned cells in your theme colours; the next one is highlighted.")
-            .a(true)
-            .a()
+      this.f_O = var6.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("render")
+            .title("Render")
+            .description("Shows the planned cells in your theme colours; the next one is highlighted.")
+            .defaultValue(true)
+            .build()
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_P = null;
       this.f_Q = com.duelsenjoyer.client.util.InventoryUtil.b();
       this.f_R = false;
@@ -462,10 +462,10 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
             this.f_U = var3;
             com.duelsenjoyer.client.util.RotationUtil.a(this, com.duelsenjoyer.client.util.RotationUtil.a(var6.d), 70, this.v(), 1.0F, 3, () -> {
                this.f_T = false;
-               LocalPlayer var3x = this.f_a.player;
+               LocalPlayer var3x = this.mc.player;
                com.duelsenjoyer.client.util.SlotRef var4 = this.w();
-               if (var3x != null && this.f_a.level != null && this.i() && var4.a() && !var3x.getBoundingBox().intersects(new AABB(var5))) {
-                  Vec3 var5x = this.a(var3x, this.f_a.level, var6, this.c(var3x));
+               if (var3x != null && this.mc.level != null && this.isActive() && var4.a() && !var3x.getBoundingBox().intersects(new AABB(var5))) {
+                  Vec3 var5x = this.a(var3x, this.mc.level, var6, this.c(var3x));
                   if (var5x != null) {
                      this.a(var4, var5xx -> this.a(var3x, var5xx, var5, new BlockHitResult(var5x, var6.c, var6.b, false), false));
                   }
@@ -481,26 +481,26 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
    }
 
    private KeyMapping[] a() {
-      return new KeyMapping[]{this.f_a.options.keyUp, this.f_a.options.keyDown, this.f_a.options.keyLeft, this.f_a.options.keyRight};
+      return new KeyMapping[]{this.mc.options.keyUp, this.mc.options.keyDown, this.mc.options.keyLeft, this.mc.options.keyRight};
    }
 
    private void b() {
       if (this.f_aK) {
          this.f_aK = false;
-         com.duelsenjoyer.client.module.movement.ClassF.b(this.f_a.options.keyJump);
+         com.duelsenjoyer.client.module.movement.MovementKeyHelper.b(this.mc.options.keyJump);
       }
 
       if (this.f_aN) {
          this.f_aN = false;
 
          for (KeyMapping var4 : this.a()) {
-            com.duelsenjoyer.client.module.movement.ClassF.b(var4);
+            com.duelsenjoyer.client.module.movement.MovementKeyHelper.b(var4);
          }
       }
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.b();
       com.duelsenjoyer.client.util.RotationUtil.a(this);
       this.f_T = false;
@@ -574,7 +574,7 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
    }
 
    private String e() {
-      ServerData var1 = this.f_a.getCurrentServer();
+      ServerData var1 = this.mc.getCurrentServer();
       return var1 == null ? "" : var1.ip;
    }
 
@@ -604,12 +604,12 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
       this.f_aD = false;
       this.b();
-      LocalPlayer var2 = this.f_a.player;
-      ClientLevel var3 = this.f_a.level;
-      if (var2 != null && var3 != null && this.f_a.gameMode != null && !var2.isSpectator()) {
+      LocalPlayer var2 = this.mc.player;
+      ClientLevel var3 = this.mc.level;
+      if (var2 != null && var3 != null && this.mc.gameMode != null && !var2.isSpectator()) {
          long var4 = com.duelsenjoyer.client.util.InventoryUtil.b();
          long var6 = System.currentTimeMillis();
          if (this.f_T && var4 - this.f_U > 14L) {
@@ -647,7 +647,7 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
             this.f_be = List.of();
             this.f_bf = null;
             if (this.f_p.get() && (this.f_R || var4 - this.f_Q > 20L)) {
-               this.j();
+               this.toggle();
             }
          } else {
             this.f_R = true;
@@ -673,13 +673,13 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
                   this.f_aM = 0;
                   this.f_ay = 0;
                   if (this.f_p.get() && ++this.f_S > Math.max(3, (int)com.duelsenjoyer.client.util.RotationUtil.v() + 2)) {
-                     this.j();
+                     this.toggle();
                   }
                }
             } else {
                this.f_S = 0;
                if (!this.f_T && var6 >= this.f_V && var6 - this.f_W >= this.f_J.get().intValue() && this.c() > 0) {
-                  if (this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen) {
+                  if (this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen) {
                      if (!this.f_q.get() || !var2.isUsingItem()) {
                         if (this.f_o.get() != AutoTrap.I_a.HoldingBlock
                            || this.a(var2.getMainHandItem())
@@ -789,7 +789,7 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
          }
 
          this.f_aN = true;
-         this.f_a.options.keyJump.setDown(false);
+         this.mc.options.keyJump.setDown(false);
          this.f_aK = true;
       }
    }
@@ -806,7 +806,7 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
          && var2.noCollision(var1, var1.getBoundingBox().expandTowards(0.0, 1.2, 0.0))) {
          this.f_aJ++;
          this.f_aI = var4 + 13L;
-         this.f_a.options.keyJump.setDown(true);
+         this.mc.options.keyJump.setDown(true);
          this.f_aK = true;
       }
    }
@@ -918,13 +918,13 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
             this.f_H.get() == AutoTrap.I_e.Snap ? 3 : 12,
             () -> {
                this.f_T = false;
-               LocalPlayer var3x = this.f_a.player;
+               LocalPlayer var3x = this.mc.player;
                if (var3x != null
-                  && this.f_a.level != null
-                  && this.f_a.gameMode != null
-                  && this.i()
-                  && this.a(this.f_a.level, var3, this.f_a.level.getBlockState(var3))
-                  && this.a(var3x, this.f_a.level, var6, this.c(var3x)) != null) {
+                  && this.mc.level != null
+                  && this.mc.gameMode != null
+                  && this.isActive()
+                  && this.a(this.mc.level, var3, this.mc.level.getBlockState(var3))
+                  && this.a(var3x, this.mc.level, var6, this.c(var3x)) != null) {
                   this.b(var3x, var3, var6.c);
                }
             }
@@ -935,18 +935,18 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
 
    private void b(LocalPlayer var1, BlockPos var2, Direction var3) {
       this.f_as.merge(var2.asLong(), 1, Integer::sum);
-      this.f_a.gameMode.startDestroyBlock(var2, var3);
+      this.mc.gameMode.startDestroyBlock(var2, var3);
       com.duelsenjoyer.client.util.EntityUtil.a(var1);
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_a var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Pre var1) {
       if (this.f_aD) {
          this.f_aD = false;
-         LocalPlayer var2 = this.f_a.player;
-         ClientLevel var3 = this.f_a.level;
-         if (var2 != null && var3 != null && this.f_a.gameMode != null && this.f_P != null && !this.f_P.isRemoved()) {
-            if ((this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen) && (!this.f_q.get() || !var2.isUsingItem())) {
+         LocalPlayer var2 = this.mc.player;
+         ClientLevel var3 = this.mc.level;
+         if (var2 != null && var3 != null && this.mc.gameMode != null && this.f_P != null && !this.f_P.isRemoved()) {
+            if ((this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen) && (!this.f_q.get() || !var2.isUsingItem())) {
                long var4 = com.duelsenjoyer.client.util.InventoryUtil.b();
                int[] var6 = new int[]{Math.min(this.f_B.get(), this.c())};
                boolean var7 = false;
@@ -996,7 +996,7 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
                }
 
                if (var7) {
-                  this.f_V = System.currentTimeMillis() + (long)this.f_G.d();
+                  this.f_V = System.currentTimeMillis() + (long)this.f_G.randomDouble();
                }
             }
          }
@@ -1163,7 +1163,7 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
          && this.c() > 0
          && this.f_P != null
          && (this.f_o.get() != AutoTrap.I_a.HoldingBlock || this.a(var1.getMainHandItem()) || var1.getMainHandItem().is(Items.COBWEB))
-         && (this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen)
+         && (this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen)
          && (!this.f_q.get() || !var1.isUsingItem())
          && this.a(Items.COBWEB).a()) {
          AABB var18 = this.f_P.getBoundingBox();
@@ -1265,16 +1265,16 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(AutoTrap.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      ClientLevel var3 = this.f_a.level;
+      LocalPlayer var2 = this.mc.player;
+      ClientLevel var3 = this.mc.level;
       if (var2 != null
          && var3 != null
-         && this.f_a.gameMode != null
+         && this.mc.gameMode != null
          && this.f_P != null
-         && this.i()
+         && this.isActive()
          && this.c() > 0
          && (!this.f_q.get() || !var2.isUsingItem())
-         && (this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen)) {
+         && (this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen)) {
          com.duelsenjoyer.client.util.SlotRef var4 = this.a(Items.COBWEB);
          if (var4.a()
             && (this.f_au ? this.b(var3, var1.a) : this.a(var2, var3, var1.a))
@@ -1292,10 +1292,10 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
                   }
 
                   this.f_aF = var6;
-                  this.f_a.gameMode.useItemOn(var2, var7, new BlockHitResult(var5, var1.c, var1.b, false));
+                  this.mc.gameMode.useItemOn(var2, var7, new BlockHitResult(var5, var1.c, var1.b, false));
                   com.duelsenjoyer.client.util.EntityUtil.a(var2, var7);
                });
-               this.f_V = System.currentTimeMillis() + (long)this.f_G.d();
+               this.f_V = System.currentTimeMillis() + (long)this.f_G.randomDouble();
             }
          }
       }
@@ -1420,7 +1420,7 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
 
             this.f_aJ++;
             this.f_aI = var4 + 16L;
-            this.f_a.options.keyJump.setDown(true);
+            this.mc.options.keyJump.setDown(true);
             this.f_aK = true;
          }
       }
@@ -1432,7 +1432,7 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
          && this.f_aM < 30
          && var1.onGround()
          && !var1.isPassenger()
-         && this.f_a.gui.screen() == null
+         && this.mc.gui.screen() == null
          && (this.f_aX != null || c(var2))) {
          AABB var5 = var1.getBoundingBox();
          ArrayList<AABB> var6 = new ArrayList<>();
@@ -1518,10 +1518,10 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
       double var3 = Math.toRadians(Mth.wrapDegrees(var2 - var1.getYRot()));
       double var5 = Math.cos(var3);
       double var7 = Math.sin(var3);
-      this.f_a.options.keyUp.setDown(var5 > 0.38);
-      this.f_a.options.keyDown.setDown(var5 < -0.38);
-      this.f_a.options.keyRight.setDown(var7 > 0.38);
-      this.f_a.options.keyLeft.setDown(var7 < -0.38);
+      this.mc.options.keyUp.setDown(var5 > 0.38);
+      this.mc.options.keyDown.setDown(var5 < -0.38);
+      this.mc.options.keyRight.setDown(var7 > 0.38);
+      this.mc.options.keyLeft.setDown(var7 < -0.38);
       this.f_aN = true;
    }
 
@@ -1967,10 +1967,10 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(AutoTrap.I_d var1, boolean var2) {
-      LocalPlayer var3 = this.f_a.player;
-      ClientLevel var4 = this.f_a.level;
+      LocalPlayer var3 = this.mc.player;
+      ClientLevel var4 = this.mc.level;
       Player var5 = this.f_P;
-      if (var3 != null && var4 != null && this.f_a.gameMode != null && var5 != null && this.i() && this.c() > 0) {
+      if (var3 != null && var4 != null && this.mc.gameMode != null && var5 != null && this.isActive() && this.c() > 0) {
          com.duelsenjoyer.client.util.SlotRef var6 = this.w();
          double var7 = this.c(var3);
          com.duelsenjoyer.client.util.parkour.ParkourA.I_e var9 = this.a(var3, var5, var4, var2 ? null : b(var5, var4), var7, true);
@@ -1993,7 +1993,7 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
                   this.f_X.remove(var10.asLong());
                }
 
-               this.f_V = System.currentTimeMillis() + (long)this.f_G.d();
+               this.f_V = System.currentTimeMillis() + (long)this.f_G.randomDouble();
             }
          }
       }
@@ -2016,7 +2016,7 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
       this.f_ai.remove(var3.asLong());
       this.f_ar.add(var3.asLong());
       this.f_aF = var6;
-      this.f_a.gameMode.useItemOn(var1, var2, var4);
+      this.mc.gameMode.useItemOn(var1, var2, var4);
       this.f_ad.put(var3.asLong(), new AutoTrap.I_b(var6, var5, this.f_an));
       com.duelsenjoyer.client.util.EntityUtil.a(var1, var2);
    }
@@ -2041,7 +2041,7 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(com.duelsenjoyer.client.util.SlotRef var1, Consumer<InteractionHand> var2) {
-      LocalPlayer var3 = this.f_a.player;
+      LocalPlayer var3 = this.mc.player;
       if (var3 != null && var1.h() >= 0 && var1.h() <= 8) {
          this.f_aj = var1.h();
          this.f_ak = var3.getInventory().getItem(var1.h()).copy();
@@ -2105,7 +2105,7 @@ public final class AutoTrap extends com.duelsenjoyer.client.module.Module {
    }
 
    private com.duelsenjoyer.client.util.SlotRef a(Item var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       Predicate<ItemStack> var3 = var1x -> var1x.is(var1);
       if (var2 != null && var3.test(var2.getMainHandItem())) {
          return new com.duelsenjoyer.client.util.SlotRef(var2.getInventory().getSelectedSlot(), var2.getMainHandItem().getCount());

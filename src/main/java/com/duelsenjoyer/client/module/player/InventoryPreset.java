@@ -51,71 +51,71 @@ public final class InventoryPreset extends com.duelsenjoyer.client.module.Module
 
    public InventoryPreset() {
       super(
-         com.duelsenjoyer.client.module.Category.f_c,
+         com.duelsenjoyer.client.module.Category.PLAYER,
          "inventory-preset",
          "Inventory Preset",
          "Save named inventory layouts and show a ghost overlay of where every item should go."
       );
       f_n = this;
-      SettingGroup var1 = this.f_f.a();
-      SettingGroup var2 = this.f_f.a("Auto-sort");
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("open-editor")
-            .c("Open Preset Editor")
-            .d("Click to open the editor and build or load your named presets.")
-            .a(false)
-            .a(var1x -> {
+      SettingGroup var1 = this.settings.getDefaultGroup();
+      SettingGroup var2 = this.settings.createGroup("Auto-sort");
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("open-editor")
+            .title("Open Preset Editor")
+            .description("Click to open the editor and build or load your named presets.")
+            .defaultValue(false)
+            .onChanged(var1x -> {
                if (var1x) {
-                  this.f_a.execute(() -> {
-                     this.t().e(false);
+                  this.mc.execute(() -> {
+                     this.t().set(false);
                      com.duelsenjoyer.client.gui.InventoryPresetEditorPanel.l();
                   });
                }
             })
-            .a()
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("ghost-overlay")
-            .c("Ghost overlay")
-            .d("Shows the target item of the loaded preset inside every inventory slot.")
-            .a(true)
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("ghost-overlay")
+            .title("Ghost overlay")
+            .description("Shows the target item of the loaded preset inside every inventory slot.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("mark-slots")
-            .c("Mark right / wrong")
-            .d("Green tick on slots that already match, faint red ghost where an item is missing or misplaced.")
-            .a(true)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("mark-slots")
+            .title("Mark right / wrong")
+            .description("Green tick on slots that already match, faint red ghost where an item is missing or misplaced.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_r = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("auto-sort")
-            .c("Enable auto-sort")
-            .d("Optional: while the key is held in your inventory, move main-inventory items into their preset slots.")
-            .a(false)
-            .a()
+      this.f_r = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("auto-sort")
+            .title("Enable auto-sort")
+            .description("Optional: while the key is held in your inventory, move main-inventory items into their preset slots.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_s = var2.a(
-         new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-            .b("auto-sort-key")
-            .c("Auto-sort key")
-            .d("Hold this inside your inventory to sort the main inventory (hotbar + the 27 slots) into the loaded preset.")
-            .a(Keybind.a())
-            .a(() -> this.f_r.get())
-            .a()
+      this.f_s = var2.add(
+         new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+            .name("auto-sort-key")
+            .title("Auto-sort key")
+            .description("Hold this inside your inventory to sort the main inventory (hotbar + the 27 slots) into the loaded preset.")
+            .defaultValue(Keybind.a())
+            .visible(() -> this.f_r.get())
+            .build()
       );
-      this.f_t = var1.a(new StringListSetting.I_a().b("presets").d("Your saved layouts (edited in the Inventory Preset editor).").a(var1x -> this.u()).a(() -> false).a());
-      this.f_u = var1.a(new StringSetting.I_a().b("active-preset").d("Name of the loaded preset.").a(var1x -> this.v()).a(() -> false).c());
-      this.f_j = false;
+      this.f_t = var1.add(new StringListSetting.Builder().name("presets").description("Your saved layouts (edited in the Inventory Preset editor).").onChanged(var1x -> this.u()).visible(() -> false).build());
+      this.f_u = var1.add(new StringSetting.Builder().name("active-preset").description("Name of the loaded preset.").onChanged(var1x -> this.v()).visible(() -> false).build());
+      this.chatFeedback = false;
       this.u();
       ScreenEvents.AFTER_INIT.register((AfterInit)(var1x, var2x, var3, var4) -> {
-         if (this.i() && var2x instanceof AbstractContainerScreen var5 && !(var2x instanceof CreativeModeInventoryScreen)) {
+         if (this.isActive() && var2x instanceof AbstractContainerScreen var5 && !(var2x instanceof CreativeModeInventoryScreen)) {
             ScreenEvents.afterExtract(var2x).register((AfterExtract)(var2xx, var3x, var4x, var5x, var6) -> {
-               if (this.i() && this.f_p.get() && this.f_w != null) {
+               if (this.isActive() && this.f_p.get() && this.f_w != null) {
                   try {
                      this.a(var5, var3x);
                   } catch (Throwable var8) {
@@ -189,7 +189,7 @@ public final class InventoryPreset extends com.duelsenjoyer.client.module.Module
       this.f_x = true;
 
       try {
-         this.f_u.e(var1 == null ? "" : var1.f_a);
+         this.f_u.set(var1 == null ? "" : var1.f_a);
       } finally {
          this.f_x = false;
       }
@@ -200,7 +200,7 @@ public final class InventoryPreset extends com.duelsenjoyer.client.module.Module
    }
 
    public void b(InventoryPreset.I_a var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null) {
          var1.f_b.clear();
          Inventory var3 = var2.getInventory();
@@ -226,8 +226,8 @@ public final class InventoryPreset extends com.duelsenjoyer.client.module.Module
       this.f_x = true;
 
       try {
-         this.f_t.e(var1);
-         this.f_u.e(this.f_w == null ? "" : this.f_w.f_a);
+         this.f_t.set(var1);
+         this.f_u.set(this.f_w == null ? "" : this.f_w.f_a);
       } finally {
          this.f_x = false;
       }
@@ -236,10 +236,10 @@ public final class InventoryPreset extends com.duelsenjoyer.client.module.Module
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
       if (this.f_r.get() && this.f_w != null && this.f_s.get().g()) {
-         LocalPlayer var2 = this.f_a.player;
-         if (var2 != null && this.f_a.gui.screen() instanceof InventoryScreen) {
+         LocalPlayer var2 = this.mc.player;
+         if (var2 != null && this.mc.gui.screen() instanceof InventoryScreen) {
             try {
                this.a(var2.getInventory());
             } catch (Throwable var4) {

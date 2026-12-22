@@ -10,26 +10,26 @@ import java.util.Map.Entry;
 import org.slf4j.LoggerFactory;
 
 public final class Settings implements Iterable<SettingGroup> {
-   private final List<SettingGroup> f_a = new ArrayList<>();
-   private SettingGroup f_b;
+   private final List<SettingGroup> groups = new ArrayList<>();
+   private SettingGroup defaultGroup;
 
-   public SettingGroup a() {
-      if (this.f_b == null) {
-         this.f_b = this.a("General");
+   public SettingGroup getDefaultGroup() {
+      if (this.defaultGroup == null) {
+         this.defaultGroup = this.createGroup("General");
       }
 
-      return this.f_b;
+      return this.defaultGroup;
    }
 
-   public SettingGroup a(String var1) {
+   public SettingGroup createGroup(String var1) {
       SettingGroup var2 = new SettingGroup(var1);
-      this.f_a.add(var2);
+      this.groups.add(var2);
       return var2;
    }
 
-   public Setting<?> b(String var1) {
-      for (SettingGroup var3 : this.f_a) {
-         Setting var4 = var3.a(var1);
+   public Setting<?> get(String var1) {
+      for (SettingGroup var3 : this.groups) {
+         Setting var4 = var3.get(var1);
          if (var4 != null) {
             return var4;
          }
@@ -38,9 +38,9 @@ public final class Settings implements Iterable<SettingGroup> {
       return null;
    }
 
-   public boolean b() {
-      for (SettingGroup var2 : this.f_a) {
-         if (!var2.f_b.isEmpty()) {
+   public boolean isEmpty() {
+      for (SettingGroup var2 : this.groups) {
+         if (!var2.settings.isEmpty()) {
             return false;
          }
       }
@@ -50,17 +50,17 @@ public final class Settings implements Iterable<SettingGroup> {
 
    @Override
    public Iterator<SettingGroup> iterator() {
-      return this.f_a.iterator();
+      return this.groups.iterator();
    }
 
-   public JsonObject c() {
+   public JsonObject toJson() {
       JsonObject var1 = new JsonObject();
 
-      for (SettingGroup var3 : this.f_a) {
+      for (SettingGroup var3 : this.groups) {
          for (Setting var5 : var3) {
-            JsonElement var6 = var5.b_();
+            JsonElement var6 = var5.toJson();
             if (var6 != null) {
-               var1.add(var5.f_g, var6);
+               var1.add(var5.name, var6);
             }
          }
       }
@@ -68,12 +68,12 @@ public final class Settings implements Iterable<SettingGroup> {
       return var1;
    }
 
-   public void a(JsonObject var1) {
+   public void fromJson(JsonObject var1) {
       for (Entry var3 : var1.entrySet()) {
-         Setting var4 = this.b((String)var3.getKey());
+         Setting var4 = this.get((String)var3.getKey());
          if (var4 != null) {
             try {
-               var4.a((JsonElement)var3.getValue());
+               var4.fromJson((JsonElement)var3.getValue());
             } catch (RuntimeException var6) {
                LoggerFactory.getLogger("DuelsEnjoyer").warn("Setting {} could not be loaded", var3.getKey(), var6);
             }
@@ -81,7 +81,7 @@ public final class Settings implements Iterable<SettingGroup> {
       }
    }
 
-   public static String c(String var0) {
+   public static String nameToTitle(String var0) {
       StringBuilder var1 = new StringBuilder();
 
       for (String var5 : var0.split("-")) {

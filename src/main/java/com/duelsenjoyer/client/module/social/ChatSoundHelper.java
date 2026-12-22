@@ -9,10 +9,10 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
-final class ClassM {
+final class ChatSoundHelper {
    static final int f_a = -7697770;
 
-   private ClassM() {
+   private ChatSoundHelper() {
    }
 
    static void a(SoundEvent var0, float var1, float var2) {

@@ -15,33 +15,33 @@ public final class OffhandUse extends com.duelsenjoyer.client.module.Module {
 
    public OffhandUse() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "offhand-use",
          "Offhand Use",
          "Hit while you use your offhand: shield held up, eating a gapple or drinking from the offhand no longer blocks your attacks (vanilla throws those clicks away)."
       );
       f_m = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("while-blocking").c("While Blocking").d("Attack while a shield in your offhand is up.").a(true).a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("while-blocking").title("While Blocking").description("Attack while a shield in your offhand is up.").defaultValue(true).build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("while-eating")
-            .c("While Eating / Drinking")
-            .d("Attack while you eat or drink something from your offhand (gapple, potion).")
-            .a(true)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("while-eating")
+            .title("While Eating / Drinking")
+            .description("Attack while you eat or drink something from your offhand (gapple, potion).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("other-items")
-            .c("Other Offhand Items")
-            .d("Attack while using any other offhand item (bow, crossbow, trident, spyglass...).")
-            .a(false)
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("other-items")
+            .title("Other Offhand Items")
+            .description("Attack while using any other offhand item (bow, crossbow, trident, spyglass...).")
+            .defaultValue(false)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    private static OffhandUse a() {
@@ -51,7 +51,7 @@ public final class OffhandUse extends com.duelsenjoyer.client.module.Module {
 
    public static boolean a(LocalPlayer var0) {
       OffhandUse var1 = a();
-      if (var1 != null && var1.i() && var0 != null && var0.isUsingItem() && var0.getUsedItemHand() == InteractionHand.OFF_HAND) {
+      if (var1 != null && var1.isActive() && var0 != null && var0.isUsingItem() && var0.getUsedItemHand() == InteractionHand.OFF_HAND) {
          ItemStack var2 = var0.getUseItem();
          if (var2.isEmpty()) {
             return false;

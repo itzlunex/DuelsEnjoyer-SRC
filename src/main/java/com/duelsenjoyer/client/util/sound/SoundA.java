@@ -97,7 +97,7 @@ public final class SoundA {
       f_k = false;
       f_n = false;
       ShaderHands var0 = ShaderHands.a();
-      if (var0 != null && !f_l && var0.i() && var0.b()) {
+      if (var0 != null && !f_l && var0.isActive() && var0.b()) {
          try {
             d();
             if (RenderSystem.getCompiledPipelineNullable(f_c) == null || RenderSystem.getCompiledPipelineNullable(f_d) == null) {

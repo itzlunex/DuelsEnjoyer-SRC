@@ -89,8 +89,8 @@ public final class CommandManager {
          if (var1 == null) {
             ChatUtil.c("No module called " + var0[1] + ".");
          } else {
-            var1.k();
-            ChatUtil.a(Lang.a(var1.i() ? "Toggled %s on." : "Toggled %s off.", var1.f_d));
+            var1.toggleWithSound();
+            ChatUtil.a(Lang.a(var1.isActive() ? "Toggled %s on." : "Toggled %s off.", var1.title));
          }
       }
    }

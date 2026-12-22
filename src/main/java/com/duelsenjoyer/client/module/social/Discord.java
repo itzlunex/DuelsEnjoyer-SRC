@@ -56,190 +56,190 @@ public final class Discord extends com.duelsenjoyer.client.module.Module impleme
 
    public Discord() {
       super(
-         com.duelsenjoyer.client.module.Category.f_g,
+         com.duelsenjoyer.client.module.Category.MISC,
          "discord",
          "Discord",
          "Shows DuelsEnjoyer Client on your Discord profile and lets you control Discord voice in game: mute, deafen, volumes, who is talking."
       );
-      this.f_j = false;
-      this.f_k = true;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a("Presence");
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Voice");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("HUD");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Advanced");
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("rich-presence").d("Shows on your Discord profile that you are playing DuelsEnjoyer Client.").a(true).a()
+      this.chatFeedback = false;
+      this.runInMainMenu = true;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.createGroup("Presence");
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Voice");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("HUD");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Advanced");
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("rich-presence").description("Shows on your Discord profile that you are playing DuelsEnjoyer Client.").defaultValue(true).build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-server").d("Shows where you play: server, singleplayer or main menu.").a(true).a(this.f_n::get).a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-server").description("Shows where you play: server, singleplayer or main menu.").defaultValue(true).visible(this.f_n::get).build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hide-address")
-            .d("Hides the server address and only says that you play multiplayer.")
-            .a(false)
-            .a(() -> this.f_n.get() && this.f_o.get())
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hide-address")
+            .description("Hides the server address and only says that you play multiplayer.")
+            .defaultValue(false)
+            .visible(() -> this.f_n.get() && this.f_o.get())
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-dimension").d("Adds the dimension you are in (Overworld, Nether, End).").a(false).a(this.f_n::get).a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-dimension").description("Adds the dimension you are in (Overworld, Nether, End).").defaultValue(false).visible(this.f_n::get).build()
       );
-      this.f_r = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-modules").d("Adds how many modules are turned on.").a(false).a(this.f_n::get).a());
-      this.f_s = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-elapsed").d("Shows how long you have been playing.").a(true).a(this.f_n::get).a());
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("timer-per-server")
-            .d("Restarts the timer when you join another server or world.")
-            .a(true)
-            .a(() -> this.f_n.get() && this.f_s.get())
-            .a()
+      this.f_r = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-modules").description("Adds how many modules are turned on.").defaultValue(false).visible(this.f_n::get).build());
+      this.f_s = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-elapsed").description("Shows how long you have been playing.").defaultValue(true).visible(this.f_n::get).build());
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("timer-per-server")
+            .description("Restarts the timer when you join another server or world.")
+            .defaultValue(true)
+            .visible(() -> this.f_n.get() && this.f_s.get())
+            .build()
       );
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-button").d("Adds a button to your profile that opens a link.").a(false).a(this.f_n::get).a()
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-button").description("Adds a button to your profile that opens a link.").defaultValue(false).visible(this.f_n::get).build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.StringSetting.I_a()
-            .b("button-label")
-            .d("Text on the button (up to 32 characters).")
-            .a("DuelsEnjoyer Client")
-            .a(() -> this.f_n.get() && this.f_u.get())
-            .c()
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.StringSetting.Builder()
+            .name("button-label")
+            .description("Text on the button (up to 32 characters).")
+            .defaultValue("DuelsEnjoyer Client")
+            .visible(() -> this.f_n.get() && this.f_u.get())
+            .build()
       );
-      this.f_w = var1.a(
-         new com.duelsenjoyer.client.setting.StringSetting.I_a()
-            .b("button-url")
-            .d("Link the button opens (must start with https://).")
-            .a("")
-            .a(() -> this.f_n.get() && this.f_u.get())
-            .c()
+      this.f_w = var1.add(
+         new com.duelsenjoyer.client.setting.StringSetting.Builder()
+            .name("button-url")
+            .description("Link the button opens (must start with https://).")
+            .defaultValue("")
+            .visible(() -> this.f_n.get() && this.f_u.get())
+            .build()
       );
-      this.f_x = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("open-editor")
-            .c("Open Discord Overlay")
-            .d("Opens the Discord overlay: link your account, mute, deafen, volumes and voice channels.")
-            .a(false)
-            .a(var1x -> {
+      this.f_x = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("open-editor")
+            .title("Open Discord Overlay")
+            .description("Opens the Discord overlay: link your account, mute, deafen, volumes and voice channels.")
+            .defaultValue(false)
+            .onChanged(var1x -> {
                if (var1x) {
-                  this.f_a.execute(() -> {
-                     this.z().e(false);
+                  this.mc.execute(() -> {
+                     this.z().set(false);
                      com.duelsenjoyer.client.gui.DiscordPanel.a();
                   });
                }
             })
-            .a()
+            .build()
       );
-      this.f_y = var2.a(
-         new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-            .b("overlay-key")
-            .d("Key that opens the Discord overlay in game.")
-            .a(() -> this.f_a.execute(com.duelsenjoyer.client.gui.DiscordPanel::a))
-            .a()
+      this.f_y = var2.add(
+         new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+            .name("overlay-key")
+            .description("Key that opens the Discord overlay in game.")
+            .onPress(() -> this.mc.execute(com.duelsenjoyer.client.gui.DiscordPanel::a))
+            .build()
       );
-      this.f_z = var2.a(new com.duelsenjoyer.client.setting.KeybindSetting.I_a().b("mute-key").d("Key that mutes or unmutes your microphone in Discord.").a(this::E).a());
-      this.f_A = var2.a(new com.duelsenjoyer.client.setting.KeybindSetting.I_a().b("deafen-key").d("Key that deafens or undeafens you in Discord.").a(this::F).a());
-      this.f_B = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("action-sounds").d("Plays a soft sound when you mute or deafen.").a(true).a());
-      this.f_C = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hotkey-toasts").d("Shows a small notification when a hotkey changes mute or deafen.").a(true).a()
+      this.f_z = var2.add(new com.duelsenjoyer.client.setting.KeybindSetting.Builder().name("mute-key").description("Key that mutes or unmutes your microphone in Discord.").onPress(this::E).build());
+      this.f_A = var2.add(new com.duelsenjoyer.client.setting.KeybindSetting.Builder().name("deafen-key").description("Key that deafens or undeafens you in Discord.").onPress(this::F).build());
+      this.f_B = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("action-sounds").description("Plays a soft sound when you mute or deafen.").defaultValue(true).build());
+      this.f_C = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hotkey-toasts").description("Shows a small notification when a hotkey changes mute or deafen.").defaultValue(true).build()
       );
-      this.f_D = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("voice-hud").d("Shows your voice channel and who is talking on the screen.").a(true).a());
-      this.f_E = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("only-speaking").d("Only lists people while they are talking.").a(false).a(this.f_D::get).a());
-      this.f_F = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-members")
-            .d("How many people the list shows at most.")
-            .a(Integer.valueOf(8))
-            .a(1, 25)
-            .b(1, 15)
-            .a(this.f_D::get)
-            .a()
+      this.f_D = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("voice-hud").description("Shows your voice channel and who is talking on the screen.").defaultValue(true).build());
+      this.f_E = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("only-speaking").description("Only lists people while they are talking.").defaultValue(false).visible(this.f_D::get).build());
+      this.f_F = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-members")
+            .description("How many people the list shows at most.")
+            .defaultValue(Integer.valueOf(8))
+            .range(1, 25)
+            .sliderRange(1, 15)
+            .visible(this.f_D::get)
+            .build()
       );
-      this.f_G = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("hud-scale")
-            .d("Size of the voice HUD in percent.")
-            .a(Integer.valueOf(100))
-            .a(50, 200)
-            .b(50, 150)
-            .a(this.f_D::get)
-            .a()
+      this.f_G = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("hud-scale")
+            .description("Size of the voice HUD in percent.")
+            .defaultValue(Integer.valueOf(100))
+            .range(50, 200)
+            .sliderRange(50, 150)
+            .visible(this.f_D::get)
+            .build()
       );
-      this.f_H = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("hud-opacity")
-            .d("Opacity of the HUD background in percent.")
-            .a(Integer.valueOf(70))
-            .a(0, 100)
-            .b(0, 100)
-            .a(this.f_D::get)
-            .a()
+      this.f_H = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("hud-opacity")
+            .description("Opacity of the HUD background in percent.")
+            .defaultValue(Integer.valueOf(70))
+            .range(0, 100)
+            .sliderRange(0, 100)
+            .visible(this.f_D::get)
+            .build()
       );
-      this.f_I = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("open-hud-editor")
-            .c("Open HUD Editor")
-            .d("Click to open the HUD editor and drag the voice HUD anywhere.")
-            .a(false)
-            .a(this.f_D::get)
-            .a(var1x -> {
+      this.f_I = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("open-hud-editor")
+            .title("Open HUD Editor")
+            .description("Click to open the HUD editor and drag the voice HUD anywhere.")
+            .defaultValue(false)
+            .visible(this.f_D::get)
+            .onChanged(var1x -> {
                if (var1x) {
-                  this.f_a.execute(() -> {
-                     this.A().e(false);
-                     if (this.f_a.player != null) {
-                        this.f_a.gui.setScreen(new com.duelsenjoyer.client.gui.HudEditorScreen());
+                  this.mc.execute(() -> {
+                     this.A().set(false);
+                     if (this.mc.player != null) {
+                        this.mc.gui.setScreen(new com.duelsenjoyer.client.gui.HudEditorScreen());
                      }
                   });
                }
             })
-            .a()
+            .build()
       );
-      this.f_J = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("position-x")
-            .d("Horizontal anchor in percent of the screen (right half grows to the left).")
-            .a(Double.valueOf(0.6))
-            .a(0.0, 100.0)
-            .b(0.0, 100.0)
-            .a(1)
-            .a(this.f_D::get)
-            .c()
+      this.f_J = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("position-x")
+            .description("Horizontal anchor in percent of the screen (right half grows to the left).")
+            .defaultValue(Double.valueOf(0.6))
+            .range(0.0, 100.0)
+            .sliderRange(0.0, 100.0)
+            .decimalPlaces(1)
+            .visible(this.f_D::get)
+            .build()
       );
-      this.f_K = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("position-y")
-            .d("Vertical anchor in percent of the screen (bottom half grows upwards).")
-            .a(Double.valueOf(22.0))
-            .a(0.0, 100.0)
-            .b(0.0, 100.0)
-            .a(1)
-            .a(this.f_D::get)
-            .c()
+      this.f_K = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("position-y")
+            .description("Vertical anchor in percent of the screen (bottom half grows upwards).")
+            .defaultValue(Double.valueOf(22.0))
+            .range(0.0, 100.0)
+            .sliderRange(0.0, 100.0)
+            .decimalPlaces(1)
+            .visible(this.f_D::get)
+            .build()
       );
-      this.f_L = var4.a(
-         new com.duelsenjoyer.client.setting.StringSetting.I_a()
-            .b("app-id")
-            .c("App ID")
-            .d("Application ID of your own Discord app. Empty = the client's built-in one.")
-            .a("")
-            .a(var1x -> this.B())
-            .c()
+      this.f_L = var4.add(
+         new com.duelsenjoyer.client.setting.StringSetting.Builder()
+            .name("app-id")
+            .title("App ID")
+            .description("Application ID of your own Discord app. Empty = the client's built-in one.")
+            .defaultValue("")
+            .onChanged(var1x -> this.B())
+            .build()
       );
-      this.f_M = var4.a(
-         new com.duelsenjoyer.client.setting.StringSetting.I_a()
-            .b("redirect-uri")
-            .c("Redirect URI")
-            .d("Redirect URI registered under OAuth2 in your Discord app (used for the voice link).")
-            .a("http://127.0.0.1")
-            .a(var1x -> this.B())
-            .c()
+      this.f_M = var4.add(
+         new com.duelsenjoyer.client.setting.StringSetting.Builder()
+            .name("redirect-uri")
+            .title("Redirect URI")
+            .description("Redirect URI registered under OAuth2 in your Discord app (used for the voice link).")
+            .defaultValue("http://127.0.0.1")
+            .onChanged(var1x -> this.B())
+            .build()
       );
-      this.f_N = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("debug-log")
-            .d("Writes the raw Discord messages to the game log (tokens are hidden).")
-            .a(false)
-            .a(var1x -> this.B())
-            .a()
+      this.f_N = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("debug-log")
+            .description("Writes the raw Discord messages to the game log (tokens are hidden).")
+            .defaultValue(false)
+            .onChanged(var1x -> this.B())
+            .build()
       );
       com.duelsenjoyer.client.gui.HudEditorScreen.a(this);
    }
@@ -258,7 +258,7 @@ public final class Discord extends com.duelsenjoyer.client.module.Module impleme
    }
 
    public void a(String var1) {
-      this.f_L.e(var1 == null ? "" : var1.trim());
+      this.f_L.set(var1 == null ? "" : var1.trim());
       com.duelsenjoyer.client.ConfigManager.b();
    }
 
@@ -278,13 +278,13 @@ public final class Discord extends com.duelsenjoyer.client.module.Module impleme
       com.duelsenjoyer.client.util.discord.DiscordD var1 = com.duelsenjoyer.client.util.discord.DiscordD.a();
       var1.c(this.f_M.get());
       var1.a(this.f_N.get());
-      if (this.i()) {
+      if (this.isActive()) {
          var1.b(this.t());
       }
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       com.duelsenjoyer.client.util.discord.DiscordD var1 = com.duelsenjoyer.client.util.discord.DiscordD.a();
       var1.c(this.f_M.get());
       var1.a(this.f_N.get());
@@ -294,21 +294,21 @@ public final class Discord extends com.duelsenjoyer.client.module.Module impleme
       this.f_P = 0;
       if (this.t().isEmpty() && !this.f_S) {
          this.f_S = true;
-         ClassV.a(
+         NotificationToastRenderer.a(
             "Discord", com.duelsenjoyer.client.Lang.a("No Application ID yet. Open the Discord overlay for the setup steps."), com.duelsenjoyer.client.theme.ThemeManager.k()
          );
       }
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       com.duelsenjoyer.client.util.discord.DiscordD.a().b();
       this.f_O[0] = this.f_O[1] = this.f_O[2] = this.f_O[3] = 0;
       this.f_T.clear();
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
       com.duelsenjoyer.client.util.discord.DiscordD var2 = com.duelsenjoyer.client.util.discord.DiscordD.a();
       if (++this.f_P >= 20) {
          this.f_P = 0;
@@ -323,15 +323,15 @@ public final class Discord extends com.duelsenjoyer.client.module.Module impleme
    }
 
    private String C() {
-      if (this.f_a.level == null) {
+      if (this.mc.level == null) {
          return "";
       }
 
-      if (this.f_a.isLocalServer()) {
+      if (this.mc.isLocalServer()) {
          return "sp";
       }
 
-      ServerData var1 = this.f_a.getCurrentServer();
+      ServerData var1 = this.mc.getCurrentServer();
       return var1 != null && var1.ip != null ? var1.ip.toLowerCase(Locale.ROOT) : "mp";
    }
 
@@ -344,8 +344,8 @@ public final class Discord extends com.duelsenjoyer.client.module.Module impleme
          }
       }
 
-      boolean var2 = this.f_a.level == null;
-      boolean var3 = !var2 && this.f_a.isLocalServer();
+      boolean var2 = this.mc.level == null;
+      boolean var3 = !var2 && this.mc.isLocalServer();
       String var4;
       String var5;
       String var6;
@@ -371,15 +371,15 @@ public final class Discord extends com.duelsenjoyer.client.module.Module impleme
       }
 
       ArrayList var7 = new ArrayList();
-      if (!var2 && this.f_q.get() && this.f_a.level != null) {
-         var7.add(a(this.f_a.level.dimension()));
+      if (!var2 && this.f_q.get() && this.mc.level != null) {
+         var7.add(a(this.mc.level.dimension()));
       }
 
       if (this.f_r.get()) {
          int var8 = 0;
 
          for (com.duelsenjoyer.client.module.Module var10 : com.duelsenjoyer.client.module.ModuleManager.a().b()) {
-            if (var10.i()) {
+            if (var10.isActive()) {
                var8++;
             }
          }
@@ -477,16 +477,16 @@ public final class Discord extends com.duelsenjoyer.client.module.Module impleme
 
    private void a(String var1, boolean var2) {
       if (this.f_B.get()) {
-         ClassM.b(var2 ? "off" : "on", var2 ? 0.9F : 1.1F, 0.8F);
+         ChatSoundHelper.b(var2 ? "off" : "on", var2 ? 0.9F : 1.1F, 0.8F);
       }
 
       if (this.f_C.get()) {
-         ClassV.a("Discord", var1, var2 ? -42406 : -11870592);
+         NotificationToastRenderer.a("Discord", var1, var2 ? -42406 : -11870592);
       }
    }
 
    private void G() {
-      ClassV.a(
+      NotificationToastRenderer.a(
          "Discord",
          com.duelsenjoyer.client.util.discord.DiscordD.a().e()
             ? com.duelsenjoyer.client.Lang.a("Link Discord in the overlay first.")
@@ -497,7 +497,7 @@ public final class Discord extends com.duelsenjoyer.client.module.Module impleme
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_D.get() && this.f_a.player != null && !this.f_a.gui.hud.isHidden() && !(this.f_a.gui.screen() instanceof com.duelsenjoyer.client.gui.HudEditorScreen)) {
+      if (this.f_D.get() && this.mc.player != null && !this.mc.gui.hud.isHidden() && !(this.mc.gui.screen() instanceof com.duelsenjoyer.client.gui.HudEditorScreen)) {
          com.duelsenjoyer.client.util.discord.DiscordD var2 = com.duelsenjoyer.client.util.discord.DiscordD.a();
          if (var2.p() && var2.r() != null) {
             this.a(var1.f_a, false);
@@ -509,7 +509,7 @@ public final class Discord extends com.duelsenjoyer.client.module.Module impleme
 
    @Override
    public boolean a() {
-      return this.i() && this.f_D.get();
+      return this.isActive() && this.f_D.get();
    }
 
    @Override
@@ -535,14 +535,14 @@ public final class Discord extends com.duelsenjoyer.client.module.Module impleme
       var3 = Math.max(0.0, Math.min(var6 - var9, var3));
       double var11 = var1 + var7 / 2.0 > var5 / 2.0 ? var1 + var7 : var1;
       double var13 = var3 + var9 / 2.0 > var6 / 2.0 ? var3 + var9 : var3;
-      this.f_J.e(Math.max(0.0, Math.min(100.0, var11 * 100.0 / Math.max(1, var5))));
-      this.f_K.e(Math.max(0.0, Math.min(100.0, var13 * 100.0 / Math.max(1, var6))));
+      this.f_J.set(Math.max(0.0, Math.min(100.0, var11 * 100.0 / Math.max(1, var5))));
+      this.f_K.set(Math.max(0.0, Math.min(100.0, var13 * 100.0 / Math.max(1, var6))));
    }
 
    @Override
    public void d() {
-      this.f_J.f();
-      this.f_K.f();
+      this.f_J.reset();
+      this.f_K.reset();
    }
 
    @Override

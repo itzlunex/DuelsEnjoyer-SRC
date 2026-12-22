@@ -67,7 +67,7 @@ public final class BadgeManager {
       long var0 = System.currentTimeMillis();
       if (!f_o && var0 >= f_n && com.duelsenjoyer.client.license.LicenseManager.a()) {
          com.duelsenjoyer.client.module.social.Badges var2 = com.duelsenjoyer.client.module.ModuleManager.a().a(com.duelsenjoyer.client.module.social.Badges.class);
-         boolean var3 = var2 != null && var2.i();
+         boolean var3 = var2 != null && var2.isActive();
          f_n = var0 + (var3 ? 60000L : 600000L);
          f_o = true;
          String var4 = var3 && var2.a() ? Minecraft.getInstance().getUser().getName() : null;

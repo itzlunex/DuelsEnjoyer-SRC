@@ -26,64 +26,64 @@ public final class AutoShoot extends com.duelsenjoyer.client.module.Module {
 
    public AutoShoot() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "auto-shoot",
          "Auto Shoot",
          "While you hold the key with a bow, it draws and shoots by itself again and again. Only normal shots: real draw and release like a player."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_n = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("activation"))
-                     .c("Activation"))
-                  .d("Hold Right Click = while you hold your use button. Hold Key = while you hold the key below."))
-               .a(AutoShoot.I_a.HoldRightClick))
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_n = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("activation"))
+                     .title("Activation"))
+                  .description("Hold Right Click = while you hold your use button. Hold Key = while you hold the key below."))
+               .defaultValue(AutoShoot.I_a.HoldRightClick))
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-            .b("hold-key")
-            .c("Hold Key")
-            .d("Key you hold to shoot (Hold Key).")
-            .a(com.duelsenjoyer.client.util.Keybind.a())
-            .a(() -> this.f_n.get() == AutoShoot.I_a.HoldKey)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+            .name("hold-key")
+            .title("Hold Key")
+            .description("Key you hold to shoot (Hold Key).")
+            .defaultValue(com.duelsenjoyer.client.util.Keybind.a())
+            .visible(() -> this.f_n.get() == AutoShoot.I_a.HoldKey)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("draw-time")
-            .c("Draw Time")
-            .d("How long the bow is drawn before each shot (random inside the span). 3 = shortest draw the server still shoots, 20 = full power.")
-            .a(20.0, 21.0)
-            .b(3.0, 40.0)
-            .c(3.0, 30.0)
-            .a("ticks")
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("draw-time")
+            .title("Draw Time")
+            .description("How long the bow is drawn before each shot (random inside the span). 3 = shortest draw the server still shoots, 20 = full power.")
+            .defaultValue(20.0, 21.0)
+            .range(3.0, 40.0)
+            .sliderRange(3.0, 30.0)
+            .unit("ticks")
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("crossbow").c("Crossbow").d("Also works with a crossbow: loads it fully, then fires.").a(false).a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("crossbow").title("Crossbow").description("Also works with a crossbow: loads it fully, then fires.").defaultValue(false).build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("switch-to-bow")
-            .c("Switch To Bow")
-            .d("Selects a bow from your hotbar when you hold the key without one.")
-            .a(false)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("switch-to-bow")
+            .title("Switch To Bow")
+            .description("Selects a bow from your hotbar when you hold the key without one.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("switch-back")
-            .c("Switch Back")
-            .d("Goes back to your old slot when you let go of the key.")
-            .a(true)
-            .a(this.f_r::get)
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("switch-back")
+            .title("Switch Back")
+            .description("Goes back to your old slot when you let go of the key.")
+            .defaultValue(true)
+            .visible(this.f_r::get)
+            .build()
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_t = -1;
       this.f_u = false;
       this.f_v = -1;
@@ -91,17 +91,17 @@ public final class AutoShoot extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.e();
       this.c();
       com.duelsenjoyer.client.util.CombatTimingUtil.a(this);
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null) {
-         if (this.f_a.gui.screen() != null || !var2.isAlive() || var2.isSpectator()) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null) {
+         if (this.mc.gui.screen() != null || !var2.isAlive() || var2.isSpectator()) {
             this.e();
          } else if (!this.b()) {
             this.e();
@@ -137,7 +137,7 @@ public final class AutoShoot extends com.duelsenjoyer.client.module.Module {
                         var6 = CrossbowItem.getChargeDuration(var4, var2) + 1;
                      } else {
                         if (this.f_t < 0) {
-                           this.f_t = Math.max(3, this.f_p.e());
+                           this.f_t = Math.max(3, this.f_p.randomInt());
                         }
 
                         var6 = this.f_t;
@@ -145,7 +145,7 @@ public final class AutoShoot extends com.duelsenjoyer.client.module.Module {
 
                      if (var2.getTicksUsingItem() >= var6) {
                         this.e();
-                        this.f_a.gameMode.releaseUsingItem(var2);
+                        this.mc.gameMode.releaseUsingItem(var2);
                         this.f_t = -1;
                      } else {
                         this.d();
@@ -154,7 +154,7 @@ public final class AutoShoot extends com.duelsenjoyer.client.module.Module {
                } else {
                   this.f_t = -1;
                   if (var5 && CrossbowItem.isCharged(var4) || !var2.getProjectile(var4).isEmpty() || var2.hasInfiniteMaterials()) {
-                     this.f_a.gameMode.useItem(var2, var3);
+                     this.mc.gameMode.useItem(var2, var3);
                      if (var2.isUsingItem()) {
                         this.d();
                      }
@@ -203,7 +203,7 @@ public final class AutoShoot extends com.duelsenjoyer.client.module.Module {
    }
 
    private void c() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       if (this.f_v >= 0 && var1 != null && this.f_s.get() && var1.getInventory().getSelectedSlot() == this.f_w) {
          com.duelsenjoyer.client.util.InventoryUtil.a(this.f_v);
       }
@@ -218,7 +218,7 @@ public final class AutoShoot extends com.duelsenjoyer.client.module.Module {
 
    private void d() {
       if (this.f_n.get() == AutoShoot.I_a.HoldKey && !this.f_u) {
-         com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyUse, true);
+         com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyUse, true);
          this.f_u = true;
       }
    }
@@ -226,7 +226,7 @@ public final class AutoShoot extends com.duelsenjoyer.client.module.Module {
    private void e() {
       if (this.f_u) {
          this.f_u = false;
-         com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyUse, a());
+         com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyUse, a());
       }
    }
 

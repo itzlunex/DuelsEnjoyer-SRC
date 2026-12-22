@@ -50,150 +50,150 @@ public final class MobEsp extends com.duelsenjoyer.client.module.Module {
 
    public MobEsp() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "mob-esp",
          "Highlights mobs through walls. Choose which mobs: hostile, passive, all or your own list; box, glow outline, tracers and labels with health."
       );
       f_n = this;
       this.f_H.defaultReturnValue(-1);
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Look");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Tracers & labels");
-      this.f_o = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("mobs"))
-                     .c("Show"))
-                  .d("Hostile = monsters. Passive = animals, villagers and golems. All = every mob. Custom = only the mobs in the list below."))
-               .a(MobEsp.I_b.Hostile))
-            .a()
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Look");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Tracers & labels");
+      this.f_o = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("mobs"))
+                     .title("Show"))
+                  .description("Hostile = monsters. Passive = animals, villagers and golems. All = every mob. Custom = only the mobs in the list below."))
+               .defaultValue(MobEsp.I_b.Hostile))
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.EntityTypeListSetting.I_a()
-            .b("custom-mobs")
-            .c("Mob list")
-            .d("Mobs shown in Custom mode. Type a name to add one, e.g. creeper.")
-            .a((java.util.function.Predicate<EntityType<?>>)MobEsp::a)
-            .a(EntityTypes.CREEPER, EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.SPIDER, EntityTypes.ENDERMAN)
-            .a(() -> this.f_o.get() == MobEsp.I_b.Custom)
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.EntityTypeListSetting.Builder()
+            .name("custom-mobs")
+            .title("Mob list")
+            .description("Mobs shown in Custom mode. Type a name to add one, e.g. creeper.")
+            .filter((java.util.function.Predicate<EntityType<?>>)MobEsp::a)
+            .defaultValue(EntityTypes.CREEPER, EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.SPIDER, EntityTypes.ENDERMAN)
+            .visible(() -> this.f_o.get() == MobEsp.I_b.Custom)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.EntityTypeListSetting.I_a()
-            .b("hidden-mobs")
-            .c("Never show")
-            .d("These mobs are never highlighted, whatever is picked above.")
-            .a((java.util.function.Predicate<EntityType<?>>)MobEsp::a)
-            .a(EntityTypes.BAT)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.EntityTypeListSetting.Builder()
+            .name("hidden-mobs")
+            .title("Never show")
+            .description("These mobs are never highlighted, whatever is picked above.")
+            .filter((java.util.function.Predicate<EntityType<?>>)MobEsp::a)
+            .defaultValue(EntityTypes.BAT)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("range")
-            .d("Mobs further away than this (blocks) are not shown.")
-            .a(Integer.valueOf(64))
-            .a(8, 256)
-            .b(8, 160)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("range")
+            .description("Mobs further away than this (blocks) are not shown.")
+            .defaultValue(Integer.valueOf(64))
+            .range(8, 256)
+            .sliderRange(8, 160)
+            .build()
       );
-      this.f_s = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("ignore-own-pets").d("Hides your own tamed wolves, cats and parrots.").a(true).a());
-      this.f_t = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("style"))
-                  .d("Box = a box around the mob. Glow outline = the mob itself glows through walls. Box + glow = both."))
-               .a(MobEsp.I_c.Both))
-            .a()
+      this.f_s = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("ignore-own-pets").description("Hides your own tamed wolves, cats and parrots.").defaultValue(true).build());
+      this.f_t = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("style"))
+                  .description("Box = a box around the mob. Glow outline = the mob itself glows through walls. Box + glow = both."))
+               .defaultValue(MobEsp.I_c.Both))
+            .build()
       );
-      this.f_u = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("color-mode"))
-                  .d("By type = hostile, neutral and passive colours below. Health = green to red. Theme = your accent colour. Custom = one colour."))
-               .a(MobEsp.I_a.Type))
-            .a()
+      this.f_u = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("color-mode"))
+                  .description("By type = hostile, neutral and passive colours below. Health = green to red. Theme = your accent colour. Custom = one colour."))
+               .defaultValue(MobEsp.I_a.Type))
+            .build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("hostile-color")
-            .d("Colour of hostile mobs.")
-            .a(255, 70, 80, 255)
-            .a(() -> this.f_u.get() == MobEsp.I_a.Type)
-            .a()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("hostile-color")
+            .description("Colour of hostile mobs.")
+            .defaultValue(255, 70, 80, 255)
+            .visible(() -> this.f_u.get() == MobEsp.I_a.Type)
+            .build()
       );
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("neutral-color")
-            .d("Colour of neutral mobs (endermen, wolves, piglins, bees...).")
-            .a(255, 200, 70, 255)
-            .a(() -> this.f_u.get() == MobEsp.I_a.Type)
-            .a()
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("neutral-color")
+            .description("Colour of neutral mobs (endermen, wolves, piglins, bees...).")
+            .defaultValue(255, 200, 70, 255)
+            .visible(() -> this.f_u.get() == MobEsp.I_a.Type)
+            .build()
       );
-      this.f_x = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("passive-color")
-            .d("Colour of passive mobs.")
-            .a(90, 230, 120, 255)
-            .a(() -> this.f_u.get() == MobEsp.I_a.Type)
-            .a()
+      this.f_x = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("passive-color")
+            .description("Colour of passive mobs.")
+            .defaultValue(90, 230, 120, 255)
+            .visible(() -> this.f_u.get() == MobEsp.I_a.Type)
+            .build()
       );
-      this.f_y = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("custom-color")
-            .d("Colour in Custom mode.")
-            .a(180, 120, 255, 255)
-            .a(() -> this.f_u.get() == MobEsp.I_a.Custom)
-            .a()
+      this.f_y = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("custom-color")
+            .description("Colour in Custom mode.")
+            .defaultValue(180, 120, 255, 255)
+            .visible(() -> this.f_u.get() == MobEsp.I_a.Custom)
+            .build()
       );
-      this.f_z = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("fill-opacity")
-            .d("Strength of the box filling in percent.")
-            .a(Integer.valueOf(12))
-            .a(0, 100)
-            .b(0, 60)
-            .a(() -> this.f_t.get() != MobEsp.I_c.Outline)
-            .a()
+      this.f_z = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("fill-opacity")
+            .description("Strength of the box filling in percent.")
+            .defaultValue(Integer.valueOf(12))
+            .range(0, 100)
+            .sliderRange(0, 60)
+            .visible(() -> this.f_t.get() != MobEsp.I_c.Outline)
+            .build()
       );
-      this.f_A = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("line-width")
-            .d("Thickness of the box lines.")
-            .a(Double.valueOf(1.6))
-            .a(0.5, 5.0)
-            .b(0.5, 4.0)
-            .a(1)
-            .a(() -> this.f_t.get() != MobEsp.I_c.Outline)
-            .c()
+      this.f_A = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("line-width")
+            .description("Thickness of the box lines.")
+            .defaultValue(Double.valueOf(1.6))
+            .range(0.5, 5.0)
+            .sliderRange(0.5, 4.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_t.get() != MobEsp.I_c.Outline)
+            .build()
       );
-      this.f_B = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("through-walls")
-            .d("Boxes stay visible behind blocks (the glow outline always is).")
-            .a(true)
-            .a(() -> this.f_t.get() != MobEsp.I_c.Outline)
-            .a()
+      this.f_B = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("through-walls")
+            .description("Boxes stay visible behind blocks (the glow outline always is).")
+            .defaultValue(true)
+            .visible(() -> this.f_t.get() != MobEsp.I_c.Outline)
+            .build()
       );
-      this.f_C = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("tracers").d("Draws a line from your crosshair to every mob.").a(false).a());
-      this.f_D = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("tracer-opacity")
-            .d("Strength of the tracer lines in percent.")
-            .a(Integer.valueOf(50))
-            .a(5, 100)
-            .b(5, 100)
-            .a(() -> this.f_C.get())
-            .a()
+      this.f_C = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("tracers").description("Draws a line from your crosshair to every mob.").defaultValue(false).build());
+      this.f_D = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("tracer-opacity")
+            .description("Strength of the tracer lines in percent.")
+            .defaultValue(Integer.valueOf(50))
+            .range(5, 100)
+            .sliderRange(5, 100)
+            .visible(() -> this.f_C.get())
+            .build()
       );
-      this.f_E = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("labels").d("Name tag above every mob with its name, health and distance.").a(true).a());
-      this.f_F = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("label-scale")
-            .d("Size of the name tags.")
-            .a(Double.valueOf(0.8))
-            .a(0.4, 2.0)
-            .b(0.5, 1.6)
-            .a(1)
-            .a(() -> this.f_E.get())
-            .c()
+      this.f_E = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("labels").description("Name tag above every mob with its name, health and distance.").defaultValue(true).build());
+      this.f_F = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("label-scale")
+            .description("Size of the name tags.")
+            .defaultValue(Double.valueOf(0.8))
+            .range(0.4, 2.0)
+            .sliderRange(0.5, 1.6)
+            .decimalPlaces(1)
+            .visible(() -> this.f_E.get())
+            .build()
       );
    }
 
@@ -211,20 +211,20 @@ public final class MobEsp extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_G.clear();
       this.f_H.clear();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_G.clear();
       this.f_H.clear();
    }
 
    public static int a(Entity var0) {
       MobEsp var1 = f_n;
-      return var1 != null && var1.i() && var1.f_t.get() != MobEsp.I_c.Box && var0 instanceof LivingEntity && var0.level().isClientSide()
+      return var1 != null && var1.isActive() && var1.f_t.get() != MobEsp.I_c.Box && var0 instanceof LivingEntity && var0.level().isClientSide()
          ? var1.f_H.get(var0.getId())
          : -1;
    }
@@ -244,10 +244,10 @@ public final class MobEsp extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
       this.f_G.clear();
       this.f_H.clear();
-      if (this.f_a.level != null && this.f_a.player != null) {
+      if (this.mc.level != null && this.mc.player != null) {
          this.f_I.clear();
          this.f_I.addAll(this.f_p.get());
          this.f_J.clear();
@@ -255,14 +255,14 @@ public final class MobEsp extends com.duelsenjoyer.client.module.Module {
          double var2 = (double)this.f_r.get().intValue() * this.f_r.get().intValue();
          boolean var4 = this.f_s.get();
 
-         for (Entity var6 : this.f_a.level.entitiesForRendering()) {
+         for (Entity var6 : this.mc.level.entitiesForRendering()) {
             if (var6 instanceof LivingEntity var7
                && !(var7 instanceof Player)
                && !(var7 instanceof ArmorStand)
                && var7.isAlive()
-               && !(var7.distanceToSqr(this.f_a.player) > var2)
+               && !(var7.distanceToSqr(this.mc.player) > var2)
                && this.a(var7)
-               && (!(var4 && var7 instanceof TamableAnimal var8) || !var8.isTame() || !var8.isOwnedBy(this.f_a.player))) {
+               && (!(var4 && var7 instanceof TamableAnimal var8) || !var8.isTame() || !var8.isOwnedBy(this.mc.player))) {
                this.f_G.add(var7);
                this.f_H.put(var7.getId(), this.b(var7) & 16777215);
                if (this.f_G.size() >= 300) {
@@ -286,14 +286,14 @@ public final class MobEsp extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderWorldEvent var1) {
-      if (!this.f_G.isEmpty() && this.f_a.player != null) {
+      if (!this.f_G.isEmpty() && this.mc.player != null) {
          boolean var2 = this.f_t.get() != MobEsp.I_c.Outline;
          boolean var3 = this.f_B.get();
          float var4 = this.f_z.get().intValue() / 100.0F;
          float var5 = this.f_A.get().floatValue();
          Vec3 var6 = null;
          if (this.f_C.get()) {
-            Camera var7 = this.f_a.gameRenderer.mainCamera();
+            Camera var7 = this.mc.gameRenderer.mainCamera();
             var6 = var1.f_b.add(Vec3.directionFromRotation(var7.xRot(), var7.yRot()));
          }
 
@@ -325,7 +325,7 @@ public final class MobEsp extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_E.get() && !this.f_G.isEmpty() && this.f_a.player != null && !this.f_a.gui.hud.isHidden()) {
+      if (this.f_E.get() && !this.f_G.isEmpty() && this.mc.player != null && !this.mc.gui.hud.isHidden()) {
          float var2 = this.f_F.get().floatValue();
          int var3 = 0;
 
@@ -336,7 +336,7 @@ public final class MobEsp extends com.duelsenjoyer.client.module.Module {
                double[] var7 = com.duelsenjoyer.client.util.Render2DUtil.a(var6);
                if (var7 != null) {
                   float var8 = var5.getHealth() + var5.getAbsorptionAmount();
-                  int var9 = (int)Math.round(Math.sqrt(var5.distanceToSqr(this.f_a.player)));
+                  int var9 = (int)Math.round(Math.sqrt(var5.distanceToSqr(this.mc.player)));
                   String var10 = var5.getName().getString() + "  " + a(var8) + "❤  " + var9 + "m";
                   com.duelsenjoyer.client.util.Render2DUtil.a(var1.f_a, var10, (float)var7[0], (float)var7[1], var2, -723976, this.b(var5), 0.95F);
                }

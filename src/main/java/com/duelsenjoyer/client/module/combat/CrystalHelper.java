@@ -172,16 +172,16 @@ public final class CrystalHelper {
    private static boolean a(Entity var0) {
       com.duelsenjoyer.client.event.AttackEntityEvent var1 = new com.duelsenjoyer.client.event.AttackEntityEvent(var0);
       com.duelsenjoyer.client.module.utility.AutoMace var2 = com.duelsenjoyer.client.module.ModuleManager.a().a(com.duelsenjoyer.client.module.utility.AutoMace.class);
-      if (var2 != null && var2.i()) {
+      if (var2 != null && var2.isActive()) {
          var2.a(var1);
       }
 
       ShieldBreaker var3 = com.duelsenjoyer.client.module.ModuleManager.a().a(ShieldBreaker.class);
-      if (!var1.b() && var3 != null && var3.i()) {
+      if (!var1.isCancelled() && var3 != null && var3.isActive()) {
          var3.a(var1);
       }
 
-      return var1.b();
+      return var1.isCancelled();
    }
 
    public static void b(LocalPlayer var0, Entity var1) {

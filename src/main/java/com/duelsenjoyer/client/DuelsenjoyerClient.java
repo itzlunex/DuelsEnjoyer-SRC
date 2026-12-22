@@ -229,9 +229,9 @@ public final class DuelsenjoyerClient implements ClientModInitializer {
       com.duelsenjoyer.client.module.ModuleManager.a().a();
       ClientTickEvents.START_CLIENT_TICK.register((StartTick)var0 -> {
          com.duelsenjoyer.client.util.RotationUtil.i();
-         com.duelsenjoyer.client.event.EventBus.c(com.duelsenjoyer.client.event.TickEvent.I_a.f_a);
+         com.duelsenjoyer.client.event.EventBus.post(com.duelsenjoyer.client.event.TickEvent.Pre.INSTANCE);
          com.duelsenjoyer.client.util.InventoryUtil.g();
-         com.duelsenjoyer.client.event.EventBus.c(com.duelsenjoyer.client.event.TickEvent.I_d.f_a);
+         com.duelsenjoyer.client.event.EventBus.post(com.duelsenjoyer.client.event.TickEvent.PreInventory.INSTANCE);
       });
       ClientTickEvents.END_CLIENT_TICK.register((EndTick)var0 -> {
          if (!ready) {
@@ -240,7 +240,7 @@ public final class DuelsenjoyerClient implements ClientModInitializer {
             var0.getWindow().setTitle("DuelsEnjoyer Client v26.3");
          }
 
-         com.duelsenjoyer.client.event.EventBus.c(com.duelsenjoyer.client.event.TickEvent.I_c.f_a);
+         com.duelsenjoyer.client.event.EventBus.post(com.duelsenjoyer.client.event.TickEvent.Post.INSTANCE);
          if (++autosaveTicks >= 1200) {
             autosaveTicks = 0;
             ConfigManager.b();
@@ -257,7 +257,7 @@ public final class DuelsenjoyerClient implements ClientModInitializer {
       });
       LevelRenderEvents.BEFORE_RENDER_PASS.register((BeforeRenderPass)var0 -> {
          com.duelsenjoyer.client.util.ImmediateRenderUtil.c();
-         com.duelsenjoyer.client.event.EventBus.c(new com.duelsenjoyer.client.event.RenderPassEvent(Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
+         com.duelsenjoyer.client.event.EventBus.post(new com.duelsenjoyer.client.event.RenderPassEvent(Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
       });
       LevelRenderEvents.END_MAIN.register((EndMain)var0 -> {
          try {
@@ -269,7 +269,7 @@ public final class DuelsenjoyerClient implements ClientModInitializer {
       HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("duelsenjoyer", "hud"), (var0, var1x) -> {
          if (!Minecraft.getInstance().gui.hud.isHidden()) {
             if (!com.duelsenjoyer.client.util.streamproof.StreamProofB.b()) {
-               com.duelsenjoyer.client.event.EventBus.c(new com.duelsenjoyer.client.event.RenderHudEvent(var0, var1x.getGameTimeDeltaPartialTick(false)));
+               com.duelsenjoyer.client.event.EventBus.post(new com.duelsenjoyer.client.event.RenderHudEvent(var0, var1x.getGameTimeDeltaPartialTick(false)));
             }
 
             com.duelsenjoyer.client.util.HudToast.a(var0);

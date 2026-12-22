@@ -11,159 +11,159 @@ import net.minecraft.world.phys.Vec3;
 
 public final class Velocity extends com.duelsenjoyer.client.module.Module {
    private static Velocity f_m;
-   private final SettingGroup f_n = this.f_f.a();
-   private final SettingGroup f_o = this.f_f.a("Delay");
-   private final SettingGroup f_p = this.f_f.a("Flush");
-   private final SettingGroup f_q = this.f_f.a("Knockback");
+   private final SettingGroup f_n = this.settings.getDefaultGroup();
+   private final SettingGroup f_o = this.settings.createGroup("Delay");
+   private final SettingGroup f_p = this.settings.createGroup("Flush");
+   private final SettingGroup f_q = this.settings.createGroup("Knockback");
    private final Setting<Velocity.I_b> f_r = this.f_n
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("mode"))
-                  .d(
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("mode"))
+                  .description(
                      "On Hit: when you take a hit, everything the server sends is held for the delay, then applied at once (late knockback). Always: every packet arrives this much later (constant fake ping). In Combat: like Always, but only shortly after you hit or got hit."
                   ))
-               .a(Velocity.I_b.OnHit))
-            .a()
+               .defaultValue(Velocity.I_b.OnHit))
+            .build()
       );
    private final Setting<Boolean> f_s = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("extend-on-rehit")
-            .d("Another hit while already holding restarts the delay (up to the max hold time).")
-            .a(false)
-            .a(() -> this.f_r.get() == Velocity.I_b.OnHit)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("extend-on-rehit")
+            .description("Another hit while already holding restarts the delay (up to the max hold time).")
+            .defaultValue(false)
+            .visible(() -> this.f_r.get() == Velocity.I_b.OnHit)
+            .build()
       );
    private final Setting<Integer> f_t = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-hold")
-            .d("Longest time in milliseconds a single hold may last when it gets extended by more hits.")
-            .a(Integer.valueOf(800))
-            .a(50, 3000)
-            .b(100, 2000)
-            .a(() -> this.f_r.get() == Velocity.I_b.OnHit && this.f_s.get())
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-hold")
+            .description("Longest time in milliseconds a single hold may last when it gets extended by more hits.")
+            .defaultValue(Integer.valueOf(800))
+            .range(50, 3000)
+            .sliderRange(100, 2000)
+            .visible(() -> this.f_r.get() == Velocity.I_b.OnHit && this.f_s.get())
+            .build()
       );
    private final Setting<Integer> f_u = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("combat-time")
-            .d("Seconds after your last hit (given or taken) that still count as combat.")
-            .a(Integer.valueOf(4))
-            .a(1, 30)
-            .b(1, 15)
-            .a(() -> this.f_r.get() == Velocity.I_b.InCombat)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("combat-time")
+            .description("Seconds after your last hit (given or taken) that still count as combat.")
+            .defaultValue(Integer.valueOf(4))
+            .range(1, 30)
+            .sliderRange(1, 15)
+            .visible(() -> this.f_r.get() == Velocity.I_b.InCombat)
+            .build()
       );
    private final Setting<Boolean> f_v = this.f_n
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("only-near-enemy").d("Only lag while another player is close to you.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("only-near-enemy").description("Only lag while another player is close to you.").defaultValue(true).build());
    private final Setting<Double> f_w = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("enemy-range")
-            .d("How close (in blocks) a player has to be.")
-            .a(Double.valueOf(8.0))
-            .a(2.0, 64.0)
-            .b(3.0, 24.0)
-            .a(() -> this.f_v.get())
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("enemy-range")
+            .description("How close (in blocks) a player has to be.")
+            .defaultValue(Double.valueOf(8.0))
+            .range(2.0, 64.0)
+            .sliderRange(3.0, 24.0)
+            .visible(() -> this.f_v.get())
+            .build()
       );
    private final Setting<Velocity.I_a> f_x = this.f_o
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("delay-from"))
-                  .d(
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("delay-from"))
+                  .description(
                      "How long packets are held. Ping × Factor: your real ping times the factor, plus a small random extra (scales with your connection). Target Ping: holds just enough that your ping looks like the target (bad connection = less extra). Fixed: the fixed span below."
                   ))
-               .a(Velocity.I_a.PingFactor))
-            .a()
+               .defaultValue(Velocity.I_a.PingFactor))
+            .build()
       );
    private final Setting<Double> f_y = this.f_o
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("ping-factor")
-            .d("Hold = your real ping × this. 1.0 = your ping looks doubled.")
-            .a(Double.valueOf(1.0))
-            .a(0.1, 4.0)
-            .b(0.25, 3.0)
-            .a(2)
-            .a(() -> this.f_x.get() == Velocity.I_a.PingFactor)
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("ping-factor")
+            .description("Hold = your real ping × this. 1.0 = your ping looks doubled.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.1, 4.0)
+            .sliderRange(0.25, 3.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_x.get() == Velocity.I_a.PingFactor)
+            .build()
       );
    private final RangeSetting f_z = this.f_o
-      .a(
-         new RangeSetting.I_a()
-            .b("extra-delay")
-            .d("Random milliseconds added on top of ping × factor.")
-            .a(20.0, 60.0)
-            .b(0.0, 1000.0)
-            .c(0.0, 300.0)
-            .a("ms")
-            .a(() -> this.f_x.get() == Velocity.I_a.PingFactor)
-            .a()
+      .add(
+         new RangeSetting.Builder()
+            .name("extra-delay")
+            .description("Random milliseconds added on top of ping × factor.")
+            .defaultValue(20.0, 60.0)
+            .range(0.0, 1000.0)
+            .sliderRange(0.0, 300.0)
+            .unit("ms")
+            .visible(() -> this.f_x.get() == Velocity.I_a.PingFactor)
+            .build()
       );
    private final RangeSetting f_A = this.f_o
-      .a(
-         new RangeSetting.I_a()
-            .b("target-ping")
-            .d("The ping you want the server to see (ms, random inside the span). Hold = target - your real ping.")
-            .a(250.0, 300.0)
-            .b(50.0, 2000.0)
-            .c(100.0, 1000.0)
-            .a("ms")
-            .a(() -> this.f_x.get() == Velocity.I_a.TargetPing)
-            .a()
+      .add(
+         new RangeSetting.Builder()
+            .name("target-ping")
+            .description("The ping you want the server to see (ms, random inside the span). Hold = target - your real ping.")
+            .defaultValue(250.0, 300.0)
+            .range(50.0, 2000.0)
+            .sliderRange(100.0, 1000.0)
+            .unit("ms")
+            .visible(() -> this.f_x.get() == Velocity.I_a.TargetPing)
+            .build()
       );
    private final RangeSetting f_B = this.f_o
-      .a(
-         new RangeSetting.I_a()
-            .b("delay")
-            .d("Milliseconds the server's packets are held (random inside the span), independent of your ping.")
-            .a(200.0, 280.0)
-            .b(20.0, 2000.0)
-            .c(50.0, 1000.0)
-            .a("ms")
-            .a(() -> this.f_x.get() == Velocity.I_a.Fixed)
-            .a()
+      .add(
+         new RangeSetting.Builder()
+            .name("delay")
+            .description("Milliseconds the server's packets are held (random inside the span), independent of your ping.")
+            .defaultValue(200.0, 280.0)
+            .range(20.0, 2000.0)
+            .sliderRange(50.0, 1000.0)
+            .unit("ms")
+            .visible(() -> this.f_x.get() == Velocity.I_a.Fixed)
+            .build()
       );
    private final Setting<Boolean> f_C = this.f_p
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("flush-on-attack")
-            .d("Applies everything held right after you hit someone, so you fight against the real positions.")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("flush-on-attack")
+            .description("Applies everything held right after you hit someone, so you fight against the real positions.")
+            .defaultValue(false)
+            .build()
       );
    private final Setting<Boolean> f_D = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("modify-knockback")
-            .d("Additionally scales the knockback the server sends you (applied when it finally arrives).")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("modify-knockback")
+            .description("Additionally scales the knockback the server sends you (applied when it finally arrives).")
+            .defaultValue(false)
+            .build()
       );
    private final Setting<Integer> f_E = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("horizontal")
-            .d("Percent of horizontal knockback you keep. 100 = normal.")
-            .a(Integer.valueOf(100))
-            .a(0, 100)
-            .b(0, 100)
-            .a(() -> this.f_D.get())
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("horizontal")
+            .description("Percent of horizontal knockback you keep. 100 = normal.")
+            .defaultValue(Integer.valueOf(100))
+            .range(0, 100)
+            .sliderRange(0, 100)
+            .visible(() -> this.f_D.get())
+            .build()
       );
    private final Setting<Integer> f_F = this.f_q
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("vertical")
-            .d("Percent of vertical knockback you keep. 100 = normal.")
-            .a(Integer.valueOf(100))
-            .a(0, 100)
-            .b(0, 100)
-            .a(() -> this.f_D.get())
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("vertical")
+            .description("Percent of vertical knockback you keep. 100 = normal.")
+            .defaultValue(Integer.valueOf(100))
+            .range(0, 100)
+            .sliderRange(0, 100)
+            .visible(() -> this.f_D.get())
+            .build()
       );
    private volatile long f_G;
    private volatile long f_H;
@@ -175,16 +175,16 @@ public final class Velocity extends com.duelsenjoyer.client.module.Module {
 
    public Velocity() {
       super(
-         com.duelsenjoyer.client.module.Category.f_d,
+         com.duelsenjoyer.client.module.Category.MOVEMENT,
          "velocity",
          "Fake lag: holds back what the server sends you so knockback hits you late and your ping looks higher. The delay follows your real ping. Never drops or reorders packets."
       );
-      this.f_j = false;
+      this.chatFeedback = false;
       f_m = this;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_I = 0L;
       this.f_G = 0L;
       this.f_L = 0;
@@ -193,7 +193,7 @@ public final class Velocity extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       com.duelsenjoyer.client.util.PacketQueueUtil.b(this.f_M);
       com.duelsenjoyer.client.util.PacketQueueUtil.a();
    }
@@ -204,7 +204,7 @@ public final class Velocity extends com.duelsenjoyer.client.module.Module {
 
    public static ClientboundSetEntityMotionPacket a(ClientboundSetEntityMotionPacket var0) {
       Velocity var1 = f_m;
-      if (var1 != null && var1.i() && var1.f_D.get()) {
+      if (var1 != null && var1.isActive() && var1.f_D.get()) {
          double var2 = var1.f_E.get().intValue() / 100.0;
          double var4 = var1.f_F.get().intValue() / 100.0;
          Vec3 var6 = var0.movement();
@@ -248,15 +248,15 @@ public final class Velocity extends com.duelsenjoyer.client.module.Module {
       double var1 = com.duelsenjoyer.client.util.PacketQueueUtil.c();
 
       double var3 = switch ((Velocity.I_a)this.f_x.get()) {
-         case PingFactor -> var1 * this.f_y.get() + this.f_z.d();
-         case TargetPing -> this.f_A.d() - var1;
-         case Fixed -> this.f_B.d();
+         case PingFactor -> var1 * this.f_y.get() + this.f_z.randomDouble();
+         case TargetPing -> this.f_A.randomDouble() - var1;
+         case Fixed -> this.f_B.randomDouble();
       };
       return Math.max(0L, Math.min(3000L, Math.round(var3)));
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
       boolean var2 = this.f_J;
       this.c();
       if (var2 && !this.f_J && this.f_v.get()) {
@@ -281,13 +281,13 @@ public final class Velocity extends com.duelsenjoyer.client.module.Module {
    }
 
    private void c() {
-      LocalPlayer var1 = this.f_a.player;
-      if (var1 != null && this.f_a.level != null) {
+      LocalPlayer var1 = this.mc.player;
+      if (var1 != null && this.mc.level != null) {
          boolean var2 = false;
          double var3 = this.f_w.get();
          double var5 = var3 * var3;
 
-         for (Player var8 : this.f_a.level.players()) {
+         for (Player var8 : this.mc.level.players()) {
             if (var8 != var1 && var8.isAlive() && !var8.isSpectator() && var8.distanceToSqr(var1) <= var5) {
                var2 = true;
                break;

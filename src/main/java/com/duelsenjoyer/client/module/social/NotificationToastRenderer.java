@@ -6,38 +6,38 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
-public final class ClassV {
+public final class NotificationToastRenderer {
    private static final int f_a = 4;
    private static final float f_b = 4.5F;
-   private static final List<ClassV.I_a> f_c = new ArrayList<>();
+   private static final List<NotificationToastRenderer.I_a> f_c = new ArrayList<>();
    private static long f_d;
    private static final Object f_e = new Object() {
       @com.duelsenjoyer.client.event.EventHandler
       private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-         if (ClassV.f_c.isEmpty()) {
-            ClassV.f_d = 0L;
+         if (NotificationToastRenderer.f_c.isEmpty()) {
+            NotificationToastRenderer.f_d = 0L;
          } else {
             Minecraft var2 = Minecraft.getInstance();
             if (!var2.gui.hud.isHidden()) {
                long var3 = System.nanoTime();
-               float var5 = ClassV.f_d == 0L ? 0.016F : Math.min(0.1F, (float)(var3 - ClassV.f_d) / 1.0E9F);
-               ClassV.f_d = var3;
+               float var5 = NotificationToastRenderer.f_d == 0L ? 0.016F : Math.min(0.1F, (float)(var3 - NotificationToastRenderer.f_d) / 1.0E9F);
+               NotificationToastRenderer.f_d = var3;
                GuiGraphicsExtractor var6 = var1.f_a;
                float var7 = var6.guiWidth();
                float var8 = 6.0F;
 
-               for (int var9 = 0; var9 < ClassV.f_c.size(); var9++) {
-                  ClassV.I_a var10 = ClassV.f_c.get(var9);
+               for (int var9 = 0; var9 < NotificationToastRenderer.f_c.size(); var9++) {
+                  NotificationToastRenderer.I_a var10 = NotificationToastRenderer.f_c.get(var9);
                   float var11 = (float)(var3 - var10.f_d) / 1.0E9F;
                   if (var11 > 4.5F) {
                      var10.f_f = Render2DUtil.a(var10.f_f, 1.0F, 9.0F, var5);
                   }
 
                   if (var10.f_f > 0.98F) {
-                     ClassV.f_c.remove(var9--);
+                     NotificationToastRenderer.f_c.remove(var9--);
                   } else {
                      var10.f_e = var10.f_e < 0.0F ? var8 : Render2DUtil.a(var10.f_e, var8, 12.0F, var5);
-                     float var12 = ClassV.a(var6, var10, var7, var10.f_e, var11);
+                     float var12 = NotificationToastRenderer.a(var6, var10, var7, var10.f_e, var11);
                      var8 += (var12 + 4.0F) * (1.0F - var10.f_f);
                   }
                }
@@ -46,26 +46,26 @@ public final class ClassV {
       }
    };
 
-   private ClassV() {
+   private NotificationToastRenderer() {
    }
 
    public static void a(String var0, String var1, int var2) {
       for (int var3 = 0; var3 < f_c.size(); var3++) {
-         ClassV.I_a var4 = f_c.get(var3);
+         NotificationToastRenderer.I_a var4 = f_c.get(var3);
          if (var4.f_a.equals(var0) && var4.f_b.equals(var1)) {
             f_c.remove(var3);
             break;
          }
       }
 
-      f_c.add(0, new ClassV.I_a(var0, var1, var2 | 0xFF000000));
+      f_c.add(0, new NotificationToastRenderer.I_a(var0, var1, var2 | 0xFF000000));
 
       while (f_c.size() > 4) {
          f_c.remove(f_c.size() - 1);
       }
    }
 
-   private static float a(GuiGraphicsExtractor var0, ClassV.I_a var1, float var2, float var3, float var4) {
+   private static float a(GuiGraphicsExtractor var0, NotificationToastRenderer.I_a var1, float var2, float var3, float var4) {
       float var5 = Render2DUtil.c(Math.min(1.0F, var4 / 0.38F));
       float var6 = Math.min(1.0F, var4 / 0.15F) * (1.0F - var1.f_f);
       float var7 = Math.max(Render2DUtil.a(var1.f_a), Render2DUtil.a(var1.f_b) * 0.8F);
@@ -88,7 +88,7 @@ public final class ClassV {
    }
 
    static {
-      com.duelsenjoyer.client.event.EventBus.a(f_e);
+      com.duelsenjoyer.client.event.EventBus.subscribe(f_e);
    }
 
    private static final class I_a {

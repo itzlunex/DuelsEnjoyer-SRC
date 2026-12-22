@@ -24,13 +24,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class ClassR {
+public final class ExplosionDamageUtil {
    public static final float f_a = 6.0F;
    public static final float f_b = 5.0F;
    private static final Minecraft f_c = Minecraft.getInstance();
    private static final EquipmentSlot[] f_d = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
-   private ClassR() {
+   private ExplosionDamageUtil() {
    }
 
    public static float a(LivingEntity var0, Vec3 var1, float var2, BlockPos var3) {

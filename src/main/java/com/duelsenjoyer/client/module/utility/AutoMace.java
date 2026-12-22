@@ -174,375 +174,375 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
 
    public AutoMace() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "auto-mace",
          "Auto Mace",
          "Lands mace smashes for you: hit timing from the real server rules, ping compensation, stun slam, wall and trident modes."
       );
       Arrays.fill(this.f_bf, -1000L);
       f_u = this;
-      this.f_v = this.f_f.a();
-      this.f_w = this.f_f.a("Silent Aim");
-      this.f_x = this.f_f.a("Stun Slam");
-      this.f_W = this.f_f.a("Shield Drain");
-      this.f_y = this.f_f.a("Wall Hit");
-      this.f_z = this.f_f.a("Trident Mace");
-      this.f_A = this.f_f.a("Ping Compensation");
+      this.f_v = this.settings.getDefaultGroup();
+      this.f_w = this.settings.createGroup("Silent Aim");
+      this.f_x = this.settings.createGroup("Stun Slam");
+      this.f_W = this.settings.createGroup("Shield Drain");
+      this.f_y = this.settings.createGroup("Wall Hit");
+      this.f_z = this.settings.createGroup("Trident Mace");
+      this.f_A = this.settings.createGroup("Ping Compensation");
       this.f_B = this.f_v
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("auto-attack")
-               .d("Hits the best target automatically as soon as a smash is guaranteed to count.")
-               .a(true)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("auto-attack")
+               .description("Hits the best target automatically as soon as a smash is guaranteed to count.")
+               .defaultValue(true)
+               .build()
          );
       this.f_C = this.f_v
-         .a(
-            new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-               .b("range")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+               .name("range")
+               .description(
                   "Max distance from your eyes to the target's hitbox. Hits are only sent inside it (with a safety margin for movement). Above 3.0 (up to 4.0) needs Extended Reach turned on, otherwise 3.0 is used."
                )
-               .a(Double.valueOf(2.9))
-               .a(1.0, 4.0)
-               .b(2.0, 4.0)
-               .a(2)
-               .c()
+               .defaultValue(Double.valueOf(2.9))
+               .range(1.0, 4.0)
+               .sliderRange(2.0, 4.0)
+               .decimalPlaces(2)
+               .build()
          );
       this.f_D = this.f_v
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("extended-reach")
-               .c("Extended Reach")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("extended-reach")
+               .title("Extended Reach")
+               .description(
                   "Auto Mace hits from further away, up to the distance below, without needing the Extended Reach module. Replaces Range for normal targets (riptiding players keep their own reach)."
                )
-               .a(false)
-               .a()
+               .defaultValue(false)
+               .build()
          );
       this.f_E = this.f_v
-         .a(
-            new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-               .b("extended-range")
-               .c("Extended Range")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+               .name("extended-range")
+               .title("Extended Range")
+               .description(
                   "Max distance from your eyes to the target's hitbox while Extended Reach is on. Up to 5.9 without an anticheat. With an anticheat like Grim: hold the spear and stay at 4.6 or less (the mace only comes out for the hit); with any other item in your hand only 3.0 works there."
                )
-               .a(Double.valueOf(4.5))
-               .a(3.0, 5.9)
-               .b(3.0, 5.9)
-               .a(2)
-               .a(() -> this.f_D.get())
-               .c()
+               .defaultValue(Double.valueOf(4.5))
+               .range(3.0, 5.9)
+               .sliderRange(3.0, 5.9)
+               .decimalPlaces(2)
+               .visible(() -> this.f_D.get())
+               .build()
          );
       this.f_F = this.f_v
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("double-tap")
-               .c("Double Tap")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("double-tap")
+               .title("Double Tap")
+               .description(
                   "Hold right click with the spear: the spear hits first, the mace from your hotbar right after it. Needs the module Spear Double Tap turned on."
                )
-               .a(true)
-               .a()
+               .defaultValue(true)
+               .build()
          );
       this.f_G = this.f_v
-         .a(
-            new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-               .b("min-fall")
-               .d("Fall distance to wait for (more fall = more damage). 1.5 = earliest smash. If you would land first, it hits anyway.")
-               .a(Double.valueOf(1.5))
-               .a(1.5, 50.0)
-               .b(1.5, 20.0)
-               .a(1)
-               .c()
+         .add(
+            new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+               .name("min-fall")
+               .description("Fall distance to wait for (more fall = more damage). 1.5 = earliest smash. If you would land first, it hits anyway.")
+               .defaultValue(Double.valueOf(1.5))
+               .range(1.5, 50.0)
+               .sliderRange(1.5, 20.0)
+               .decimalPlaces(1)
+               .build()
          );
-      this.f_H = this.f_v.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("only-players").d("Only target players (no mobs).").a(true).a());
+      this.f_H = this.f_v.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("only-players").description("Only target players (no mobs).").defaultValue(true).build());
       this.f_I = this.f_v
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("wait-for-iframes")
-               .d("If the target was just hit, wait until its damage immunity is over (unless this is your last chance), so the smash deals full damage.")
-               .a(true)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("wait-for-iframes")
+               .description("If the target was just hit, wait until its damage immunity is over (unless this is your last chance), so the smash deals full damage.")
+               .defaultValue(true)
+               .build()
          );
       this.f_J = this.f_v
-         .a(
-            new com.duelsenjoyer.client.setting.IntSetting.I_a()
-               .b("max-retries")
-               .d("If the server did not confirm a hit within your round trip, it is tried again, at most this often per fall.")
-               .a(Integer.valueOf(20))
-               .a(1, 60)
-               .b(1, 40)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.IntSetting.Builder()
+               .name("max-retries")
+               .description("If the server did not confirm a hit within your round trip, it is tried again, at most this often per fall.")
+               .defaultValue(Integer.valueOf(20))
+               .range(1, 60)
+               .sliderRange(1, 40)
+               .build()
          );
       this.f_K = this.f_v
-         .a(
-            ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("hit-timing"))
-                     .d(
+         .add(
+            ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("hit-timing"))
+                     .description(
                         "Max Damage = hits on the last tick before you land (or before the target leaves your reach): the most fall distance, and the server stops your fall right at the ground instead of in mid-air (no hover / rubberband). Earliest = hits as soon as a smash counts."
                      ))
-                  .a(AutoMace.I_b.MaxDamage))
-               .a()
+                  .defaultValue(AutoMace.I_b.MaxDamage))
+               .build()
          );
       this.f_L = this.f_v
-         .a(
-            ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("switch-mode"))
-                     .d(
+         .add(
+            ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("switch-mode"))
+                     .description(
                         "Silent = mace only for the hit, back next tick. Normal = keep the mace in hand. Inventory = also take it from your inventory (put back next tick)."
                      ))
-                  .a(AutoMace.I_g.Silent))
-               .a()
+                  .defaultValue(AutoMace.I_g.Silent))
+               .build()
          );
       this.f_M = this.f_v
-         .a(
-            ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("mace-choice"))
-                     .d("With several maces: Auto = calculates the real damage (fall, armour, toughness, Density, Breach) and takes the strongest."))
-                  .a(AutoMace.I_c.Auto))
-               .a()
+         .add(
+            ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("mace-choice"))
+                     .description("With several maces: Auto = calculates the real damage (fall, armour, toughness, Density, Breach) and takes the strongest."))
+                  .defaultValue(AutoMace.I_c.Auto))
+               .build()
          );
-      this.f_N = this.f_v.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("swing").d("Swing your hand on hits.").a(true).a());
+      this.f_N = this.f_v.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("swing").description("Swing your hand on hits.").defaultValue(true).build());
       this.f_O = this.f_v
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("check-hit")
-               .c("Check Hit")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("check-hit")
+               .title("Check Hit")
+               .description(
                   "Only hits when there is nothing but air between your eyes and the point of the target you aim at: no hits through cobwebs, blocks, grass or water. Overrides Wall Hit (it is then off, also for your own clicks on walls)."
                )
-               .a(false)
-               .a()
+               .defaultValue(false)
+               .build()
          );
       this.f_P = this.f_v
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("switch-back")
-               .c("Switch Back")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("switch-back")
+               .title("Switch Back")
+               .description(
                   "After a hit with the mace (or axe), go back to the hotbar slot you had before. Off = the mace stays in your hand (the axe always goes back)."
                )
-               .a(true)
-               .a(() -> this.f_L.get() != AutoMace.I_g.Normal)
-               .a()
+               .defaultValue(true)
+               .visible(() -> this.f_L.get() != AutoMace.I_g.Normal)
+               .build()
          );
       this.f_Q = this.f_v
-         .a(
-            new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-               .b("switch-back-delay")
-               .c("Switch Back Delay")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+               .name("switch-back-delay")
+               .title("Switch Back Delay")
+               .description(
                   "Ticks after the last hit before your previous slot comes back, random inside the span. 0 = in the same tick right after the hit. Hits in between keep the weapon in hand."
                )
-               .a(0.0, 1.0)
-               .b(0.0, 20.0)
-               .c(0.0, 10.0)
-               .a("ticks")
-               .a(() -> this.f_L.get() != AutoMace.I_g.Normal && this.f_P.get())
-               .a()
+               .defaultValue(0.0, 1.0)
+               .range(0.0, 20.0)
+               .sliderRange(0.0, 10.0)
+               .unit("ticks")
+               .visible(() -> this.f_L.get() != AutoMace.I_g.Normal && this.f_P.get())
+               .build()
          );
       this.f_R = this.f_w
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("silent-aim")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("silent-aim")
+               .description(
                   "While you fall onto a target your head really faces it on the server every tick (others see your skin aim at it), your camera stays. Hits only when that aim is in the hitbox. Off = only the target in your crosshair."
                )
-               .a(true)
-               .a()
+               .defaultValue(true)
+               .build()
          );
       this.f_S = this.f_w
-         .a(
-            new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-               .b("max-yaw")
-               .d("Only targets within this many degrees left/right of where you look (180 = all around you).")
-               .a(Double.valueOf(180.0))
-               .a(0.0, 180.0)
-               .b(0.0, 180.0)
-               .a(0)
-               .a(() -> this.f_R.get())
-               .c()
+         .add(
+            new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+               .name("max-yaw")
+               .description("Only targets within this many degrees left/right of where you look (180 = all around you).")
+               .defaultValue(Double.valueOf(180.0))
+               .range(0.0, 180.0)
+               .sliderRange(0.0, 180.0)
+               .decimalPlaces(0)
+               .visible(() -> this.f_R.get())
+               .build()
          );
       this.f_T = this.f_w
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("move-fix")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("move-fix")
+               .description(
                   "While your head faces the target for the server, your keys are turned with it, so the server (and anti-cheats that simulate your movement with your head direction) agree with where you drift. Prevents setbacks while you steer in the air."
                )
-               .a(true)
-               .a(() -> this.f_R.get())
-               .a()
+               .defaultValue(true)
+               .visible(() -> this.f_R.get())
+               .build()
          );
       this.f_U = this.f_x
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("stun-slam")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("stun-slam")
+               .description(
                   "Target blocks with a shield that would really stop your hit: axe (disables the shield) + mace smash in the same tick. From behind it smashes directly. Needs an axe in the hotbar."
                )
-               .a(true)
-               .a()
+               .defaultValue(true)
+               .build()
          );
       this.f_V = this.f_x
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("show-axe")
-               .c("Show Axe")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("show-axe")
+               .title("Show Axe")
+               .description(
                   "Really switches to the axe while you fall onto a raised shield, so other players see it in your hand before the stun slam. Afterwards your old slot comes back. Off = the axe is only used for the hit itself."
                )
-               .a(false)
-               .a(() -> this.f_U.get())
-               .a()
+               .defaultValue(false)
+               .visible(() -> this.f_U.get())
+               .build()
          );
       this.f_X = this.f_W
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("shield-drain")
-               .c("Shield Drain")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("shield-drain")
+               .title("Shield Drain")
+               .description(
                   "Target holds up a shield facing you: while a smash counts (you fall onto it) the mace spam-clicks the shield at Drain CPS. Every blocked smash hit costs the shield 8 or more durability (more with more fall), does not reset your fall and is not slowed by damage immunity, so a shield breaks within a few ticks; the smash itself waits until it is gone (or hits with Stun Slam on the last tick before landing). Blatant."
                )
-               .a(false)
-               .a()
+               .defaultValue(false)
+               .build()
          );
       this.f_Y = this.f_W
-         .a(
-            new com.duelsenjoyer.client.setting.IntSetting.I_a()
-               .b("drain-cps")
-               .c("Drain CPS")
-               .d("Mace hits per second on the shield (several per tick). 80 = 4 per tick: about 6 ticks to break a shield from 3 blocks of fall.")
-               .a(Integer.valueOf(200))
-               .a(25, 200)
-               .b(25, 200)
-               .a(() -> this.f_X.get())
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.IntSetting.Builder()
+               .name("drain-cps")
+               .title("Drain CPS")
+               .description("Mace hits per second on the shield (several per tick). 80 = 4 per tick: about 6 ticks to break a shield from 3 blocks of fall.")
+               .defaultValue(Integer.valueOf(200))
+               .range(25, 200)
+               .sliderRange(25, 200)
+               .visible(() -> this.f_X.get())
+               .build()
          );
       this.f_Z = this.f_W
-         .a(
-            ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                              .b("drain-no-fall"))
-                           .c("Without Fall"))
-                        .d(
+         .add(
+            ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                              .name("drain-no-fall"))
+                           .title("Without Fall"))
+                        .description(
                            "When no smash counts (on the ground, jumping) spam hits cost the shield nothing (server rule: under 3 damage). Axe = one axe hit disables the shield for 5 s (needs an axe in the hotbar). Charged = a fully charged mace hit (mace in hand) whenever it is ready, 7 durability each. Off = nothing."
                         ))
-                     .a(AutoMace.I_d.Axe))
-                  .a(() -> this.f_X.get()))
-               .a()
+                     .defaultValue(AutoMace.I_d.Axe))
+                  .visible(() -> this.f_X.get()))
+               .build()
          );
       this.f_aa = this.f_y
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("wall-hit")
-               .d("Hits through walls and cobwebs (the server checks distance, not sight). Off = only with a free line of sight.")
-               .a(false)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("wall-hit")
+               .description("Hits through walls and cobwebs (the server checks distance, not sight). Off = only with a free line of sight.")
+               .defaultValue(false)
+               .build()
          );
       this.f_ab = this.f_y
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("web-hit")
-               .c("Web Hit")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("web-hit")
+               .title("Web Hit")
+               .description(
                   "Hits through cobwebs, tall grass, flowers and other blocks you can walk through, as if they were not there, also with your own mace clicks. Works without Wall Hit and together with Check Hit; solid blocks still stop it."
                )
-               .a(false)
-               .a()
+               .defaultValue(false)
+               .build()
          );
       this.f_ad = this.f_y
-         .a(
-            ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                           .b("wall-hit-key-mode"))
-                        .c("Wall Hit Key Mode"))
-                     .d("Toggle = the key below switches Wall Hit on and off. Hold = Wall Hit only while the key is held."))
-                  .a(AutoMace.I_i.Toggle))
-               .a()
+         .add(
+            ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                           .name("wall-hit-key-mode"))
+                        .title("Wall Hit Key Mode"))
+                     .description("Toggle = the key below switches Wall Hit on and off. Hold = Wall Hit only while the key is held."))
+                  .defaultValue(AutoMace.I_i.Toggle))
+               .build()
          );
       this.f_ac = this.f_y
-         .a(
-            new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-               .b("wall-hit-key")
-               .c("Wall Hit Key")
-               .d("Own key for Wall Hit (works while Auto Mace is on). Also lets your own click on a wall hit the enemy right behind it.")
-               .a(Keybind.a())
-               .a((Runnable)this::d)
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+               .name("wall-hit-key")
+               .title("Wall Hit Key")
+               .description("Own key for Wall Hit (works while Auto Mace is on). Also lets your own click on a wall hit the enemy right behind it.")
+               .defaultValue(Keybind.a())
+               .onPress((Runnable)this::d)
+               .build()
          );
       this.f_ae = this.f_z
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("trident-mace")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("trident-mace")
+               .description(
                   "Catches players riptiding at you: their flight is predicted from the launch on (launch speed of their trident, drag, gravity, your ping), aimed at the small riptide hitbox, and a hit is sent on every tick the flight passes you."
                )
-               .a(true)
-               .a()
+               .defaultValue(true)
+               .build()
          );
       this.f_af = this.f_z
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("trident-only-smash")
-               .d("Only hit riptiding players when you are falling (smash). Off = also a normal mace hit when you are not falling.")
-               .a(false)
-               .a(() -> this.f_ae.get())
-               .a()
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("trident-only-smash")
+               .description("Only hit riptiding players when you are falling (smash). Off = also a normal mace hit when you are not falling.")
+               .defaultValue(false)
+               .visible(() -> this.f_ae.get())
+               .build()
          );
       this.f_ag = this.f_z
-         .a(
-            new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-               .b("riptide-reach")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+               .name("riptide-reach")
+               .description(
                   "Reach against riptiding players: they are hit while their predicted flight passes inside this distance from your eyes. The server only accepts legit reach (3.0), 2.9 keeps a margin."
                )
-               .a(Double.valueOf(2.9))
-               .a(2.0, 3.0)
-               .b(2.0, 3.0)
-               .a(2)
-               .a(() -> this.f_ae.get())
-               .c()
+               .defaultValue(Double.valueOf(2.9))
+               .range(2.0, 3.0)
+               .sliderRange(2.0, 3.0)
+               .decimalPlaces(2)
+               .visible(() -> this.f_ae.get())
+               .build()
          );
       this.f_ah = this.f_z
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("riptide-prefire")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("riptide-prefire")
+               .description(
                   "Starts hitting while a player further away is still drawing a Riptide trident in your direction: hits already on their way when he launches land in ticks no reaction can reach. The server ignores the ones that arrive before he is in reach. One hit per tick for about a second per draw, so it sends a lot of packets."
                )
-               .a(false)
-               .a(() -> this.f_ae.get())
-               .a()
+               .defaultValue(false)
+               .visible(() -> this.f_ae.get())
+               .build()
          );
       this.f_ai = this.f_A
-         .a(
-            new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-               .b("ping-compensation")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+               .name("ping-compensation")
+               .description(
                   "Calculates every hit with your ping, the server tick rate and its position updates: where the target really is when your hit arrives, when its immunity and shield really start or end."
                )
-               .a(true)
-               .a()
+               .defaultValue(true)
+               .build()
          );
       this.f_aj = this.f_A
-         .a(
-            new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-               .b("extra-delay")
-               .d(
+         .add(
+            new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+               .name("extra-delay")
+               .description(
                   "Extra milliseconds on top of the measured ping (for unstable connections), random inside the span (rolled every tick). 0 = measured value only."
                )
-               .a(0.0, 0.0)
-               .b(0.0, 300.0)
-               .c(0.0, 150.0)
-               .a("ms")
-               .a(() -> this.f_ai.get())
-               .a()
+               .defaultValue(0.0, 0.0)
+               .range(0.0, 300.0)
+               .sliderRange(0.0, 150.0)
+               .unit("ms")
+               .visible(() -> this.f_ai.get())
+               .build()
          );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_au = false;
       this.f_aB = null;
       this.f_aC = false;
@@ -552,18 +552,18 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
       this.f_aL.clear();
       this.f_aM = 0.5;
       this.f_aK = null;
-      this.f_am = this.f_a.level;
+      this.f_am = this.mc.level;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       RotationUtil.a(this);
       this.f_aB = null;
       this.f_aK = null;
       this.f_aJ.clear();
       this.f_aL.clear();
       this.a(true);
-      if (this.f_aU >= 0 && this.f_a.player != null && this.f_a.player.getInventory().getSelectedSlot() == this.f_aV) {
+      if (this.f_aU >= 0 && this.mc.player != null && this.mc.player.getInventory().getSelectedSlot() == this.f_aV) {
          this.b(this.f_aU);
       }
 
@@ -572,12 +572,12 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private void d() {
-      if (this.f_ad.get() == AutoMace.I_i.Toggle && this.f_a.gui.screen() == null) {
+      if (this.f_ad.get() == AutoMace.I_i.Toggle && this.mc.gui.screen() == null) {
          boolean var1 = !this.f_aa.get();
-         this.f_aa.e(var1);
+         this.f_aa.set(var1);
 
          try {
-            this.f_a.getSoundManager().play(SimpleSoundInstance.forUI((SoundEvent)SoundEvents.NOTE_BLOCK_PLING.value(), var1 ? 1.6F : 1.05F, 0.55F));
+            this.mc.getSoundManager().play(SimpleSoundInstance.forUI((SoundEvent)SoundEvents.NOTE_BLOCK_PLING.value(), var1 ? 1.6F : 1.05F, 0.55F));
          } catch (RuntimeException var3) {
          }
       }
@@ -586,12 +586,12 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    private boolean e() {
       return this.f_O.get()
          ? false
-         : this.f_aa.get() || this.f_ad.get() == AutoMace.I_i.Hold && this.f_ac.get().d() && this.f_a.gui.screen() == null && this.f_ac.get().g();
+         : this.f_aa.get() || this.f_ad.get() == AutoMace.I_i.Hold && this.f_ac.get().d() && this.mc.gui.screen() == null && this.f_ac.get().g();
    }
 
    public static EntityHitResult a(HitResult var0) {
       AutoMace var1 = f_u;
-      if (var1 != null && var1.i() && var0 != null && var0.getType() == Type.BLOCK && var1.f_a.player != null && var1.e()) {
+      if (var1 != null && var1.isActive() && var0 != null && var0.getType() == Type.BLOCK && var1.mc.player != null && var1.e()) {
          TimerUtil.I_a var2 = c(var0);
          return var2 != null && var2.d() ? var2.m_a() : null;
       } else {
@@ -601,7 +601,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
 
    public static EntityHitResult b(HitResult var0) {
       AutoMace var1 = f_u;
-      return var1 != null && var1.i() && var1.f_ab.get() && var1.f_a.player != null && (var1.f_a.player.getMainHandItem().is(Items.MACE) || var1.D())
+      return var1 != null && var1.isActive() && var1.f_ab.get() && var1.mc.player != null && (var1.mc.player.getMainHandItem().is(Items.MACE) || var1.D())
          ? WebHit.a(var0, true, !var1.f_H.get())
          : null;
    }
@@ -609,24 +609,24 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    public static TimerUtil.I_a c(HitResult var0) {
       AutoMace var1 = f_u;
       return var1 != null
-            && var1.i()
+            && var1.isActive()
             && var0 != null
             && var0.getType() == Type.BLOCK
-            && var1.f_a.player != null
+            && var1.mc.player != null
             && var1.e()
-            && (var1.f_a.player.getMainHandItem().is(Items.MACE) || var1.D())
+            && (var1.mc.player.getMainHandItem().is(Items.MACE) || var1.D())
          ? TimerUtil.a(3.0, WallHits.t(), true, !var1.f_H.get())
          : null;
    }
 
    public static AutoMace a() {
       AutoMace var0 = f_u;
-      return var0 != null && var0.i() && var0.f_F.get() ? var0 : null;
+      return var0 != null && var0.isActive() && var0.f_F.get() ? var0 : null;
    }
 
    public int a(LivingEntity var1) {
       int var2 = this.x(var1);
-      return var2 >= 0 && var2 <= 8 ? var2 : WeaponUtil.a(this.f_a.player);
+      return var2 >= 0 && var2 <= 8 ? var2 : WeaponUtil.a(this.mc.player);
    }
 
    public boolean b() {
@@ -635,7 +635,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
 
    public double a(int var1) {
       double var2 = this.B();
-      return 6.0 + a(var2) + 0.5 * a(this.f_a.player.getInventory().getItem(var1), "density") * var2;
+      return 6.0 + a(var2) + 0.5 * a(this.mc.player.getInventory().getItem(var1), "density") * var2;
    }
 
    public boolean a(LivingEntity var1, double var2) {
@@ -654,7 +654,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.PacketReceiveEvent.I_a var1) {
       Packet var2 = var1.f_a;
-      LocalPlayer var3 = this.f_a.player;
+      LocalPlayer var3 = this.mc.player;
       if (var2 instanceof ClientboundDamageEventPacket var4) {
          if (var3 != null && var4.sourceCauseId() == var3.getId()) {
             this.f_aD = true;
@@ -676,13 +676,13 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      this.f_ak = this.f_aj.d();
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      this.f_ak = this.f_aj.randomDouble();
       this.f_aB = null;
       this.f_aK = null;
-      if (this.f_a.player != null && this.f_a.level != null && this.f_a.gameMode != null) {
-         if (this.f_a.level != this.f_am) {
-            this.f_am = this.f_a.level;
+      if (this.mc.player != null && this.mc.level != null && this.mc.gameMode != null) {
+         if (this.mc.level != this.f_am) {
+            this.f_am = this.mc.level;
             this.f_aI.clear();
             this.f_aJ.clear();
             this.f_aL.clear();
@@ -712,7 +712,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private void t() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       int var2 = var1.getInventory().getSelectedSlot();
       if (this.f_aU >= 0 && var2 != this.f_aV && this.f_an < 0) {
          this.f_aU = -1;
@@ -728,7 +728,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private void u() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       int var2 = this.S();
       int var3 = var1.getInventory().getSelectedSlot();
       if (var2 >= 0 && this.f_aU < 0 && this.f_an < 0 && this.f_as < 0 && CombatTimingUtil.a(this, 35)) {
@@ -740,18 +740,18 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean v() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       double var2 = -var1.getDeltaMovement().y;
       if (this.f_U.get()
          && !this.f_X.get()
          && this.f_B.get()
          && !(var2 <= 0.0)
          && this.C()
-         && this.f_a.gui.screen() == null
+         && this.mc.gui.screen() == null
          && !OffhandUse.b(var1)
          && !WeaponUtil.a(var1.getMainHandItem())
          && this.S() >= 0) {
-         for (Entity var5 : this.f_a.level.entitiesForRendering()) {
+         for (Entity var5 : this.mc.level.entitiesForRendering()) {
             if (var5 instanceof LivingEntity var6 && !(var6.distanceToSqr(var1) > 2500.0) && this.l(var6) && !this.m(var6) && this.w(var6) != AutoMace.I_f.NONE) {
                double var7 = var1.getY() - var6.getY();
                double var9 = (Math.sqrt(var2 * var2 + 0.16 * Math.max(0.0, var7 - 2.0)) - var2) / 0.08;
@@ -775,7 +775,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_a var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Pre var1) {
       this.f_aY = true;
 
       try {
@@ -790,9 +790,9 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
       LivingEntity var2 = this.f_aK;
       this.f_aB = null;
       this.f_aK = null;
-      boolean var3 = this.f_a.player != null && this.f_a.level != null && this.f_a.gameMode != null;
+      boolean var3 = this.mc.player != null && this.mc.level != null && this.mc.gameMode != null;
       if (var3) {
-         LocalPlayer var4 = this.f_a.player;
+         LocalPlayer var4 = this.mc.player;
          if (var4.getY() > var4.yo + 1.0E-4 && var4.fallDistance > this.f_av && this.C()) {
             this.f_av = var4.fallDistance;
          }
@@ -816,17 +816,17 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
       }
    }
 
-   @com.duelsenjoyer.client.event.EventHandler(a = 100)
+   @com.duelsenjoyer.client.event.EventHandler(priority = 100)
    public void a(com.duelsenjoyer.client.event.AttackEntityEvent var1) {
-      if (!this.f_au && this.f_a.player != null && this.f_a.gameMode != null) {
+      if (!this.f_au && this.mc.player != null && this.mc.gameMode != null) {
          if (var1.f_a instanceof Player var2 && com.duelsenjoyer.client.util.FriendsManager.a(var2, com.duelsenjoyer.client.util.FriendsManager.I_a.AURA)) {
-            var1.a();
+            var1.cancel();
          } else {
             if (var1.f_a instanceof LivingEntity var5 && !com.duelsenjoyer.client.module.combat.CrystalHelper.a() && !this.f_az && this.D()) {
                boolean var7 = com.duelsenjoyer.client.module.combat.CrystalHelper.b() || !this.f_B.get() || this.m(var5);
                AutoMace.I_e var4 = this.a(var5, var7);
                if (var4 != null && var4.f_a != AutoMace.I_a.WAIT) {
-                  var1.a();
+                  var1.cancel();
                   this.a(var5, var4, var7);
                   if (!var7) {
                      if (!var4.f_d && this.f_N.get()) {
@@ -840,12 +840,12 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
                }
 
                if (!var7 && var4 != null) {
-                  var1.a();
+                  var1.cancel();
                   return;
                }
             }
 
-            if (var1.f_a instanceof LivingEntity && this.f_a.player.getMainHandItem().is(Items.MACE) && this.C() && this.B() > 1.4) {
+            if (var1.f_a instanceof LivingEntity && this.mc.player.getMainHandItem().is(Items.MACE) && this.C() && this.B() > 1.4) {
                this.f_aP = var1.f_a.getId();
                this.f_aQ = true;
                this.b(false);
@@ -855,10 +855,10 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private void b(int var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       if (var2.getInventory().getSelectedSlot() != var1) {
          var2.getInventory().setSelectedSlot(var1);
-         ((ClientPlayerInteractionManagerAccessor)this.f_a.gameMode).ismet$syncSelectedSlot();
+         ((ClientPlayerInteractionManagerAccessor)this.mc.gameMode).ismet$syncSelectedSlot();
       }
    }
 
@@ -875,7 +875,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
 
    private void x() {
       if (this.f_ar == this.f_al && (this.f_an >= 0 || this.f_as >= 0)) {
-         LocalPlayer var1 = this.f_a.player;
+         LocalPlayer var1 = this.mc.player;
          if (this.f_an < 0 || this.f_as >= 0 || !WeaponUtil.a(var1.getInventory().getItem(this.f_an)) || !this.f_D.get() && !com.duelsenjoyer.client.module.combat.ExtendedReach.a()) {
             boolean var2 = this.f_L.get() != AutoMace.I_g.Normal && this.f_P.get()
                || this.f_an >= 0
@@ -888,7 +888,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
                this.f_as = -1;
                this.f_at = -1;
             } else {
-               int var3 = var2 ? Math.max(1, this.f_Q.e()) : 1;
+               int var3 = var2 ? Math.max(1, this.f_Q.randomInt()) : 1;
                this.f_ap = this.f_al + var3 + (this.f_aY ? 1 : 0);
             }
          } else {
@@ -901,18 +901,18 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    public static void c() {
       AutoMace var0 = f_u;
       if (var0 != null
-         && var0.i()
-         && var0.f_a.player != null
+         && var0.isActive()
+         && var0.mc.player != null
          && var0.f_ao
          && var0.f_an >= 0
-         && !com.duelsenjoyer.client.module.combat.CrystalHelper.b(var0.f_a.player.getInventory().getItem(var0.f_an))) {
+         && !com.duelsenjoyer.client.module.combat.CrystalHelper.b(var0.mc.player.getInventory().getItem(var0.f_an))) {
          var0.a(true);
       }
    }
 
    private void a(boolean var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 == null || this.f_a.gameMode == null) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 == null || this.mc.gameMode == null) {
          this.f_as = -1;
          this.f_an = -1;
          this.f_ao = false;
@@ -922,7 +922,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
             AbstractContainerMenu var3 = var2.containerMenu;
             OptionalInt var4 = var3.findSlot(var2.getInventory(), this.f_as);
             if (var4.isPresent()) {
-               this.f_a.gameMode.handleContainerInput(var3.containerId, var4.getAsInt(), this.f_at, ContainerInput.SWAP, var2);
+               this.mc.gameMode.handleContainerInput(var3.containerId, var4.getAsInt(), this.f_at, ContainerInput.SWAP, var2);
             }
 
             this.f_as = -1;
@@ -940,7 +940,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private void y() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       double var2 = var1.fallDistance;
       if (var1.onGround() || var2 <= 0.0 || var2 < this.f_av - 0.001) {
          this.z();
@@ -979,7 +979,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
          if (this.f_az
             && this.f_aQ
             && !this.f_aL.containsKey(this.f_aP)
-            && this.f_a.level.getEntity(this.f_aP) instanceof LivingEntity var5
+            && this.mc.level.getEntity(this.f_aP) instanceof LivingEntity var5
             && var5.distanceToSqr(var8) < 16.0) {
             this.f_az = false;
             this.f_aS = this.f_aP;
@@ -1009,11 +1009,11 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
          var1 = Math.max(var1, this.f_aw);
       }
 
-      return Math.max(0.0, this.f_a.player.fallDistance - var1);
+      return Math.max(0.0, this.mc.player.fallDistance - var1);
    }
 
    private void b(boolean var1) {
-      this.f_aw = this.f_a.player.fallDistance;
+      this.f_aw = this.mc.player.fallDistance;
       this.f_ax = this.f_al;
       this.f_az = true;
       if (!var1) {
@@ -1026,7 +1026,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean C() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       return !var1.onGround() && !var1.isFallFlying() && !var1.isPassenger() && !var1.getAbilities().flying && !var1.isInWater();
    }
 
@@ -1039,12 +1039,12 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private void E() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       if (!this.f_aL.isEmpty()) {
          this.f_aL.values().removeIf(var1x -> this.f_al - var1x > 40L);
       }
 
-      if (this.f_B.get() && this.f_a.gui.screen() == null && !OffhandUse.b(var1)) {
+      if (this.f_B.get() && this.mc.gui.screen() == null && !OffhandUse.b(var1)) {
          boolean var2 = this.C();
          Vec3 var3 = RotationUtil.c();
          if (!var2 && !this.f_ae.get()) {
@@ -1074,7 +1074,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean F() {
-      return this.C() && this.B() + Math.max(0.0, -this.f_a.player.getDeltaMovement().y) > 1.52;
+      return this.C() && this.B() + Math.max(0.0, -this.mc.player.getDeltaMovement().y) > 1.52;
    }
 
    private boolean b(LivingEntity var1, Vec3 var2) {
@@ -1085,7 +1085,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
             }
          } else {
             AutoMace.I_d var3 = this.f_Z.get();
-            if (var3 == AutoMace.I_d.Off || var3 == AutoMace.I_d.Axe && this.S() < 0 || var3 == AutoMace.I_d.Charged && !this.f_a.player.getMainHandItem().is(Items.MACE)) {
+            if (var3 == AutoMace.I_d.Off || var3 == AutoMace.I_d.Axe && this.S() < 0 || var3 == AutoMace.I_d.Charged && !this.mc.player.getMainHandItem().is(Items.MACE)) {
                return false;
             }
          }
@@ -1107,16 +1107,16 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
       }
 
       double var3 = (var1.getTicksUsingItem() * 50.0 + this.P()) / this.O();
-      return var3 >= var2.blockDelayTicks() + 1.0 && this.f(var1, this.f_a.player.position()) <= 112.0;
+      return var3 >= var2.blockDelayTicks() + 1.0 && this.f(var1, this.mc.player.position()) <= 112.0;
    }
 
    private void a(Vec3 var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       if (this.f_X.get() && var2.getMainHandItem().is(Items.MACE)) {
          LivingEntity var3 = null;
          double var4 = 1.7976931348623157E308;
 
-         for (Entity var7 : this.f_a.level.entitiesForRendering()) {
+         for (Entity var7 : this.mc.level.entitiesForRendering()) {
             if (var7 instanceof LivingEntity var8
                && this.l(var8)
                && !(var8.distanceToSqr(var2) > 64.0)
@@ -1143,8 +1143,8 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean d(LivingEntity var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (!this.i() || !this.l(var1) || this.f_a.gui.screen() != null || OffhandUse.b(var2)) {
+      LocalPlayer var2 = this.mc.player;
+      if (!this.isActive() || !this.l(var1) || this.mc.gui.screen() != null || OffhandUse.b(var2)) {
          return false;
       }
 
@@ -1218,7 +1218,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
 
       if (var5[0] > 0) {
          this.f_aL.put(var1.getId(), this.f_al);
-         this.f_aN = this.f_a.player.fallDistance;
+         this.f_aN = this.mc.player.fallDistance;
          this.f_aO = this.f_al;
       }
 
@@ -1244,7 +1244,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private void g(LivingEntity var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       if (var2.getMainHandItem().is(Items.MACE) && !(var2.getAttackStrengthScale(0.5F) < 0.95F)) {
          this.f_au = true;
 
@@ -1322,7 +1322,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private Vec3 b(LivingEntity var1, AABB var2, Vec3 var3, boolean var4) {
-      if ((var4 || !this.f_R.get()) && this.f_a.hitResult instanceof EntityHitResult var5 && var5.getEntity() == var1) {
+      if ((var4 || !this.f_R.get()) && this.mc.hitResult instanceof EntityHitResult var5 && var5.getEntity() == var1) {
          return var5.getLocation();
       } else {
          return this.m(var1) ? var2.getCenter() : this.b(var2.deflate(0.15), var3);
@@ -1330,7 +1330,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean a(Vec3 var1, Vec3 var2) {
-      ClientLevel var3 = this.f_a.level;
+      ClientLevel var3 = this.mc.level;
       Boolean var4 = (Boolean)BlockGetter.traverseBlocks(var1, var2, var3, (var3x, var4x) -> {
          BlockState var5 = var3x.getBlockState(var4x);
          if (!var5.getFluidState().isEmpty()) {
@@ -1353,7 +1353,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean c(LivingEntity var1, Vec3 var2) {
-      LocalPlayer var3 = this.f_a.player;
+      LocalPlayer var3 = this.mc.player;
       boolean var4 = this.f_ae.get() && this.m(var1);
       boolean var5 = this.e(2) <= 2;
       double var6 = (!var4 && (!this.f_az || !this.d(2)) ? this.B() : this.I()) + Math.max(0.0, -var3.getDeltaMovement().y);
@@ -1373,8 +1373,8 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private void k(LivingEntity var1) {
-      if (this.i() && this.f_ax != this.f_al && (!this.f_az || this.m(var1) || this.d(1))) {
-         if (var1.isAlive() && !var1.isRemoved() && this.f_a.gui.screen() == null && !OffhandUse.b(this.f_a.player)) {
+      if (this.isActive() && this.f_ax != this.f_al && (!this.f_az || this.m(var1) || this.d(1))) {
+         if (var1.isAlive() && !var1.isRemoved() && this.mc.gui.screen() == null && !OffhandUse.b(this.mc.player)) {
             AutoMace.I_e var2 = this.a(var1, false);
             if (var2 != null && var2.f_a != AutoMace.I_a.WAIT) {
                if (var2.f_d || this.f_aA < this.f_J.get()) {
@@ -1390,7 +1390,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
          return null;
       }
 
-      LocalPlayer var3 = this.f_a.player;
+      LocalPlayer var3 = this.mc.player;
       boolean var4 = this.f_ae.get() && this.m(var1);
       boolean var5 = var2 || this.e(1) <= 1;
       if (!var2 && !var4 && this.f_al - this.f_ay < 12L && this.v(var1)) {
@@ -1554,14 +1554,14 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
          this.f_ar = this.f_al;
       }
 
-      this.f_a.gameMode.attack(this.f_a.player, var1);
+      this.mc.gameMode.attack(this.mc.player, var1);
       if (var2 && this.f_N.get()) {
-         com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.player);
+         com.duelsenjoyer.client.util.EntityUtil.a(this.mc.player);
       }
    }
 
    private boolean a(int var1, boolean var2) {
-      LocalPlayer var3 = this.f_a.player;
+      LocalPlayer var3 = this.mc.player;
       var2 |= com.duelsenjoyer.client.module.combat.ExtendedReach.a(var3) || this.f_D.get() && WeaponUtil.a(var3.getMainHandItem());
       int var4 = var3.getInventory().getSelectedSlot();
       if (var1 == var4) {
@@ -1577,7 +1577,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
 
          return true;
       } else if (var1 >= 9 && var1 <= 35 && this.G()) {
-         this.f_a.gameMode.handleContainerInput(var3.inventoryMenu.containerId, InventoryUtil.c(var1), var4, ContainerInput.SWAP, var3);
+         this.mc.gameMode.handleContainerInput(var3.inventoryMenu.containerId, InventoryUtil.c(var1), var4, ContainerInput.SWAP, var3);
          this.f_as = var1;
          this.f_at = var4;
          this.f_ar = this.f_al;
@@ -1588,12 +1588,12 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean G() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       return this.f_L.get() == AutoMace.I_g.Inventory && this.f_as < 0 && var1.containerMenu == var1.inventoryMenu;
    }
 
    private boolean l(LivingEntity var1) {
-      if (var1 != this.f_a.player && var1.isAlive() && !var1.isRemoved() && !var1.isDeadOrDying()) {
+      if (var1 != this.mc.player && var1.isAlive() && !var1.isRemoved() && !var1.isDeadOrDying()) {
          if (var1 instanceof Player var2) {
             if (var2.isSpectator() || var2.isCreative() || com.duelsenjoyer.client.util.FriendsManager.a(var2, com.duelsenjoyer.client.util.FriendsManager.I_a.AURA)) {
                return false;
@@ -1611,11 +1611,11 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    private LivingEntity a(Vec3 var1, boolean var2) {
       boolean var3 = this.f_ae.get();
       boolean var4 = this.f_R.get();
-      LocalPlayer var5 = this.f_a.player;
+      LocalPlayer var5 = this.mc.player;
       LivingEntity var6 = null;
       double var7 = 1.7976931348623157E308;
 
-      for (Entity var10 : this.f_a.level.entitiesForRendering()) {
+      for (Entity var10 : this.mc.level.entitiesForRendering()) {
          if (var10 instanceof LivingEntity var11
             && this.l(var11)
             && !(var11.distanceToSqr(var5) > (this.m(var11) ? 2304.0 : 400.0))
@@ -1638,7 +1638,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private LivingEntity H() {
-      return this.f_a.hitResult instanceof EntityHitResult var3 && var3.getEntity() instanceof LivingEntity var2 ? var2 : null;
+      return this.mc.hitResult instanceof EntityHitResult var3 && var3.getEntity() instanceof LivingEntity var2 ? var2 : null;
    }
 
    private boolean c(LivingEntity var1, boolean var2) {
@@ -1646,7 +1646,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
          return true;
       }
 
-      LocalPlayer var3 = this.f_a.player;
+      LocalPlayer var3 = this.mc.player;
       Vec3 var4 = var2 ? new Vec3(var3.xo, var3.yo + var3.getEyeHeight(), var3.zo) : var3.getEyePosition();
       AABB var5 = var2 ? var1.getBoundingBox().move(var1.xo - var1.getX(), var1.yo - var1.getY(), var1.zo - var1.getZ()) : var1.getBoundingBox();
       if (var5.contains(var4)) {
@@ -1675,11 +1675,11 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private double I() {
-      return Math.max(0.0, this.f_a.player.fallDistance - this.f_av);
+      return Math.max(0.0, this.mc.player.fallDistance - this.f_av);
    }
 
    private void J() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       if (this.f_N.get()) {
          com.duelsenjoyer.client.util.EntityUtil.b(var1, InteractionHand.MAIN_HAND);
       }
@@ -1696,12 +1696,12 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderPassEvent var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null) {
          int var3 = com.duelsenjoyer.client.util.PlayerMotionUtil.c();
          if (var3 != this.f_bd) {
             this.f_bd = var3;
-            if (this.f_ae.get() && this.f_B.get() && this.f_ax != this.f_al && this.f_a.gui.screen() == null && !var2.isUsingItem()) {
+            if (this.f_ae.get() && this.f_B.get() && this.f_ax != this.f_al && this.mc.gui.screen() == null && !var2.isUsingItem()) {
                LivingEntity var4 = this.a(var2.getEyePosition(), this.C() && var2.getDeltaMovement().y < 0.0);
                if (var4 != null && this.m(var4)) {
                   AutoMace.I_e var5 = this.a(var4, false);
@@ -1718,8 +1718,8 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    public static boolean b(LivingEntity var0) {
       AutoMace var1 = f_u;
       return var1 != null
-         && var1.i()
-         && var1.f_a.player != null
+         && var1.isActive()
+         && var1.mc.player != null
          && var1.f_ae.get()
          && var1.f_B.get()
          && var1.f_R.get()
@@ -1728,10 +1728,10 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
          && var1.x(var0) >= 0;
    }
 
-   @com.duelsenjoyer.client.event.EventHandler(a = -10)
-   private void b(com.duelsenjoyer.client.event.TickEvent.I_a var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null && this.f_a.gameMode != null && this.f_ah.get() && this.f_ae.get() && this.f_B.get()) {
+   @com.duelsenjoyer.client.event.EventHandler(priority = -10)
+   private void b(com.duelsenjoyer.client.event.TickEvent.Pre var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null && this.mc.gameMode != null && this.f_ah.get() && this.f_ae.get() && this.f_B.get()) {
          Vec3 var3 = var2.getEyePosition();
          double var4 = var2.entityInteractionRange() + 3.0;
          double var6 = Math.min(this.f_ag.get(), var4 - 0.05);
@@ -1739,7 +1739,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
          Player var10 = null;
          double var11 = 1.7976931348623157E308;
 
-         for (Player var14 : this.f_a.level.players()) {
+         for (Player var14 : this.mc.level.players()) {
             if (var14 != var2) {
                double var15 = com.duelsenjoyer.client.util.PlayerMotionUtil.a(var14, var3, 5);
                if (var15 < 0.0) {
@@ -1764,7 +1764,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
             this.f_be.clear();
          }
 
-         if (var10 != null && this.f_ax != this.f_al && this.f_a.gui.screen() == null && !var2.isUsingItem()) {
+         if (var10 != null && this.f_ax != this.f_al && this.mc.gui.screen() == null && !var2.isUsingItem()) {
             boolean var23 = this.C() && this.I() > 1.52;
             int var24 = this.x(var10);
             if (var24 >= 0 && (var23 || !this.f_af.get()) && this.f_al - this.f_bf[this.f_bg] >= 100L) {
@@ -1801,7 +1801,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void a(JsonObject var1, boolean var2) {
+   public void fromJson(JsonObject var1, boolean var2) {
       try {
          JsonObject var3 = var1.has("settings") && var1.get("settings").isJsonObject() ? var1.getAsJsonObject("settings") : null;
          if (var3 != null && var3.has("riptide-reach") && var3.get("riptide-reach").getAsDouble() > 3.0) {
@@ -1825,7 +1825,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
       } catch (RuntimeException var6) {
       }
 
-      super.a(var1, var2);
+      super.fromJson(var1, var2);
    }
 
    private double n(LivingEntity var1) {
@@ -1834,7 +1834,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private double o(LivingEntity var1) {
-      double var2 = Math.min(3.05, this.f_a.player.entityInteractionRange() + 3.0);
+      double var2 = Math.min(3.05, this.mc.player.entityInteractionRange() + 3.0);
       if (this.m(var1)) {
          double var6 = Math.min(this.f_ag.get(), var2 - 0.05);
          return com.duelsenjoyer.client.util.PlayerMotionUtil.d(var1) ? var6 : Math.min(var6, this.f_C.get());
@@ -1845,11 +1845,11 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
          var4 += this.m(var1) ? 0.2 : Math.min(0.3, 0.05 + 0.25 * this.n(var1));
       }
 
-      return Math.min(this.L(), this.f_a.player.entityInteractionRange() + 3.0 - 0.05) - var4;
+      return Math.min(this.L(), this.mc.player.entityInteractionRange() + 3.0 - 0.05) - var4;
    }
 
    private boolean K() {
-      return com.duelsenjoyer.client.module.combat.ExtendedReach.a() && WeaponUtil.a(this.f_a.player.getInventory().getItem(InventoryUtil.e()));
+      return com.duelsenjoyer.client.module.combat.ExtendedReach.a() && WeaponUtil.a(this.mc.player.getInventory().getItem(InventoryUtil.e()));
    }
 
    private double L() {
@@ -1857,7 +1857,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private double p(LivingEntity var1) {
-      double var2 = this.f_a.player.entityInteractionRange() + 3.0;
+      double var2 = this.mc.player.entityInteractionRange() + 3.0;
       double var4 = this.f_D.get() ? var2 : (this.K() ? 4.0 : 3.0);
       return Math.min(this.L(), Math.min(var4, var2) - 0.05);
    }
@@ -1881,7 +1881,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
       double var3 = var2.x - var1.x;
       double var5 = var2.y - var1.y;
       double var7 = var2.z - var1.z;
-      float var9 = this.f_a.player.getYRot();
+      float var9 = this.mc.player.getYRot();
       float var10 = var9 + Mth.wrapDegrees((float)Math.toDegrees(Math.atan2(var7, var3)) - 90.0F - var9);
       float var11 = Mth.clamp((float)(-Math.toDegrees(Math.atan2(var5, Math.sqrt(var3 * var3 + var7 * var7)))), -90.0F, 90.0F);
       return new float[]{var10, var11};
@@ -1899,8 +1899,8 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private void M() {
-      for (Entity var2 : this.f_a.level.entitiesForRendering()) {
-         if (var2 instanceof LivingEntity var3 && var2 != this.f_a.player && var2.distanceToSqr(this.f_a.player) < 4096.0) {
+      for (Entity var2 : this.mc.level.entitiesForRendering()) {
+         if (var2 instanceof LivingEntity var3 && var2 != this.mc.player && var2.distanceToSqr(this.mc.player) < 4096.0) {
             Vec3 var4 = this.q(var3);
             AutoMace.I_h var5 = this.f_aI.get(var2.getId());
             if (var5 == null) {
@@ -1954,8 +1954,8 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private double N() {
-      if (this.f_a.getConnection() != null && this.f_a.player != null) {
-         PlayerInfo var1 = this.f_a.getConnection().getPlayerInfo(this.f_a.player.getUUID());
+      if (this.mc.getConnection() != null && this.mc.player != null) {
+         PlayerInfo var1 = this.mc.getConnection().getPlayerInfo(this.mc.player.getUUID());
          int var2 = var1 == null ? 0 : Math.max(0, var1.getLatency());
          return var2 + this.f_ak;
       } else {
@@ -2013,7 +2013,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
             }
 
             Vec3 var20 = var16.scale(var18);
-            Vec3 var21 = Entity.collideBoundingBox(var1, var20, var7.makeBoundingBox(var15), this.f_a.level, List.of());
+            Vec3 var21 = Entity.collideBoundingBox(var1, var20, var7.makeBoundingBox(var15), this.mc.level, List.of());
             if (var21.y != var20.y) {
                var16 = new Vec3(var16.x, 0.0, var16.z);
                var8 = false;
@@ -2047,7 +2047,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private double s(LivingEntity var1) {
-      Vec3 var2 = this.f_a.player.getEyePosition().add(RotationUtil.b());
+      Vec3 var2 = this.mc.player.getEyePosition().add(RotationUtil.b());
       return Math.sqrt(this.b(var1, this.r(var1) + 1.0).distanceToSqr(var2));
    }
 
@@ -2060,7 +2060,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean Q() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       Vec3 var2 = var1.getDeltaMovement();
       return this.a(var1.getBoundingBox().move(var2).inflate(0.06, 0.0, 0.06));
    }
@@ -2070,11 +2070,11 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean b(Vec3 var1) {
-      return this.a(this.f_a.player.getEyePosition(), var1, null);
+      return this.a(this.mc.player.getEyePosition(), var1, null);
    }
 
    private boolean a(Vec3 var1, Vec3 var2, AABB var3) {
-      if (this.f_a.level.clip(new ClipContext(var1, var2, Block.COLLIDER, Fluid.NONE, this.f_a.player)).getType() != Type.MISS) {
+      if (this.mc.level.clip(new ClipContext(var1, var2, Block.COLLIDER, Fluid.NONE, this.mc.player)).getType() != Type.MISS) {
          return false;
       }
 
@@ -2089,7 +2089,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
       for (int var8 = 1; var8 < var6; var8++) {
          Vec3 var9 = var1.lerp(var2, (double)var8 / var6);
          var7.set(var9.x, var9.y, var9.z);
-         if (this.f_a.level.getBlockState(var7).is(Blocks.COBWEB)
+         if (this.mc.level.getBlockState(var7).is(Blocks.COBWEB)
             && (var3 == null || !var3.intersects(var7.getX(), var7.getY(), var7.getZ(), var7.getX() + 1.0, var7.getY() + 1.0, var7.getZ() + 1.0))) {
             return false;
          }
@@ -2103,13 +2103,13 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private int e(int var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       AABB var3 = var2.getBoundingBox();
       Vec3 var4 = var2.getDeltaMovement();
       double var5 = var2.hasEffect(MobEffects.SLOW_FALLING) ? 0.01 : 0.08;
 
       for (int var7 = 1; var7 <= var1; var7++) {
-         if (!this.f_a.level.noCollision(var2, var3.move(0.0, var4.y, 0.0))) {
+         if (!this.mc.level.noCollision(var2, var3.move(0.0, var4.y, 0.0))) {
             return var7;
          }
 
@@ -2140,7 +2140,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
 
             while (var11 <= var7) {
                var8.set(var9, var10, var11);
-               BlockState var12 = this.f_a.level.getBlockState(var8);
+               BlockState var12 = this.mc.level.getBlockState(var8);
                if (!var12.is(Blocks.COBWEB) && !var12.is(Blocks.POWDER_SNOW) && !var12.is(Blocks.SWEET_BERRY_BUSH) && !var12.is(BlockTags.CLIMBABLE)) {
                   if (!var12.getFluidState().is(FluidTags.WATER) && !var12.getFluidState().is(FluidTags.LAVA)) {
                      var11++;
@@ -2181,7 +2181,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
             if (var3 + 1.0 < var5) {
                return AutoMace.I_f.NONE;
             } else {
-               double var7 = this.f(var1, this.f_a.player.position());
+               double var7 = this.f(var1, this.mc.player.position());
                if (var7 > 112.0) {
                   return AutoMace.I_f.NONE;
                } else if (var1.getId() == this.f_aS && this.f_al - this.f_aT <= 10L) {
@@ -2203,7 +2203,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private int S() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       int var2 = var1.getInventory().getSelectedSlot();
       if (var1.getInventory().getItem(var2).is(ItemTags.AXES)) {
          return var2;
@@ -2219,7 +2219,7 @@ public final class AutoMace extends com.duelsenjoyer.client.module.Module {
    }
 
    private int x(LivingEntity var1) {
-      LocalPlayer var2 = this.f_a.player;
+      LocalPlayer var2 = this.mc.player;
       int var3 = this.G() ? 35 : 8;
       AutoMace.I_c var4 = this.f_M.get();
       double var5 = Math.max(1.5, this.B());

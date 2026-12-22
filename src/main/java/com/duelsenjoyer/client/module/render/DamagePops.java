@@ -49,82 +49,82 @@ public final class DamagePops extends com.duelsenjoyer.client.module.Module {
    private long f_M;
 
    public DamagePops() {
-      super(com.duelsenjoyer.client.module.Category.f_e, "damage-pops", "Satisfying floating numbers for damage, healing and totem pops.");
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Animation");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Colors");
-      this.f_q = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("only-players").d("Only show numbers for players (no mobs).").a(true).a());
-      this.f_r = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("self").d("Also show numbers for your own damage.").a(false).a());
-      this.f_s = var1.a(new com.duelsenjoyer.client.setting.IntSetting.I_a().b("range").d("Maximum distance in blocks.").a(Integer.valueOf(48)).a(4, 128).b(8, 96).a());
-      this.f_t = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("heals").d("Show green numbers when health goes up.").a(true).a());
-      this.f_u = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("totem-pops").d("Show a gold POP when a totem is used.").a(true).a());
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("min-change")
-            .d("Smallest health change (in health points) that gets a number.")
-            .a(Double.valueOf(0.5))
-            .a(0.1, 10.0)
-            .b(0.1, 4.0)
-            .a(1)
-            .c()
+      super(com.duelsenjoyer.client.module.Category.VISUALS, "damage-pops", "Satisfying floating numbers for damage, healing and totem pops.");
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Animation");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Colors");
+      this.f_q = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("only-players").description("Only show numbers for players (no mobs).").defaultValue(true).build());
+      this.f_r = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("self").description("Also show numbers for your own damage.").defaultValue(false).build());
+      this.f_s = var1.add(new com.duelsenjoyer.client.setting.IntSetting.Builder().name("range").description("Maximum distance in blocks.").defaultValue(Integer.valueOf(48)).range(4, 128).sliderRange(8, 96).build());
+      this.f_t = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("heals").description("Show green numbers when health goes up.").defaultValue(true).build());
+      this.f_u = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("totem-pops").description("Show a gold POP when a totem is used.").defaultValue(true).build());
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("min-change")
+            .description("Smallest health change (in health points) that gets a number.")
+            .defaultValue(Double.valueOf(0.5))
+            .range(0.1, 10.0)
+            .sliderRange(0.1, 4.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_w = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("unit"))
-                  .d("Health points (20 = full) or hearts (10 = full)."))
-               .a(DamagePops.I_b.Health))
-            .a()
+      this.f_w = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("unit"))
+                  .description("Health points (20 = full) or hearts (10 = full)."))
+               .defaultValue(DamagePops.I_b.Health))
+            .build()
       );
-      this.f_x = var2.a(new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("scale").d("Size of the numbers.").a(Double.valueOf(1.0)).a(0.4, 3.0).b(0.5, 2.0).a(2).c());
-      this.f_y = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("lifetime")
-            .d("How long a number stays, in seconds.")
-            .a(Double.valueOf(1.2))
-            .a(0.4, 4.0)
-            .b(0.4, 3.0)
-            .a(1)
-            .c()
+      this.f_x = var2.add(new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("scale").description("Size of the numbers.").defaultValue(Double.valueOf(1.0)).range(0.4, 3.0).sliderRange(0.5, 2.0).decimalPlaces(2).build());
+      this.f_y = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("lifetime")
+            .description("How long a number stays, in seconds.")
+            .defaultValue(Double.valueOf(1.2))
+            .range(0.4, 4.0)
+            .sliderRange(0.4, 3.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_z = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("rise").d("How many blocks a number floats up.").a(Double.valueOf(0.9)).a(0.0, 3.0).b(0.0, 2.0).a(1).c()
+      this.f_z = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("rise").description("How many blocks a number floats up.").defaultValue(Double.valueOf(0.9)).range(0.0, 3.0).sliderRange(0.0, 2.0).decimalPlaces(1).build()
       );
-      this.f_A = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("combine")
-            .d("Hits within this many milliseconds merge into one number (0 = never).")
-            .a(Integer.valueOf(450))
-            .a(0, 2000)
-            .b(0, 1000)
-            .a()
+      this.f_A = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("combine")
+            .description("Hits within this many milliseconds merge into one number (0 = never).")
+            .defaultValue(Integer.valueOf(450))
+            .range(0, 2000)
+            .sliderRange(0, 1000)
+            .build()
       );
-      this.f_B = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("big-hit")
-            .d("Damage (health points) from which a number is shown bigger, like a crit.")
-            .a(Double.valueOf(6.0))
-            .a(1.0, 40.0)
-            .b(2.0, 20.0)
-            .a(1)
-            .c()
+      this.f_B = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("big-hit")
+            .description("Damage (health points) from which a number is shown bigger, like a crit.")
+            .defaultValue(Double.valueOf(6.0))
+            .range(1.0, 40.0)
+            .sliderRange(2.0, 20.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_C = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a().b("max-count").d("Maximum numbers on screen at once.").a(Integer.valueOf(24)).a(1, 100).b(4, 60).a()
+      this.f_C = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder().name("max-count").description("Maximum numbers on screen at once.").defaultValue(Integer.valueOf(24)).range(1, 100).sliderRange(4, 60).build()
       );
-      this.f_D = var3.a(new com.duelsenjoyer.client.setting.ColorSetting.I_a().b("damage-color").d("Colour of damage numbers.").a(255, 77, 94, 255).a());
-      this.f_E = var3.a(new com.duelsenjoyer.client.setting.ColorSetting.I_a().b("big-color").d("Colour of big hits.").a(255, 140, 50, 255).a());
-      this.f_F = var3.a(new com.duelsenjoyer.client.setting.ColorSetting.I_a().b("heal-color").d("Colour of heal numbers.").a(110, 231, 160, 255).a(() -> this.f_t.get()).a());
-      this.f_G = var3.a(new com.duelsenjoyer.client.setting.ColorSetting.I_a().b("pop-color").d("Colour of totem pops.").a(255, 197, 61, 255).a(() -> this.f_u.get()).a());
-      this.f_j = false;
+      this.f_D = var3.add(new com.duelsenjoyer.client.setting.ColorSetting.Builder().name("damage-color").description("Colour of damage numbers.").defaultValue(255, 77, 94, 255).build());
+      this.f_E = var3.add(new com.duelsenjoyer.client.setting.ColorSetting.Builder().name("big-color").description("Colour of big hits.").defaultValue(255, 140, 50, 255).build());
+      this.f_F = var3.add(new com.duelsenjoyer.client.setting.ColorSetting.Builder().name("heal-color").description("Colour of heal numbers.").defaultValue(110, 231, 160, 255).visible(() -> this.f_t.get()).build());
+      this.f_G = var3.add(new com.duelsenjoyer.client.setting.ColorSetting.Builder().name("pop-color").description("Colour of totem pops.").defaultValue(255, 197, 61, 255).visible(() -> this.f_u.get()).build());
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.a();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a();
    }
 
@@ -140,7 +140,7 @@ public final class DamagePops extends com.duelsenjoyer.client.module.Module {
       if (!(var1 instanceof LivingEntity) || var1 instanceof ArmorStand) {
          return false;
       } else {
-         return var1 == this.f_a.player ? this.f_r.get() : !this.f_q.get() || var1 instanceof Player;
+         return var1 == this.mc.player ? this.f_r.get() : !this.f_q.get() || var1 instanceof Player;
       }
    }
 
@@ -152,11 +152,11 @@ public final class DamagePops extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      if (this.f_a.level != null && this.f_a.player != null) {
-         if (this.f_a.level != this.f_L) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      if (this.mc.level != null && this.mc.player != null) {
+         if (this.mc.level != this.f_L) {
             this.a();
-            this.f_L = this.f_a.level;
+            this.f_L = this.mc.level;
          }
 
          this.f_M++;
@@ -164,7 +164,7 @@ public final class DamagePops extends com.duelsenjoyer.client.module.Module {
 
          ClientboundEntityEventPacket var4;
          while ((var4 = this.f_K.poll()) != null) {
-            Entity var5 = var4.getEntity(this.f_a.level);
+            Entity var5 = var4.getEntity(this.mc.level);
             if (var5 instanceof LivingEntity var6 && this.a(var6) && this.f_u.get() && this.b(var6)) {
                this.a(var6, 2, 1.0F, var2);
             }
@@ -176,7 +176,7 @@ public final class DamagePops extends com.duelsenjoyer.client.module.Module {
 
          float var14 = this.f_v.get().floatValue();
 
-         for (Entity var7 : this.f_a.level.entitiesForRendering()) {
+         for (Entity var7 : this.mc.level.entitiesForRendering()) {
             if (this.a(var7)) {
                if (!this.b(var7)) {
                   this.f_I.remove(var7.getId());
@@ -201,7 +201,7 @@ public final class DamagePops extends com.duelsenjoyer.client.module.Module {
          }
 
          if (this.f_M % 40L == 0L) {
-            this.f_I.keySet().removeIf(var1x -> this.f_a.level.getEntity(var1x) == null);
+            this.f_I.keySet().removeIf(var1x -> this.mc.level.getEntity(var1x) == null);
             this.f_J.values().removeIf(var1x -> var1x < this.f_M);
          }
       }
@@ -209,7 +209,7 @@ public final class DamagePops extends com.duelsenjoyer.client.module.Module {
 
    private boolean b(Entity var1) {
       double var2 = this.f_s.get().intValue();
-      return this.f_a.player.distanceToSqr(var1) <= var2 * var2;
+      return this.mc.player.distanceToSqr(var1) <= var2 * var2;
    }
 
    private void a(LivingEntity var1, int var2, float var3, long var4) {
@@ -281,7 +281,7 @@ public final class DamagePops extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (!this.f_H.isEmpty() && this.f_a.player != null) {
+      if (!this.f_H.isEmpty() && this.mc.player != null) {
          long var2 = System.nanoTime();
          float var4 = this.f_y.get().floatValue();
          float var5 = this.f_z.get().floatValue();

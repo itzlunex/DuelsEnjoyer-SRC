@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.gui;
 
-import com.duelsenjoyer.client.module.social.ClassV;
+import com.duelsenjoyer.client.module.social.NotificationToastRenderer;
 import com.duelsenjoyer.client.module.render.Pets;
 import com.duelsenjoyer.client.module.render.Spotify;
 import com.duelsenjoyer.client.setting.StringSetting;
@@ -173,7 +173,7 @@ public class ClickGuiScreen extends Screen {
    private final Map<String, Integer> f_az = new HashMap<>();
    private final Map<Integer, String> f_aA = new HashMap<>();
    private static final String[] f_aB = new String[1000];
-   private static final Comparator<com.duelsenjoyer.client.module.Module> f_aC = (var0, var1) -> var0.f_d.compareToIgnoreCase(var1.f_d);
+   private static final Comparator<com.duelsenjoyer.client.module.Module> f_aC = (var0, var1) -> var0.title.compareToIgnoreCase(var1.title);
    private long f_aD;
    private float f_aE = 0.016666668F;
    private int f_aF;
@@ -1487,8 +1487,8 @@ public class ClickGuiScreen extends Screen {
          }
       }
 
-      if (this.f_r.remove(com.duelsenjoyer.client.module.Category.f_f)) {
-         this.f_r.add(com.duelsenjoyer.client.module.Category.f_f);
+      if (this.f_r.remove(com.duelsenjoyer.client.module.Category.GUI_AND_THEME)) {
+         this.f_r.add(com.duelsenjoyer.client.module.Category.GUI_AND_THEME);
       }
 
       this.f_ak.addAll(this.f_r);
@@ -1501,12 +1501,12 @@ public class ClickGuiScreen extends Screen {
 
       this.f_al = new int[this.f_ak.size()];
       this.f_am = new int[this.f_ak.size()];
-      com.duelsenjoyer.client.module.Category var6 = !this.f_r.contains(com.duelsenjoyer.client.module.Category.f_a) && !this.f_r.isEmpty()
+      com.duelsenjoyer.client.module.Category var6 = !this.f_r.contains(com.duelsenjoyer.client.module.Category.DUELS_ENJOYER) && !this.f_r.isEmpty()
          ? this.f_r.get(0)
-         : com.duelsenjoyer.client.module.Category.f_a;
+         : com.duelsenjoyer.client.module.Category.DUELS_ENJOYER;
       this.f_t = f_q != null && this.f_r.contains(f_q) ? f_q : var6;
       if (var1 != null && !(var1 instanceof com.duelsenjoyer.client.module.utility.DuelsGui)) {
-         this.f_t = var1.f_b;
+         this.f_t = var1.category;
       }
 
       this.f_A = var1;
@@ -1822,7 +1822,7 @@ public class ClickGuiScreen extends Screen {
 
          for (int var8 = 0; var8 < this.f_an.size(); var8++) {
             com.duelsenjoyer.client.module.Module var4 = this.f_an.get(var8);
-            if (com.duelsenjoyer.client.theme.ThemeManager.a(var4.f_c)) {
+            if (com.duelsenjoyer.client.theme.ThemeManager.a(var4.name)) {
                this.f_an.remove(var8);
                this.f_an.add(var6++, var4);
             }
@@ -1832,7 +1832,7 @@ public class ClickGuiScreen extends Screen {
 
          for (int var12 = var6; var12 < this.f_an.size(); var12++) {
             com.duelsenjoyer.client.module.Module var5 = this.f_an.get(var12);
-            if (var5.i()) {
+            if (var5.isActive()) {
                this.f_an.remove(var12);
                this.f_an.add(var9++, var5);
             }
@@ -1844,7 +1844,7 @@ public class ClickGuiScreen extends Screen {
          String var7 = this.f_u.toLowerCase(Locale.ROOT);
 
          for (com.duelsenjoyer.client.module.Module var13 : com.duelsenjoyer.client.module.ModuleManager.a().b()) {
-            if (!(var13 instanceof com.duelsenjoyer.client.module.utility.DuelsGui) && (var13.f_d.toLowerCase(Locale.ROOT).contains(var7) || var13.f_c.contains(var7))) {
+            if (!(var13 instanceof com.duelsenjoyer.client.module.utility.DuelsGui) && (var13.title.toLowerCase(Locale.ROOT).contains(var7) || var13.name.contains(var7))) {
                this.f_an.add(var13);
             }
          }
@@ -1854,7 +1854,7 @@ public class ClickGuiScreen extends Screen {
 
          for (int var14 = 0; var14 < this.f_an.size(); var14++) {
             com.duelsenjoyer.client.module.Module var15 = this.f_an.get(var14);
-            if (com.duelsenjoyer.client.theme.ThemeManager.a(var15.f_c)) {
+            if (com.duelsenjoyer.client.theme.ThemeManager.a(var15.name)) {
                this.f_an.remove(var14);
                this.f_an.add(var11++, var15);
             }
@@ -1879,12 +1879,12 @@ public class ClickGuiScreen extends Screen {
          var1.add("tsound");
       }
 
-      for (com.duelsenjoyer.client.setting.SettingGroup var3 : this.f_A.f_f) {
+      for (com.duelsenjoyer.client.setting.SettingGroup var3 : this.f_A.settings) {
          int var4 = var1.size();
          var1.add(var3);
 
          for (com.duelsenjoyer.client.setting.Setting var6 : var3) {
-            if (var6.h()) {
+            if (var6.isVisible()) {
                var1.add(var6);
             }
          }
@@ -2665,10 +2665,10 @@ public class ClickGuiScreen extends Screen {
    }
 
    private String a(com.duelsenjoyer.client.module.Category var1) {
-      if (var1 == com.duelsenjoyer.client.module.Category.f_a) {
+      if (var1 == com.duelsenjoyer.client.module.Category.DUELS_ENJOYER) {
          return com.duelsenjoyer.client.Lang.a("Client");
       } else {
-         return var1 == com.duelsenjoyer.client.module.Category.f_f ? com.duelsenjoyer.client.Lang.a("Themes") : com.duelsenjoyer.client.Lang.a(var1.f_i);
+         return var1 == com.duelsenjoyer.client.module.Category.GUI_AND_THEME ? com.duelsenjoyer.client.Lang.a("Themes") : com.duelsenjoyer.client.Lang.a(var1.name);
       }
    }
 
@@ -2741,8 +2741,8 @@ public class ClickGuiScreen extends Screen {
       Arrays.fill(var34, 0);
 
       for (com.duelsenjoyer.client.module.Module var36 : com.duelsenjoyer.client.module.ModuleManager.a().b()) {
-         if (var36.i() && !(var36 instanceof com.duelsenjoyer.client.module.theme.Theme) && !(var36 instanceof com.duelsenjoyer.client.module.utility.DuelsGui)) {
-            int var37 = this.f_r.indexOf(var36.f_b);
+         if (var36.isActive() && !(var36 instanceof com.duelsenjoyer.client.module.theme.Theme) && !(var36 instanceof com.duelsenjoyer.client.module.utility.DuelsGui)) {
+            int var37 = this.f_r.indexOf(var36.category);
             if (var37 >= 0) {
                var34[var37]++;
             }
@@ -3041,7 +3041,7 @@ public class ClickGuiScreen extends Screen {
             this.b(var1, a(var22), var25 + 6.5F, var21, 8.5F, 1.0F, c(d(j(f_b), var23), var10));
             this.a(
                var1,
-               this.b(var22.f_d, var4 - var2 - 40),
+               this.b(var22.title, var4 - var2 - 40),
                var25 + 18.0F,
                Math.round(var21 - 4.408125F),
                c(d(com.duelsenjoyer.client.theme.ThemeManager.a(f_j, f_i, var13), var23), var10)
@@ -3330,7 +3330,7 @@ public class ClickGuiScreen extends Screen {
       var1.clear();
 
       for (com.duelsenjoyer.client.module.Module var3 : com.duelsenjoyer.client.module.ModuleManager.a().b()) {
-         if (var3.i() && !(var3 instanceof com.duelsenjoyer.client.module.theme.Theme) && !(var3 instanceof com.duelsenjoyer.client.module.utility.DuelsGui)) {
+         if (var3.isActive() && !(var3 instanceof com.duelsenjoyer.client.module.theme.Theme) && !(var3 instanceof com.duelsenjoyer.client.module.utility.DuelsGui)) {
             var1.add(var3);
          }
       }
@@ -3382,7 +3382,7 @@ public class ClickGuiScreen extends Screen {
          while (var11.hasNext()) {
             Entry var12 = (Entry)var11.next();
             com.duelsenjoyer.client.module.Module var13 = (com.duelsenjoyer.client.module.Module)var12.getKey();
-            if (var13.i() || var4 - (Long)var12.getValue() > (long)com.duelsenjoyer.client.theme.ThemeManager.a(340.0F) + 40L) {
+            if (var13.isActive() || var4 - (Long)var12.getValue() > (long)com.duelsenjoyer.client.theme.ThemeManager.a(340.0F) + 40L) {
                var11.remove();
             } else if (!var10.contains(var13)) {
                var10.add(var13);
@@ -3551,13 +3551,13 @@ public class ClickGuiScreen extends Screen {
          float var20 = this.a(new ClickGuiScreen.I_g("pa", var2), var19);
          this.a(var1, var3, var4, var5, var17, g(9.0F), c(d(-1, 0.035F + 0.04F * var20), var13), c(d(-1, 0.015F + 0.03F * var20), var13));
          this.d(var1, var3, var4, var5, var17, g(9.0F), c(d(com.duelsenjoyer.client.theme.ThemeManager.a(-1, f_b, var20), 0.05F + 0.14F * var20), var13));
-         boolean var21 = var2.i();
+         boolean var21 = var2.isActive();
          int var22 = com.duelsenjoyer.client.theme.ThemeManager.a(f_k, f_b, var21 ? 1.0F : 0.0F);
          this.a(var1, var3 + 5, var4 + 4, var3 + 25, var4 + 24, g(7.0F), c(d(var22, 0.24F), var13), c(d(var22, 0.08F), var13));
          this.b(var1, a(var2), var3 + 15, var4 + 14, 12.0F, 1.0F + 0.08F * var20, c(var21 ? j(f_b) : f_k, var13));
          int var23 = var5 - 40;
-         if (var2.f_g.d()) {
-            String var24 = this.a(var2.f_g);
+         if (var2.keybind.d()) {
+            String var24 = this.a(var2.keybind);
             int var25 = Math.min(54, this.b(var24) + 9);
             this.a(var1, var23 - var25, var4 + 8, var23, var4 + 20, g(4.0F), c(d(-16777216, 0.32F), var13), c(d(-16777216, 0.22F), var13));
             this.d(var1, var23 - var25, var4 + 8, var23, var4 + 20, g(4.0F), c(d(-1, 0.08F), var13));
@@ -3566,8 +3566,8 @@ public class ClickGuiScreen extends Screen {
          }
 
          int var27 = var3 + 31;
-         this.c(var1, this.c(var2.f_d, var23 - var27 - 2), var27, var4 + 5, c(com.duelsenjoyer.client.theme.ThemeManager.a(f_j, f_i, var21 ? 1.0F : 0.4F), var13));
-         this.a(var1, this.b(this.a(var2.f_b), var23 - var27 - 2), var27, var4 + 16, c(f_k, var13));
+         this.c(var1, this.c(var2.title, var23 - var27 - 2), var27, var4 + 5, c(com.duelsenjoyer.client.theme.ThemeManager.a(f_j, f_i, var21 ? 1.0F : 0.4F), var13));
+         this.a(var1, this.b(this.a(var2.category), var23 - var27 - 2), var27, var4 + 16, c(f_k, var13));
          this.a(var1, var2, var21, var5 - 33, var4 + 7, var11, var13);
          var16.popMatrix();
          if (var15) {
@@ -3575,8 +3575,8 @@ public class ClickGuiScreen extends Screen {
             int var26 = Math.min(var17, var8);
             if (var26 > var28) {
                this.a(var5 - 38, var28, var5, var26, var5 - 37, Math.max(var4 + 4, var7), var5 - 3, Math.min(var4 + 24, var8), 10.0F, var2x -> {
-                  if (var2.i()) {
-                     var2.j();
+                  if (var2.isActive()) {
+                     var2.toggle();
                      this.f_ae.put(var2, Util.getMillis());
                      a("off");
                   }
@@ -3729,10 +3729,10 @@ public class ClickGuiScreen extends Screen {
       String var3;
       int var4;
       if (this.f_y != null) {
-         var3 = "list:" + this.f_y.f_g;
+         var3 = "list:" + this.f_y.name;
          var4 = 1002;
       } else if (this.f_A != null) {
-         var3 = "set:" + this.f_A.f_c;
+         var3 = "set:" + this.f_A.name;
          var4 = 1001;
       } else if (this.f_bk != ClickGuiScreen.I_r.Modules) {
          var3 = this.f_bk.name() + this.M();
@@ -3741,7 +3741,7 @@ public class ClickGuiScreen extends Screen {
          var3 = com.duelsenjoyer.client.theme.ThemeManager.f_G == 1 ? "search#grid" : "search";
          var4 = -1;
       } else {
-         var3 = "cat:" + this.f_t.f_i + (com.duelsenjoyer.client.theme.ThemeManager.f_G == 1 ? "#grid" : "");
+         var3 = "cat:" + this.f_t.name + (com.duelsenjoyer.client.theme.ThemeManager.f_G == 1 ? "#grid" : "");
          var4 = this.f_r.indexOf(this.f_t);
       }
 
@@ -4564,9 +4564,9 @@ public class ClickGuiScreen extends Screen {
    }
 
    private void a(com.duelsenjoyer.client.module.Module var1, float var2, float var3) {
-      var1.j();
+      var1.toggle();
       this.f_aU.put(var1, Util.getMillis());
-      if (var1.i()) {
+      if (var1.isActive()) {
          a("on");
          this.c(var2, var3);
       } else {
@@ -4763,7 +4763,7 @@ public class ClickGuiScreen extends Screen {
       this.a(this.r(), this.u(), this.s(), this.f_bA - 12);
       List var10 = this.f_aj;
       var10.clear();
-      if (!var7 && this.f_t == com.duelsenjoyer.client.module.Category.f_f) {
+      if (!var7 && this.f_t == com.duelsenjoyer.client.module.Category.GUI_AND_THEME) {
          this.a(var10);
          if (!var8.isEmpty()) {
             var10.add("h:Modules");
@@ -4850,8 +4850,8 @@ public class ClickGuiScreen extends Screen {
    }
 
    private static void a(List<Object> var0, com.duelsenjoyer.client.module.Module var1, String var2) {
-      com.duelsenjoyer.client.setting.Setting var3 = var1.f_f.b(var2);
-      if (var3 != null && var3.h()) {
+      com.duelsenjoyer.client.setting.Setting var3 = var1.settings.get(var2);
+      if (var3 != null && var3.isVisible()) {
          var0.add(var3);
       }
    }
@@ -5043,7 +5043,7 @@ public class ClickGuiScreen extends Screen {
       } else if (var2 instanceof String var14 && var14.startsWith("h:")) {
          this.a(var1, var14, this.h(var14), this.i(var14), var3, var4, var5, var8, var10);
       } else if (var2 instanceof com.duelsenjoyer.client.setting.SettingGroup var15) {
-         this.a(var1, var15, com.duelsenjoyer.client.Lang.a(var15.f_a), -1, var3, var4, var5, var8, var10);
+         this.a(var1, var15, com.duelsenjoyer.client.Lang.a(var15.name), -1, var3, var4, var5, var8, var10);
       } else if (k(var2)) {
          this.b(var1, (com.duelsenjoyer.client.setting.Setting<?>)var2, var3 + 6, var4 + 4, var5 - 6, var6, var7, var8, var10);
          if (var11) {
@@ -5137,10 +5137,10 @@ public class ClickGuiScreen extends Screen {
    }
 
    private static String a(com.duelsenjoyer.client.module.Module var0) {
-      String var1 = f_de.get(var0.f_c);
+      String var1 = f_de.get(var0.name);
       if (var1 == null) {
-         var1 = a(var0.f_c.toLowerCase(Locale.ROOT), var0.f_b);
-         f_de.put(var0.f_c, var1);
+         var1 = a(var0.name.toLowerCase(Locale.ROOT), var0.category);
+         f_de.put(var0.name, var1);
       }
 
       return var1;
@@ -5330,7 +5330,7 @@ public class ClickGuiScreen extends Screen {
       int var13 = var11 + 21;
       boolean var14 = var7 >= this.f_bu && var7 < this.f_bw;
       boolean var15 = var14 && a(var6, var7, var3, var11, var5, var12);
-      boolean var16 = var2.i();
+      boolean var16 = var2.isActive();
       float var17 = this.a(new ClickGuiScreen.I_g("mh", var2), var15, 18.0F, 8.0F);
       float var18 = this.a(new ClickGuiScreen.I_g("msel", var2)).a(var16 ? 1.0F : 0.0F, 260.0F, 18.0F, this.f_aE * i());
       float var19 = c(var18);
@@ -5405,8 +5405,8 @@ public class ClickGuiScreen extends Screen {
       float var39 = var38 - 15.0F;
       this.a(var1, var2, var39, var13, var17, var14, var10, var8);
       int var40 = var38 - 26;
-      if (var2.f_g.d()) {
-         String var41 = this.a(var2.f_g);
+      if (var2.keybind.d()) {
+         String var41 = this.a(var2.keybind);
          int var42 = var40 - (this.b(var41) + 12);
          this.g(var1, var42, var13 - 7 + 1.5F, var40, var13 + 7 + 1.5F, g(5.0F), c(d(-16777216, 0.3F), var10));
          this.a(var1, var42, var13 - 7, var40, var13 + 7, g(5.0F), c(d(-1, 0.09F + 0.03F * var17), var10), c(d(-1, 0.045F), var10));
@@ -5417,8 +5417,8 @@ public class ClickGuiScreen extends Screen {
 
       int var48 = var25 + 10;
       int var49 = var40 - var48 - 2;
-      this.c(var1, this.c(var2.f_d, var49), var48, var11 + 10, c(com.duelsenjoyer.client.theme.ThemeManager.a(f_i, j(f_b), 0.25F * var19), var10));
-      this.a(var1, this.b(com.duelsenjoyer.client.Lang.a(var2.f_e), var49), var48, var11 + 23, c(com.duelsenjoyer.client.theme.ThemeManager.a(f_k, f_j, 0.5F * var17), var10));
+      this.c(var1, this.c(var2.title, var49), var48, var11 + 10, c(com.duelsenjoyer.client.theme.ThemeManager.a(f_i, j(f_b), 0.25F * var19), var10));
+      this.a(var1, this.b(com.duelsenjoyer.client.Lang.a(var2.description), var49), var48, var11 + 23, c(com.duelsenjoyer.client.theme.ThemeManager.a(f_k, f_j, 0.5F * var17), var10));
       var22.popMatrix();
       float var43 = var38 + 13.0F;
       float var44 = var13;
@@ -5448,7 +5448,7 @@ public class ClickGuiScreen extends Screen {
    }
 
    private void a(GuiGraphicsExtractor var1, com.duelsenjoyer.client.module.Module var2, float var3, float var4, float var5, boolean var6, float var7, long var8) {
-      boolean var10 = com.duelsenjoyer.client.theme.ThemeManager.a(var2.f_c);
+      boolean var10 = com.duelsenjoyer.client.theme.ThemeManager.a(var2.name);
       boolean var11 = var6 && a(this.f_aF, this.f_aG, Math.round(var3 - 9.0F), Math.round(var4 - 9.0F), Math.round(var3 + 9.0F), Math.round(var4 + 9.0F));
       float var12 = this.a(new ClickGuiScreen.I_g("favh", var2), var11);
       float var13 = this.a(new ClickGuiScreen.I_g("fav", var2), var10, 14.0F, 10.0F);
@@ -5477,12 +5477,12 @@ public class ClickGuiScreen extends Screen {
    }
 
    private void a(com.duelsenjoyer.client.module.Module var1, float var2, float var3, float var4) {
-      if (!(var4 < 0.05F) || com.duelsenjoyer.client.theme.ThemeManager.a(var1.f_c)) {
+      if (!(var4 < 0.05F) || com.duelsenjoyer.client.theme.ThemeManager.a(var1.name)) {
          int var5 = Math.round(var2 - 9.0F);
          int var6 = Math.round(var3 - 9.0F);
          this.b(var5, var6, var5 + 18, var6 + 18, var2 - 9.0F, var3 - 9.0F, var2 + 9.0F, var3 + 9.0F, 9.0F, var4x -> {
-            com.duelsenjoyer.client.theme.ThemeManager.b(var1.f_c);
-            boolean var5x = com.duelsenjoyer.client.theme.ThemeManager.a(var1.f_c);
+            com.duelsenjoyer.client.theme.ThemeManager.b(var1.name);
+            boolean var5x = com.duelsenjoyer.client.theme.ThemeManager.a(var1.name);
             this.f_aU.put(new ClickGuiScreen.I_g("favpop", var1), Util.getMillis());
             if (var5x) {
                this.c(var2, var3);
@@ -5492,7 +5492,7 @@ public class ClickGuiScreen extends Screen {
             com.duelsenjoyer.client.ConfigManager.b();
          });
          if (a(this.f_aF, this.f_aG, var5, var6, var5 + 18, var6 + 18)) {
-            this.f_I = com.duelsenjoyer.client.theme.ThemeManager.a(var1.f_c)
+            this.f_I = com.duelsenjoyer.client.theme.ThemeManager.a(var1.name)
                ? com.duelsenjoyer.client.Lang.a("Remove from favorites")
                : com.duelsenjoyer.client.Lang.a("Add to favorites (shown first)");
          }
@@ -5512,7 +5512,7 @@ public class ClickGuiScreen extends Screen {
       int var12 = var4 + 102;
       boolean var13 = var7 >= this.f_bu && var7 < this.f_bw;
       boolean var14 = var13 && a(var6, var7, var3, var11, var5, var12);
-      boolean var15 = var2.i();
+      boolean var15 = var2.isActive();
       float var16 = this.a(new ClickGuiScreen.I_g("mh", var2), var14, 18.0F, 8.0F);
       float var17 = this.a(new ClickGuiScreen.I_g("msel", var2)).a(var15 ? 1.0F : 0.0F, 260.0F, 18.0F, this.f_aE * i());
       float var18 = c(var17);
@@ -5572,8 +5572,8 @@ public class ClickGuiScreen extends Screen {
       int var33 = var5 - 10 - 26;
       this.a(var1, var2, var15, var33, Math.round(var27) - 7, var8, var10);
       int var34 = var5 - var3 - 20;
-      this.c(var1, this.c(var2.f_d, var34), var3 + 10, var11 + 46, c(com.duelsenjoyer.client.theme.ThemeManager.a(f_i, j(f_b), 0.25F * var18), var10));
-      List var35 = this.d(com.duelsenjoyer.client.Lang.a(var2.f_e), var34);
+      this.c(var1, this.c(var2.title, var34), var3 + 10, var11 + 46, c(com.duelsenjoyer.client.theme.ThemeManager.a(f_i, j(f_b), 0.25F * var18), var10));
+      List var35 = this.d(com.duelsenjoyer.client.Lang.a(var2.description), var34);
       int var36 = c(com.duelsenjoyer.client.theme.ThemeManager.a(f_k, f_j, 0.5F * var16), var10);
       if (!var35.isEmpty()) {
          this.a(var1, (String)var35.get(0), var3 + 10, var11 + 59, var36);
@@ -5587,8 +5587,8 @@ public class ClickGuiScreen extends Screen {
       float var49 = var12 - 13;
       float var38 = var5 - 19;
       float var39 = var38 - 22.0F;
-      if (var2.f_g.d()) {
-         String var40 = this.a(var2.f_g);
+      if (var2.keybind.d()) {
+         String var40 = this.a(var2.keybind);
          int var41 = var3 + 10;
          int var42 = var41 + this.b(var40) + 12;
          int var43 = Math.round(var49) - 7;
@@ -5682,7 +5682,7 @@ public class ClickGuiScreen extends Screen {
    }
 
    private List<String> k(int var1) {
-      String var2 = this.f_A == null ? "" : com.duelsenjoyer.client.Lang.a(this.f_A.f_e);
+      String var2 = this.f_A == null ? "" : com.duelsenjoyer.client.Lang.a(this.f_A.description);
       if (var1 != this.f_dj || !var2.equals(this.f_di)) {
          this.f_di = var2;
          this.f_dj = var1;
@@ -5736,7 +5736,7 @@ public class ClickGuiScreen extends Screen {
          boolean var9 = var8 instanceof com.duelsenjoyer.client.module.utility.DuelsGui;
          int var10 = this.F();
          int var11 = var3 + var10 - 4;
-         float var12 = this.a(new ClickGuiScreen.I_g("about", var8), var8.i() || var9, 12.0F, 9.0F);
+         float var12 = this.a(new ClickGuiScreen.I_g("about", var8), var8.isActive() || var9, 12.0F, 9.0F);
          float var13 = g(12.0F);
          this.a(var1, var2 + 26, var3 + 26, 40.0F, c(d(f_b, 0.1F + 0.08F * var12), var7));
          this.a(var1, var2, var3, var4, var11, var13, c(d(com.duelsenjoyer.client.theme.ThemeManager.a(-1, f_b, 0.5F), 0.06F + 0.03F * var12), var7), c(d(-1, 0.02F), var7));
@@ -5764,14 +5764,14 @@ public class ClickGuiScreen extends Screen {
             int var23 = com.duelsenjoyer.client.theme.ThemeManager.a(-6511697, -11870592, var12);
             this.a(var1, var22 + 2.5F, var21, 6.0F, c(d(var23, 0.5F * var12), var7));
             this.b(var1, this.d(var22 + 2.5F), this.d(var21), 2.4F, c(var23, var7));
-            String var24 = var8.i() ? com.duelsenjoyer.client.Lang.a("Enabled") : com.duelsenjoyer.client.Lang.a("Disabled");
+            String var24 = var8.isActive() ? com.duelsenjoyer.client.Lang.a("Enabled") : com.duelsenjoyer.client.Lang.a("Disabled");
             this.a(var1, var24, var22 + 9, var25, c(com.duelsenjoyer.client.theme.ThemeManager.a(f_k, f_i, var12), var7));
             var22 += 9 + this.b(var24) + 10;
             this.b(var1, this.d(var22 - 5.0F), this.d(var21), 0.9F, c(f_k, var7));
          }
 
          this.a(var1, "keyboard", var22, var21 - 5.0F, 10.0F, c(f_k, var7));
-         this.a(var1, var8.f_g.d() ? this.a(var8.f_g) : com.duelsenjoyer.client.Lang.a("No keybind"), var22 + 14, var25, c(var8.f_g.d() ? f_j : f_k, var7));
+         this.a(var1, var8.keybind.d() ? this.a(var8.keybind) : com.duelsenjoyer.client.Lang.a("No keybind"), var22 + 14, var25, c(var8.keybind.d() ? f_j : f_k, var7));
       }
    }
 
@@ -6057,7 +6057,7 @@ public class ClickGuiScreen extends Screen {
 
    private static void G() {
       a("off");
-      ClassV.a(com.duelsenjoyer.client.Lang.a("Media Theme"), com.duelsenjoyer.client.Lang.a("Only for Medias of our Discord"), -16051);
+      NotificationToastRenderer.a(com.duelsenjoyer.client.Lang.a("Media Theme"), com.duelsenjoyer.client.Lang.a("Only for Medias of our Discord"), -16051);
    }
 
    private void b(GuiGraphicsExtractor var1, int var2, int var3, int var4, int var5, int var6, long var7, float var9) {
@@ -6394,17 +6394,17 @@ public class ClickGuiScreen extends Screen {
       this.a(var8, var9, var8 + 28, var9 + 28, g(9.0F), var1x -> this.Y());
       int var12 = this.t();
       boolean var13 = var7 instanceof com.duelsenjoyer.client.module.utility.DuelsGui;
-      this.e(var1, var13 ? com.duelsenjoyer.client.Lang.a("Menu") : var7.f_d, var8 + 38, var9 + 2, c(f_i, var6));
-      String var14 = var13 ? com.duelsenjoyer.client.Lang.a("Keybind and options of this menu.") : this.a(var7.f_b);
+      this.e(var1, var13 ? com.duelsenjoyer.client.Lang.a("Menu") : var7.title, var8 + 38, var9 + 2, c(f_i, var6));
+      String var14 = var13 ? com.duelsenjoyer.client.Lang.a("Keybind and options of this menu.") : this.a(var7.category);
       int var15 = var8 + 38;
       if (!var13) {
-         this.a(var1, d(var7.f_b), var15, var9 + 18 + 4.408125F - 4.5F, 9.0F, c(f_k, var6));
+         this.a(var1, d(var7.category), var15, var9 + 18 + 4.408125F - 4.5F, 9.0F, c(f_k, var6));
          var15 += 13;
       }
 
       this.a(var1, this.b(var14, var12 - var15 - (var13 ? 4 : 44)), var15, var9 + 18, c(f_k, var6));
       if (!var13) {
-         this.a(var1, var7, var7.i(), var12 - 28, var9 + 7, var4, var6);
+         this.a(var1, var7, var7.isActive(), var12 - 28, var9 + 7, var4, var6);
          float var16 = var12 - 15;
          float var17 = var9 + 14;
          this.a(var12 - 32, var9, var12, var9 + 28, var12 - 31, var9 + 4, var12 + 1, var9 + 24, 10.0F, var4x -> this.a(var7, var16, var17));
@@ -6536,10 +6536,10 @@ public class ClickGuiScreen extends Screen {
                }
             }
 
-            List var8 = List.of(com.duelsenjoyer.client.module.Category.f_h);
+            List var8 = List.of(com.duelsenjoyer.client.module.Category.VALUES);
             var2.sort((var1x, var2x) -> {
-               int var3 = var8.indexOf(var1x.f_b) - var8.indexOf(var2x.f_b);
-               return var3 != 0 ? var3 : var1x.f_c.compareTo(var2x.f_c);
+               int var3 = var8.indexOf(var1x.category) - var8.indexOf(var2x.category);
+               return var3 != 0 ? var3 : var1x.name.compareTo(var2x.name);
             });
             this.f_dJ.put(var1, var2);
          }
@@ -6551,18 +6551,18 @@ public class ClickGuiScreen extends Screen {
    }
 
    private int b(com.duelsenjoyer.client.module.Category var1) {
-      int var2 = var1 == com.duelsenjoyer.client.module.Category.f_b
+      int var2 = var1 == com.duelsenjoyer.client.module.Category.COMBAT
          ? -38022
          : (
-            var1 == com.duelsenjoyer.client.module.Category.f_c
+            var1 == com.duelsenjoyer.client.module.Category.PLAYER
                ? -11870592
                : (
-                  var1 == com.duelsenjoyer.client.module.Category.f_d
+                  var1 == com.duelsenjoyer.client.module.Category.MOVEMENT
                      ? -13058568
                      : (
-                        var1 == com.duelsenjoyer.client.module.Category.f_e
+                        var1 == com.duelsenjoyer.client.module.Category.VISUALS
                            ? -4160260
-                           : (var1 == com.duelsenjoyer.client.module.Category.f_f ? -757066 : (var1 == com.duelsenjoyer.client.module.Category.f_g ? -278748 : f_b))
+                           : (var1 == com.duelsenjoyer.client.module.Category.GUI_AND_THEME ? -757066 : (var1 == com.duelsenjoyer.client.module.Category.MISC ? -278748 : f_b))
                      )
                )
          );
@@ -6570,11 +6570,11 @@ public class ClickGuiScreen extends Screen {
    }
 
    private static com.duelsenjoyer.client.module.Category b(List<com.duelsenjoyer.client.module.Module> var0, int var1) {
-      int[] var2 = new int[com.duelsenjoyer.client.module.Category.f_h.length];
+      int[] var2 = new int[com.duelsenjoyer.client.module.Category.VALUES.length];
 
       for (com.duelsenjoyer.client.module.Module var4 : var0) {
-         for (int var5 = 0; var5 < com.duelsenjoyer.client.module.Category.f_h.length; var5++) {
-            if (com.duelsenjoyer.client.module.Category.f_h[var5] == var4.f_b) {
+         for (int var5 = 0; var5 < com.duelsenjoyer.client.module.Category.VALUES.length; var5++) {
+            if (com.duelsenjoyer.client.module.Category.VALUES[var5] == var4.category) {
                var2[var5]++;
             }
          }
@@ -6595,7 +6595,7 @@ public class ClickGuiScreen extends Screen {
       }
 
       byte var9 = (byte)(var1 == 0 ? var6 : var7);
-      return var9 < 0 ? null : com.duelsenjoyer.client.module.Category.f_h[var9];
+      return var9 < 0 ? null : com.duelsenjoyer.client.module.Category.VALUES[var9];
    }
 
    private void a(GuiGraphicsExtractor var1, float var2, float var3, float var4, float var5, float var6, float var7, long var8, float var10) {
@@ -6832,7 +6832,7 @@ public class ClickGuiScreen extends Screen {
             float var27 = (float)Math.sin(var9 / 820.0 + var24 * 1.7) * 1.2F;
             float var28 = var18 + (float)Math.cos(var25) * var21;
             float var29 = var19 + (float)Math.sin(var25) * var22 + var27;
-            int var30 = this.b(((com.duelsenjoyer.client.module.Module)var2.get(var24)).f_b);
+            int var30 = this.b(((com.duelsenjoyer.client.module.Module)var2.get(var24)).category);
             this.b(var1, var28, var29, var23 * 0.95F, c(d(-16777216, 0.32F), var11));
             this.b(var1, var28, var29, var23 * 0.85F, c(d(var30, 0.3F), var11));
             this.b(var1, a((com.duelsenjoyer.client.module.Module)var2.get(var24)), var28, var29, var23, 1.0F, c(d(j(var30), 0.95F), var11));
@@ -6891,11 +6891,11 @@ public class ClickGuiScreen extends Screen {
    }
 
    private void a(GuiGraphicsExtractor var1, List<com.duelsenjoyer.client.module.Module> var2, float var3, float var4, float var5, float var6, float var7) {
-      int[] var8 = new int[com.duelsenjoyer.client.module.Category.f_h.length];
+      int[] var8 = new int[com.duelsenjoyer.client.module.Category.VALUES.length];
 
       for (com.duelsenjoyer.client.module.Module var10 : var2) {
          for (int var11 = 0; var11 < var8.length; var11++) {
-            if (com.duelsenjoyer.client.module.Category.f_h[var11] == var10.f_b) {
+            if (com.duelsenjoyer.client.module.Category.VALUES[var11] == var10.category) {
                var8[var11]++;
             }
          }
@@ -6915,7 +6915,7 @@ public class ClickGuiScreen extends Screen {
                Math.max(var13 + var6, var13 + var12 - 1.0F),
                var4 + var6,
                var6 / 2.0F,
-               c(d(this.b(com.duelsenjoyer.client.module.Category.f_h[var15]), 0.9F), var7)
+               c(d(this.b(com.duelsenjoyer.client.module.Category.VALUES[var15]), 0.9F), var7)
             );
             var13 += var12;
          }
@@ -6931,7 +6931,7 @@ public class ClickGuiScreen extends Screen {
 
       for (int var14 = 0; var14 < var12; var14++) {
          com.duelsenjoyer.client.module.Module var15 = (com.duelsenjoyer.client.module.Module)var2.get(var14);
-         int var16 = this.b(var15.f_b);
+         int var16 = this.b(var15.category);
          this.g(var1, var13, var4, var13 + var6, var4 + var6, g(4.0F), c(d(var16, 0.16F + 0.08F * var7), var8));
          this.d(var1, var13, var4, var13 + var6, var4 + var6, g(4.0F), c(d(var16, 0.3F), var8));
          this.b(var1, a(var15), var13 + var6 / 2.0F, var4 + var6 / 2.0F, var6 * 0.62F, 1.0F, c(j(var16), var8));
@@ -7492,11 +7492,11 @@ public class ClickGuiScreen extends Screen {
             int var85 = var28 + var81 % var36 * (var78 + 5);
             int var62 = var39 + var81 / var36 * 22;
             if (var62 + 18 >= this.f_bu && var62 <= this.f_bw) {
-               int var63 = this.b(var84.f_b);
+               int var63 = this.b(var84.category);
                this.c(var1, var85, var62, var85 + var78, var62 + 18, g(7.0F), c(d(var63, 0.16F), var76), c(d(-1, 0.03F), var76));
                this.d(var1, var85, var62, var85 + var78, var62 + 18, g(7.0F), c(d(var63, 0.22F), var76));
                this.b(var1, a(var84), var85 + 10, var62 + 9.0F, 9.0F, 1.0F, c(j(var63), var76));
-               this.a(var1, this.b(com.duelsenjoyer.client.Lang.a(var84.f_d), var78 - 24), var85 + 19, var62 + 5, c(f_j, var76));
+               this.a(var1, this.b(com.duelsenjoyer.client.Lang.a(var84.title), var78 - 24), var85 + 19, var62 + 5, c(f_j, var76));
             }
          }
 
@@ -8325,7 +8325,7 @@ public class ClickGuiScreen extends Screen {
          var11.add("game:image");
 
          for (com.duelsenjoyer.client.setting.Setting var13 : var3.f_M) {
-            if (var13.h()) {
+            if (var13.isVisible()) {
                var11.add(var13);
             }
          }
@@ -8677,12 +8677,12 @@ public class ClickGuiScreen extends Screen {
    }
 
    private static String a(com.duelsenjoyer.client.setting.Setting<?> var0) {
-      if (!(var0 instanceof com.duelsenjoyer.client.setting.BoolSetting) || var0.f_g == null) {
+      if (!(var0 instanceof com.duelsenjoyer.client.setting.BoolSetting) || var0.name == null) {
          return null;
-      } else if (!var0.f_g.equals("open-editor") && !var0.f_g.equals("open-hud-editor")) {
+      } else if (!var0.name.equals("open-editor") && !var0.name.equals("open-hud-editor")) {
          return null;
       } else {
-         String var1 = (var0.f_h == null ? "" : var0.f_h).toLowerCase(Locale.ROOT);
+         String var1 = (var0.title == null ? "" : var0.title).toLowerCase(Locale.ROOT);
          if (var1.contains("crosshair")) {
             return "crosshair";
          } else if (var1.contains("cape")) {
@@ -9513,7 +9513,7 @@ public class ClickGuiScreen extends Screen {
          var10.add("hub:image");
 
          for (com.duelsenjoyer.client.setting.Setting var12 : var2.f_Q) {
-            if (var12.h()) {
+            if (var12.isVisible()) {
                var10.add(var12);
             }
          }
@@ -9736,7 +9736,7 @@ public class ClickGuiScreen extends Screen {
          var7.add(var9);
 
          for (com.duelsenjoyer.client.setting.Setting var12 : var9) {
-            if (var12.h()) {
+            if (var12.isVisible()) {
                var7.add(var12);
             }
          }
@@ -9786,8 +9786,8 @@ public class ClickGuiScreen extends Screen {
 
    private String a(com.duelsenjoyer.client.setting.RangeSetting var1) {
       String var2 = var1.f_f.isEmpty() ? "" : (var1.f_f.equals("%") ? "%" : " " + var1.f_f);
-      String var3 = this.a(new ClickGuiScreen.I_g("rlo", var1), var1.b(), Math.max(0, var1.f_e));
-      String var4 = this.a(new ClickGuiScreen.I_g("rhi", var1), var1.c(), Math.max(0, var1.f_e));
+      String var3 = this.a(new ClickGuiScreen.I_g("rlo", var1), var1.getMin(), Math.max(0, var1.f_e));
+      String var4 = this.a(new ClickGuiScreen.I_g("rhi", var1), var1.getMax(), Math.max(0, var1.f_e));
       return var3.equals(var4) ? var3 + var2 : var3 + " – " + var4 + var2;
    }
 
@@ -9797,8 +9797,8 @@ public class ClickGuiScreen extends Screen {
       int var11 = Math.min(84, this.b(var10 + " – " + var10 + var9) + 8);
       int var12 = var4 - var11;
       double var13 = var2.f_d - var2.f_c;
-      float var15 = var13 > 0.0 ? (float)Math.max(0.0, Math.min(1.0, (var2.b() - var2.f_c) / var13)) : 0.0F;
-      float var16 = var13 > 0.0 ? (float)Math.max(0.0, Math.min(1.0, (var2.c() - var2.f_c) / var13)) : 0.0F;
+      float var15 = var13 > 0.0 ? (float)Math.max(0.0, Math.min(1.0, (var2.getMin() - var2.f_c) / var13)) : 0.0F;
+      float var16 = var13 > 0.0 ? (float)Math.max(0.0, Math.min(1.0, (var2.getMax() - var2.f_c) / var13)) : 0.0F;
       boolean var17 = this.f_B == var2;
       float var18 = this.a(new ClickGuiScreen.I_g("rlo", var2), var15, var17 ? 45.0F : 16.0F);
       float var19 = this.a(new ClickGuiScreen.I_g("rhi", var2), var16, var17 ? 45.0F : 16.0F);
@@ -9839,7 +9839,7 @@ public class ClickGuiScreen extends Screen {
       if (var32) {
          this.f_I = com.duelsenjoyer.client.Lang.a("Click the number to type an exact value  ·  Right click reset");
       } else if (var7) {
-         this.f_I = com.duelsenjoyer.client.Lang.a(var2.f_i)
+         this.f_I = com.duelsenjoyer.client.Lang.a(var2.description)
             + "  ·  "
             + com.duelsenjoyer.client.Lang.a("Drag a handle or the bar between them  ·  Right click reset");
       }
@@ -9848,13 +9848,13 @@ public class ClickGuiScreen extends Screen {
       int var31 = var12;
       this.d(this.j(), var5, this.k(), var6, var6x -> {
          if (var6x == 1) {
-            var2.f();
+            var2.reset();
             a("off", 0.85F, 0.9F);
          } else {
             int var7x = this.f_aF;
             if (var6x == 0 && var7x >= var30 - 8) {
                if (var7x > var31 + 8) {
-                  this.a(var2, this.a(var2, var2.b()) + " - " + this.a(var2, var2.c()), var2xx -> this.a(var2, var2xx));
+                  this.a(var2, this.a(var2, var2.getMin()) + " - " + this.a(var2, var2.getMax()), var2xx -> this.a(var2, var2xx));
                } else {
                   float var8x = var30 + (var31 - var30) * var15;
                   float var9x = var30 + (var31 - var30) * var16;
@@ -9867,8 +9867,8 @@ public class ClickGuiScreen extends Screen {
                   }
 
                   this.f_dO = var7x;
-                  this.f_dQ = var2.b();
-                  this.f_dR = var2.c();
+                  this.f_dQ = var2.getMin();
+                  this.f_dR = var2.getMax();
                   float var10x = var31 > var30 ? c((float)(var7x - var30) / (var31 - var30)) : 0.0F;
                   this.f_dP = var2.f_c + var10x * (var2.f_d - var2.f_c);
                   this.f_B = var2;
@@ -9884,11 +9884,11 @@ public class ClickGuiScreen extends Screen {
 
    private void a(com.duelsenjoyer.client.setting.Setting<?> var1, String var2, Consumer<String> var3) {
       this.ac();
-      this.f_dT = new StringSetting.I_a().b("value").d("").a("").a(var1x -> {
+      this.f_dT = new StringSetting.Builder().name("value").description("").defaultValue("").onChanged(var1x -> {
          if (var1x != null && !var1x.isBlank()) {
             var3.accept(var1x.trim());
          }
-      }).c();
+      }).build();
       this.f_dS = var1;
       this.f_dU = var2;
       this.f_G = this.f_dT;
@@ -9939,11 +9939,11 @@ public class ClickGuiScreen extends Screen {
          a("off", 0.75F, 0.9F);
       } else {
          if (var1 instanceof com.duelsenjoyer.client.setting.IntSetting var8) {
-            var8.e((int)Math.max(var3, Math.min(var12, Math.round(var13[0]))));
+            var8.set((int)Math.max(var3, Math.min(var12, Math.round(var13[0]))));
          } else {
             com.duelsenjoyer.client.setting.DoubleSetting var9 = (com.duelsenjoyer.client.setting.DoubleSetting)var1;
             double var10 = Math.pow(10.0, Math.max(0, var9.f_e));
-            var9.e(Math.max(var3, Math.min(var12, Math.round(var13[0] * var10) / var10)));
+            var9.set(Math.max(var3, Math.min(var12, Math.round(var13[0] * var10) / var10)));
          }
 
          a("on", 1.1F, 0.9F);
@@ -9958,7 +9958,7 @@ public class ClickGuiScreen extends Screen {
          double var4 = Math.pow(10.0, Math.max(0, var1.f_e));
          double var6 = Math.max(var1.f_a, Math.min(var1.f_b, Math.round(var3[0] * var4) / var4));
          double var8 = var3.length > 1 ? Math.max(var1.f_a, Math.min(var1.f_b, Math.round(var3[1] * var4) / var4)) : var6;
-         var1.a(Math.min(var6, var8), Math.max(var6, var8));
+         var1.set(Math.min(var6, var8), Math.max(var6, var8));
          a("on", 1.1F, 0.9F);
       }
    }
@@ -9970,7 +9970,7 @@ public class ClickGuiScreen extends Screen {
       } else {
          long var4 = Long.parseLong(var3, 16);
          int var6 = var3.length() == 8 ? (int)(var4 >> 24 & 255L) : var1.get().f_d;
-         var1.e(new com.duelsenjoyer.client.setting.SettingColor((int)(var4 >> 16 & 255L), (int)(var4 >> 8 & 255L), (int)(var4 & 255L), var6));
+         var1.set(new com.duelsenjoyer.client.setting.SettingColor((int)(var4 >> 16 & 255L), (int)(var4 >> 8 & 255L), (int)(var4 & 255L), var6));
          a("on", 1.1F, 0.9F);
       }
    }
@@ -9984,8 +9984,8 @@ public class ClickGuiScreen extends Screen {
    private void a(com.duelsenjoyer.client.setting.RangeSetting var1, float var2, int var3) {
       double var4 = Math.pow(10.0, Math.max(0, var1.f_e));
       double var6 = Math.round((var1.f_c + var2 * (var1.f_d - var1.f_c)) * var4) / var4;
-      double var8 = var1.b();
-      double var10 = var1.c();
+      double var8 = var1.getMin();
+      double var10 = var1.getMax();
       if (this.f_dN == 3) {
          if (Math.abs(var3 - this.f_dO) < 2) {
             return;
@@ -10020,14 +10020,14 @@ public class ClickGuiScreen extends Screen {
 
       var8 = Math.max(var1.f_a, Math.min(var1.f_b, var8));
       var10 = Math.max(var1.f_a, Math.min(var1.f_b, var10));
-      if (var8 != var1.b() || var10 != var1.c()) {
-         var1.a(var8, var10);
+      if (var8 != var1.getMin() || var10 != var1.getMax()) {
+         var1.set(var8, var10);
          this.i(var2);
       }
    }
 
    private static String a(StringSetting var0, String var1) {
-      return var1 == null || var0.f_g == null || !var0.f_g.endsWith("password") && !var0.f_g.endsWith("passphrase") ? var1 : "•".repeat(var1.length());
+      return var1 == null || var0.name == null || !var0.name.endsWith("password") && !var0.name.endsWith("passphrase") ? var1 : "•".repeat(var1.length());
    }
 
    private String M() {
@@ -13652,8 +13652,8 @@ public class ClickGuiScreen extends Screen {
 
    private void b(com.duelsenjoyer.client.module.Module var1) {
       this.f_bk = ClickGuiScreen.I_r.Modules;
-      this.f_t = var1.f_b;
-      f_q = var1.f_b;
+      this.f_t = var1.category;
+      f_q = var1.category;
       this.f_u = "";
       this.f_y = null;
       this.f_A = null;
@@ -13662,34 +13662,34 @@ public class ClickGuiScreen extends Screen {
    }
 
    private static String d(com.duelsenjoyer.client.module.Category var0) {
-      if (var0 == com.duelsenjoyer.client.module.Category.f_b) {
+      if (var0 == com.duelsenjoyer.client.module.Category.COMBAT) {
          return "swords";
-      } else if (var0 == com.duelsenjoyer.client.module.Category.f_c) {
+      } else if (var0 == com.duelsenjoyer.client.module.Category.PLAYER) {
          return "user";
-      } else if (var0 == com.duelsenjoyer.client.module.Category.f_d) {
+      } else if (var0 == com.duelsenjoyer.client.module.Category.MOVEMENT) {
          return "speed";
-      } else if (var0 == com.duelsenjoyer.client.module.Category.f_e) {
+      } else if (var0 == com.duelsenjoyer.client.module.Category.VISUALS) {
          return "monitor";
-      } else if (var0 == com.duelsenjoyer.client.module.Category.f_f) {
+      } else if (var0 == com.duelsenjoyer.client.module.Category.GUI_AND_THEME) {
          return "palette";
       } else {
-         return var0 == com.duelsenjoyer.client.module.Category.f_g ? "gear" : "home";
+         return var0 == com.duelsenjoyer.client.module.Category.MISC ? "gear" : "home";
       }
    }
 
    private static String e(com.duelsenjoyer.client.module.Category var0) {
-      if (var0 == com.duelsenjoyer.client.module.Category.f_b) {
+      if (var0 == com.duelsenjoyer.client.module.Category.COMBAT) {
          return "Enhance your fighting experience.";
-      } else if (var0 == com.duelsenjoyer.client.module.Category.f_c) {
+      } else if (var0 == com.duelsenjoyer.client.module.Category.PLAYER) {
          return "Automate and improve your player.";
-      } else if (var0 == com.duelsenjoyer.client.module.Category.f_d) {
+      } else if (var0 == com.duelsenjoyer.client.module.Category.MOVEMENT) {
          return "Move faster and smarter.";
-      } else if (var0 == com.duelsenjoyer.client.module.Category.f_e) {
+      } else if (var0 == com.duelsenjoyer.client.module.Category.VISUALS) {
          return "See more than everyone else.";
-      } else if (var0 == com.duelsenjoyer.client.module.Category.f_f) {
+      } else if (var0 == com.duelsenjoyer.client.module.Category.GUI_AND_THEME) {
          return "Themes, animations and sounds of your client.";
       } else {
-         return var0 == com.duelsenjoyer.client.module.Category.f_g ? "Everything else." : "Client tools and utilities.";
+         return var0 == com.duelsenjoyer.client.module.Category.MISC ? "Everything else." : "Client tools and utilities.";
       }
    }
 
@@ -15579,7 +15579,7 @@ public class ClickGuiScreen extends Screen {
       this.a(var9, var8 + 12, var9 + 22, var8 + 34, g(7.0F), var1x -> this.R());
       boolean var13 = var7 == com.duelsenjoyer.client.util.FriendsManager.a().f_a;
       boolean var14 = var7 instanceof ClickGuiScreen.I_l;
-      this.c(var1, com.duelsenjoyer.client.Lang.a(var13 ? "Friends" : var7.f_h), var9 + 30, var8 + 14, c(f_i, var6));
+      this.c(var1, com.duelsenjoyer.client.Lang.a(var13 ? "Friends" : var7.title), var9 + 30, var8 + 14, c(f_i, var6));
       this.a(
          var1, var14 ? this.a("%d to choose from", var7.a().size()) : this.a("%d entries", ((Collection)var7.get()).size()), var9 + 30, var8 + 26, c(f_k, var6)
       );
@@ -15779,7 +15779,7 @@ public class ClickGuiScreen extends Screen {
                      var14,
                      c(f_i, var10)
                   );
-                  this.a(var1, var17, var17.f_g, var16, var4 + 3, var12, var10);
+                  this.a(var1, var17, var17.keybind, var16, var4 + 3, var12, var10);
                   if (var12) {
                      this.f_I = com.duelsenjoyer.client.Lang.a(
                         var17 instanceof com.duelsenjoyer.client.module.utility.DuelsGui
@@ -15796,11 +15796,11 @@ public class ClickGuiScreen extends Screen {
                      if (this.f_aF >= var20 && this.f_aF <= var16) {
                         var5x = this.f_aF >= (var20 + var16) / 2.0;
                      } else {
-                        var5x = !var17.f_h;
+                        var5x = !var17.toggleOnBindRelease;
                      }
 
-                     if (var5x != var17.f_h) {
-                        var17.f_h = var5x;
+                     if (var5x != var17.toggleOnBindRelease) {
+                        var17.toggleOnBindRelease = var5x;
                         a("tab");
                      }
                   });
@@ -15810,11 +15810,11 @@ public class ClickGuiScreen extends Screen {
                   break;
                case "tsound":
                   this.c(var1, com.duelsenjoyer.client.Lang.a("Toggle Sound"), var3 + 10, var14, c(f_i, var10));
-                  this.a(var1, new ClickGuiScreen.I_g("tsound", var17), var17.f_i, var16 - 24, var4 + 4, var8, var10);
+                  this.a(var1, new ClickGuiScreen.I_g("tsound", var17), var17.toggleSound, var16 - 24, var4 + 4, var8, var10);
                   this.b(var3, var4, var5, var11, var3, var4, var5, var11, g(7.0F), var1x -> {
                      if (var1x <= 1) {
-                        var17.f_i = var1x == 0 ? !var17.f_i : true;
-                        b(var17.f_i);
+                        var17.toggleSound = var1x == 0 ? !var17.toggleSound : true;
+                        b(var17.toggleSound);
                      }
                   });
                   if (var12) {
@@ -15824,22 +15824,22 @@ public class ClickGuiScreen extends Screen {
          } else {
             com.duelsenjoyer.client.setting.Setting var25 = (com.duelsenjoyer.client.setting.Setting)var2;
             if (var12) {
-               this.f_I = com.duelsenjoyer.client.Lang.a(var25.f_i);
+               this.f_I = com.duelsenjoyer.client.Lang.a(var25.description);
             }
 
             int var26 = var25 instanceof com.duelsenjoyer.client.setting.BoolSetting var27 && a(var27) == null ? var16 - 24 : var15;
-            this.c(var1, this.c(com.duelsenjoyer.client.Lang.a(var25.f_h), var26 - var3 - 20), var3 + 10, var14, c(f_i, var10));
+            this.c(var1, this.c(com.duelsenjoyer.client.Lang.a(var25.title), var26 - var3 - 20), var3 + 10, var14, c(f_i, var10));
             if (var25 instanceof com.duelsenjoyer.client.setting.BoolSetting var28) {
                String var21 = a(var28);
                if (var21 != null) {
                   this.a(var1, var28, var21, var15, var4 + 3, var16, var11 - 3, var12, var10);
                   if (var12) {
-                     this.f_I = com.duelsenjoyer.client.Lang.a(var25.f_i);
+                     this.f_I = com.duelsenjoyer.client.Lang.a(var25.description);
                   }
 
                   this.b(var3, var4, var5, var11, var3, var4, var5, var11, g(7.0F), var1x -> {
                      if (var1x == 0) {
-                        var28.e(true);
+                        var28.set(true);
                         a("open");
                      }
                   });
@@ -15847,10 +15847,10 @@ public class ClickGuiScreen extends Screen {
                   this.a(var1, var25, var28.get(), var16 - 24, var4 + 4, var8, var10);
                   this.b(var3, var4, var5, var11, var3, var4, var5, var11, g(7.0F), var2x -> {
                      if (var2x == 0) {
-                        var28.e(!var28.get());
+                        var28.set(!var28.get());
                         b(var28.get().booleanValue());
                      } else if (var2x == 1) {
-                        var25.f();
+                        var25.reset();
                         a("off", 0.85F, 0.9F);
                      }
                   });
@@ -15866,7 +15866,7 @@ public class ClickGuiScreen extends Screen {
                      a(var25, 1);
                      this.f_aW.put(var25, new long[]{Util.getMillis(), 1L});
                   } else if (var2x == 1) {
-                     var25.f();
+                     var25.reset();
                      this.f_aW.put(var25, new long[]{Util.getMillis(), -1L});
                      a("off", 0.85F, 0.9F);
                   } else {
@@ -15894,7 +15894,7 @@ public class ClickGuiScreen extends Screen {
                );
                this.b(var3, var4, var5, var11, var3, var4, var5, var11, g(7.0F), var3x -> {
                   if (var3x == 1) {
-                     var25.f();
+                     var25.reset();
                      a("off", 0.85F, 0.9F);
                   } else {
                      this.ac();
@@ -15913,7 +15913,7 @@ public class ClickGuiScreen extends Screen {
 
                this.b(var3, var4, var5, var11, var3, var4, var5, var11, g(7.0F), var3x -> {
                   if (var3x == 1) {
-                     var25.f();
+                     var25.reset();
                      a("off", 0.85F, 0.9F);
                   } else {
                      this.a(ClickGuiScreen.I_l.a(var33));
@@ -15927,7 +15927,7 @@ public class ClickGuiScreen extends Screen {
 
                this.b(var3, var4, var5, var11, var3, var4, var5, var11, g(7.0F), var3x -> {
                   if (var3x == 1) {
-                     var25.f();
+                     var25.reset();
                      a("off", 0.85F, 0.9F);
                   } else {
                      this.a(ClickGuiScreen.I_l.a(var34));
@@ -15954,7 +15954,7 @@ public class ClickGuiScreen extends Screen {
                this.a(var1, "chevron-right", var16 - 16 + 1.5F * var38, var4 + 6, 9.0F, c(com.duelsenjoyer.client.theme.ThemeManager.a(f_k, j(f_b), var38), var10));
                this.b(var3, var4, var5, var11, var3, var4, var5, var11, g(7.0F), var3x -> {
                   if (var3x == 1) {
-                     var25.f();
+                     var25.reset();
                      a("off", 0.85F, 0.9F);
                   } else {
                      this.a(var35);
@@ -15966,7 +15966,7 @@ public class ClickGuiScreen extends Screen {
    }
 
    private static boolean j(Object var0) {
-      return var0 instanceof com.duelsenjoyer.client.setting.EnumSetting var1 && "lyrics-animation".equals(var1.f_g) && var1.get() != null;
+      return var0 instanceof com.duelsenjoyer.client.setting.EnumSetting var1 && "lyrics-animation".equals(var1.name) && var1.get() != null;
    }
 
    private Object[] b(com.duelsenjoyer.client.setting.Setting<?> var1) {
@@ -16022,11 +16022,11 @@ public class ClickGuiScreen extends Screen {
       Object var12 = var2.get();
       boolean var13 = var7 >= this.f_bu && var7 < this.f_bw;
       int var14 = var4 + 6;
-      this.c(var1, this.c(com.duelsenjoyer.client.Lang.a(var2.f_h), (var5 - var3) / 2), var3 + 10, var14, c(f_i, var10));
+      this.c(var1, this.c(com.duelsenjoyer.client.Lang.a(var2.title), (var5 - var3) / 2), var3 + 10, var14, c(f_i, var10));
       String var15 = this.c(com.duelsenjoyer.client.Lang.a(o(var12)), (var5 - var3) / 2 - 20);
       this.c(var1, var15, var5 - 10 - this.j(var15), var14, c(j(f_b), var10));
       if (var13 && a(var6, var7, var3, var4, var5, var4 + 24 - 2)) {
-         this.f_I = com.duelsenjoyer.client.Lang.a(var2.f_i);
+         this.f_I = com.duelsenjoyer.client.Lang.a(var2.description);
       }
 
       this.V();
@@ -16167,10 +16167,10 @@ public class ClickGuiScreen extends Screen {
 
             this.b(Math.round(var25), var26, Math.round(var27), var26 + var19, var25, var38, var27, var39, var40, var6x -> {
                if (var6x == 1) {
-                  var2.f();
+                  var2.reset();
                   a("off", 0.85F, 0.9F);
                } else if (var2.get() != var24) {
-                  ((com.duelsenjoyer.client.setting.Setting)var2).e(var24);
+                  ((com.duelsenjoyer.client.setting.Setting)var2).set(var24);
                   var35.f_b += 14.0F;
                   this.c(var41, var42);
                   a("on");
@@ -16618,7 +16618,7 @@ public class ClickGuiScreen extends Screen {
    }
 
    private static boolean k(Object var0) {
-      return var0 instanceof com.duelsenjoyer.client.setting.EnumSetting var1 && "pet-kind".equals(var1.f_g) && var1.get() instanceof Pets.I_a;
+      return var0 instanceof com.duelsenjoyer.client.setting.EnumSetting var1 && "pet-kind".equals(var1.name) && var1.get() instanceof Pets.I_a;
    }
 
    private static int u(int var0) {
@@ -16640,11 +16640,11 @@ public class ClickGuiScreen extends Screen {
       Object var12 = var2.get();
       boolean var13 = var7 >= this.f_bu && var7 < this.f_bw;
       int var14 = var4 + 6;
-      this.c(var1, this.c(com.duelsenjoyer.client.Lang.a(var2.f_h), (var5 - var3) / 2), var3 + 10, var14, c(f_i, var10));
+      this.c(var1, this.c(com.duelsenjoyer.client.Lang.a(var2.title), (var5 - var3) / 2), var3 + 10, var14, c(f_i, var10));
       String var15 = this.c(com.duelsenjoyer.client.Lang.a(o(var12)), (var5 - var3) / 2 - 20);
       this.c(var1, var15, var5 - 10 - this.j(var15), var14, c(j(f_b), var10));
       if (var13 && a(var6, var7, var3, var4, var5, var4 + 24 - 2)) {
-         this.f_I = com.duelsenjoyer.client.Lang.a(var2.f_i);
+         this.f_I = com.duelsenjoyer.client.Lang.a(var2.description);
       }
 
       int var16 = u(var5 - var3);
@@ -16815,10 +16815,10 @@ public class ClickGuiScreen extends Screen {
 
             this.b(Math.round(var27), var28, Math.round(var29), var28 + var19, var27, var40, var29, var41, var42, var6x -> {
                if (var6x == 1) {
-                  var2.f();
+                  var2.reset();
                   a("off", 0.85F, 0.9F);
                } else if (var2.get() != var26) {
-                  ((com.duelsenjoyer.client.setting.Setting)var2).e(var26);
+                  ((com.duelsenjoyer.client.setting.Setting)var2).set(var26);
                   var37.f_b += 14.0F;
                   this.c(var43, var44);
                   a("on");
@@ -16860,11 +16860,11 @@ public class ClickGuiScreen extends Screen {
       Object var12 = var2.get();
       boolean var13 = var7 >= this.f_bu && var7 < this.f_bw;
       int var14 = var4 + 6;
-      this.c(var1, this.c(com.duelsenjoyer.client.Lang.a(var2.f_h), (var5 - var3) / 2), var3 + 10, var14, c(f_i, var10));
+      this.c(var1, this.c(com.duelsenjoyer.client.Lang.a(var2.title), (var5 - var3) / 2), var3 + 10, var14, c(f_i, var10));
       String var15 = this.c(com.duelsenjoyer.client.Lang.a(var12.toString()), (var5 - var3) / 2 - 20);
       this.c(var1, var15, var5 - 10 - this.j(var15), var14, c(j(f_b), var10));
       if (var13 && a(var6, var7, var3, var4, var5, var4 + 24 - 2)) {
-         this.f_I = com.duelsenjoyer.client.Lang.a(var2.f_i);
+         this.f_I = com.duelsenjoyer.client.Lang.a(var2.description);
       }
 
       com.duelsenjoyer.client.module.render.Cosmetics.a(this.f_gv);
@@ -17013,10 +17013,10 @@ public class ClickGuiScreen extends Screen {
 
             this.b(Math.round(var26), var27, Math.round(var28), var27 + var19, var26, var38, var28, var39, var40, var6x -> {
                if (var6x == 1) {
-                  var2.f();
+                  var2.reset();
                   a("off", 0.85F, 0.9F);
                } else if (var2.get() != var25) {
-                  ((com.duelsenjoyer.client.setting.Setting)var2).e(var25);
+                  ((com.duelsenjoyer.client.setting.Setting)var2).set(var25);
                   var35.f_b += 14.0F;
                   this.c(var41, var42);
                   a("on");
@@ -17030,11 +17030,11 @@ public class ClickGuiScreen extends Screen {
    }
 
    private static boolean m(Object var0) {
-      return var0 instanceof com.duelsenjoyer.client.setting.EnumSetting var1 && "kill-effect".equals(var1.f_g) && var1.get() != null;
+      return var0 instanceof com.duelsenjoyer.client.setting.EnumSetting var1 && "kill-effect".equals(var1.name) && var1.get() != null;
    }
 
    private static boolean n(Object var0) {
-      return var0 instanceof com.duelsenjoyer.client.setting.BoolSetting var1 && "kill-preview".equals(var1.f_g);
+      return var0 instanceof com.duelsenjoyer.client.setting.BoolSetting var1 && "kill-preview".equals(var1.name);
    }
 
    private Object[] g(com.duelsenjoyer.client.setting.Setting<?> var1) {
@@ -17076,11 +17076,11 @@ public class ClickGuiScreen extends Screen {
       Object var12 = var2.get();
       boolean var13 = var7 >= this.f_bu && var7 < this.f_bw;
       int var14 = var4 + 6;
-      this.c(var1, this.c(com.duelsenjoyer.client.Lang.a(var2.f_h), (var5 - var3) / 2), var3 + 10, var14, c(f_i, var10));
+      this.c(var1, this.c(com.duelsenjoyer.client.Lang.a(var2.title), (var5 - var3) / 2), var3 + 10, var14, c(f_i, var10));
       String var15 = this.c(com.duelsenjoyer.client.Lang.a(o(var12)), (var5 - var3) / 2 - 20);
       this.c(var1, var15, var5 - 10 - this.j(var15), var14, c(j(f_b), var10));
       if (var13 && a(var6, var7, var3, var4, var5, var4 + 24 - 2)) {
-         this.f_I = com.duelsenjoyer.client.Lang.a(var2.f_i);
+         this.f_I = com.duelsenjoyer.client.Lang.a(var2.description);
       }
 
       int var16 = s(var5 - var3);
@@ -17214,10 +17214,10 @@ public class ClickGuiScreen extends Screen {
 
             this.b(Math.round(var27), var28, Math.round(var29), var28 + var19, var27, var40, var29, var41, var42, var6x -> {
                if (var6x == 1) {
-                  var2.f();
+                  var2.reset();
                   a("off", 0.85F, 0.9F);
                } else if (var2.get() != var26) {
-                  ((com.duelsenjoyer.client.setting.Setting)var2).e(var26);
+                  ((com.duelsenjoyer.client.setting.Setting)var2).set(var26);
                   var37.f_b += 14.0F;
                   this.c(var43, var44);
                   a("on");
@@ -17238,7 +17238,7 @@ public class ClickGuiScreen extends Screen {
          this.c(var1, var3, var4, var5, var11, g(7.0F), c(d(-1, 0.05F * var13), var10), c(d(-1, 0.015F * var13), var10));
       }
 
-      this.c(var1, this.c(com.duelsenjoyer.client.Lang.a(var2.f_h), var5 - var3 - 150), var3 + 10, var4 + 6, c(f_i, var10));
+      this.c(var1, this.c(com.duelsenjoyer.client.Lang.a(var2.title), var5 - var3 - 150), var3 + 10, var4 + 6, c(f_i, var10));
       String var14 = com.duelsenjoyer.client.Lang.a("Play in world");
       int var15 = this.b(var14) + 30;
       int var16 = var5 - 10;
@@ -17262,12 +17262,12 @@ public class ClickGuiScreen extends Screen {
       a(var1, var19 - 2.5F, var20 - 4.0F, var19 - 2.5F, var20 + 4.0F, var19 + 4.0F, var20, var19 + 4.0F, var20, var21, var21, var21, var21);
       this.a(var1, var14, var17 + 18, var4 + 6, c(com.duelsenjoyer.client.theme.ThemeManager.a(f_j, f_i, 0.5F + 0.5F * var18), var10));
       if (var12) {
-         this.f_I = com.duelsenjoyer.client.Lang.a(var2.f_i);
+         this.f_I = com.duelsenjoyer.client.Lang.a(var2.description);
       }
 
       this.b(var3, var4, var5, var11, var3, var4, var5, var11, g(7.0F), var1x -> {
          if (var1x == 0) {
-            var2.e(true);
+            var2.set(true);
             a("open");
          }
       });
@@ -18566,7 +18566,7 @@ public class ClickGuiScreen extends Screen {
 
       this.d(this.j(), var5, this.k(), var6, var6x -> {
          if (var6x == 1) {
-            var2.f();
+            var2.reset();
             a("off", 0.85F, 0.9F);
          } else if (var6x == 0 && this.f_aF > var25 + 8) {
             this.a(var2, var15, var2xx -> this.a(var2, var2xx));
@@ -18634,7 +18634,7 @@ public class ClickGuiScreen extends Screen {
       this.d(var1, var4 - 18, var5 + 3, var4 - 2, var6 - 3, 4.0F, c(d(-1, var22 ? 0.6F : 0.25F), var8));
       this.d(this.j(), var5, this.k(), var6, var6x -> {
          if (var6x == 1) {
-            var2.f();
+            var2.reset();
             a("off", 0.85F, 0.9F);
          } else if (var6x == 0 && this.f_aF > var11 + 6) {
             this.a(var2, a(var9), var2xx -> this.a(var2, var2xx));
@@ -18660,7 +18660,7 @@ public class ClickGuiScreen extends Screen {
       byte var9 = 16;
       int var10 = var3 - var8 * 2;
       ClickGuiScreen.I_o var11 = this.a(new ClickGuiScreen.I_g("bmode", var2));
-      float var12 = var11.a(var2.f_h ? 1.0F : 0.0F, 300.0F, 21.0F, this.f_aE * i());
+      float var12 = var11.a(var2.toggleOnBindRelease ? 1.0F : 0.0F, 300.0F, 21.0F, this.f_aE * i());
       boolean var13 = a(this.f_aF, this.f_aG, var10 - 2, var4 - 2, var3 + 2, var4 + var9 + 2);
       float var14 = this.a(new ClickGuiScreen.I_g("bmodeh", var2), var13);
       float var15 = var4 + var9 / 2.0F;
@@ -18966,7 +18966,7 @@ public class ClickGuiScreen extends Screen {
             var5 = (int)Math.round((double)var5 / var16.f_e) * var16.f_e;
             var5 = Math.max(var16.f_a, Math.min(var16.f_b, var5));
             if (var5 != var16.get()) {
-               var16.e(var5);
+               var16.set(var5);
                this.i(var2);
             }
          } else if (this.f_B instanceof com.duelsenjoyer.client.setting.DoubleSetting var19) {
@@ -18980,7 +18980,7 @@ public class ClickGuiScreen extends Screen {
 
                this.f_E = var6;
             } else if (var6 != var19.get()) {
-               var19.e(var6);
+               var19.set(var6);
                this.i(var2);
             }
          } else if (this.f_B instanceof com.duelsenjoyer.client.setting.ColorSetting var21) {
@@ -18991,7 +18991,7 @@ public class ClickGuiScreen extends Screen {
             int var11 = Color.HSBtoRGB(Math.min(var2, 0.999F), var9, var10);
             com.duelsenjoyer.client.setting.SettingColor var12 = new com.duelsenjoyer.client.setting.SettingColor(var11 >> 16 & 0xFF, var11 >> 8 & 0xFF, var11 & 0xFF, var7.f_d);
             if (var12.f_a != var7.f_a || var12.f_b != var7.f_b || var12.f_c != var7.f_c) {
-               var21.e(var12);
+               var21.set(var12);
                this.i(var2);
             }
          }
@@ -19002,7 +19002,7 @@ public class ClickGuiScreen extends Screen {
       this.f_gM = false;
       this.f_gN = false;
       if (this.f_B instanceof com.duelsenjoyer.client.setting.DoubleSetting var2 && this.f_E != null) {
-         var2.e(this.f_E);
+         var2.set(this.f_E);
       }
 
       this.f_B = null;
@@ -19016,7 +19016,7 @@ public class ClickGuiScreen extends Screen {
       this.f_H = "";
       this.f_dS = null;
       if (var1 != null) {
-         var1.e(var2);
+         var1.set(var2);
       }
    }
 
@@ -19025,7 +19025,7 @@ public class ClickGuiScreen extends Screen {
       if (var1 instanceof com.duelsenjoyer.client.setting.KeybindSetting var3) {
          var2 = var3.get();
       } else {
-         var2 = ((com.duelsenjoyer.client.module.Module)var1).f_g;
+         var2 = ((com.duelsenjoyer.client.module.Module)var1).keybind;
       }
 
       return var2;
@@ -19033,7 +19033,7 @@ public class ClickGuiScreen extends Screen {
 
    private void q(Object var1) {
       if (var1 instanceof com.duelsenjoyer.client.setting.KeybindSetting var2) {
-         var2.i();
+         var2.onChanged();
       } else if (var1 instanceof com.duelsenjoyer.client.module.utility.DuelsGui var3) {
          var3.a();
       }
@@ -19051,8 +19051,8 @@ public class ClickGuiScreen extends Screen {
    private static void a(com.duelsenjoyer.client.setting.Setting var0, int var1) {
       Enum var2 = (Enum)var0.get();
       Object[] var3 = var2.getDeclaringClass().getEnumConstants();
-      var0.e(var3[Math.floorMod(var2.ordinal() + var1, var3.length)]);
-      if ("sound-pack".equals(var0.f_g)) {
+      var0.set(var3[Math.floorMod(var2.ordinal() + var1, var3.length)]);
+      if ("sound-pack".equals(var0.name)) {
          a(com.duelsenjoyer.client.theme.ThemeManager.c(), "on", 1.0F, 1.0F);
       } else {
          a("click", var1 > 0 ? 1.06F : 0.94F, 1.0F);
@@ -19858,7 +19858,7 @@ public class ClickGuiScreen extends Screen {
       private List<Object> f_d;
 
       private I_l(com.duelsenjoyer.client.setting.Setting<?> var1, Object var2, Function<Object, String> var3, Supplier<List<Object>> var4, Predicate<Object> var5) {
-         super(var1.f_g, var1.f_i, new ArrayList<>(List.of(var2)), (Consumer<List<Object>>)null, (com.duelsenjoyer.client.setting.Setting.I_a)null);
+         super(var1.name, var1.description, new ArrayList<>(List.of(var2)), (Consumer<List<Object>>)null, (com.duelsenjoyer.client.setting.Setting.VisibleCondition)null);
          this.f_a = var3;
          this.f_b = var4;
          this.f_c = var5;
@@ -19876,7 +19876,7 @@ public class ClickGuiScreen extends Screen {
             }
 
             return var1;
-         }, var1 -> var0.e((Item)var1));
+         }, var1 -> var0.set((Item)var1));
       }
 
       static ClickGuiScreen.I_l a(com.duelsenjoyer.client.setting.BlockSetting var0) {
@@ -19891,7 +19891,7 @@ public class ClickGuiScreen extends Screen {
             }
 
             return var1;
-         }, var1 -> var0.e((Block)var1));
+         }, var1 -> var0.set((Block)var1));
       }
 
       @Override
@@ -19928,8 +19928,8 @@ public class ClickGuiScreen extends Screen {
             return false;
          }
 
-         this.f_k.clear();
-         this.f_k.add(var1);
+         this.value.clear();
+         this.value.add(var1);
          return true;
       }
 

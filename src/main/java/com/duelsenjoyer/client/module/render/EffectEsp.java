@@ -63,118 +63,118 @@ public final class EffectEsp extends com.duelsenjoyer.client.module.Module {
 
    public EffectEsp() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "effect-esp",
          "Players with chosen effects (Strength, Turtle Master, ...) glow through walls in the effect's colour, even behind you."
       );
       f_m = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Look");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Off-screen");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Effects");
-      this.f_B = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("outline").d("Glowing silhouette through walls in the effect's colour.").a(true).a());
-      this.f_C = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hitbox-glow").d("Soft glowing hitbox through walls around affected players.").a(false).a());
-      this.f_D = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("labels").d("Small chips above the head that name the effects.").a(true).a());
-      this.f_E = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("tint").d("Also tints the player model in the effect's colour.").a(false).a());
-      this.f_F = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a().b("range").d("Players farther away are ignored.").a(Integer.valueOf(96)).a(8, 256).b(16, 192).a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Look");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Off-screen");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Effects");
+      this.f_B = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("outline").description("Glowing silhouette through walls in the effect's colour.").defaultValue(true).build());
+      this.f_C = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hitbox-glow").description("Soft glowing hitbox through walls around affected players.").defaultValue(false).build());
+      this.f_D = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("labels").description("Small chips above the head that name the effects.").defaultValue(true).build());
+      this.f_E = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("tint").description("Also tints the player model in the effect's colour.").defaultValue(false).build());
+      this.f_F = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder().name("range").description("Players farther away are ignored.").defaultValue(Integer.valueOf(96)).range(8, 256).sliderRange(16, 192).build()
       );
-      this.f_G = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("mobs").d("Also mark mobs.").a(false).a());
-      this.f_H = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("self").d("Also mark yourself (third person).").a(false).a());
-      this.f_I = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("reveal-invisible")
-            .d("Invisible players are drawn as a faint ghost so you still see where they are.")
-            .a(true)
-            .a()
+      this.f_G = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("mobs").description("Also mark mobs.").defaultValue(false).build());
+      this.f_H = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("self").description("Also mark yourself (third person).").defaultValue(false).build());
+      this.f_I = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("reveal-invisible")
+            .description("Invisible players are drawn as a faint ghost so you still see where they are.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_J = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("color-mode"))
-                  .d("Per Effect = each effect has its own colour (below). Theme = your GUI accent colour for every effect."))
-               .a(EffectEsp.I_a.PerEffect))
-            .a()
+      this.f_J = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("color-mode"))
+                  .description("Per Effect = each effect has its own colour (below). Theme = your GUI accent colour for every effect."))
+               .defaultValue(EffectEsp.I_a.PerEffect))
+            .build()
       );
-      this.f_K = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("cycle-time")
-            .d("Seconds per colour when a player has several effects.")
-            .a(Double.valueOf(1.2))
-            .a(0.3, 5.0)
-            .b(0.4, 3.0)
-            .a(1)
-            .c()
+      this.f_K = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("cycle-time")
+            .description("Seconds per colour when a player has several effects.")
+            .defaultValue(Double.valueOf(1.2))
+            .range(0.3, 5.0)
+            .sliderRange(0.4, 3.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_L = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("glow-strength")
-            .d("Strength of the hitbox glow in percent.")
-            .a(Integer.valueOf(60))
-            .a(10, 100)
-            .b(10, 100)
-            .a(() -> this.f_C.get())
-            .a()
+      this.f_L = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("glow-strength")
+            .description("Strength of the hitbox glow in percent.")
+            .defaultValue(Integer.valueOf(60))
+            .range(10, 100)
+            .sliderRange(10, 100)
+            .visible(() -> this.f_C.get())
+            .build()
       );
-      this.f_M = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("label-scale")
-            .d("Size of the effect chips.")
-            .a(Double.valueOf(0.8))
-            .a(0.5, 1.6)
-            .b(0.5, 1.4)
-            .a(1)
-            .a(() -> this.f_D.get())
-            .c()
+      this.f_M = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("label-scale")
+            .description("Size of the effect chips.")
+            .defaultValue(Double.valueOf(0.8))
+            .range(0.5, 1.6)
+            .sliderRange(0.5, 1.4)
+            .decimalPlaces(1)
+            .visible(() -> this.f_D.get())
+            .build()
       );
-      this.f_N = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("intensity")
-            .d("How strong the model tint is (0 = normal skin, 100 = fully coloured).")
-            .a(Integer.valueOf(55))
-            .a(0, 100)
-            .b(0, 100)
-            .a(() -> this.f_E.get())
-            .a()
+      this.f_N = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("intensity")
+            .description("How strong the model tint is (0 = normal skin, 100 = fully coloured).")
+            .defaultValue(Integer.valueOf(55))
+            .range(0, 100)
+            .sliderRange(0, 100)
+            .visible(() -> this.f_E.get())
+            .build()
       );
-      this.f_O = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("pulse").d("The glow softly breathes.").a(true).a());
-      this.f_P = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("offscreen")
-            .d("Small chips at the edge of the screen point at affected players you can't see (behind you or off to the side).")
-            .a(true)
-            .a()
+      this.f_O = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("pulse").description("The glow softly breathes.").defaultValue(true).build());
+      this.f_P = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("offscreen")
+            .description("Small chips at the edge of the screen point at affected players you can't see (behind you or off to the side).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_Q = var3.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("offscreen-style"))
-                     .d("Edge = chips sit at the screen edge. Ring = chips circle around the crosshair."))
-                  .a(EffectEsp.I_b.Edge))
-               .a(() -> this.f_P.get()))
-            .a()
+      this.f_Q = var3.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("offscreen-style"))
+                     .description("Edge = chips sit at the screen edge. Ring = chips circle around the crosshair."))
+                  .defaultValue(EffectEsp.I_b.Edge))
+               .visible(() -> this.f_P.get()))
+            .build()
       );
-      this.f_R = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("offscreen-radius")
-            .d("Distance of the chips from the crosshair (Ring).")
-            .a(Double.valueOf(70.0))
-            .a(20.0, 240.0)
-            .b(30.0, 160.0)
-            .a(0)
-            .a(() -> this.f_P.get() && this.f_Q.get() == EffectEsp.I_b.Ring)
-            .c()
+      this.f_R = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("offscreen-radius")
+            .description("Distance of the chips from the crosshair (Ring).")
+            .defaultValue(Double.valueOf(70.0))
+            .range(20.0, 240.0)
+            .sliderRange(30.0, 160.0)
+            .decimalPlaces(0)
+            .visible(() -> this.f_P.get() && this.f_Q.get() == EffectEsp.I_b.Ring)
+            .build()
       );
-      this.f_S = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("offscreen-range")
-            .d("Only players closer than this get an off-screen chip.")
-            .a(Integer.valueOf(64))
-            .a(8, 256)
-            .b(8, 192)
-            .a(() -> this.f_P.get())
-            .a()
+      this.f_S = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("offscreen-range")
+            .description("Only players closer than this get an off-screen chip.")
+            .defaultValue(Integer.valueOf(64))
+            .range(8, 256)
+            .sliderRange(8, 192)
+            .visible(() -> this.f_P.get())
+            .build()
       );
-      this.f_T = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("offscreen-distance").d("Show the distance in the off-screen chip.").a(true).a(() -> this.f_P.get()).a()
+      this.f_T = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("offscreen-distance").description("Show the distance in the off-screen chip.").defaultValue(true).visible(() -> this.f_P.get()).build()
       );
       this.f_z = new com.duelsenjoyer.client.setting.Setting[8];
       this.f_A = new com.duelsenjoyer.client.setting.Setting[8];
@@ -186,37 +186,37 @@ public final class EffectEsp extends com.duelsenjoyer.client.module.Module {
       this.a(var4, 5, "fire-resistance", "Fire Resistance.", false, 255, 120, 40);
       this.a(var4, 6, "weakness", "Weakness: they deal less damage.", true, 120, 120, 130);
       this.a(var4, 7, "invisibility", "Invisibility (colours the ghost when reveal invisible is on).", true, 190, 120, 255);
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    private void a(com.duelsenjoyer.client.setting.SettingGroup var1, int var2, String var3, String var4, boolean var5, int var6, int var7, int var8) {
-      this.f_z[var2] = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b(var3).d("Mark players with " + var4).a(var5).a());
+      this.f_z[var2] = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name(var3).description("Mark players with " + var4).defaultValue(var5).build());
       com.duelsenjoyer.client.setting.Setting var9 = this.f_z[var2];
-      this.f_A[var2] = var1.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b(var3 + "-color")
-            .d("Colour for this effect.")
-            .a(var6, var7, var8, 255)
-            .a(() -> (Boolean)var9.get() && this.f_J.get() == EffectEsp.I_a.PerEffect)
-            .a()
+      this.f_A[var2] = var1.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name(var3 + "-color")
+            .description("Colour for this effect.")
+            .defaultValue(var6, var7, var8, 255)
+            .visible(() -> (Boolean)var9.get() && this.f_J.get() == EffectEsp.I_a.PerEffect)
+            .build()
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_U.clear();
       this.f_W = null;
       this.f_X = 0L;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_U.clear();
    }
 
    public static int a(Entity var0) {
       EffectEsp var1 = f_m;
-      if (var1 != null && var1.i() && var1.f_B.get() && var0 instanceof LivingEntity var2) {
+      if (var1 != null && var1.isActive() && var1.f_B.get() && var0 instanceof LivingEntity var2) {
          EffectEsp.I_c var3 = (EffectEsp.I_c)var1.f_U.get(var0.getId());
          if (var3 != null && var3.f_a == var2) {
             int var4 = var1.a(var3, System.nanoTime());
@@ -231,7 +231,7 @@ public final class EffectEsp extends com.duelsenjoyer.client.module.Module {
 
    public static int a(LivingEntity var0) {
       EffectEsp var1 = f_m;
-      if (var1 != null && var1.i() && var1.f_E.get() && var0 != null) {
+      if (var1 != null && var1.isActive() && var1.f_E.get() && var0 != null) {
          EffectEsp.I_c var2 = (EffectEsp.I_c)var1.f_U.get(var0.getId());
          if (var2 != null && var2.f_a == var0) {
             long var3 = System.nanoTime();
@@ -261,7 +261,7 @@ public final class EffectEsp extends com.duelsenjoyer.client.module.Module {
    public static boolean b(LivingEntity var0) {
       EffectEsp var1 = f_m;
       return var1 != null
-         && var1.i()
+         && var1.isActive()
          && var1.f_I.get()
          && var0 != null
          && var0.isInvisible()
@@ -301,19 +301,19 @@ public final class EffectEsp extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      if (this.f_a.level != null && this.f_a.player != null) {
-         if (this.f_a.level != this.f_W) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      if (this.mc.level != null && this.mc.player != null) {
+         if (this.mc.level != this.f_W) {
             this.f_U.clear();
-            this.f_W = this.f_a.level;
+            this.f_W = this.mc.level;
          }
 
          long var2 = System.nanoTime();
          double var4 = (double)this.f_F.get().intValue() * this.f_F.get().intValue();
 
-         for (Entity var7 : this.f_a.level.entitiesForRendering()) {
+         for (Entity var7 : this.mc.level.entitiesForRendering()) {
             if (var7 instanceof LivingEntity var8 && this.c(var8)) {
-               int var9 = var8 != this.f_a.player && !(var8.distanceToSqr(this.f_a.player) <= var4) ? 0 : this.a(d(var8));
+               int var9 = var8 != this.mc.player && !(var8.distanceToSqr(this.mc.player) <= var4) ? 0 : this.a(d(var8));
                EffectEsp.I_c var10 = (EffectEsp.I_c)this.f_U.get(var8.getId());
                if (var9 == 0) {
                   if (var10 != null) {
@@ -348,7 +348,7 @@ public final class EffectEsp extends com.duelsenjoyer.client.module.Module {
 
          while (var11.hasNext()) {
             EffectEsp.I_c var12 = (EffectEsp.I_c)var11.next();
-            if (var12.f_a.isRemoved() || this.f_a.level.getEntity(var12.f_a.getId()) != var12.f_a || !this.c(var12.f_a)) {
+            if (var12.f_a.isRemoved() || this.mc.level.getEntity(var12.f_a.getId()) != var12.f_a || !this.c(var12.f_a)) {
                var11.remove();
             }
          }
@@ -368,12 +368,12 @@ public final class EffectEsp extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean c(LivingEntity var1) {
-      return var1 == this.f_a.player ? this.f_H.get() : var1 instanceof Player || this.f_G.get() && var1 instanceof Mob;
+      return var1 == this.mc.player ? this.f_H.get() : var1 instanceof Player || this.f_G.get() && var1 instanceof Mob;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderWorldEvent var1) {
-      if (this.f_C.get() && !this.f_U.isEmpty() && this.f_a.player != null) {
+      if (this.f_C.get() && !this.f_U.isEmpty() && this.mc.player != null) {
          long var2 = System.nanoTime();
          float var4 = this.f_L.get().intValue() / 100.0F;
          ObjectIterator var5 = this.f_U.values().iterator();
@@ -381,7 +381,7 @@ public final class EffectEsp extends com.duelsenjoyer.client.module.Module {
          while (var5.hasNext()) {
             EffectEsp.I_c var6 = (EffectEsp.I_c)var5.next();
             LivingEntity var7 = var6.f_a;
-            if (var7 != this.f_a.player || !this.f_a.options.getCameraType().isFirstPerson()) {
+            if (var7 != this.mc.player || !this.mc.options.getCameraType().isFirstPerson()) {
                AABB var8 = com.duelsenjoyer.client.util.Render3DUtil.a(var7, var1.f_c);
                if (var1.f_a.isVisible(var8.inflate(0.6))) {
                   int var9 = this.a(var6, var2);
@@ -407,7 +407,7 @@ public final class EffectEsp extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_a.player != null && !this.f_a.gui.hud.isHidden()) {
+      if (this.mc.player != null && !this.mc.gui.hud.isHidden()) {
          long var2 = System.nanoTime();
          float var4 = this.f_X == 0L ? 0.016F : Math.min(0.1F, (float)(var2 - this.f_X) / 1.0E9F);
          this.f_X = var2;
@@ -442,8 +442,8 @@ public final class EffectEsp extends com.duelsenjoyer.client.module.Module {
       while (var17.hasNext()) {
          EffectEsp.I_c var18 = (EffectEsp.I_c)var17.next();
          LivingEntity var19 = var18.f_a;
-         if (var19 != this.f_a.player) {
-            double var20 = var19.distanceToSqr(this.f_a.player);
+         if (var19 != this.mc.player) {
+            double var20 = var19.distanceToSqr(this.mc.player);
             boolean var22 = false;
             if (var18.f_b != 0 && var20 <= var12 && var19.isAlive()) {
                Vec3 var23 = var19.getPosition(var1.f_b).add(0.0, var19.getBbHeight() * 0.6, 0.0);
@@ -622,7 +622,7 @@ public final class EffectEsp extends com.duelsenjoyer.client.module.Module {
       while (var6.hasNext()) {
          EffectEsp.I_c var7 = (EffectEsp.I_c)var6.next();
          LivingEntity var8 = var7.f_a;
-         if (var8 != this.f_a.player) {
+         if (var8 != this.mc.player) {
             Vec3 var9 = com.duelsenjoyer.client.util.Render3DUtil.b(var8, var1.f_b);
             double[] var10 = com.duelsenjoyer.client.util.Render2DUtil.a(new Vec3(var9.x, var9.y + var8.getBbHeight() + 0.95, var9.z));
             if (var10 != null) {

@@ -32,101 +32,101 @@ public final class GhostTrail extends com.duelsenjoyer.client.module.Module {
    private ClientLevel f_C;
 
    public GhostTrail() {
-      super(com.duelsenjoyer.client.module.Category.f_e, "ghost-trail", "Leaves a smooth fading trail behind you and other players.");
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Look");
-      this.f_m = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("self").d("Draws a trail behind yourself.").a(true).a());
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("first-person")
-            .d("Also shows your own trail in first person (otherwise only in third person).")
-            .a(false)
-            .a(() -> this.f_m.get())
-            .a()
+      super(com.duelsenjoyer.client.module.Category.VISUALS, "ghost-trail", "Leaves a smooth fading trail behind you and other players.");
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Look");
+      this.f_m = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("self").description("Draws a trail behind yourself.").defaultValue(true).build());
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("first-person")
+            .description("Also shows your own trail in first person (otherwise only in third person).")
+            .defaultValue(false)
+            .visible(() -> this.f_m.get())
+            .build()
       );
-      this.f_o = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("others").d("Draws trails behind other players.").a(true).a());
-      this.f_p = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("friends-only").d("Only friends leave a trail.").a(false).a(() -> this.f_o.get()).a());
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("length")
-            .d("How long the trail stays visible, in seconds.")
-            .a(Double.valueOf(1.5))
-            .a(0.2, 10.0)
-            .b(0.2, 5.0)
-            .a(1)
-            .c()
+      this.f_o = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("others").description("Draws trails behind other players.").defaultValue(true).build());
+      this.f_p = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("friends-only").description("Only friends leave a trail.").defaultValue(false).visible(() -> this.f_o.get()).build());
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("length")
+            .description("How long the trail stays visible, in seconds.")
+            .defaultValue(Double.valueOf(1.5))
+            .range(0.2, 10.0)
+            .sliderRange(0.2, 5.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("only-moving").d("No new points while standing still, so the trail shrinks away.").a(true).a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("only-moving").description("No new points while standing still, so the trail shrinks away.").defaultValue(true).build()
       );
-      this.f_s = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("through-walls").d("Draws trails on top of blocks.").a(false).a());
-      this.f_t = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("style"))
-                  .d("Line = one glowing line. Ribbon = a translucent band with a bright edge."))
-               .a(GhostTrail.I_b.Line))
-            .a()
+      this.f_s = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("through-walls").description("Draws trails on top of blocks.").defaultValue(false).build());
+      this.f_t = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("style"))
+                  .description("Line = one glowing line. Ribbon = a translucent band with a bright edge."))
+               .defaultValue(GhostTrail.I_b.Line))
+            .build()
       );
-      this.f_u = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a().b("width").d("Thickness of the trail line.").a(Double.valueOf(4.0)).a(0.5, 10.0).b(1.0, 8.0).a(1).c()
+      this.f_u = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder().name("width").description("Thickness of the trail line.").defaultValue(Double.valueOf(4.0)).range(0.5, 10.0).sliderRange(1.0, 8.0).decimalPlaces(1).build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("height")
-            .d("Height above the feet where the trail is drawn, in blocks.")
-            .a(Double.valueOf(0.1))
-            .a(0.0, 2.0)
-            .b(0.0, 2.0)
-            .a(2)
-            .c()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("height")
+            .description("Height above the feet where the trail is drawn, in blocks.")
+            .defaultValue(Double.valueOf(0.1))
+            .range(0.0, 2.0)
+            .sliderRange(0.0, 2.0)
+            .decimalPlaces(2)
+            .build()
       );
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("ribbon-height")
-            .d("Height of the ribbon band, in blocks.")
-            .a(Double.valueOf(0.6))
-            .a(0.05, 2.0)
-            .b(0.1, 2.0)
-            .a(2)
-            .a(() -> this.f_t.get() == GhostTrail.I_b.Ribbon)
-            .c()
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("ribbon-height")
+            .description("Height of the ribbon band, in blocks.")
+            .defaultValue(Double.valueOf(0.6))
+            .range(0.05, 2.0)
+            .sliderRange(0.1, 2.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_t.get() == GhostTrail.I_b.Ribbon)
+            .build()
       );
-      this.f_x = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("color-mode"))
-                  .d("Theme = gradient of your accent colours. Rainbow = flowing rainbow. Custom = the colour below."))
-               .a(GhostTrail.I_a.Theme))
-            .a()
+      this.f_x = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("color-mode"))
+                  .description("Theme = gradient of your accent colours. Rainbow = flowing rainbow. Custom = the colour below."))
+               .defaultValue(GhostTrail.I_a.Theme))
+            .build()
       );
-      this.f_y = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("custom-color")
-            .d("Trail colour in Custom mode.")
-            .a(120, 200, 255, 255)
-            .a(() -> this.f_x.get() == GhostTrail.I_a.Custom)
-            .a()
+      this.f_y = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("custom-color")
+            .description("Trail colour in Custom mode.")
+            .defaultValue(120, 200, 255, 255)
+            .visible(() -> this.f_x.get() == GhostTrail.I_a.Custom)
+            .build()
       );
-      this.f_z = var2.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("opacity")
-            .d("Strength of the trail at its newest point, in percent.")
-            .a(Integer.valueOf(85))
-            .a(10, 100)
-            .b(10, 100)
-            .a()
+      this.f_z = var2.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("opacity")
+            .description("Strength of the trail at its newest point, in percent.")
+            .defaultValue(Integer.valueOf(85))
+            .range(10, 100)
+            .sliderRange(10, 100)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_A.clear();
       this.f_B = 0L;
       this.f_C = null;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_A.clear();
    }
 
@@ -135,14 +135,14 @@ public final class GhostTrail extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean a(AbstractClientPlayer var1) {
-      return var1 == this.f_a.player ? this.f_m.get() : this.f_o.get() && (!this.f_p.get() || com.duelsenjoyer.client.util.FriendsManager.a().b(var1));
+      return var1 == this.mc.player ? this.f_m.get() : this.f_o.get() && (!this.f_p.get() || com.duelsenjoyer.client.util.FriendsManager.a().b(var1));
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      if (this.f_a.player != null && this.f_a.level != null) {
-         if (this.f_a.level != this.f_C) {
-            this.f_C = this.f_a.level;
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      if (this.mc.player != null && this.mc.level != null) {
+         if (this.mc.level != this.f_C) {
+            this.f_C = this.mc.level;
             this.f_A.clear();
          }
 
@@ -150,7 +150,7 @@ public final class GhostTrail extends com.duelsenjoyer.client.module.Module {
          int var2 = this.a();
          long var3 = var2 - 1;
 
-         for (AbstractClientPlayer var6 : this.f_a.level.players()) {
+         for (AbstractClientPlayer var6 : this.mc.level.players()) {
             if (this.a(var6) && !var6.isDeadOrDying()) {
                GhostTrail.I_c var7 = this.f_A.computeIfAbsent(var6.getUUID(), var0 -> new GhostTrail.I_c());
                var7.a(var2);
@@ -192,7 +192,7 @@ public final class GhostTrail extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderWorldEvent var1) {
-      if (this.f_a.player != null && this.f_a.level != null && !this.f_A.isEmpty()) {
+      if (this.mc.player != null && this.mc.level != null && !this.f_A.isEmpty()) {
          boolean var2 = this.f_s.get();
          float var3 = this.f_u.get().floatValue();
          double var4 = this.f_v.get();
@@ -205,8 +205,8 @@ public final class GhostTrail extends com.duelsenjoyer.client.module.Module {
          for (Entry var13 : this.f_A.entrySet()) {
             GhostTrail.I_c var14 = (GhostTrail.I_c)var13.getValue();
             if (var14.f_f != 0) {
-               Player var15 = this.f_a.level.getPlayerByUUID((UUID)var13.getKey());
-               if (var15 != this.f_a.player || this.f_n.get() || !this.f_a.options.getCameraType().isFirstPerson()) {
+               Player var15 = this.mc.level.getPlayerByUUID((UUID)var13.getKey());
+               if (var15 != this.mc.player || this.f_n.get() || !this.mc.options.getCameraType().isFirstPerson()) {
                   Vec3 var16 = var15 != null && !var15.isRemoved() ? com.duelsenjoyer.client.util.Render3DUtil.b(var15, var1.f_c) : null;
                   double var17 = 1.7976931348623157E308;
                   double var19 = 1.7976931348623157E308;

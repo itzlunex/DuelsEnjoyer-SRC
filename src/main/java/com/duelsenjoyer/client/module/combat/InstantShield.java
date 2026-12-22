@@ -22,63 +22,63 @@ public final class InstantShield extends com.duelsenjoyer.client.module.Module {
 
    public InstantShield() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "instant-shield",
          "Instant Shield",
          "Raises your shield the moment you press a key (grabs it from your hotbar if needed)."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_m = var1.a(new com.duelsenjoyer.client.setting.KeybindSetting.I_a().b("key").c("Shield key").d("Key or mouse button that raises the shield. Set this first!").a());
-      this.f_n = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("mode"))
-                     .c("Mode"))
-                  .d("Hold = shield up while the key is held. Toggle = press once to raise, again to lower."))
-               .a(InstantShield.I_b.Hold))
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_m = var1.add(new com.duelsenjoyer.client.setting.KeybindSetting.Builder().name("key").title("Shield key").description("Key or mouse button that raises the shield. Set this first!").build());
+      this.f_n = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("mode"))
+                     .title("Mode"))
+                  .description("Hold = shield up while the key is held. Toggle = press once to raise, again to lower."))
+               .defaultValue(InstantShield.I_b.Hold))
+            .build()
       );
-      this.f_o = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("grab"))
-                     .c("No shield in hand"))
-                  .d(
+      this.f_o = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("grab"))
+                     .title("No shield in hand"))
+                  .description(
                      "Into offhand = swaps a hotbar shield into your offhand like number key + F (your offhand item comes back afterwards). Into main hand = switches to the hotbar shield. Don't grab = only a shield already in a hand. Shields in the inventory cannot be grabbed without opening it."
                   ))
-               .a(InstantShield.I_a.Offhand))
-            .a()
+               .defaultValue(InstantShield.I_a.Offhand))
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("swap-back")
-            .c("Put back afterwards")
-            .d("When the shield goes down, put it back where it came from and restore what you held before.")
-            .a(true)
-            .a(() -> this.f_o.get() != InstantShield.I_a.Off)
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("swap-back")
+            .title("Put back afterwards")
+            .description("When the shield goes down, put it back where it came from and restore what you held before.")
+            .defaultValue(true)
+            .visible(() -> this.f_o.get() != InstantShield.I_a.Off)
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
       f_z = this;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_q = false;
       this.f_y = false;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.d();
       if (this.f_v >= 0 || this.f_w >= 0) {
-         com.duelsenjoyer.client.event.EventBus.a(new Object() {
+         com.duelsenjoyer.client.event.EventBus.subscribe(new Object() {
             @com.duelsenjoyer.client.event.EventHandler
-            private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-               if (!InstantShield.this.i()) {
+            private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+               if (!InstantShield.this.isActive()) {
                   InstantShield.this.e();
                }
 
-               if (InstantShield.this.i() || InstantShield.this.f_v < 0 && InstantShield.this.f_w < 0) {
-                  com.duelsenjoyer.client.event.EventBus.b(this);
+               if (InstantShield.this.isActive() || InstantShield.this.f_v < 0 && InstantShield.this.f_w < 0) {
+                  com.duelsenjoyer.client.event.EventBus.unsubscribe(this);
                }
             }
          });
@@ -87,7 +87,7 @@ public final class InstantShield extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.MouseButtonEvent var1) {
-      if (this.f_a.player != null && this.f_a.gui.screen() == null && var1.f_d != -1 && this.f_m.get().a(var1.f_a, var1.f_b)) {
+      if (this.mc.player != null && this.mc.gui.screen() == null && var1.f_d != -1 && this.f_m.get().a(var1.f_a, var1.f_b)) {
          if (this.f_n.get() == InstantShield.I_b.Hold) {
             if (var1.f_d == 1) {
                this.f_q = true;
@@ -108,9 +108,9 @@ public final class InstantShield extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      if (this.f_a.player != null) {
-         if (this.f_n.get() == InstantShield.I_b.Hold && this.f_q && this.f_a.gui.screen() == null && !this.f_m.get().g()) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      if (this.mc.player != null) {
+         if (this.f_n.get() == InstantShield.I_b.Hold && this.f_q && this.mc.gui.screen() == null && !this.f_m.get().g()) {
             this.f_q = false;
          }
 
@@ -133,8 +133,8 @@ public final class InstantShield extends com.duelsenjoyer.client.module.Module {
    }
 
    private void b() {
-      LocalPlayer var1 = this.f_a.player;
-      if (var1 != null && this.f_a.gameMode != null && !AntiMace.a()) {
+      LocalPlayer var1 = this.mc.player;
+      if (var1 != null && this.mc.gameMode != null && !AntiMace.a()) {
          if (this.f_r == null || !CombatHelper.a(this.f_r)) {
             InteractionHand var2 = this.f_r != null && CombatHelper.b(var1.getItemInHand(this.f_r)) ? this.f_r : this.b(var1);
             if (var2 != null) {
@@ -155,7 +155,7 @@ public final class InstantShield extends com.duelsenjoyer.client.module.Module {
             } else if (!this.c()) {
                if (!this.f_y) {
                   this.f_y = true;
-                  this.b(this.a(var1) ? "Your shield is disabled right now." : "No shield found.");
+                  this.warning(this.a(var1) ? "Your shield is disabled right now." : "No shield found.");
                }
             }
          }
@@ -186,7 +186,7 @@ public final class InstantShield extends com.duelsenjoyer.client.module.Module {
       }
 
       InstantShield.I_a var2 = this.f_o.get();
-      if (var2 != InstantShield.I_a.Off && this.f_a.gui.screen() == null && !this.c()) {
+      if (var2 != InstantShield.I_a.Off && this.mc.gui.screen() == null && !this.c()) {
          Inventory var3 = var1.getInventory();
          int var4 = -1;
 
@@ -234,7 +234,7 @@ public final class InstantShield extends com.duelsenjoyer.client.module.Module {
 
    private void d() {
       CombatHelper.b(this);
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       int var2 = this.f_s;
       int var3 = this.f_t;
       this.f_r = null;
@@ -262,12 +262,12 @@ public final class InstantShield extends com.duelsenjoyer.client.module.Module {
    }
 
    private void e() {
-      LocalPlayer var1 = this.f_a.player;
+      LocalPlayer var1 = this.mc.player;
       if (this.f_v >= 0 || this.f_w >= 0) {
          if (var1 == null || com.duelsenjoyer.client.util.InventoryUtil.b() > this.f_x) {
             this.f_v = -1;
             this.f_w = -1;
-         } else if (this.f_a.gui.screen() == null) {
+         } else if (this.mc.gui.screen() == null) {
             if (this.f_v >= 0) {
                if (!CombatHelper.a(var1.getOffhandItem()) || !MaceHelper.b(this.f_v)) {
                   return;

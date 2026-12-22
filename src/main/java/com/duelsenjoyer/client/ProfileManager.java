@@ -134,7 +134,7 @@ public final class ProfileManager {
       JsonObject var2 = new JsonObject();
 
       for (com.duelsenjoyer.client.module.Module var4 : com.duelsenjoyer.client.module.ModuleManager.a().b()) {
-         var2.add(var4.f_c, var4.s());
+         var2.add(var4.name, var4.toJson());
       }
 
       var1.add("modules", var2);
@@ -169,7 +169,7 @@ public final class ProfileManager {
       JsonObject var3 = new JsonObject();
 
       for (com.duelsenjoyer.client.module.Module var5 : com.duelsenjoyer.client.module.ModuleManager.a().b()) {
-         var3.add(var5.f_c, var5.s());
+         var3.add(var5.name, var5.toJson());
       }
 
       var2.add("modules", var3);
@@ -201,7 +201,7 @@ public final class ProfileManager {
                com.duelsenjoyer.client.module.Module var5 = com.duelsenjoyer.client.module.ModuleManager.a().a((String)var4.getKey());
                if (var5 != null) {
                   try {
-                     var5.a(((JsonElement)var4.getValue()).getAsJsonObject(), true);
+                     var5.fromJson(((JsonElement)var4.getValue()).getAsJsonObject(), true);
                   } catch (RuntimeException var7) {
                      f_a.warn("Could not load settings of {}", var4.getKey(), var7);
                   }

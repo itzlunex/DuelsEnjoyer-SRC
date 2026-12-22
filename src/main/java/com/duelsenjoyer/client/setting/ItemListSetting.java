@@ -15,7 +15,7 @@ import net.minecraft.world.item.Items;
 public final class ItemListSetting extends CollectionSetting<Item, List<Item>> {
    public final Predicate<Item> f_a;
 
-   private ItemListSetting(String var1, String var2, String var3, List<Item> var4, Consumer<List<Item>> var5, Setting.I_a var6, Predicate<Item> var7) {
+   private ItemListSetting(String var1, String var2, String var3, List<Item> var4, Consumer<List<Item>> var5, Setting.VisibleCondition var6, Predicate<Item> var7) {
       super(var1, var2, var3, var4, var5, var6);
       this.f_a = var7;
    }
@@ -69,29 +69,29 @@ public final class ItemListSetting extends CollectionSetting<Item, List<Item>> {
       return var1;
    }
 
-   public static final class I_a extends Setting.I_b<ItemListSetting.I_a, List<Item>, ItemListSetting> {
+   public static final class Builder extends Setting.Builder<ItemListSetting.Builder, List<Item>, ItemListSetting> {
       private Predicate<Item> f_g;
 
-      public I_a() {
+      public Builder() {
          super(new ArrayList<>());
       }
 
-      public ItemListSetting.I_a a(Item... var1) {
-         return this.a(new ArrayList<>(Arrays.asList(var1)));
+      public ItemListSetting.Builder defaultValue(Item... var1) {
+         return this.defaultValue(new ArrayList<>(Arrays.asList(var1)));
       }
 
-      public ItemListSetting.I_a a(Predicate<Item> var1) {
+      public ItemListSetting.Builder filter(Predicate<Item> var1) {
          this.f_g = var1;
          return this;
       }
 
-      public ItemListSetting a() {
-         return new ItemListSetting(this.f_b, this.f_a, this.f_c, this.f_d, this.f_f, this.f_e, this.f_g);
+      public ItemListSetting build() {
+         return new ItemListSetting(this.title, this.name, this.description, this.defaultValue, this.onChanged, this.visible, this.f_g);
       }
 
       @Override
-      public ItemListSetting b() {
-         return this.a();
+      public ItemListSetting buildSetting() {
+         return this.build();
       }
    }
 }

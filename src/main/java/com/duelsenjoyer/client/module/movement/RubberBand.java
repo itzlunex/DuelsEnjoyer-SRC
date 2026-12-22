@@ -1,7 +1,7 @@
 package com.duelsenjoyer.client.module.movement;
 
 import com.duelsenjoyer.client.event.RenderHudEvent;
-import com.duelsenjoyer.client.module.social.ClassV;
+import com.duelsenjoyer.client.module.social.NotificationToastRenderer;
 import com.duelsenjoyer.client.module.render.Freecam;
 import com.duelsenjoyer.client.setting.Setting;
 import com.duelsenjoyer.client.setting.SettingGroup;
@@ -25,115 +25,115 @@ public final class RubberBand extends com.duelsenjoyer.client.module.Module {
    private static final double f_o = 0.02;
    private static final double f_p = 6.0;
    private static final long f_q = 3000L;
-   private final SettingGroup f_r = this.f_f.a();
-   private final SettingGroup f_s = this.f_f.a("Server Lag");
-   private final SettingGroup f_t = this.f_f.a("Display");
+   private final SettingGroup f_r = this.settings.getDefaultGroup();
+   private final SettingGroup f_s = this.settings.createGroup("Server Lag");
+   private final SettingGroup f_t = this.settings.createGroup("Display");
    private final Setting<Boolean> f_u = this.f_r
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("stop-sprint-on-setback")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("stop-sprint-on-setback")
+            .description(
                "After a setback: stops sprinting and briefly lets go of the movement keys so the server can resync. 3 setbacks in a row = a few seconds without sprinting."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
    private final Setting<Integer> f_v = this.f_r
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("settle-ticks")
-            .d("How long movement is released after a setback (20 ticks = 1 second). 0 = only stop sprinting.")
-            .a(Integer.valueOf(2))
-            .a(0, 10)
-            .b(0, 6)
-            .a(this.f_u::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("settle-ticks")
+            .description("How long movement is released after a setback (20 ticks = 1 second). 0 = only stop sprinting.")
+            .defaultValue(Integer.valueOf(2))
+            .range(0, 10)
+            .sliderRange(0, 6)
+            .visible(this.f_u::get)
+            .build()
       );
    private final Setting<Integer> f_w = this.f_r
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("cooldown")
-            .d("Seconds without sprinting after 3 setbacks within 3 seconds.")
-            .a(Integer.valueOf(3))
-            .a(1, 15)
-            .b(1, 8)
-            .a(this.f_u::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("cooldown")
+            .description("Seconds without sprinting after 3 setbacks within 3 seconds.")
+            .defaultValue(Integer.valueOf(3))
+            .range(1, 15)
+            .sliderRange(1, 8)
+            .visible(this.f_u::get)
+            .build()
       );
    private final Setting<Boolean> f_x = this.f_r
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("pause-modules")
-            .d(
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("pause-modules")
+            .description(
                "After a setback: bots stop for the settle time, aiming modules hold your camera rotation for a moment and Velocity's held packets are applied at once."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
    private final Setting<Boolean> f_y = this.f_r
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("smooth-camera").d("Purely visual: the camera glides to the new position instead of jumping.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("smooth-camera").description("Purely visual: the camera glides to the new position instead of jumping.").defaultValue(true).build());
    private final Setting<Integer> f_z = this.f_r
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("smooth-time")
-            .d("Milliseconds the camera needs to glide to the new position.")
-            .a(Integer.valueOf(160))
-            .a(40, 500)
-            .b(60, 350)
-            .a(this.f_y::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("smooth-time")
+            .description("Milliseconds the camera needs to glide to the new position.")
+            .defaultValue(Integer.valueOf(160))
+            .range(40, 500)
+            .sliderRange(60, 350)
+            .visible(this.f_y::get)
+            .build()
       );
    private final Setting<Boolean> f_A = this.f_s
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("pause-on-lag")
-            .d("While the server does not answer or runs slow, you stop sprinting until it catches up, so you do not run ahead and get pulled back.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("pause-on-lag")
+            .description("While the server does not answer or runs slow, you stop sprinting until it catches up, so you do not run ahead and get pulled back.")
+            .defaultValue(true)
+            .build()
       );
    private final Setting<Integer> f_B = this.f_s
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("lag-threshold")
-            .d("Milliseconds without any packet from the server before it counts as lag.")
-            .a(Integer.valueOf(1200))
-            .a(300, 5000)
-            .b(500, 3000)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("lag-threshold")
+            .description("Milliseconds without any packet from the server before it counts as lag.")
+            .defaultValue(Integer.valueOf(1200))
+            .range(300, 5000)
+            .sliderRange(500, 3000)
+            .build()
       );
    private final Setting<Integer> f_C = this.f_s
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("tps-limit")
-            .d("Below this many ticks per second the server counts as slow (20 = perfect). 0 = ignore TPS.")
-            .a(Integer.valueOf(14))
-            .a(0, 19)
-            .b(0, 19)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("tps-limit")
+            .description("Below this many ticks per second the server counts as slow (20 = perfect). 0 = ignore TPS.")
+            .defaultValue(Integer.valueOf(14))
+            .range(0, 19)
+            .sliderRange(0, 19)
+            .build()
       );
    private final Setting<Boolean> f_D = this.f_s
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("stand-still-on-freeze")
-            .d("During a full freeze (twice the lag threshold without packets) you also stop walking. Not while flying with an elytra or riding.")
-            .a(false)
-            .a(this.f_A::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("stand-still-on-freeze")
+            .description("During a full freeze (twice the lag threshold without packets) you also stop walking. Not while flying with an elytra or riding.")
+            .defaultValue(false)
+            .visible(this.f_A::get)
+            .build()
       );
    private final Setting<Boolean> f_E = this.f_t
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("notify").d("Shows a toast \"Rubberband! (x3)\" when the server pulls you back.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("notify").description("Shows a toast \"Rubberband! (x3)\" when the server pulls you back.").defaultValue(true).build());
    private final Setting<Boolean> f_F = this.f_t
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("lag-indicator").d("Small badge at the top of the screen: setbacks, server lag and low TPS.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("lag-indicator").description("Small badge at the top of the screen: setbacks, server lag and low TPS.").defaultValue(true).build());
    private final Setting<Integer> f_G = this.f_t
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("y-offset")
-            .d("Distance of the badge from the top of the screen.")
-            .a(Integer.valueOf(26))
-            .a(0, 200)
-            .b(0, 100)
-            .a(this.f_F::get)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("y-offset")
+            .description("Distance of the badge from the top of the screen.")
+            .defaultValue(Integer.valueOf(26))
+            .range(0, 200)
+            .sliderRange(0, 100)
+            .visible(this.f_F::get)
+            .build()
       );
    private volatile long f_H = System.nanoTime();
    private volatile float f_I = 20.0F;
@@ -166,26 +166,26 @@ public final class RubberBand extends com.duelsenjoyer.client.module.Module {
 
    public RubberBand() {
       super(
-         com.duelsenjoyer.client.module.Category.f_d,
+         com.duelsenjoyer.client.module.Category.MOVEMENT,
          "rubber-band",
          "Makes server setbacks rarer and softer: resyncs cleanly after a pull-back, stops sprinting while the server lags and smooths the camera. No bypass, every teleport is accepted."
       );
-      this.f_j = false;
+      this.chatFeedback = false;
       f_m = this;
    }
 
    private static RubberBand d() {
       RubberBand var0 = f_m;
-      return var0 != null && var0.i() ? var0 : null;
+      return var0 != null && var0.isActive() ? var0 : null;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.e();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_ad = null;
       this.f_U = 0;
       this.f_V = 0;
@@ -213,11 +213,11 @@ public final class RubberBand extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean u() {
-      return this.f_a.isLocalServer() && this.f_a.isPaused();
+      return this.mc.isLocalServer() && this.mc.isPaused();
    }
 
    private boolean v() {
-      return !this.u() && this.f_a.level != null && this.t() > this.f_B.get().intValue();
+      return !this.u() && this.mc.level != null && this.t() > this.f_B.get().intValue();
    }
 
    private boolean w() {
@@ -226,7 +226,7 @@ public final class RubberBand extends com.duelsenjoyer.client.module.Module {
    }
 
    private boolean x() {
-      return !this.u() && this.f_a.level != null && this.t() > 2L * this.f_B.get().intValue();
+      return !this.u() && this.mc.level != null && this.t() > 2L * this.f_B.get().intValue();
    }
 
    @com.duelsenjoyer.client.event.EventHandler
@@ -250,16 +250,16 @@ public final class RubberBand extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.PacketReceiveEvent.I_b var1) {
-      if (var1.f_a instanceof ServerboundUseItemPacket var2 && this.f_a.player != null && this.f_a.player.getItemInHand(var2.hand()).is(Items.ENDER_PEARL)) {
+      if (var1.f_a instanceof ServerboundUseItemPacket var2 && this.mc.player != null && this.mc.player.getItemInHand(var2.hand()).is(Items.ENDER_PEARL)) {
          this.f_O = System.currentTimeMillis();
       }
    }
 
-   @com.duelsenjoyer.client.event.EventHandler(a = -1000)
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+   @com.duelsenjoyer.client.event.EventHandler(priority = -1000)
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
       this.f_L++;
-      ClientLevel var2 = this.f_a.level;
-      LocalPlayer var3 = this.f_a.player;
+      ClientLevel var2 = this.mc.level;
+      LocalPlayer var3 = this.mc.player;
       if (var2 != this.f_M) {
          this.f_M = var2;
          this.e();
@@ -299,8 +299,8 @@ public final class RubberBand extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      LocalPlayer var2 = this.mc.player;
       if (var2 == null) {
          this.f_P = null;
       } else {
@@ -320,10 +320,10 @@ public final class RubberBand extends com.duelsenjoyer.client.module.Module {
    public static void a() {
       RubberBand var0 = d();
       if (var0 != null) {
-         LocalPlayer var1 = var0.f_a.player;
+         LocalPlayer var1 = var0.mc.player;
          var0.f_T = var1 != null && !var1.isPassenger();
          if (var0.f_T) {
-            float var2 = var0.f_a.getDeltaTracker().getGameTimeDeltaPartialTick(true);
+            float var2 = var0.mc.getDeltaTracker().getGameTimeDeltaPartialTick(true);
             var0.f_R = new Vec3(var1.getX(), var1.getY(), var1.getZ());
             var0.f_S = var1.getPosition(var2);
          }
@@ -334,13 +334,13 @@ public final class RubberBand extends com.duelsenjoyer.client.module.Module {
       RubberBand var0 = d();
       if (var0 != null && var0.f_T) {
          var0.f_T = false;
-         LocalPlayer var1 = var0.f_a.player;
+         LocalPlayer var1 = var0.mc.player;
          if (var1 != null) {
             Vec3 var2 = new Vec3(var1.getX(), var1.getY(), var1.getZ());
             Vec3 var3 = var2.subtract(var0.f_R);
             double var4 = var3.length();
             if (var0.f_y.get() && var4 <= 6.0 && var4 > 0.001) {
-               float var6 = var0.f_a.getDeltaTracker().getGameTimeDeltaPartialTick(true);
+               float var6 = var0.mc.getDeltaTracker().getGameTimeDeltaPartialTick(true);
                Vec3 var7 = var0.f_S.subtract(var1.getPosition(var6));
                Vec3 var8 = c();
                var0.f_ad = var8 == null ? var7 : var8.add(var7);
@@ -413,14 +413,14 @@ public final class RubberBand extends com.duelsenjoyer.client.module.Module {
          String var8 = var4 < this.f_X
             ? com.duelsenjoyer.client.Lang.a("Several in a row: no sprint for a moment")
             : com.duelsenjoyer.client.Lang.a("Pulled back %.1f blocks", var2);
-         ClassV.a(var7, var8, com.duelsenjoyer.client.theme.ThemeManager.k());
+         NotificationToastRenderer.a(var7, var8, com.duelsenjoyer.client.theme.ThemeManager.k());
       }
    }
 
    public static void a(ClientInput var0) {
       RubberBand var1 = d();
       if (var1 != null) {
-         LocalPlayer var2 = var1.f_a.player;
+         LocalPlayer var2 = var1.mc.player;
          if (var2 != null && !var2.isPassenger()) {
             long var3 = System.currentTimeMillis();
             Input var5 = var0.keyPresses;
@@ -461,7 +461,7 @@ public final class RubberBand extends com.duelsenjoyer.client.module.Module {
       long var2 = System.nanoTime();
       float var4 = this.f_ag == 0L ? 0.016F : Math.min(0.1F, (float)(var2 - this.f_ag) / 1.0E9F);
       this.f_ag = var2;
-      if (this.f_F.get() && this.f_a.level != null && !this.f_a.gui.hud.isHidden()) {
+      if (this.f_F.get() && this.mc.level != null && !this.mc.gui.hud.isHidden()) {
          long var5 = System.currentTimeMillis();
          boolean var7 = var5 - this.f_Y < 2500L && this.f_Y > 0L;
          boolean var8 = this.v();

@@ -52,45 +52,45 @@ public final class LootEsp extends com.duelsenjoyer.client.module.Module {
 
    public LootEsp() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "loot-esp",
          "Dropped items by value: glowing outline through walls, boxes, tracers and clean name tags like \"Totem of Undying ×3\"."
       );
       f_P = this;
       this.f_O.defaultReturnValue(-1);
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Tiers");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Look");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Tracers");
-      com.duelsenjoyer.client.setting.SettingGroup var5 = this.f_f.a("Labels");
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-distance")
-            .d("Items further away than this are ignored.")
-            .a(Integer.valueOf(64))
-            .a(8, 256)
-            .b(8, 160)
-            .a()
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Tiers");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Look");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Tracers");
+      com.duelsenjoyer.client.setting.SettingGroup var5 = this.settings.createGroup("Labels");
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-distance")
+            .description("Items further away than this are ignored.")
+            .defaultValue(Integer.valueOf(64))
+            .range(8, 256)
+            .sliderRange(8, 160)
+            .build()
       );
-      this.f_o = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("only-valuable").d("Hides common items, only Mythic and Rare drops glow.").a(true).a());
-      this.f_p = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("merge-nearby").d("Drops of the same item lying close together share one label.").a(true).a());
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("merge-radius")
-            .d("How close drops must be to share a label.")
-            .a(Double.valueOf(2.0))
-            .a(0.5, 8.0)
-            .b(0.5, 5.0)
-            .a(1)
-            .a(() -> this.f_p.get())
-            .c()
+      this.f_o = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("only-valuable").description("Hides common items, only Mythic and Rare drops glow.").defaultValue(true).build());
+      this.f_p = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("merge-nearby").description("Drops of the same item lying close together share one label.").defaultValue(true).build());
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("merge-radius")
+            .description("How close drops must be to share a label.")
+            .defaultValue(Double.valueOf(2.0))
+            .range(0.5, 8.0)
+            .sliderRange(0.5, 5.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_p.get())
+            .build()
       );
-      this.f_r = var2.a(
-         new com.duelsenjoyer.client.setting.ItemListSetting.I_a()
-            .b("mythic-items")
-            .d("Items in the highest tier.")
-            .a(
+      this.f_r = var2.add(
+         new com.duelsenjoyer.client.setting.ItemListSetting.Builder()
+            .name("mythic-items")
+            .description("Items in the highest tier.")
+            .defaultValue(
                Items.TOTEM_OF_UNDYING,
                Items.ELYTRA,
                Items.ENCHANTED_GOLDEN_APPLE,
@@ -113,13 +113,13 @@ public final class LootEsp extends com.duelsenjoyer.client.module.Module {
                Items.BEACON,
                Items.DRAGON_EGG
             )
-            .a()
+            .build()
       );
-      this.f_s = var2.a(
-         new com.duelsenjoyer.client.setting.ItemListSetting.I_a()
-            .b("rare-items")
-            .d("Items in the middle tier.")
-            .a(
+      this.f_s = var2.add(
+         new com.duelsenjoyer.client.setting.ItemListSetting.Builder()
+            .name("rare-items")
+            .description("Items in the middle tier.")
+            .defaultValue(
                Items.DIAMOND_HELMET,
                Items.DIAMOND_CHESTPLATE,
                Items.DIAMOND_LEGGINGS,
@@ -146,100 +146,100 @@ public final class LootEsp extends com.duelsenjoyer.client.module.Module {
                Items.ENDER_CHEST,
                Items.WIND_CHARGE
             )
-            .a()
+            .build()
       );
-      this.f_t = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("shulkers-are-mythic").d("Every shulker box counts as Mythic.").a(true).a());
-      this.f_u = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("enchanted-are-rare").d("Any enchanted item is at least Rare.").a(true).a());
-      this.f_v = var3.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                     .b("color-mode"))
-                  .d(
+      this.f_t = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("shulkers-are-mythic").description("Every shulker box counts as Mythic.").defaultValue(true).build());
+      this.f_u = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("enchanted-are-rare").description("Any enchanted item is at least Rare.").defaultValue(true).build());
+      this.f_v = var3.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                     .name("color-mode"))
+                  .description(
                      "Theme = Mythic in your accent colour, Rare in your second accent. Tiers = the colours below. Item Rarity = the vanilla rarity colour of the item (white, yellow, aqua, purple)."
                   ))
-               .a(LootEsp.I_b.Theme))
-            .a()
+               .defaultValue(LootEsp.I_b.Theme))
+            .build()
       );
-      this.f_w = var3.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("mythic-color")
-            .d("Colour of Mythic drops.")
-            .a(255, 190, 60, 255)
-            .a(() -> this.f_v.get() == LootEsp.I_b.Tiers)
-            .a()
+      this.f_w = var3.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("mythic-color")
+            .description("Colour of Mythic drops.")
+            .defaultValue(255, 190, 60, 255)
+            .visible(() -> this.f_v.get() == LootEsp.I_b.Tiers)
+            .build()
       );
-      this.f_x = var3.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a().b("rare-color").d("Colour of Rare drops.").a(80, 200, 255, 255).a(() -> this.f_v.get() == LootEsp.I_b.Tiers).a()
+      this.f_x = var3.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder().name("rare-color").description("Colour of Rare drops.").defaultValue(80, 200, 255, 255).visible(() -> this.f_v.get() == LootEsp.I_b.Tiers).build()
       );
-      this.f_y = var3.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a().b("common-color").d("Colour of common drops.").a(205, 205, 215, 255).a(() -> !this.f_o.get()).a()
+      this.f_y = var3.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder().name("common-color").description("Colour of common drops.").defaultValue(205, 205, 215, 255).visible(() -> !this.f_o.get()).build()
       );
-      this.f_A = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("glow-outline").d("The item itself glows with an outline in its colour, visible through walls.").a(true).a()
+      this.f_A = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("glow-outline").description("The item itself glows with an outline in its colour, visible through walls.").defaultValue(true).build()
       );
-      this.f_B = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("box").d("Draws a box around every drop.").a(true).a());
-      this.f_z = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("through-walls").d("Glow stays visible behind blocks.").a(true).a());
-      this.f_C = var3.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("glow").d("Soft halo layers around every box.").a(true).a(() -> this.f_B.get()).a());
-      this.f_G = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("mythic-beam")
-            .d("Mythic drops send a fading light beam into the sky and get a ring on the ground.")
-            .a(true)
-            .a()
+      this.f_B = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("box").description("Draws a box around every drop.").defaultValue(true).build());
+      this.f_z = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("through-walls").description("Glow stays visible behind blocks.").defaultValue(true).build());
+      this.f_C = var3.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("glow").description("Soft halo layers around every box.").defaultValue(true).visible(() -> this.f_B.get()).build());
+      this.f_G = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("mythic-beam")
+            .description("Mythic drops send a fading light beam into the sky and get a ring on the ground.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_H = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("beam-height")
-            .d("Height of the Mythic beam in blocks.")
-            .a(Double.valueOf(4.0))
-            .a(1.0, 32.0)
-            .b(1.0, 16.0)
-            .a(1)
-            .a(() -> this.f_G.get())
-            .c()
+      this.f_H = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("beam-height")
+            .description("Height of the Mythic beam in blocks.")
+            .defaultValue(Double.valueOf(4.0))
+            .range(1.0, 32.0)
+            .sliderRange(1.0, 16.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_G.get())
+            .build()
       );
-      this.f_D = var4.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("tracers").d("Draws a line from your crosshair to every drop.").a(false).a());
-      this.f_E = var4.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("tracer-width")
-            .d("Thickness of the tracer lines.")
-            .a(Double.valueOf(1.5))
-            .a(0.5, 5.0)
-            .b(0.5, 4.0)
-            .a(1)
-            .a(() -> this.f_D.get())
-            .c()
+      this.f_D = var4.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("tracers").description("Draws a line from your crosshair to every drop.").defaultValue(false).build());
+      this.f_E = var4.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("tracer-width")
+            .description("Thickness of the tracer lines.")
+            .defaultValue(Double.valueOf(1.5))
+            .range(0.5, 5.0)
+            .sliderRange(0.5, 4.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_D.get())
+            .build()
       );
-      this.f_F = var4.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("tracer-opacity")
-            .d("Strength of the tracer lines in percent.")
-            .a(Integer.valueOf(60))
-            .a(5, 100)
-            .b(5, 100)
-            .a(() -> this.f_D.get())
-            .a()
+      this.f_F = var4.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("tracer-opacity")
+            .description("Strength of the tracer lines in percent.")
+            .defaultValue(Integer.valueOf(60))
+            .range(5, 100)
+            .sliderRange(5, 100)
+            .visible(() -> this.f_D.get())
+            .build()
       );
-      this.f_I = var5.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("labels").d("Shows a name tag with the item name and amount.").a(true).a());
-      this.f_J = var5.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("label-scale")
-            .d("Size of the name tags.")
-            .a(Double.valueOf(1.0))
-            .a(0.5, 2.5)
-            .b(0.5, 2.0)
-            .a(1)
-            .a(() -> this.f_I.get())
-            .c()
+      this.f_I = var5.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("labels").description("Shows a name tag with the item name and amount.").defaultValue(true).build());
+      this.f_J = var5.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("label-scale")
+            .description("Size of the name tags.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.5, 2.5)
+            .sliderRange(0.5, 2.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_I.get())
+            .build()
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.a();
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a();
    }
 
@@ -253,22 +253,22 @@ public final class LootEsp extends com.duelsenjoyer.client.module.Module {
 
    public static int a(Entity var0) {
       LootEsp var1 = f_P;
-      return var1 != null && var1.i() && var1.f_A.get() && var0 instanceof ItemEntity ? var1.f_O.get(var0.getId()) : -1;
+      return var1 != null && var1.isActive() && var1.f_A.get() && var0 instanceof ItemEntity ? var1.f_O.get(var0.getId()) : -1;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
       this.f_K.clear();
       this.f_L.clear();
       this.f_O.clear();
-      if (this.f_a.level != null && this.f_a.player != null) {
+      if (this.mc.level != null && this.mc.player != null) {
          double var2 = (double)this.f_n.get().intValue() * this.f_n.get().intValue();
          boolean var4 = this.f_o.get();
          long var5 = System.currentTimeMillis();
          this.f_N.clear();
 
-         for (Entity var8 : this.f_a.level.entitiesForRendering()) {
-            if (var8 instanceof ItemEntity var9 && var8.isAlive() && this.f_K.size() < 256 && !(var8.distanceToSqr(this.f_a.player) > var2)) {
+         for (Entity var8 : this.mc.level.entitiesForRendering()) {
+            if (var8 instanceof ItemEntity var9 && var8.isAlive() && this.f_K.size() < 256 && !(var8.distanceToSqr(this.mc.player) > var2)) {
                ItemStack var10 = var9.getItem();
                if (!var10.isEmpty()) {
                   LootEsp.I_d var11 = this.a(var10);
@@ -346,7 +346,7 @@ public final class LootEsp extends com.duelsenjoyer.client.module.Module {
          boolean var11 = this.f_B.get();
          Vec3 var12 = null;
          if (this.f_D.get()) {
-            Camera var13 = this.f_a.gameRenderer.mainCamera();
+            Camera var13 = this.mc.gameRenderer.mainCamera();
             var12 = var1.f_b.add(Vec3.directionFromRotation(var13.xRot(), var13.yRot()));
          }
 
@@ -411,7 +411,7 @@ public final class LootEsp extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_I.get() && !this.f_L.isEmpty() && this.f_a.player != null) {
+      if (this.f_I.get() && !this.f_L.isEmpty() && this.mc.player != null) {
          long var2 = System.currentTimeMillis();
          float var4 = this.f_J.get().floatValue();
          double var5 = this.f_n.get().intValue();

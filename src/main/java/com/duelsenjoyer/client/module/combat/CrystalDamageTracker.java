@@ -9,7 +9,7 @@ import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 
-public final class ClassP {
+public final class CrystalDamageTracker {
    private static final Minecraft f_a = Minecraft.getInstance();
    private static long f_b = -1L;
    private static final Int2DoubleOpenHashMap f_c = new Int2DoubleOpenHashMap();
@@ -17,7 +17,7 @@ public final class ClassP {
    private static double f_e = 1.7976931348623157E308;
    private static double f_f = 1.7976931348623157E308;
 
-   private ClassP() {
+   private CrystalDamageTracker() {
    }
 
    public static void a() {

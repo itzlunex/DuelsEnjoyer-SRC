@@ -14,8 +14,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 
-final class ClassO {
-   private ClassO() {
+final class PlayerActionHelper {
+   private PlayerActionHelper() {
    }
 
    static boolean a(KeyMapping var0) {

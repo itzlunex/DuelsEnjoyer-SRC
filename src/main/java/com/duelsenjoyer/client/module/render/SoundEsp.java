@@ -166,340 +166,340 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
 
    public SoundEsp() {
       super(
-         com.duelsenjoyer.client.module.Category.f_e,
+         com.duelsenjoyer.client.module.Category.VISUALS,
          "sound-esp",
          "Hears everything the server sends you: pistons, minecarts, redstone, doors, chests and more, marks the chunk and tells you when a base or farm is likely."
       );
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Categories");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Amplify");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Detection");
-      com.duelsenjoyer.client.setting.SettingGroup var5 = this.f_f.a("Popups");
-      com.duelsenjoyer.client.setting.SettingGroup var6 = this.f_f.a("Markers");
-      this.f_z = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("range-chunks")
-            .c("Range (chunks)")
-            .d(
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Categories");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Amplify");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Detection");
+      com.duelsenjoyer.client.setting.SettingGroup var5 = this.settings.createGroup("Popups");
+      com.duelsenjoyer.client.setting.SettingGroup var6 = this.settings.createGroup("Markers");
+      this.f_z = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("range-chunks")
+            .title("Range (chunks)")
+            .description(
                "Detections further away than this many chunks (horizontal) are ignored. 32 = everything. This is only a filter: the server sends positional sounds only within about 16 blocks × volume (1 chunk for most sounds), block events (pistons, chests, note blocks) within 64 blocks (4 chunks) and block changes inside its view distance."
             )
-            .a(Integer.valueOf(32))
-            .a(1, 32)
-            .b(1, 32)
-            .a()
+            .defaultValue(Integer.valueOf(32))
+            .range(1, 32)
+            .sliderRange(1, 32)
+            .build()
       );
-      this.f_A = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("ignore-own")
-            .d("Ignores sounds and block changes right next to you, they are almost always your own.")
-            .a(true)
-            .a()
+      this.f_A = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("ignore-own")
+            .description("Ignores sounds and block changes right next to you, they are almost always your own.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_B = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("own-radius")
-            .d("Radius around you that is ignored.")
-            .a(Double.valueOf(5.0))
-            .a(1.0, 16.0)
-            .b(1.0, 12.0)
-            .a(1)
-            .a(() -> this.f_A.get())
-            .c()
+      this.f_B = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("own-radius")
+            .description("Radius around you that is ignored.")
+            .defaultValue(Double.valueOf(5.0))
+            .range(1.0, 16.0)
+            .sliderRange(1.0, 12.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_A.get())
+            .build()
       );
-      this.f_H = var1.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("clear-markers").d("Click to delete all markers and popups.").a(false).a(var1x -> {
+      this.f_H = var1.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("clear-markers").description("Click to delete all markers and popups.").defaultValue(false).onChanged(var1x -> {
          if (var1x) {
             this.b();
-            this.f_H.e(false);
+            this.f_H.set(false);
          }
-      }).a());
-      this.f_J = var2.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("category-colors"))
-                     .c("Colours"))
-                  .d(
+      }).build());
+      this.f_J = var2.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("category-colors"))
+                     .title("Colours"))
+                  .description(
                      "Per category = every category keeps its own colour (shown as the dot in popups). Theme = your GUI accent colours. One colour = the colour below for everything."
                   ))
-               .a(SoundEsp.I_e.PerCategory))
-            .a()
+               .defaultValue(SoundEsp.I_e.PerCategory))
+            .build()
       );
-      this.f_K = var2.a(
-         new com.duelsenjoyer.client.setting.ColorSetting.I_a()
-            .b("marker-color")
-            .c("Colour")
-            .d("Colour of all markers in One colour mode.")
-            .a(120, 200, 255, 255)
-            .a(() -> this.f_J.get() == SoundEsp.I_e.Single)
-            .a()
+      this.f_K = var2.add(
+         new com.duelsenjoyer.client.setting.ColorSetting.Builder()
+            .name("marker-color")
+            .title("Colour")
+            .description("Colour of all markers in One colour mode.")
+            .defaultValue(120, 200, 255, 255)
+            .visible(() -> this.f_J.get() == SoundEsp.I_e.Single)
+            .build()
       );
       this.f_I = new com.duelsenjoyer.client.setting.Setting[f_m.length];
 
       for (SoundEsp.I_d var10 : f_m) {
          int var11 = var10.ordinal();
-         this.f_I[var11] = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b(var10.setting).c(var10.label).d(var10.description).a(var10.f_on).a());
+         this.f_I[var11] = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name(var10.setting).title(var10.label).description(var10.description).defaultValue(var10.f_on).build());
       }
 
-      this.f_L = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("amplify")
-            .d(
+      this.f_L = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("amplify")
+            .description(
                "Replays detected sounds loud and close to you, from the direction they came from. Only you hear it. It can only replay what the server sent: about 16 blocks × volume for sounds, 64 blocks for block events."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_M = var3.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("amplify-categories"))
-                     .d(
+      this.f_M = var3.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("amplify-categories"))
+                     .description(
                         "Important = base and farm signs (minecarts, pistons, redstone, doors, storage, dispensers, note blocks, portals, workstations, global events). All = every category that is on."
                      ))
-                  .a(SoundEsp.I_b.Important))
-               .a(() -> this.f_L.get()))
-            .a()
+                  .defaultValue(SoundEsp.I_b.Important))
+               .visible(() -> this.f_L.get()))
+            .build()
       );
-      this.f_N = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("amplify-volume")
-            .d(
+      this.f_N = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("amplify-volume")
+            .description(
                "Volume of the replayed sounds in ×. Above 1× the sound is layered (played up to 4 times at once), which really is louder than the game's 100 % limit."
             )
-            .a(Double.valueOf(2.0))
-            .a(0.05, 4.0)
-            .b(0.05, 4.0)
-            .a(2)
-            .a(() -> this.f_L.get())
-            .c()
+            .defaultValue(Double.valueOf(2.0))
+            .range(0.05, 4.0)
+            .sliderRange(0.05, 4.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_L.get())
+            .build()
       );
-      this.f_O = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("amplify-distance")
-            .d("How many blocks from you the replayed sound plays. Smaller = louder, but less clear direction.")
-            .a(Double.valueOf(2.5))
-            .a(0.5, 12.0)
-            .b(0.5, 10.0)
-            .a(1)
-            .a(() -> this.f_L.get())
-            .c()
+      this.f_O = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("amplify-distance")
+            .description("How many blocks from you the replayed sound plays. Smaller = louder, but less clear direction.")
+            .defaultValue(Double.valueOf(2.5))
+            .range(0.5, 12.0)
+            .sliderRange(0.5, 10.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_L.get())
+            .build()
       );
-      this.f_P = var3.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("amplify-min-distance")
-            .d("Only sounds further away than this (blocks) are replayed, close ones are loud enough. 0 = replay everything.")
-            .a(Integer.valueOf(12))
-            .a(0, 256)
-            .b(0, 96)
-            .a(() -> this.f_L.get())
-            .a()
+      this.f_P = var3.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("amplify-min-distance")
+            .description("Only sounds further away than this (blocks) are replayed, close ones are loud enough. 0 = replay everything.")
+            .defaultValue(Integer.valueOf(12))
+            .range(0, 256)
+            .sliderRange(0, 96)
+            .visible(() -> this.f_L.get())
+            .build()
       );
-      this.f_Q = var3.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("amplify-cooldown")
-            .d("Seconds between two replays from the same marker.")
-            .a(Double.valueOf(2.0))
-            .a(0.2, 60.0)
-            .b(0.2, 15.0)
-            .a(1)
-            .a(() -> this.f_L.get())
-            .c()
+      this.f_Q = var3.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("amplify-cooldown")
+            .description("Seconds between two replays from the same marker.")
+            .defaultValue(Double.valueOf(2.0))
+            .range(0.2, 60.0)
+            .sliderRange(0.2, 15.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_L.get())
+            .build()
       );
-      this.f_C = var4.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("build-threshold")
-            .d("Foreign block changes a chunk needs within 10 seconds to count as building.")
-            .a(Integer.valueOf(4))
-            .a(1, 64)
-            .b(1, 24)
-            .a()
+      this.f_C = var4.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("build-threshold")
+            .description("Foreign block changes a chunk needs within 10 seconds to count as building.")
+            .defaultValue(Integer.valueOf(4))
+            .range(1, 64)
+            .sliderRange(1, 24)
+            .build()
       );
-      this.f_D = var4.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("mob-crowd")
-            .d("Mobs inside one chunk that count as a mob farm.")
-            .a(Integer.valueOf(24))
-            .a(4, 300)
-            .b(8, 120)
-            .a()
+      this.f_D = var4.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("mob-crowd")
+            .description("Mobs inside one chunk that count as a mob farm.")
+            .defaultValue(Integer.valueOf(24))
+            .range(4, 300)
+            .sliderRange(8, 120)
+            .build()
       );
-      this.f_E = var4.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("item-pile")
-            .d("Dropped items and XP orbs inside one chunk that count as farm output.")
-            .a(Integer.valueOf(60))
-            .a(8, 600)
-            .b(16, 300)
-            .a()
+      this.f_E = var4.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("item-pile")
+            .description("Dropped items and XP orbs inside one chunk that count as farm output.")
+            .defaultValue(Integer.valueOf(60))
+            .range(8, 600)
+            .sliderRange(16, 300)
+            .build()
       );
-      this.f_F = var4.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-markers")
-            .d("Most markers kept at once. When full, the oldest and least important one is removed.")
-            .a(Integer.valueOf(200))
-            .a(20, 1000)
-            .b(20, 500)
-            .a()
+      this.f_F = var4.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-markers")
+            .description("Most markers kept at once. When full, the oldest and least important one is removed.")
+            .defaultValue(Integer.valueOf(200))
+            .range(20, 1000)
+            .sliderRange(20, 500)
+            .build()
       );
-      this.f_G = var4.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-age")
-            .d("Minutes a marker stays after its last sound. 0 = forever.")
-            .a(Integer.valueOf(0))
-            .a(0, 600)
-            .b(0, 240)
-            .a()
+      this.f_G = var4.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-age")
+            .description("Minutes a marker stays after its last sound. 0 = forever.")
+            .defaultValue(Integer.valueOf(0))
+            .range(0, 600)
+            .sliderRange(0, 240)
+            .build()
       );
-      this.f_R = var5.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("popups")
-            .d("Animated cards on screen with the chunk, coordinates, distance, direction and a mini map.")
-            .a(true)
-            .a()
+      this.f_R = var5.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("popups")
+            .description("Animated cards on screen with the chunk, coordinates, distance, direction and a mini map.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_S = var5.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("popup-position"))
-                     .d("Where the cards appear."))
-                  .a(SoundEsp.I_j.TopRight))
-               .a(() -> this.f_R.get()))
-            .a()
+      this.f_S = var5.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("popup-position"))
+                     .description("Where the cards appear."))
+                  .defaultValue(SoundEsp.I_j.TopRight))
+               .visible(() -> this.f_R.get()))
+            .build()
       );
-      this.f_T = var5.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("popup-level"))
-                     .d("Every sound = a card for every detection. Activity / Base likely = only once a spot keeps making noise."))
-                  .a(SoundEsp.I_i.Sound))
-               .a(() -> this.f_R.get()))
-            .a()
+      this.f_T = var5.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("popup-level"))
+                     .description("Every sound = a card for every detection. Activity / Base likely = only once a spot keeps making noise."))
+                  .defaultValue(SoundEsp.I_i.Sound))
+               .visible(() -> this.f_R.get()))
+            .build()
       );
-      this.f_U = var5.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("popup-duration")
-            .d("Seconds a card stays after its last sound.")
-            .a(Double.valueOf(3.5))
-            .a(1.5, 30.0)
-            .b(1.5, 15.0)
-            .a(1)
-            .a(() -> this.f_R.get())
-            .c()
+      this.f_U = var5.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("popup-duration")
+            .description("Seconds a card stays after its last sound.")
+            .defaultValue(Double.valueOf(3.5))
+            .range(1.5, 30.0)
+            .sliderRange(1.5, 15.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_R.get())
+            .build()
       );
-      this.f_V = var5.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("popup-scale")
-            .d("Size of the cards.")
-            .a(Double.valueOf(1.0))
-            .a(0.5, 2.0)
-            .b(0.6, 1.6)
-            .a(2)
-            .a(() -> this.f_R.get())
-            .c()
+      this.f_V = var5.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("popup-scale")
+            .description("Size of the cards.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.5, 2.0)
+            .sliderRange(0.6, 1.6)
+            .decimalPlaces(2)
+            .visible(() -> this.f_R.get())
+            .build()
       );
-      this.f_W = var5.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("max-cards")
-            .d("Most cards shown at once.")
-            .a(Integer.valueOf(3))
-            .a(1, 10)
-            .b(1, 8)
-            .a(() -> this.f_R.get())
-            .a()
+      this.f_W = var5.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("max-cards")
+            .description("Most cards shown at once.")
+            .defaultValue(Integer.valueOf(3))
+            .range(1, 10)
+            .sliderRange(1, 8)
+            .visible(() -> this.f_R.get())
+            .build()
       );
-      this.f_X = var5.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("mini-map")
-            .d("Small 7×7 chunk map on every card, the detected chunk pulses.")
-            .a(true)
-            .a(() -> this.f_R.get())
-            .a()
+      this.f_X = var5.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("mini-map")
+            .description("Small 7×7 chunk map on every card, the detected chunk pulses.")
+            .defaultValue(true)
+            .visible(() -> this.f_R.get())
+            .build()
       );
-      this.f_Y = var5.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("chat-log")
-            .d("Writes a chat line for every new spot and every time a spot gets more important.")
-            .a(false)
-            .a()
+      this.f_Y = var5.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("chat-log")
+            .description("Writes a chat line for every new spot and every time a spot gets more important.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_Z = var6.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("markers").d("Marks detected chunks in the world. Markers stay after the sound is over.").a(true).a()
+      this.f_Z = var6.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("markers").description("Marks detected chunks in the world. Markers stay after the sound is over.").defaultValue(true).build()
       );
-      this.f_aa = var6.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("marker-style"))
-                     .d(
+      this.f_aa = var6.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("marker-style"))
+                     .description(
                         "Pulse = rings from the source. Scan = a plane sweeping the chunk. Pillars = rising corner lights. Beacon = a beam at the source. Grid = a rippling chunk grid."
                      ))
-                  .a(SoundEsp.I_h.Pulse))
-               .a(() -> this.f_Z.get()))
-            .a()
+                  .defaultValue(SoundEsp.I_h.Pulse))
+               .visible(() -> this.f_Z.get()))
+            .build()
       );
-      this.f_ab = var6.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("animation-speed")
-            .d("Speed of the marker animation.")
-            .a(Double.valueOf(1.0))
-            .a(0.1, 4.0)
-            .b(0.25, 3.0)
-            .a(2)
-            .a(() -> this.f_Z.get())
-            .c()
+      this.f_ab = var6.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("animation-speed")
+            .description("Speed of the marker animation.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.1, 4.0)
+            .sliderRange(0.25, 3.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_Z.get())
+            .build()
       );
-      this.f_ac = var6.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("line-width")
-            .d("Thickness of the marker lines.")
-            .a(Double.valueOf(2.0))
-            .a(0.5, 6.0)
-            .b(0.5, 4.0)
-            .a(1)
-            .a(() -> this.f_Z.get())
-            .c()
+      this.f_ac = var6.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("line-width")
+            .description("Thickness of the marker lines.")
+            .defaultValue(Double.valueOf(2.0))
+            .range(0.5, 6.0)
+            .sliderRange(0.5, 4.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_Z.get())
+            .build()
       );
-      this.f_ad = var6.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("opacity")
-            .d("Strength of the markers in percent.")
-            .a(Integer.valueOf(85))
-            .a(5, 100)
-            .b(10, 100)
-            .a(() -> this.f_Z.get())
-            .a()
+      this.f_ad = var6.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("opacity")
+            .description("Strength of the markers in percent.")
+            .defaultValue(Integer.valueOf(85))
+            .range(5, 100)
+            .sliderRange(10, 100)
+            .visible(() -> this.f_Z.get())
+            .build()
       );
-      this.f_af = var6.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("fixed-height")
-            .c("Fixed marker height")
-            .d("Chunk squares, grid and pillars at one Y level instead of the height of the sound.")
-            .a(false)
-            .a(() -> this.f_Z.get())
-            .a()
+      this.f_af = var6.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("fixed-height")
+            .title("Fixed marker height")
+            .description("Chunk squares, grid and pillars at one Y level instead of the height of the sound.")
+            .defaultValue(false)
+            .visible(() -> this.f_Z.get())
+            .build()
       );
-      this.f_ag = var6.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("marker-y")
-            .c("Marker height (Y)")
-            .d("Y level of the chunk markers when Fixed marker height is on.")
-            .a(Integer.valueOf(64))
-            .a(-64, 320)
-            .b(-64, 320)
-            .a(() -> this.f_Z.get() && this.f_af.get())
-            .a()
+      this.f_ag = var6.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("marker-y")
+            .title("Marker height (Y)")
+            .description("Y level of the chunk markers when Fixed marker height is on.")
+            .defaultValue(Integer.valueOf(64))
+            .range(-64, 320)
+            .sliderRange(-64, 320)
+            .visible(() -> this.f_Z.get() && this.f_af.get())
+            .build()
       );
-      this.f_ae = var6.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("through-walls").d("Markers stay visible behind blocks.").a(true).a(() -> this.f_Z.get()).a()
+      this.f_ae = var6.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("through-walls").description("Markers stay visible behind blocks.").defaultValue(true).visible(() -> this.f_Z.get()).build()
       );
-      this.f_ah = var6.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("distance-fade").d("Far away markers get softer.").a(true).a(() -> this.f_Z.get()).a());
-      this.f_ai = var6.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("show-label").d("Text above the source like \"Pistons ×14 · 2m ago\".").a(true).a(() -> this.f_Z.get()).a()
+      this.f_ah = var6.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("distance-fade").description("Far away markers get softer.").defaultValue(true).visible(() -> this.f_Z.get()).build());
+      this.f_ai = var6.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("show-label").description("Text above the source like \"Pistons ×14 · 2m ago\".").defaultValue(true).visible(() -> this.f_Z.get()).build()
       );
-      this.f_aj = var6.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("label-scale")
-            .d("Size of the labels.")
-            .a(Double.valueOf(1.0))
-            .a(0.4, 3.0)
-            .b(0.5, 2.0)
-            .a(1)
-            .a(() -> this.f_Z.get() && this.f_ai.get())
-            .c()
+      this.f_aj = var6.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("label-scale")
+            .description("Size of the labels.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.4, 3.0)
+            .sliderRange(0.5, 2.0)
+            .decimalPlaces(1)
+            .visible(() -> this.f_Z.get() && this.f_ai.get())
+            .build()
       );
    }
 
@@ -512,7 +512,7 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void a(JsonObject var1, boolean var2) {
+   public void fromJson(JsonObject var1, boolean var2) {
       try {
          JsonObject var3 = var1.has("settings") && var1.get("settings").isJsonObject() ? var1.getAsJsonObject("settings") : null;
          if (var3 != null) {
@@ -527,11 +527,11 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
       } catch (RuntimeException var4) {
       }
 
-      super.a(var1, var2);
+      super.fromJson(var1, var2);
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_ak.clear();
       this.f_al.set(0);
       this.f_am.clear();
@@ -542,7 +542,7 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
       this.f_ax = 0L;
 
       try {
-         this.f_a.getSoundManager().addListener(this.f_aB);
+         this.mc.getSoundManager().addListener(this.f_aB);
          this.f_aA = true;
       } catch (Throwable var2) {
          this.f_aA = false;
@@ -550,10 +550,10 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       if (this.f_aA) {
          try {
-            this.f_a.getSoundManager().removeListener(this.f_aB);
+            this.mc.getSoundManager().removeListener(this.f_aB);
          } catch (Throwable var2) {
          }
 
@@ -1080,9 +1080,9 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
-      ClientLevel var2 = this.f_a.level;
-      if (var2 != null && this.f_a.player != null) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
+      ClientLevel var2 = this.mc.level;
+      if (var2 != null && this.mc.player != null) {
          this.f_ay++;
          long var3 = System.currentTimeMillis();
          String var5 = com.duelsenjoyer.client.util.EntityUtil.e();
@@ -1127,7 +1127,7 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
          double var10 = var2.f_d;
          if (var2.f_e >= 0) {
             Entity var12 = var1.getEntity(var2.f_e);
-            if (var12 == null || var12 == this.f_a.player) {
+            if (var12 == null || var12 == this.mc.player) {
                return;
             }
 
@@ -1136,9 +1136,9 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
             var10 = var12.getZ();
          }
 
-         double var24 = var6 - this.f_a.player.getX();
-         double var14 = var8 - this.f_a.player.getY();
-         double var16 = var10 - this.f_a.player.getZ();
+         double var24 = var6 - this.mc.player.getX();
+         double var14 = var8 - this.mc.player.getY();
+         double var16 = var10 - this.mc.player.getZ();
          double var18 = var24 * var24 + var16 * var16;
          if (!var2.f_l) {
             double var20 = this.a();
@@ -1177,7 +1177,7 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
 
          boolean var26 = false;
          if (var2.f_l) {
-            int var21 = this.f_a.options.getEffectiveRenderDistance();
+            int var21 = this.mc.options.getEffectiveRenderDistance();
             var26 = Math.sqrt(var18) >= (var21 - 1) * 16.0;
          }
 
@@ -1235,8 +1235,8 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
       }
 
       if (this.f_Y.get() && (var19 || var18.f_q > var20)) {
-         double var21 = Math.sqrt(this.f_a.player.distanceToSqr(var2, var4, var6));
-         this.a(
+         double var21 = Math.sqrt(this.mc.player.distanceToSqr(var2, var4, var6));
+         this.info(
             "%s",
             com.duelsenjoyer.client.Lang.a(
                "%s at chunk %d, %d (%d, %d, %d, %d m)",
@@ -1320,11 +1320,11 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
       if (!var5 && !var6) {
          this.f_as.clear();
       } else {
-         double var7 = this.f_a.player.getX();
-         double var9 = this.f_a.player.getZ();
+         double var7 = this.mc.player.getX();
+         double var9 = this.mc.player.getZ();
          double var11 = this.a();
          double var13 = var11 * var11;
-         Entity var15 = this.f_a.player.getVehicle();
+         Entity var15 = this.mc.player.getVehicle();
          this.f_at.clear();
          if (var6) {
             this.f_au.clear();
@@ -1461,8 +1461,8 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(SoundEsp.I_g var1, SoundEsp.I_f var2, double var3, double var5, double var7, long var9) {
-      if (this.f_L.get() && (this.f_M.get() != SoundEsp.I_b.Important || var1.f_b.amp) && this.f_a.player != null) {
-         Vec3 var11 = this.f_a.player.getEyePosition();
+      if (this.f_L.get() && (this.f_M.get() != SoundEsp.I_b.Important || var1.f_b.amp) && this.mc.player != null) {
+         Vec3 var11 = this.mc.player.getEyePosition();
          double var12 = var3 - var11.x;
          double var14 = var5 - var11.y;
          double var16 = var7 - var11.z;
@@ -1479,7 +1479,7 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
 
                try {
                   for (int var27 = 0; var27 < var25; var27++) {
-                     this.f_a
+                     this.mc
                         .getSoundManager()
                         .play(new SoundEsp.I_a(var20, var26, var23, var11.x + var12 * var21, var11.y + var14 * var21, var11.z + var16 * var21));
                   }
@@ -1564,7 +1564,7 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
       long var2 = System.nanoTime();
       float var4 = this.f_ax == 0L ? 0.016F : Math.min(0.05F, (float)(var2 - this.f_ax) / 1.0E9F);
       this.f_ax = var2;
-      if (!this.f_aw.isEmpty() && this.f_a.player != null) {
+      if (!this.f_aw.isEmpty() && this.mc.player != null) {
          if (!this.f_R.get()) {
             this.f_aw.clear();
          } else {
@@ -1573,7 +1573,7 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
             float var8 = this.f_V.get().floatValue() * 0.72F;
             long var9 = (long)(this.f_U.get() * 1000.0);
             boolean var11 = this.f_S.get() == SoundEsp.I_j.TopCenter;
-            int var12 = this.f_a.getWindow().getGuiScaledWidth();
+            int var12 = this.mc.getWindow().getGuiScaledWidth();
             float var13 = 0.0F;
 
             for (int var14 = 0; var14 < this.f_aw.size(); var14++) {
@@ -1680,11 +1680,11 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
          1.3F,
          com.duelsenjoyer.client.util.Render2DUtil.a(com.duelsenjoyer.client.util.Render2DUtil.a(var10, -1, 0.35F + 0.4F * var14), var3)
       );
-      Vec3 var24 = this.f_a.player.getPosition(var8);
+      Vec3 var24 = this.mc.player.getPosition(var8);
       double var25 = var9.f_r - var24.x;
       double var27 = var9.f_t - var24.z;
       double var29 = Math.sqrt(var25 * var25 + (var9.f_s - var24.y) * (var9.f_s - var24.y) + var27 * var27);
-      float var31 = this.f_a.gameRenderer.mainCamera().yRot();
+      float var31 = this.mc.gameRenderer.mainCamera().yRot();
       double var32 = Math.toDegrees(Math.atan2(-var25, var27));
       float var34 = (float)Math.toRadians(var32 - var31);
       float var35 = var34 - 1.5707964F;
@@ -1895,8 +1895,8 @@ public final class SoundEsp extends com.duelsenjoyer.client.module.Module {
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderWorldEvent var1) {
-      if (this.f_Z.get() && !this.f_ao.isEmpty() && this.f_a.level != null) {
-         String var2 = this.f_a.level.dimension().identifier().toString();
+      if (this.f_Z.get() && !this.f_ao.isEmpty() && this.mc.level != null) {
+         String var2 = this.mc.level.dimension().identifier().toString();
          Vec3 var3 = var1.f_b;
          double var4 = this.a() * 1.25 + 32.0;
          this.f_ap.clear();

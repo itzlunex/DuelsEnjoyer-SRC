@@ -17,59 +17,59 @@ public final class HoverTotem extends com.duelsenjoyer.client.module.Module {
 
    public HoverTotem() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "hover-totem",
          "Hover Totem",
          "With an inventory open, hovering a totem moves it into your offhand (or a hotbar slot if the offhand has one)."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_m = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("target"))
-                     .c("Move to"))
-                  .d("Offhand, then hotbar = the offhand first; if it already holds a totem, the hotbar. The other two only use that one place."))
-               .a(HoverTotem.I_a.OffhandThenHotbar))
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_m = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("target"))
+                     .title("Move to"))
+                  .description("Offhand, then hotbar = the offhand first; if it already holds a totem, the hotbar. The other two only use that one place."))
+               .defaultValue(HoverTotem.I_a.OffhandThenHotbar))
+            .build()
       );
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("totem-slot")
-            .c("Totem slot")
-            .d("Hotbar slot (1-9) for hovered totems. 0 = the slot you are holding. When it already has a totem, the totem slots of Auto Totem come next.")
-            .a(Integer.valueOf(0))
-            .a(0, 9)
-            .b(0, 9)
-            .a(() -> this.f_m.get() != HoverTotem.I_a.OffhandOnly)
-            .a()
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("totem-slot")
+            .title("Totem slot")
+            .description("Hotbar slot (1-9) for hovered totems. 0 = the slot you are holding. When it already has a totem, the totem slots of Auto Totem come next.")
+            .defaultValue(Integer.valueOf(0))
+            .range(0, 9)
+            .sliderRange(0, 9)
+            .visible(() -> this.f_m.get() != HoverTotem.I_a.OffhandOnly)
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("containers")
-            .c("Also in chests")
-            .d("Also grab totems you hover in chests, shulkers etc. (not only your own inventory).")
-            .a(true)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("containers")
+            .title("Also in chests")
+            .description("Also grab totems you hover in chests, shulkers etc. (not only your own inventory).")
+            .defaultValue(true)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("delay")
-            .c("Delay")
-            .d("Pause between two moves (random inside the span), so sweeping over many totems does not move all of them at once.")
-            .a(70.0, 110.0)
-            .b(0.0, 1000.0)
-            .c(0.0, 500.0)
-            .a("ms")
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("delay")
+            .title("Delay")
+            .description("Pause between two moves (random inside the span), so sweeping over many totems does not move all of them at once.")
+            .defaultValue(70.0, 110.0)
+            .range(0.0, 1000.0)
+            .sliderRange(0.0, 500.0)
+            .unit("ms")
+            .build()
       );
-      this.f_j = false;
+      this.chatFeedback = false;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null
-         && this.f_a.gameMode != null
-         && this.f_a.gui.screen() instanceof AbstractContainerScreen var3
+         && this.mc.gameMode != null
+         && this.mc.gui.screen() instanceof AbstractContainerScreen var3
          && !(var3 instanceof CreativeModeInventoryScreen)
          && !var2.isSpectator()) {
          if (System.nanoTime() >= this.f_q && MaceHelper.e() && !AutoInventoryTotem.c() && !MaceHelper.h()) {
@@ -84,7 +84,7 @@ public final class HoverTotem extends com.duelsenjoyer.client.module.Module {
                      if (!var7 || var8 != 40 && var8 < 36) {
                         int var9 = this.a(var6, var8);
                         if (var9 >= 0 && MaceHelper.d(var5.index, var9, false)) {
-                           this.f_q = System.nanoTime() + (long)(this.f_p.d() * 1000000.0);
+                           this.f_q = System.nanoTime() + (long)(this.f_p.randomDouble() * 1000000.0);
                         }
                      }
                   }

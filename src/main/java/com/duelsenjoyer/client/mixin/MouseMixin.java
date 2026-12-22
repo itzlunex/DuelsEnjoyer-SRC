@@ -17,8 +17,8 @@ public abstract class MouseMixin {
    @Inject(method = "onButton", at = @At("HEAD"), cancellable = true)
    private void ismet$onMouseButton(long var1, MouseButtonInfo var3, int var4, CallbackInfo var5) {
       if (var1 == Minecraft.getInstance().getWindow().handle()) {
-         MouseButtonEvent var6 = EventBus.c(new MouseButtonEvent(false, var3.button(), var3.modifiers(), var4));
-         if (var6.b()) {
+         MouseButtonEvent var6 = EventBus.post(new MouseButtonEvent(false, var3.button(), var3.modifiers(), var4));
+         if (var6.isCancelled()) {
             var5.cancel();
          } else {
             ModuleManager.a().a(var6);
@@ -29,7 +29,7 @@ public abstract class MouseMixin {
    @Inject(method = "onScroll", at = @At("HEAD"), cancellable = true)
    private void ismet$onScroll(long var1, double var3, double var5, CallbackInfo var7) {
       Minecraft var8 = Minecraft.getInstance();
-      if (var1 == var8.getWindow().handle() && var8.gui.screen() == null && EventBus.c(new MouseScrollEvent(var5)).b()) {
+      if (var1 == var8.getWindow().handle() && var8.gui.screen() == null && EventBus.post(new MouseScrollEvent(var5)).isCancelled()) {
          var7.cancel();
       }
    }

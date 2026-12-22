@@ -121,7 +121,7 @@ public final class CombatLogger {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
       ArrayList<CombatLogger.I_a> var2 = null;
       synchronized (this.f_i) {
          long var4 = System.currentTimeMillis();
@@ -169,7 +169,7 @@ public final class CombatLogger {
    }
 
    static {
-      com.duelsenjoyer.client.event.EventBus.a(f_c);
+      com.duelsenjoyer.client.event.EventBus.subscribe(f_c);
    }
 
    private static final class I_a {

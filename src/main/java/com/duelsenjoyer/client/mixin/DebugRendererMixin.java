@@ -22,6 +22,6 @@ public abstract class DebugRendererMixin {
          ErrorLogUtil.a("Hitboxes.render", var11);
       }
 
-      EventBus.c(new RenderWorldEvent(var1, new Vec3(var2, var4, var6), var8));
+      EventBus.post(new RenderWorldEvent(var1, new Vec3(var2, var4, var6), var8));
    }
 }

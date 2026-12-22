@@ -38,109 +38,109 @@ public final class WindchargeTriggerbot extends com.duelsenjoyer.client.module.M
 
    public WindchargeTriggerbot() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "windcharge-triggerbot",
          "WindCharge Triggerbot",
          "Throws wind charges into an enemy floating with slow falling, timed and aimed so every charge hits and knocks him as far away as possible."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Targets");
-      this.f_s = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("activation"))
-                     .c("Activation"))
-                  .d("Always = throws on its own. Hold Right Click / Hold Key = only while you hold that button."))
-               .a(WindchargeTriggerbot.I_a.Always))
-            .a()
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Targets");
+      this.f_s = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("activation"))
+                     .title("Activation"))
+                  .description("Always = throws on its own. Hold Right Click / Hold Key = only while you hold that button."))
+               .defaultValue(WindchargeTriggerbot.I_a.Always))
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-            .b("hold-key")
-            .c("Hold Key")
-            .d("Only throws while this key or mouse button is held.")
-            .a(com.duelsenjoyer.client.util.Keybind.a())
-            .a(() -> this.f_s.get() == WindchargeTriggerbot.I_a.HoldKey)
-            .a()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+            .name("hold-key")
+            .title("Hold Key")
+            .description("Only throws while this key or mouse button is held.")
+            .defaultValue(com.duelsenjoyer.client.util.Keybind.a())
+            .visible(() -> this.f_s.get() == WindchargeTriggerbot.I_a.HoldKey)
+            .build()
       );
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("range")
-            .c("Range")
-            .d("Farthest target. Every throw is still checked to hit for sure, so a larger range only adds throws that are proven to land.")
-            .a(Double.valueOf(20.0))
-            .a(4.0, 40.0)
-            .b(4.0, 40.0)
-            .a(1)
-            .c()
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("range")
+            .title("Range")
+            .description("Farthest target. Every throw is still checked to hit for sure, so a larger range only adds throws that are proven to land.")
+            .defaultValue(Double.valueOf(20.0))
+            .range(4.0, 40.0)
+            .sliderRange(4.0, 40.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_v = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("min-distance")
-            .c("Min Distance")
-            .d("No throw at targets closer than this: the burst would push you too.")
-            .a(Double.valueOf(2.5))
-            .a(0.0, 6.0)
-            .b(0.0, 6.0)
-            .a(1)
-            .c()
+      this.f_v = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("min-distance")
+            .title("Min Distance")
+            .description("No throw at targets closer than this: the burst would push you too.")
+            .defaultValue(Double.valueOf(2.5))
+            .range(0.0, 6.0)
+            .sliderRange(0.0, 6.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_y = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("fov")
-            .c("FOV")
-            .d("Only targets within this angle around your crosshair (360 = all around you).")
-            .a(Double.valueOf(360.0))
-            .a(10.0, 360.0)
-            .b(10.0, 360.0)
-            .a(0)
-            .c()
+      this.f_y = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("fov")
+            .title("FOV")
+            .description("Only targets within this angle around your crosshair (360 = all around you).")
+            .defaultValue(Double.valueOf(360.0))
+            .range(10.0, 360.0)
+            .sliderRange(10.0, 360.0)
+            .decimalPlaces(0)
+            .build()
       );
-      this.f_z = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("pause-while-using")
-            .c("Pause While Using Items")
-            .d("No throws while you eat, drink, block or draw a bow.")
-            .a(true)
-            .a()
+      this.f_z = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("pause-while-using")
+            .title("Pause While Using Items")
+            .description("No throws while you eat, drink, block or draw a bow.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-slow-falling")
-            .c("Only Slow Falling")
-            .d("Only targets that float with slow falling (recognised from how they fall). Off = any target.")
-            .a(true)
-            .a()
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-slow-falling")
+            .title("Only Slow Falling")
+            .description("Only targets that float with slow falling (recognised from how they fall). Off = any target.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_x = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-airborne")
-            .c("Only In The Air")
-            .d("Only targets in the air (a target on the ground gets much less push).")
-            .a(true)
-            .a()
+      this.f_x = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-airborne")
+            .title("Only In The Air")
+            .description("Only targets in the air (a target on the ground gets much less push).")
+            .defaultValue(true)
+            .build()
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_D = -100L;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
       this.f_E++;
       com.duelsenjoyer.client.util.PlayerMotionUtil.a();
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_a var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.Pre var1) {
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null
-         && this.f_a.level != null
-         && this.f_a.gameMode != null
+         && this.mc.level != null
+         && this.mc.gameMode != null
          && var2.isAlive()
          && !var2.isSpectator()
-         && (this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen)
+         && (this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen)
          && (!this.f_z.get() || !var2.isUsingItem())
          && this.a()
          && this.f_E - this.f_D >= 3L) {
@@ -155,7 +155,7 @@ public final class WindchargeTriggerbot extends com.duelsenjoyer.client.module.M
                float[] var10 = null;
                double var11 = 1.7976931348623157E308;
 
-               for (Player var14 : this.f_a.level.players()) {
+               for (Player var14 : this.mc.level.players()) {
                   if (var14 != var2 && CrystalHelper.a(var14, com.duelsenjoyer.client.util.FriendsManager.I_a.AURA, true, false, false, true)) {
                      double var15 = Math.sqrt(var14.getBoundingBox().distanceToSqr(var5));
                      if (!(var15 > this.f_u.get()) && !(var15 < this.f_v.get())) {
@@ -247,7 +247,7 @@ public final class WindchargeTriggerbot extends com.duelsenjoyer.client.module.M
             }
          }
 
-         return var23 != null && this.f_a.level.clip(new ClipContext(var2, var23, Block.COLLIDER, Fluid.NONE, this.f_a.player)).getType() != Type.MISS
+         return var23 != null && this.mc.level.clip(new ClipContext(var2, var23, Block.COLLIDER, Fluid.NONE, this.mc.player)).getType() != Type.MISS
             ? null
             : new float[]{var36, var19};
       } else {
@@ -327,7 +327,7 @@ public final class WindchargeTriggerbot extends com.duelsenjoyer.client.module.M
          var1.setYRot(com.duelsenjoyer.client.util.RotationUtil.a(var3));
          var1.setXRot(var4);
          com.duelsenjoyer.client.util.InventoryUtil.b(var2, var3x -> {
-            this.f_a.gameMode.useItem(var1, var3x);
+            this.mc.gameMode.useItem(var1, var3x);
             com.duelsenjoyer.client.util.EntityUtil.a(var1, var3x);
             var7[0] = true;
          });
@@ -342,7 +342,7 @@ public final class WindchargeTriggerbot extends com.duelsenjoyer.client.module.M
    private boolean a() {
       return switch ((WindchargeTriggerbot.I_a)this.f_s.get()) {
          case Always -> true;
-         case HoldRightClick -> this.f_a.options.keyUse.isDown();
+         case HoldRightClick -> this.mc.options.keyUse.isDown();
          case HoldKey -> this.f_t.get().g();
       };
    }

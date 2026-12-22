@@ -17,53 +17,53 @@ public final class Tabout extends com.duelsenjoyer.client.module.Module {
 
    public Tabout() {
       super(
-         com.duelsenjoyer.client.module.Category.f_a,
+         com.duelsenjoyer.client.module.Category.DUELS_ENJOYER,
          "tabout",
          "Tabout",
          "Hotkey: frees your mouse cursor without opening a menu, so you can tab out while the game keeps running (no pause menu, modules keep working). Hotkey again or click into the game to come back."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("keep-held-keys")
-            .c("Keep held keys")
-            .d(
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("keep-held-keys")
+            .title("Keep held keys")
+            .description(
                "Keys you hold when you tab out (walk, sneak, jump, attack, use ...) stay held while you are tabbed out, even after you let go or switch windows."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hold-attack")
-            .c("Hold attack")
-            .d("Keeps the attack button held while tabbed out (keeps mining the block you look at).")
-            .a(false)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hold-attack")
+            .title("Hold attack")
+            .description("Keeps the attack button held while tabbed out (keeps mining the block you look at).")
+            .defaultValue(false)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("hold-use")
-            .c("Hold use")
-            .d("Keeps the use button held while tabbed out (keeps eating, placing, using the item in your hand).")
-            .a(false)
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("hold-use")
+            .title("Hold use")
+            .description("Keeps the use button held while tabbed out (keeps eating, placing, using the item in your hand).")
+            .defaultValue(false)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("background-fps")
-            .c("FPS while unfocused")
-            .d("Frame limit while the game window is not focused (saves your PC while you do other things). 0 = no limit.")
-            .a(Integer.valueOf(30))
-            .a(0, 240)
-            .b(0, 120)
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("background-fps")
+            .title("FPS while unfocused")
+            .description("Frame limit while the game window is not focused (saves your PC while you do other things). 0 = no limit.")
+            .defaultValue(Integer.valueOf(30))
+            .range(0, 240)
+            .sliderRange(0, 120)
+            .build()
       );
       f_m = this;
    }
 
    public static boolean a() {
-      return f_m != null && f_m.i();
+      return f_m != null && f_m.isActive();
    }
 
    public static int b() {
@@ -71,16 +71,16 @@ public final class Tabout extends com.duelsenjoyer.client.module.Module {
    }
 
    public static boolean c() {
-      return a() && f_m.f_a.gui.screen() == null;
+      return a() && f_m.mc.gui.screen() == null;
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_s = 0;
       this.f_t = false;
-      if (this.f_a.player != null && this.f_a.level != null && this.f_a.gui.screen() == null && this.f_a.player.tickCount >= 40) {
+      if (this.mc.player != null && this.mc.level != null && this.mc.gui.screen() == null && this.mc.player.tickCount >= 40) {
          if (this.f_n.get()) {
-            Options var1 = this.f_a.options;
+            Options var1 = this.mc.options;
             KeyMapping[] var2 = new KeyMapping[]{
                var1.keyUp, var1.keyDown, var1.keyLeft, var1.keyRight, var1.keyJump, var1.keyShift, var1.keySprint, var1.keyAttack, var1.keyUse
             };
@@ -92,15 +92,15 @@ public final class Tabout extends com.duelsenjoyer.client.module.Module {
             }
          }
 
-         this.f_a.mouseHandler.releaseMouse();
-         this.f_t = !this.f_a.mouseHandler.isMouseGrabbed();
+         this.mc.mouseHandler.releaseMouse();
+         this.f_t = !this.mc.mouseHandler.isMouseGrabbed();
       } else {
-         this.j();
+         this.toggle();
       }
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       boolean var1 = this.f_s > 0 || this.f_u || this.f_v;
 
       for (int var2 = 0; var2 < this.f_s; var2++) {
@@ -114,41 +114,41 @@ public final class Tabout extends com.duelsenjoyer.client.module.Module {
       this.f_s = 0;
       if (var1) {
          if (this.f_u) {
-            com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyAttack, false);
+            com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyAttack, false);
          }
 
          if (this.f_v) {
-            com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyUse, false);
+            com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyUse, false);
          }
 
          this.f_u = this.f_v = false;
          KeyMapping.setAll();
       }
 
-      if (this.f_a.player != null && this.f_a.gui.screen() == null && this.f_a.isWindowActive()) {
-         this.f_a.mouseHandler.grabMouse();
+      if (this.mc.player != null && this.mc.gui.screen() == null && this.mc.isWindowActive()) {
+         this.mc.mouseHandler.grabMouse();
       }
 
       this.f_t = false;
-      if (this.i()) {
-         this.j();
+      if (this.isActive()) {
+         this.toggle();
       }
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      if (this.f_a.player == null || this.f_a.level == null) {
-         this.j();
-      } else if (this.f_a.gui.screen() == null) {
-         if (this.f_a.mouseHandler.isMouseGrabbed()) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      if (this.mc.player == null || this.mc.level == null) {
+         this.toggle();
+      } else if (this.mc.gui.screen() == null) {
+         if (this.mc.mouseHandler.isMouseGrabbed()) {
             if (this.f_t) {
-               this.j();
-               this.q();
+               this.toggle();
+               this.onConfigLoaded();
                return;
             }
 
-            this.f_a.mouseHandler.releaseMouse();
-            this.f_t = !this.f_a.mouseHandler.isMouseGrabbed();
+            this.mc.mouseHandler.releaseMouse();
+            this.f_t = !this.mc.mouseHandler.isMouseGrabbed();
          }
 
          for (int var2 = 0; var2 < this.f_s; var2++) {
@@ -156,11 +156,11 @@ public final class Tabout extends com.duelsenjoyer.client.module.Module {
          }
 
          if (this.f_o.get() || this.f_u) {
-            com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyAttack, this.f_u = this.f_o.get());
+            com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyAttack, this.f_u = this.f_o.get());
          }
 
          if (this.f_p.get() || this.f_v) {
-            com.duelsenjoyer.client.util.EntityUtil.a(this.f_a.options.keyUse, this.f_v = this.f_p.get());
+            com.duelsenjoyer.client.util.EntityUtil.a(this.mc.options.keyUse, this.f_v = this.f_p.get());
          }
       }
    }

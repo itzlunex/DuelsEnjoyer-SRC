@@ -16,8 +16,8 @@ public abstract class KeyboardMixin {
    @Inject(method = "keyPress", at = @At("HEAD"), cancellable = true)
    private void ismet$onKey(long var1, int var3, KeyEvent var4, CallbackInfo var5) {
       if (var1 == Minecraft.getInstance().getWindow().handle() && var4.key() != -1) {
-         MouseButtonEvent var6 = EventBus.c(new MouseButtonEvent(true, var4.key(), var4.modifiers(), var3));
-         if (var6.b()) {
+         MouseButtonEvent var6 = EventBus.post(new MouseButtonEvent(true, var4.key(), var4.modifiers(), var3));
+         if (var6.isCancelled()) {
             var5.cancel();
          } else {
             ModuleManager.a().a(var6);

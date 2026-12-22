@@ -3,7 +3,7 @@ package com.duelsenjoyer.client.module.social;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
-public enum ClassH {
+public enum MentionSound {
    Client,
    Pling,
    Bell,
@@ -22,11 +22,11 @@ public enum ClassH {
    public void play(String var1, float var2, float var3) {
       switch (this) {
          case Client:
-            ClassM.a(var1, var2, var3);
+            ChatSoundHelper.a(var1, var2, var3);
          case None:
             break;
          default:
-            ClassM.a(this.vanilla(), var2, var3);
+            ChatSoundHelper.a(this.vanilla(), var2, var3);
       }
    }
 

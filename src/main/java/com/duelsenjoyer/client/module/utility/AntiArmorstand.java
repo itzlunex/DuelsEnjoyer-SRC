@@ -21,63 +21,63 @@ import net.minecraft.world.phys.HitResult;
 
 public final class AntiArmorstand extends com.duelsenjoyer.client.module.Module {
    private static AntiArmorstand f_m;
-   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.f_f.a();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_n = this.settings.getDefaultGroup();
    private final com.duelsenjoyer.client.setting.Setting<List<Item>> f_o = this.f_n
-      .a(new com.duelsenjoyer.client.setting.ItemListSetting.I_a().b("items").c("Protected Items").d("These items are never put onto an armor stand.").a(Items.ELYTRA).a());
+      .add(new com.duelsenjoyer.client.setting.ItemListSetting.Builder().name("items").title("Protected Items").description("These items are never put onto an armor stand.").defaultValue(Items.ELYTRA).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_p = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("all-armor")
-            .c("All Armor Pieces")
-            .d("Also protects every helmet, chestplate, leggings and boots (and anything else you can wear).")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("all-armor")
+            .title("All Armor Pieces")
+            .description("Also protects every helmet, chestplate, leggings and boots (and anything else you can wear).")
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_q = this.f_n
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("heads").c("Heads And Pumpkins").d("Also protects mob/player heads and carved pumpkins.").a(false).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("heads").title("Heads And Pumpkins").description("Also protects mob/player heads and carved pumpkins.").defaultValue(false).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_r = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("totems")
-            .c("Totems")
-            .d("Also protects totems of undying (an armor stand takes them into its hand).")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("totems")
+            .title("Totems")
+            .description("Also protects totems of undying (an armor stand takes them into its hand).")
+            .defaultValue(true)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_s = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("allow-while-sneaking")
-            .c("Allow While Sneaking")
-            .d("While you sneak you can put items on armor stands as usual.")
-            .a(false)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("allow-while-sneaking")
+            .title("Allow While Sneaking")
+            .description("While you sneak you can put items on armor stands as usual.")
+            .defaultValue(false)
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_t = this.f_n
-      .a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("show-message")
-            .c("Show Message")
-            .d("Shows a short note above the hotbar when a click was blocked.")
-            .a(true)
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("show-message")
+            .title("Show Message")
+            .description("Shows a short note above the hotbar when a click was blocked.")
+            .defaultValue(true)
+            .build()
       );
    private long f_u;
 
    public AntiArmorstand() {
       super(
-         com.duelsenjoyer.client.module.Category.f_a,
+         com.duelsenjoyer.client.module.Category.DUELS_ENJOYER,
          "anti-armorstand",
          "Anti Armor Stand",
          "Never puts your elytra (or other chosen items) onto an armor stand by accident."
       );
-      this.f_j = false;
+      this.chatFeedback = false;
       f_m = this;
    }
 
    private static AntiArmorstand a() {
       AntiArmorstand var0 = f_m;
-      return var0 != null && var0.i() ? var0 : null;
+      return var0 != null && var0.isActive() ? var0 : null;
    }
 
    private boolean a(ItemStack var1) {
@@ -135,9 +135,9 @@ public final class AntiArmorstand extends com.duelsenjoyer.client.module.Module 
 
    private void b(ItemStack var1) {
       long var2 = System.currentTimeMillis();
-      if (this.f_t.get() && this.f_a.gui != null && var2 - this.f_u >= 800L) {
+      if (this.f_t.get() && this.mc.gui != null && var2 - this.f_u >= 800L) {
          this.f_u = var2;
-         this.f_a
+         this.mc
             .gui
             .hud
             .setOverlayMessage(

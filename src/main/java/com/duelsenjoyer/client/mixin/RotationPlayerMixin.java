@@ -30,7 +30,7 @@ public abstract class RotationPlayerMixin {
    private void duelsenjoyer$rotTickStart(CallbackInfo var1) {
       if (this.duelsenjoyer$isLocal()) {
          try {
-            EventBus.c(TickEvent.I_b.f_a);
+            EventBus.post(TickEvent.PlayerPre.INSTANCE);
             RotationUtil.j();
          } catch (Throwable var3) {
             ErrorLogUtil.a("Rotations.onTickStart", var3);

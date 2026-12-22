@@ -23,90 +23,90 @@ public final class PopCounter extends com.duelsenjoyer.client.module.Module {
    static final byte f_m = 35;
    static final byte f_n = 3;
    private static PopCounter f_o;
-   private final com.duelsenjoyer.client.setting.SettingGroup f_p = this.f_f.a();
+   private final com.duelsenjoyer.client.setting.SettingGroup f_p = this.settings.getDefaultGroup();
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_q = this.f_p
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("announce-pops").d("Chat line every time someone pops a totem.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("announce-pops").description("Chat line every time someone pops a totem.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_r = this.f_p
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("announce-deaths").d("Chat line when a player dies, with how many totems they popped.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("announce-deaths").description("Chat line when a player dies, with how many totems they popped.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_s = this.f_p
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("count-self").d("Also counts your own pops.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("count-self").description("Also counts your own pops.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_t = this.f_p
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("ignore-friends").d("Does not report pops of your friends.").a(false).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("ignore-friends").description("Does not report pops of your friends.").defaultValue(false).build());
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_u = this.f_p
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("pop-sound").d("Soft sound when an enemy pops (menu sound pack).").a(false).a());
-   private final com.duelsenjoyer.client.setting.SettingGroup f_v = this.f_f.a("Badge");
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("pop-sound").description("Soft sound when an enemy pops (menu sound pack).").defaultValue(false).build());
+   private final com.duelsenjoyer.client.setting.SettingGroup f_v = this.settings.createGroup("Badge");
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_w = this.f_v
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("badge").d("A small totem counter floats next to every player who popped.").a(true).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("badge").description("A small totem counter floats next to every player who popped.").defaultValue(true).build());
    private final com.duelsenjoyer.client.setting.Setting<PopCounter.I_a> f_x = this.f_v
-      .a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("anchor"))
-                     .d("Where the counter sits around the player. Offsets below move it further (blocks, relative to your view)."))
-                  .a(PopCounter.I_a.Right))
-               .a(() -> this.f_w.get()))
-            .a()
+      .add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("anchor"))
+                     .description("Where the counter sits around the player. Offsets below move it further (blocks, relative to your view)."))
+                  .defaultValue(PopCounter.I_a.Right))
+               .visible(() -> this.f_w.get()))
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_y = this.f_v
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("offset-x")
-            .d("Sideways offset in blocks (+ = to the right on your screen).")
-            .a(Double.valueOf(0.0))
-            .a(-3.0, 3.0)
-            .b(-2.0, 2.0)
-            .a(2)
-            .a(() -> this.f_w.get())
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("offset-x")
+            .description("Sideways offset in blocks (+ = to the right on your screen).")
+            .defaultValue(Double.valueOf(0.0))
+            .range(-3.0, 3.0)
+            .sliderRange(-2.0, 2.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_w.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_z = this.f_v
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("offset-y")
-            .d("Height offset in blocks.")
-            .a(Double.valueOf(0.0))
-            .a(-3.0, 3.0)
-            .b(-2.0, 2.0)
-            .a(2)
-            .a(() -> this.f_w.get())
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("offset-y")
+            .description("Height offset in blocks.")
+            .defaultValue(Double.valueOf(0.0))
+            .range(-3.0, 3.0)
+            .sliderRange(-2.0, 2.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_w.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_A = this.f_v
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("offset-z")
-            .d("Depth offset in blocks (+ = towards you).")
-            .a(Double.valueOf(0.0))
-            .a(-3.0, 3.0)
-            .b(-2.0, 2.0)
-            .a(2)
-            .a(() -> this.f_w.get())
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("offset-z")
+            .description("Depth offset in blocks (+ = towards you).")
+            .defaultValue(Double.valueOf(0.0))
+            .range(-3.0, 3.0)
+            .sliderRange(-2.0, 2.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_w.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Double> f_B = this.f_v
-      .a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("badge-scale")
-            .d("Size of the counter.")
-            .a(Double.valueOf(1.0))
-            .a(0.4, 2.5)
-            .b(0.5, 2.0)
-            .a(2)
-            .a(() -> this.f_w.get())
-            .c()
+      .add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("badge-scale")
+            .description("Size of the counter.")
+            .defaultValue(Double.valueOf(1.0))
+            .range(0.4, 2.5)
+            .sliderRange(0.5, 2.0)
+            .decimalPlaces(2)
+            .visible(() -> this.f_w.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Integer> f_C = this.f_v
-      .a(
-         new com.duelsenjoyer.client.setting.IntSetting.I_a()
-            .b("badge-range")
-            .d("Players farther away get no counter.")
-            .a(Integer.valueOf(64))
-            .a(4, 256)
-            .b(8, 160)
-            .a(() -> this.f_w.get())
-            .a()
+      .add(
+         new com.duelsenjoyer.client.setting.IntSetting.Builder()
+            .name("badge-range")
+            .description("Players farther away get no counter.")
+            .defaultValue(Integer.valueOf(64))
+            .range(4, 256)
+            .sliderRange(8, 160)
+            .visible(() -> this.f_w.get())
+            .build()
       );
    private final com.duelsenjoyer.client.setting.Setting<Boolean> f_D = this.f_v
-      .a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("badge-self").d("Also shows your own counter in third person.").a(false).a(() -> this.f_w.get()).a());
+      .add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("badge-self").description("Also shows your own counter in third person.").defaultValue(false).visible(() -> this.f_w.get()).build());
    private static final Map<UUID, Integer> f_E = new HashMap<>();
    private static ClientLevel f_F;
    private static int f_G;
@@ -119,7 +119,7 @@ public final class PopCounter extends com.duelsenjoyer.client.module.Module {
       }
 
       @com.duelsenjoyer.client.event.EventHandler
-      private void a(com.duelsenjoyer.client.event.TickEvent.I_c var1) {
+      private void a(com.duelsenjoyer.client.event.TickEvent.Post var1) {
          Minecraft var2 = Minecraft.getInstance();
          if (var2.level != PopCounter.f_F) {
             PopCounter.f_E.clear();
@@ -143,11 +143,11 @@ public final class PopCounter extends com.duelsenjoyer.client.module.Module {
 
    public PopCounter() {
       super(
-         com.duelsenjoyer.client.module.Category.f_g,
+         com.duelsenjoyer.client.module.Category.MISC,
          "pop-counter",
          "Counts totem pops per player: a smooth counter floats next to them (place it anywhere around the player) and chat lines only you see."
       );
-      this.f_j = false;
+      this.chatFeedback = false;
       f_o = this;
    }
 
@@ -171,7 +171,7 @@ public final class PopCounter extends com.duelsenjoyer.client.module.Module {
             }
 
             PopCounter var7 = f_o;
-            if (var7 != null && var7.i() && var2 instanceof Player var6) {
+            if (var7 != null && var7.isActive() && var2 instanceof Player var6) {
                var7.a(var6, var0.getEventId(), var4);
             }
          }
@@ -179,7 +179,7 @@ public final class PopCounter extends com.duelsenjoyer.client.module.Module {
    }
 
    private void a(Player var1, byte var2, int var3) {
-      boolean var4 = var1 == this.f_a.player;
+      boolean var4 = var1 == this.mc.player;
       if (!var4 || this.f_s.get()) {
          String var5 = var1.getName().getString();
          boolean var6 = !var4 && com.duelsenjoyer.client.util.FriendsManager.a().a(var5);
@@ -189,17 +189,17 @@ public final class PopCounter extends com.duelsenjoyer.client.module.Module {
                   String var7 = var4
                      ? com.duelsenjoyer.client.Lang.a(var3 == 1 ? "You popped %d totem" : "You popped %d totems", var3)
                      : com.duelsenjoyer.client.Lang.a(var3 == 1 ? "%s popped %d totem" : "%s popped %d totems", var5, var3);
-                  ClassM.a(this.f_d, this.a(var7, var5, var4, var6));
+                  ChatSoundHelper.a(this.title, this.a(var7, var5, var4, var6));
                }
 
                if (this.f_u.get() && !var4 && !var6) {
-                  ClassM.a("tab", 0.85F + 0.06F * Math.min(8, var3), 0.7F);
+                  ChatSoundHelper.a("tab", 0.85F + 0.06F * Math.min(8, var3), 0.7F);
                }
             } else if (this.f_r.get() && var3 > 0) {
                String var8 = var4
                   ? com.duelsenjoyer.client.Lang.a(var3 == 1 ? "You died after popping %d totem" : "You died after popping %d totems", var3)
                   : com.duelsenjoyer.client.Lang.a(var3 == 1 ? "%s died after popping %d totem" : "%s died after popping %d totems", var5, var3);
-               ClassM.a(this.f_d, this.a(var8, var5, var4, var6));
+               ChatSoundHelper.a(this.title, this.a(var8, var5, var4, var6));
             }
          }
       }
@@ -209,40 +209,40 @@ public final class PopCounter extends com.duelsenjoyer.client.module.Module {
       int var5 = var3 ? 16765517 : (var4 ? 6094730 : 16739179);
       int var6 = var3 ? -1 : var1.indexOf(var2);
       return var6 < 0
-         ? ClassM.a(var1, 12566463)
-         : ClassM.a(var1.substring(0, var6), 12566463).append(ClassM.a(var2, var5)).append(ClassM.a(var1.substring(var6 + var2.length()), 12566463));
+         ? ChatSoundHelper.a(var1, 12566463)
+         : ChatSoundHelper.a(var1.substring(0, var6), 12566463).append(ChatSoundHelper.a(var2, var5)).append(ChatSoundHelper.a(var1.substring(var6 + var2.length()), 12566463));
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.f_I.clear();
    }
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.RenderHudEvent var1) {
-      if (this.f_w.get() && this.f_a.level != null && this.f_a.player != null && !this.f_a.gui.hud.isHidden()) {
+      if (this.f_w.get() && this.mc.level != null && this.mc.player != null && !this.mc.gui.hud.isHidden()) {
          if (!f_E.isEmpty() || !this.f_I.isEmpty()) {
             long var2 = System.nanoTime();
             float var4 = this.f_K == 0L ? 0.016F : Math.min(0.1F, (float)(var2 - this.f_K) / 1.0E9F);
             this.f_K = var2;
             this.f_J++;
             double var5 = (double)this.f_C.get().intValue() * this.f_C.get().intValue();
-            boolean var7 = this.f_a.options.getCameraType().isFirstPerson();
+            boolean var7 = this.mc.options.getCameraType().isFirstPerson();
             GuiGraphicsExtractor var8 = var1.f_a;
-            Camera var9 = this.f_a.gameRenderer.mainCamera();
+            Camera var9 = this.mc.gameRenderer.mainCamera();
             double var10 = Math.toRadians(var9.yRot());
             double var12 = -Math.cos(var10);
             double var14 = -Math.sin(var10);
 
-            for (Player var17 : this.f_a.level.players()) {
+            for (Player var17 : this.mc.level.players()) {
                int var18 = a(var17.getUUID());
                PopCounter.I_b var19 = this.f_I.get(var17.getUUID());
                if (var18 > 0 || var19 != null) {
-                  boolean var20 = var17 == this.f_a.player;
+                  boolean var20 = var17 == this.mc.player;
                   boolean var21 = var18 > 0
                      && var17.isAlive()
                      && (!var20 || this.f_D.get() && !var7)
-                     && (var20 || this.f_a.player.distanceToSqr(var17) <= var5);
+                     && (var20 || this.mc.player.distanceToSqr(var17) <= var5);
                   if (var19 == null) {
                      var19 = new PopCounter.I_b();
                      var19.f_a = var18;
@@ -362,7 +362,7 @@ public final class PopCounter extends com.duelsenjoyer.client.module.Module {
    }
 
    static {
-      com.duelsenjoyer.client.event.EventBus.a(f_H);
+      com.duelsenjoyer.client.event.EventBus.subscribe(f_H);
    }
 
    public enum I_a {

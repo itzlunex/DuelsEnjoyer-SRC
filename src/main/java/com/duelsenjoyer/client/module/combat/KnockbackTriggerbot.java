@@ -20,92 +20,92 @@ public final class KnockbackTriggerbot extends com.duelsenjoyer.client.module.Mo
 
    public KnockbackTriggerbot() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "knockback-triggerbot",
          "Knockback Triggerbot",
          "Clicks the enemy in your crosshair so every knockback lands the moment its damage immunity ends (ping compensated), with optional human spam clicks in between."
       );
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Targets");
-      this.f_m = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("mode"))
-                     .c("Mode"))
-                  .d(
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Targets");
+      this.f_m = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("mode"))
+                     .title("Mode"))
+                  .description(
                      "Fastest = a hit the instant the immunity ends (most knockbacks per second). Strongest = also waits for 90 % attack charge, so a sprint hit adds extra knockback."
                   ))
-               .a(KnockbackTriggerbot.I_b.Fastest))
-            .a()
+               .defaultValue(KnockbackTriggerbot.I_b.Fastest))
+            .build()
       );
-      this.f_n = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("activation"))
-                     .c("Activation"))
-                  .d("Always = clicks on its own. Hold Left Click / Hold Key = only while you hold that button."))
-               .a(KnockbackTriggerbot.I_a.Always))
-            .a()
+      this.f_n = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("activation"))
+                     .title("Activation"))
+                  .description("Always = clicks on its own. Hold Left Click / Hold Key = only while you hold that button."))
+               .defaultValue(KnockbackTriggerbot.I_a.Always))
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.KeybindSetting.I_a()
-            .b("hold-key")
-            .c("Hold Key")
-            .d("Knockback Triggerbot only clicks while this key or mouse button is held.")
-            .a(com.duelsenjoyer.client.util.Keybind.a())
-            .a(() -> this.f_n.get() == KnockbackTriggerbot.I_a.HoldKey)
-            .a()
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.KeybindSetting.Builder()
+            .name("hold-key")
+            .title("Hold Key")
+            .description("Knockback Triggerbot only clicks while this key or mouse button is held.")
+            .defaultValue(com.duelsenjoyer.client.util.Keybind.a())
+            .visible(() -> this.f_n.get() == KnockbackTriggerbot.I_a.HoldKey)
+            .build()
       );
-      this.f_p = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("spam-clicks")
-            .c("Spam Clicks")
-            .d("Keeps clicking at a human click rate while the target is immune (Fastest mode only, Strongest needs the charge).")
-            .a(true)
-            .a(() -> this.f_m.get() == KnockbackTriggerbot.I_b.Fastest)
-            .a()
+      this.f_p = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("spam-clicks")
+            .title("Spam Clicks")
+            .description("Keeps clicking at a human click rate while the target is immune (Fastest mode only, Strongest needs the charge).")
+            .defaultValue(true)
+            .visible(() -> this.f_m.get() == KnockbackTriggerbot.I_b.Fastest)
+            .build()
       );
-      this.f_q = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("cps")
-            .c("Clicks Per Second")
-            .d("Click rate of the spam clicks, random inside the span for every click.")
-            .a(9.0, 13.0)
-            .b(1.0, 20.0)
-            .c(1.0, 20.0)
-            .a(() -> this.f_m.get() == KnockbackTriggerbot.I_b.Fastest && this.f_p.get())
-            .a()
+      this.f_q = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("cps")
+            .title("Clicks Per Second")
+            .description("Click rate of the spam clicks, random inside the span for every click.")
+            .defaultValue(9.0, 13.0)
+            .range(1.0, 20.0)
+            .sliderRange(1.0, 20.0)
+            .visible(() -> this.f_m.get() == KnockbackTriggerbot.I_b.Fastest && this.f_p.get())
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("pause-while-using")
-            .c("Pause While Using Items")
-            .d("No clicks while you eat, drink, block or draw a bow.")
-            .a(true)
-            .a()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("pause-while-using")
+            .title("Pause While Using Items")
+            .description("No clicks while you eat, drink, block or draw a bow.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_s = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("players").c("Players").d("Hit players (never friends).").a(true).a());
-      this.f_t = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("hostiles").c("Hostile Mobs").d("Hit hostile mobs.").a(false).a());
-      this.f_u = var2.a(new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("animals").c("Animals").d("Hit animals and other passive mobs.").a(false).a());
+      this.f_s = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("players").title("Players").description("Hit players (never friends).").defaultValue(true).build());
+      this.f_t = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("hostiles").title("Hostile Mobs").description("Hit hostile mobs.").defaultValue(false).build());
+      this.f_u = var2.add(new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("animals").title("Animals").description("Hit animals and other passive mobs.").defaultValue(false).build());
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_v = 0L;
       this.f_w = null;
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
       if (var2 != null
-         && this.f_a.level != null
-         && this.f_a.gameMode != null
+         && this.mc.level != null
+         && this.mc.gameMode != null
          && !var2.isSpectator()
          && var2.isAlive()
-         && (this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen)
+         && (this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen)
          && (!this.f_r.get() || !OffhandUse.b(var2))
          && this.b()) {
          if (!(
-            WebHit.b(this.f_a.hitResult) instanceof EntityHitResult var3
+            WebHit.b(this.mc.hitResult) instanceof EntityHitResult var3
                && var3.getEntity() instanceof LivingEntity var4
                && CrystalHelper.a(var4, com.duelsenjoyer.client.util.FriendsManager.I_a.TRIGGER, this.f_s.get(), this.f_t.get(), this.f_u.get(), true)
          )) {
@@ -134,7 +134,7 @@ public final class KnockbackTriggerbot extends com.duelsenjoyer.client.module.Mo
    }
 
    private long a() {
-      double var1 = Math.max(1.0, this.f_q.d());
+      double var1 = Math.max(1.0, this.f_q.randomDouble());
       return Math.round(1000.0 / var1);
    }
 
@@ -145,7 +145,7 @@ public final class KnockbackTriggerbot extends com.duelsenjoyer.client.module.Mo
    private boolean b() {
       return switch ((KnockbackTriggerbot.I_a)this.f_n.get()) {
          case Always -> true;
-         case HoldLeftClick -> this.f_a.options.keyAttack.isDown();
+         case HoldLeftClick -> this.mc.options.keyAttack.isDown();
          case HoldKey -> this.f_o.get().g();
       };
    }

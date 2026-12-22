@@ -80,123 +80,123 @@ public final class WaterDrainer extends com.duelsenjoyer.client.module.Module {
 
    public WaterDrainer() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "water-drainer",
          "Water Drainer",
          "Drains water sources near you (e.g. water placed against your mace): picks them up with a bucket, covers them with a lever or fills them with a block."
       );
-      this.f_j = false;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      com.duelsenjoyer.client.setting.SettingGroup var2 = this.f_f.a("Methods");
-      com.duelsenjoyer.client.setting.SettingGroup var3 = this.f_f.a("Whose Water");
-      com.duelsenjoyer.client.setting.SettingGroup var4 = this.f_f.a("Inventory");
-      this.f_q = var1.a(
-         ((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)((com.duelsenjoyer.client.setting.EnumSetting.I_a)new com.duelsenjoyer.client.setting.EnumSetting.I_a()
-                        .b("aim-mode"))
-                     .c("Aim Mode"))
-                  .d(
+      this.chatFeedback = false;
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      com.duelsenjoyer.client.setting.SettingGroup var2 = this.settings.createGroup("Methods");
+      com.duelsenjoyer.client.setting.SettingGroup var3 = this.settings.createGroup("Whose Water");
+      com.duelsenjoyer.client.setting.SettingGroup var4 = this.settings.createGroup("Inventory");
+      this.f_q = var1.add(
+         ((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)((com.duelsenjoyer.client.setting.EnumSetting.Builder)new com.duelsenjoyer.client.setting.EnumSetting.Builder()
+                        .name("aim-mode"))
+                     .title("Aim Mode"))
+                  .description(
                      "Silent Aim = turns your head to the water for the server by itself (camera stays). Manual = only drains while you aim at the water (or the block next to it) yourself."
                   ))
-               .a(WaterDrainer.I_a.SilentAim))
-            .a()
+               .defaultValue(WaterDrainer.I_a.SilentAim))
+            .build()
       );
-      this.f_r = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("range")
-            .c("Range")
-            .d("Water sources this close to your feet (blocks) are drained. Also limited by your block reach.")
-            .a(Double.valueOf(3.0))
-            .a(1.0, 6.0)
-            .b(1.0, 6.0)
-            .a(1)
-            .c()
+      this.f_r = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("range")
+            .title("Range")
+            .description("Water sources this close to your feet (blocks) are drained. Also limited by your block reach.")
+            .defaultValue(Double.valueOf(3.0))
+            .range(1.0, 6.0)
+            .sliderRange(1.0, 6.0)
+            .decimalPlaces(1)
+            .build()
       );
-      this.f_s = var1.a(
-         new com.duelsenjoyer.client.setting.RangeSetting.I_a()
-            .b("delay")
-            .c("Delay")
-            .d("A new water source has to exist this long before it is drained, and two drains are at least this far apart (random inside the span).")
-            .a(60.0, 160.0)
-            .b(0.0, 1000.0)
-            .c(0.0, 500.0)
-            .a("ms")
-            .a()
+      this.f_s = var1.add(
+         new com.duelsenjoyer.client.setting.RangeSetting.Builder()
+            .name("delay")
+            .title("Delay")
+            .description("A new water source has to exist this long before it is drained, and two drains are at least this far apart (random inside the span).")
+            .defaultValue(60.0, 160.0)
+            .range(0.0, 1000.0)
+            .sliderRange(0.0, 500.0)
+            .unit("ms")
+            .build()
       );
-      this.f_t = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("only-near-enemies")
-            .c("Only Near Enemies")
-            .d("Only drains while an enemy player is close to you.")
-            .a(false)
-            .a()
+      this.f_t = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("only-near-enemies")
+            .title("Only Near Enemies")
+            .description("Only drains while an enemy player is close to you.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_u = var1.a(
-         new com.duelsenjoyer.client.setting.DoubleSetting.I_a()
-            .b("enemy-range")
-            .c("Enemy Range")
-            .d("How close the enemy must be (blocks, to their hitbox).")
-            .a(Double.valueOf(8.0))
-            .a(1.0, 32.0)
-            .b(1.0, 16.0)
-            .a(1)
-            .a(this.f_t::get)
-            .c()
+      this.f_u = var1.add(
+         new com.duelsenjoyer.client.setting.DoubleSetting.Builder()
+            .name("enemy-range")
+            .title("Enemy Range")
+            .description("How close the enemy must be (blocks, to their hitbox).")
+            .defaultValue(Double.valueOf(8.0))
+            .range(1.0, 32.0)
+            .sliderRange(1.0, 16.0)
+            .decimalPlaces(1)
+            .visible(this.f_t::get)
+            .build()
       );
-      this.f_v = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a().b("use-bucket").c("Bucket").d("Picks the water source up with an empty bucket (tried first).").a(true).a()
+      this.f_v = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder().name("use-bucket").title("Bucket").description("Picks the water source up with an empty bucket (tried first).").defaultValue(true).build()
       );
-      this.f_w = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("use-lever")
-            .c("Lever")
-            .d("Hangs a lever on a solid face next to the source: the lever replaces the water. Also works on the water you stand in.")
-            .a(true)
-            .a()
+      this.f_w = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("use-lever")
+            .title("Lever")
+            .description("Hangs a lever on a solid face next to the source: the lever replaces the water. Also works on the water you stand in.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_x = var2.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("use-block")
-            .c("Block")
-            .d("Places a cheap block (cobblestone, netherrack, dirt, stone ...) into the source. Not where a player stands.")
-            .a(false)
-            .a()
+      this.f_x = var2.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("use-block")
+            .title("Block")
+            .description("Places a cheap block (cobblestone, netherrack, dirt, stone ...) into the source. Not where a player stands.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_y = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("drain-own-water")
-            .c("Drain Own Water")
-            .d("Also drains water you placed yourself. Off = your water is left alone.")
-            .a(false)
-            .a()
+      this.f_y = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("drain-own-water")
+            .title("Drain Own Water")
+            .description("Also drains water you placed yourself. Off = your water is left alone.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_z = var3.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("drain-friend-water")
-            .c("Drain Friends' Water")
-            .d("Also drains water your friends placed. Off = their water is left alone.")
-            .a(false)
-            .a()
+      this.f_z = var3.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("drain-friend-water")
+            .title("Drain Friends' Water")
+            .description("Also drains water your friends placed. Off = their water is left alone.")
+            .defaultValue(false)
+            .build()
       );
-      this.f_A = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("switch-back")
-            .c("Switch Back")
-            .d("Switches to the bucket / lever / block only for the click and straight back to your slot. Off = keeps it in hand.")
-            .a(true)
-            .a()
+      this.f_A = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("switch-back")
+            .title("Switch Back")
+            .description("Switches to the bucket / lever / block only for the click and straight back to your slot. Off = keeps it in hand.")
+            .defaultValue(true)
+            .build()
       );
-      this.f_B = var4.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("from-inventory")
-            .c("From Inventory")
-            .d("Also takes buckets, levers and blocks from your main inventory, not only the hotbar (always switched back).")
-            .a(true)
-            .a()
+      this.f_B = var4.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("from-inventory")
+            .title("From Inventory")
+            .description("Also takes buckets, levers and blocks from your main inventory, not only the hotbar (always switched back).")
+            .defaultValue(true)
+            .build()
       );
    }
 
    @Override
-   public void g() {
+   public void onActivate() {
       this.f_C = 0L;
       this.f_D = 0L;
       this.f_E.clear();
@@ -207,15 +207,15 @@ public final class WaterDrainer extends com.duelsenjoyer.client.module.Module {
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       com.duelsenjoyer.client.util.RotationUtil.a(this);
    }
 
    @com.duelsenjoyer.client.event.EventHandler
    private void a(com.duelsenjoyer.client.event.PacketReceiveEvent.I_b var1) {
-      if (var1.f_a instanceof ServerboundUseItemPacket var2 && this.f_a.player != null) {
-         ItemStack var4 = this.f_a.player.getItemInHand(var2.hand());
-         if (!this.f_m && (var4.is(Items.BUCKET) || var4.is(Items.WATER_BUCKET) && this.f_a.player.hasInfiniteMaterials())) {
+      if (var1.f_a instanceof ServerboundUseItemPacket var2 && this.mc.player != null) {
+         ItemStack var4 = this.mc.player.getItemInHand(var2.hand());
+         if (!this.f_m && (var4.is(Items.BUCKET) || var4.is(Items.WATER_BUCKET) && this.mc.player.hasInfiniteMaterials())) {
             this.f_J = System.currentTimeMillis();
          }
       }
@@ -338,12 +338,12 @@ public final class WaterDrainer extends com.duelsenjoyer.client.module.Module {
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      ClientLevel var3 = this.f_a.level;
-      if (var2 != null && var3 != null && this.f_a.gameMode != null && !var2.isSpectator()) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      ClientLevel var3 = this.mc.level;
+      if (var2 != null && var3 != null && this.mc.gameMode != null && !var2.isSpectator()) {
          this.a(var2, var3);
-         if ((this.f_a.gui.screen() == null || this.f_a.gui.screen() instanceof ChatScreen) && com.duelsenjoyer.client.util.InventoryUtil.b() >= this.f_D) {
+         if ((this.mc.gui.screen() == null || this.mc.gui.screen() instanceof ChatScreen) && com.duelsenjoyer.client.util.InventoryUtil.b() >= this.f_D) {
             if (this.f_v.get() || this.f_w.get() || this.f_x.get()) {
                if (this.f_t.get() && !this.b(var2, var3)) {
                   this.f_E.clear();
@@ -381,7 +381,7 @@ public final class WaterDrainer extends com.duelsenjoyer.client.module.Module {
                   this.f_E.keySet().retainAll(var11);
 
                   for (BlockPos var23 : var11) {
-                     this.f_E.computeIfAbsent(var23, var3x -> var4 + (long)this.f_s.d());
+                     this.f_E.computeIfAbsent(var23, var3x -> var4 + (long)this.f_s.randomDouble());
                   }
 
                   if (!var11.isEmpty() && var4 >= this.f_C) {
@@ -391,7 +391,7 @@ public final class WaterDrainer extends com.duelsenjoyer.client.module.Module {
                            WaterDrainer.I_c var26 = this.a(var2, var3, var24);
                            if (var26 != null) {
                               this.f_F.put(var24, com.duelsenjoyer.client.util.InventoryUtil.b() + 10L);
-                              this.f_C = var4 + Math.max(50L, (long)this.f_s.d());
+                              this.f_C = var4 + Math.max(50L, (long)this.f_s.randomDouble());
                               this.a(var26);
                               return;
                            }
@@ -452,7 +452,7 @@ public final class WaterDrainer extends com.duelsenjoyer.client.module.Module {
 
       if (this.f_x.get()) {
          com.duelsenjoyer.client.util.SlotRef var17 = this.a();
-         if (var17.a() && this.f_a.player != null) {
+         if (var17.a() && this.mc.player != null) {
             ItemStack var12 = var17.h() == 40 ? var1.getOffhandItem() : var1.getInventory().getItem(var17.h());
             if (var12.getItem() instanceof BlockItem var13 && var2.isUnobstructed(var13.getBlock().defaultBlockState(), var3, CollisionContext.empty())) {
                return this.a(WaterDrainer.I_b.BLOCK, var1, var2, var3, var5, var4, var15, var9);
@@ -569,9 +569,9 @@ public final class WaterDrainer extends com.duelsenjoyer.client.module.Module {
    }
 
    private void b(WaterDrainer.I_c var1) {
-      LocalPlayer var2 = this.f_a.player;
-      ClientLevel var3 = this.f_a.level;
-      if (var2 != null && var3 != null && this.f_a.gameMode != null) {
+      LocalPlayer var2 = this.mc.player;
+      ClientLevel var3 = this.mc.level;
+      if (var2 != null && var3 != null && this.mc.gameMode != null) {
          BlockState var4 = var3.getBlockState(var1.b);
          if (a(var4) && var4.canBeReplaced()) {
             switch (var1.a) {
@@ -579,16 +579,16 @@ public final class WaterDrainer extends com.duelsenjoyer.client.module.Module {
                   this.f_m = true;
 
                   try {
-                     this.a(this.a(Items.BUCKET), var2x -> this.f_a.gameMode.useItem(var2, var2x), var2);
+                     this.a(this.a(Items.BUCKET), var2x -> this.mc.gameMode.useItem(var2, var2x), var2);
                      break;
                   } finally {
                      this.f_m = false;
                   }
                case LEVER:
-                  this.a(this.a(Items.LEVER), var3x -> this.f_a.gameMode.useItemOn(var2, var3x, var1.d), var2);
+                  this.a(this.a(Items.LEVER), var3x -> this.mc.gameMode.useItemOn(var2, var3x, var1.d), var2);
                   break;
                case BLOCK:
-                  this.a(this.a(), var3x -> this.f_a.gameMode.useItemOn(var2, var3x, var1.d), var2);
+                  this.a(this.a(), var3x -> this.mc.gameMode.useItemOn(var2, var3x, var1.d), var2);
             }
          }
       }
@@ -621,8 +621,8 @@ public final class WaterDrainer extends com.duelsenjoyer.client.module.Module {
    }
 
    private com.duelsenjoyer.client.util.SlotRef a(Predicate<ItemStack> var1) {
-      if (this.f_a.player != null && var1.test(this.f_a.player.getOffhandItem())) {
-         return new com.duelsenjoyer.client.util.SlotRef(40, this.f_a.player.getOffhandItem().getCount());
+      if (this.mc.player != null && var1.test(this.mc.player.getOffhandItem())) {
+         return new com.duelsenjoyer.client.util.SlotRef(40, this.mc.player.getOffhandItem().getCount());
       }
 
       com.duelsenjoyer.client.util.SlotRef var2 = com.duelsenjoyer.client.util.InventoryUtil.a(var1);

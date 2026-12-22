@@ -17,8 +17,8 @@ import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 import net.minecraft.client.gui.screens.inventory.AnvilScreen;
 import net.minecraft.client.gui.screens.inventory.BookEditScreen;
 
-public final class ClassF {
-   private ClassF() {
+public final class MovementKeyHelper {
+   private MovementKeyHelper() {
    }
 
    static boolean a(KeyMapping var0) {
@@ -43,7 +43,7 @@ public final class ClassF {
    public static void b(KeyMapping var0) {
       com.duelsenjoyer.client.util.EntityUtil.a(var0, a(var0));
       if (Minecraft.getInstance().gui.screen() != null && com.duelsenjoyer.client.util.EntityUtil.a(var0)) {
-         com.duelsenjoyer.client.event.EventBus.a(new ClassF.I_a(var0));
+         com.duelsenjoyer.client.event.EventBus.subscribe(new MovementKeyHelper.I_a(var0));
       }
    }
 
@@ -82,10 +82,10 @@ public final class ClassF {
       }
 
       @com.duelsenjoyer.client.event.EventHandler
-      private void a(TickEvent.I_d var1) {
+      private void a(TickEvent.PreInventory var1) {
          if (Minecraft.getInstance().gui.screen() == null) {
-            com.duelsenjoyer.client.event.EventBus.b(this);
-            com.duelsenjoyer.client.util.EntityUtil.a(this.f_a, ClassF.a(this.f_a));
+            com.duelsenjoyer.client.event.EventBus.unsubscribe(this);
+            com.duelsenjoyer.client.util.EntityUtil.a(this.f_a, MovementKeyHelper.a(this.f_a));
          }
       }
    }

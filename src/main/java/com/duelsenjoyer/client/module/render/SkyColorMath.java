@@ -1,11 +1,11 @@
 package com.duelsenjoyer.client.module.render;
 
-final class ClassAL {
+final class SkyColorMath {
    static final float f_a = -20.0F;
    private static final float f_b = 110.0F;
    private static final float f_c = 1.5F;
 
-   private ClassAL() {
+   private SkyColorMath() {
    }
 
    static float a(float var0) {
@@ -18,7 +18,7 @@ final class ClassAL {
       return 1.0F - Math.min(1.0F, var1);
    }
 
-   static void a(ClassAL.I_a var0, float var1, float var2, float[] var3) {
+   static void a(SkyColorMath.I_a var0, float var1, float var2, float[] var3) {
       a(var0, var2, var3);
       a(var0.f_d, var0.f_f, var0.f_g, var0.f_h, var0.f_i, var1, var2, var3);
       a(var0.f_e, var0.f_j, var0.f_k, var0.f_l, var0.f_m, var1, var2, var3);
@@ -66,7 +66,7 @@ final class ClassAL {
       }
    }
 
-   private static void a(ClassAL.I_a var0, float var1, float[] var2) {
+   private static void a(SkyColorMath.I_a var0, float var1, float[] var2) {
       float[] var3 = var0.f_a;
       int[] var4 = var0.f_b;
       if (var1 <= var3[0]) {
@@ -85,7 +85,7 @@ final class ClassAL {
       }
    }
 
-   static void a(ClassAL.I_a var0, float[] var1) {
+   static void a(SkyColorMath.I_a var0, float[] var1) {
       if (var0.f_E > 0.0F) {
          float var2 = 0.299F * var1[0] + 0.587F * var1[1] + 0.114F * var1[2];
          float var3 = (1.0F - var2) * (1.0F - var2) * var0.f_E;
@@ -111,7 +111,7 @@ final class ClassAL {
       var1[2] = c(var1[2]);
    }
 
-   static void a(ClassAL.I_a var0, int[] var1, int var2, int var3, int var4) {
+   static void a(SkyColorMath.I_a var0, int[] var1, int var2, int var3, int var4) {
       float var5 = (var4 + 0.5F) / var3;
       float var6 = a(var5);
       float[] var7 = new float[3];
@@ -150,7 +150,7 @@ final class ClassAL {
       }
    }
 
-   private static void a(ClassAL.I_a var0, float var1, float var2, float var3, float[] var4) {
+   private static void a(SkyColorMath.I_a var0, float var1, float var2, float var3, float[] var4) {
       float var5 = com.duelsenjoyer.client.util.MusicPlayerUtil.a(var1 * 1.3F + 2.0F, var2 * 1.3F + 8.0F, 3, var0.f_ax + 3);
       float var6 = com.duelsenjoyer.client.util.MusicPlayerUtil.a(var1 * 1.3F + 9.0F, var2 * 1.3F + 1.0F, 3, var0.f_ax + 5);
       float var7 = var1 * 2.6F + var5 * 0.9F + 11.0F;
@@ -176,7 +176,7 @@ final class ClassAL {
       var4[2] *= 1.0F - var16 * 0.7F;
    }
 
-   private static void a(ClassAL.I_a var0, int var1, int var2, float var3, float var4, float[] var5) {
+   private static void a(SkyColorMath.I_a var0, int var1, int var2, float var3, float var4, float[] var5) {
       float var6 = Math.min(1.0F, var0.f_av) * d(c((var4 - 0.5F) / 14.0F));
       float var7 = com.duelsenjoyer.client.util.MusicPlayerUtil.a(var1 * 3 + 1, var2 * 7 + var0.f_ax);
       if (var7 < 0.005F + var3 * 0.1F) {
@@ -195,7 +195,7 @@ final class ClassAL {
       }
    }
 
-   private static float b(ClassAL.I_a var0, float var1, float var2, float var3, float[] var4) {
+   private static float b(SkyColorMath.I_a var0, float var1, float var2, float var3, float[] var4) {
       float var5 = var1 * var0.f_aC + var3 * var0.f_aD + var2 * var0.f_aE;
       float var6 = (float)Math.toDegrees(Math.asin(Math.max(-1.0F, Math.min(1.0F, var5))));
       float var7 = var1 * var0.f_aF + var3 * var0.f_aG + var2 * var0.f_aH;
@@ -232,7 +232,7 @@ final class ClassAL {
       return var12 * (1.0F - 0.6F * var21);
    }
 
-   private static void b(ClassAL.I_a var0, float var1, float var2, float[] var3) {
+   private static void b(SkyColorMath.I_a var0, float var1, float var2, float[] var3) {
       double var4 = Math.toRadians(var1);
       float var6 = (float)Math.cos(var4);
       float var7 = (float)Math.sin(var4);
@@ -267,7 +267,7 @@ final class ClassAL {
       var0[2] = 1.0F - (1.0F - var0[2]) * (1.0F - a(var1, 0) * var2);
    }
 
-   private static float a(ClassAL.I_a var0, float var1, float var2, float var3, float var4, float var5, float[] var6) {
+   private static float a(SkyColorMath.I_a var0, float var1, float var2, float var3, float var4, float var5, float[] var6) {
       float var7 = var0.f_ay;
       float var8 = var0.f_az;
       float var9 = var1 * var7 - var2 * var8;
@@ -301,7 +301,7 @@ final class ClassAL {
       return var26;
    }
 
-   static void a(ClassAL.I_a var0, int[] var1, int var2, int var3, int var4, float var5) {
+   static void a(SkyColorMath.I_a var0, int[] var1, int var2, int var3, int var4, float var5) {
       float var6 = (var4 + 0.5F) / var3;
       float var7 = a(var6);
       float[] var8 = new float[3];
@@ -391,7 +391,7 @@ final class ClassAL {
       }
    }
 
-   private static float a(ClassAL.I_a var0, float var1, float var2) {
+   private static float a(SkyColorMath.I_a var0, float var1, float var2) {
       if (var0.f_J <= 0.0F) {
          return 1.0F;
       }
@@ -401,7 +401,7 @@ final class ClassAL {
       return 1.0F - var0.f_J * (float)Math.exp(-(var3 * var3 + var4 * var4) / (var0.f_I * var0.f_I));
    }
 
-   static void b(ClassAL.I_a var0, int[] var1, int var2, int var3, int var4) {
+   static void b(SkyColorMath.I_a var0, int[] var1, int var2, int var3, int var4) {
       float var5 = (var4 + 0.5F) / var3;
       float var6 = a(var5);
       float[] var7 = new float[3];
@@ -631,17 +631,17 @@ final class ClassAL {
       int f_aL;
       int f_aM;
 
-      private ClassAL.I_a a(float[] var1, int... var2) {
+      private SkyColorMath.I_a a(float[] var1, int... var2) {
          this.f_a = var1;
          this.f_b = var2;
          return this;
       }
 
-      private ClassAL.I_a b() {
-         int var1 = ClassAL.a(this.f_s, -1, 0.22F);
-         this.f_u = ClassAL.a(var1, 16);
-         this.f_v = ClassAL.a(var1, 8);
-         this.f_w = ClassAL.a(var1, 0);
+      private SkyColorMath.I_a b() {
+         int var1 = SkyColorMath.a(this.f_s, -1, 0.22F);
+         this.f_u = SkyColorMath.a(var1, 16);
+         this.f_v = SkyColorMath.a(var1, 8);
+         this.f_w = SkyColorMath.a(var1, 0);
          if (this.f_aa == 0) {
             this.f_aa = this.f_Z;
          }
@@ -673,22 +673,22 @@ final class ClassAL {
          this.f_aJ = this.f_aE * this.f_aF - this.f_aC * this.f_aH;
          this.f_aK = this.f_aC * this.f_aG - this.f_aD * this.f_aF;
          float[] var13 = new float[3];
-         int var14 = ClassAL.a(this.f_ab, this.a(), 0.16F);
+         int var14 = SkyColorMath.a(this.f_ab, this.a(), 0.16F);
          this.f_aM = this.a(var14, var13);
-         this.f_aL = this.a(ClassAL.a(var14, this.f_Z, 0.62F), var13);
+         this.f_aL = this.a(SkyColorMath.a(var14, this.f_Z, 0.62F), var13);
          return this;
       }
 
       private int a(int var1, float[] var2) {
-         var2[0] = ClassAL.a(var1, 16);
-         var2[1] = ClassAL.a(var1, 8);
-         var2[2] = ClassAL.a(var1, 0);
-         ClassAL.a(this, var2);
-         return 0xFF000000 | Math.round(ClassAL.c(var2[0]) * 255.0F) << 16 | Math.round(ClassAL.c(var2[1]) * 255.0F) << 8 | Math.round(ClassAL.c(var2[2]) * 255.0F);
+         var2[0] = SkyColorMath.a(var1, 16);
+         var2[1] = SkyColorMath.a(var1, 8);
+         var2[2] = SkyColorMath.a(var1, 0);
+         SkyColorMath.a(this, var2);
+         return 0xFF000000 | Math.round(SkyColorMath.c(var2[0]) * 255.0F) << 16 | Math.round(SkyColorMath.c(var2[1]) * 255.0F) << 8 | Math.round(SkyColorMath.c(var2[2]) * 255.0F);
       }
 
-      static ClassAL.I_a a(com.duelsenjoyer.client.theme.ThemePreset var0) {
-         ClassAL.I_a var1 = new ClassAL.I_a();
+      static SkyColorMath.I_a a(com.duelsenjoyer.client.theme.ThemePreset var0) {
+         SkyColorMath.I_a var1 = new SkyColorMath.I_a();
          var1.f_ax = var0.ordinal() * 7919 + 13;
          switch (var0) {
             case AuroraNight:

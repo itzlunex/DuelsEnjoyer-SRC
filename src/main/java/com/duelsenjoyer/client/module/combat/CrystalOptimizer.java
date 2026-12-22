@@ -42,44 +42,44 @@ public final class CrystalOptimizer extends com.duelsenjoyer.client.module.Modul
 
    public CrystalOptimizer() {
       super(
-         com.duelsenjoyer.client.module.Category.f_b,
+         com.duelsenjoyer.client.module.Category.COMBAT,
          "crystal-optimizer",
          "Crystal Optimizer",
          "Crystals vanish the moment you hit them, so your next right click places a new one right away. Plus anti weakness. Vanilla actions only."
       );
       f_m = this;
-      com.duelsenjoyer.client.setting.SettingGroup var1 = this.f_f.a();
-      this.f_n = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("instant-break")
-            .c("Instant break")
-            .d(
+      com.duelsenjoyer.client.setting.SettingGroup var1 = this.settings.getDefaultGroup();
+      this.f_n = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("instant-break")
+            .title("Instant break")
+            .description(
                "Removes a crystal on your screen the moment you hit it (if the hit can break it), so your next right click places a new one without waiting for your ping. Put back automatically if the server did not break it."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
-      this.f_o = var1.a(
-         new com.duelsenjoyer.client.setting.BoolSetting.I_a()
-            .b("anti-weakness")
-            .c("Anti weakness")
-            .d(
+      this.f_o = var1.add(
+         new com.duelsenjoyer.client.setting.BoolSetting.Builder()
+            .name("anti-weakness")
+            .title("Anti weakness")
+            .description(
                "With Weakness your hand does no damage to crystals: switches to your best hotbar weapon, hits one tick later (the server needs that tick) and switches back the tick after."
             )
-            .a(true)
-            .a()
+            .defaultValue(true)
+            .build()
       );
    }
 
    private static CrystalOptimizer c() {
       CrystalOptimizer var0 = f_m != null ? f_m : com.duelsenjoyer.client.module.ModuleManager.a().a(CrystalOptimizer.class);
-      return var0 != null && var0.i() ? var0 : null;
+      return var0 != null && var0.isActive() ? var0 : null;
    }
 
    @Override
-   public void h() {
+   public void onDeactivate() {
       this.a(true);
-      if (this.f_r >= 0 && this.f_a.player != null && this.f_a.player.getInventory().getSelectedSlot() == this.f_t) {
+      if (this.f_r >= 0 && this.mc.player != null && this.mc.player.getInventory().getSelectedSlot() == this.f_t) {
          com.duelsenjoyer.client.util.InventoryUtil.a(this.f_r);
       }
 
@@ -166,7 +166,7 @@ public final class CrystalOptimizer extends com.duelsenjoyer.client.module.Modul
    }
 
    private boolean a(LocalPlayer var1, EndCrystal var2) {
-      if (this.f_a.gameMode == null || this.f_a.gameMode.getPlayerMode() == GameType.SPECTATOR) {
+      if (this.mc.gameMode == null || this.mc.gameMode.getPlayerMode() == GameType.SPECTATOR) {
          return false;
       }
 
@@ -206,7 +206,7 @@ public final class CrystalOptimizer extends com.duelsenjoyer.client.module.Modul
    private void a(com.duelsenjoyer.client.event.PacketReceiveEvent.I_a var1) {
       if (var1.f_a instanceof ClientboundRemoveEntitiesPacket var2) {
          IntList var4 = var2.entityIds();
-         this.f_a.execute(() -> {
+         this.mc.execute(() -> {
             if (!this.f_p.isEmpty()) {
                for (int var2x = 0; var2x < var4.size(); var2x++) {
                   this.f_p.remove(var4.getInt(var2x));
@@ -217,12 +217,12 @@ public final class CrystalOptimizer extends com.duelsenjoyer.client.module.Modul
    }
 
    @com.duelsenjoyer.client.event.EventHandler
-   private void a(com.duelsenjoyer.client.event.TickEvent.I_d var1) {
-      LocalPlayer var2 = this.f_a.player;
-      if (var2 != null && this.f_a.level != null) {
-         if (this.f_q != this.f_a.level) {
+   private void a(com.duelsenjoyer.client.event.TickEvent.PreInventory var1) {
+      LocalPlayer var2 = this.mc.player;
+      if (var2 != null && this.mc.level != null) {
+         if (this.f_q != this.mc.level) {
             this.f_p.clear();
-            this.f_q = this.f_a.level;
+            this.f_q = this.mc.level;
          }
 
          this.a(false);
@@ -245,13 +245,13 @@ public final class CrystalOptimizer extends com.duelsenjoyer.client.module.Modul
          EndCrystal var4 = this.f_u;
          this.f_u = null;
          this.f_s = var2 + 1L;
-         if (this.f_a.gameMode != null
-            && this.f_a.gui.screen() == null
+         if (this.mc.gameMode != null
+            && this.mc.gui.screen() == null
             && !var1.isUsingItem()
             && var4.isAlive()
             && !var4.isRemoved()
             && a(var1, com.duelsenjoyer.client.util.RotationUtil.f_g, com.duelsenjoyer.client.util.RotationUtil.f_h, var4)) {
-            this.f_a.gameMode.attack(var1, var4);
+            this.mc.gameMode.attack(var1, var4);
             com.duelsenjoyer.client.util.EntityUtil.a(var1);
          }
       }
@@ -259,7 +259,7 @@ public final class CrystalOptimizer extends com.duelsenjoyer.client.module.Modul
 
    private void a(boolean var1) {
       if (!this.f_p.isEmpty()) {
-         ClientLevel var2 = this.f_a.level;
+         ClientLevel var2 = this.mc.level;
          long var3 = com.duelsenjoyer.client.util.InventoryUtil.b();
          ObjectIterator var5 = this.f_p.int2ObjectEntrySet().fastIterator();
 
