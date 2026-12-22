@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_ax;
+import com.duelsenjoyer.client.module.render.XRay;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.LightCoordsUtil.BrightnessGetter;
@@ -21,7 +21,7 @@ public abstract class XRayLightMixin {
    private static void duelsenjoyer$xrayLight(
       BrightnessGetter var0, BlockAndLightGetter var1, BlockState var2, BlockPos var3, CallbackInfoReturnable<Integer> var4
    ) {
-      if (C_ax.c()) {
+      if (XRay.c()) {
          var4.setReturnValue(15728880);
       }
    }

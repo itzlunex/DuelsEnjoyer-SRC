@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.a.C_u;
+import com.duelsenjoyer.client.module.combat.Hitboxes;
 import net.minecraft.client.renderer.debug.EntityHitboxDebugRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
@@ -15,6 +15,6 @@ public abstract class EntityHitboxDebugRendererMixin {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;getBoundingBox()Lnet/minecraft/world/phys/AABB;", ordinal = 0)
    )
    private AABB duelsenjoyer$expandedBox(Entity var1) {
-      return C_u.c(var1);
+      return Hitboxes.c(var1);
    }
 }

@@ -1,7 +1,7 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_e;
-import com.duelsenjoyer.client.d.f.C_o;
+import com.duelsenjoyer.client.module.render.ClearWater;
+import com.duelsenjoyer.client.module.render.Fullbright;
 import net.minecraft.client.renderer.fog.FogRenderer;
 import net.minecraft.client.renderer.fog.FogRenderer.FogMode;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,7 +22,7 @@ public abstract class FogRendererMixin {
 
    @Inject(method = "getBuffer", at = @At("HEAD"))
    private void ismet$noFog(FogMode var1, CallbackInfoReturnable<?> var2) {
-      if (!C_o.a() && !C_e.a()) {
+      if (!Fullbright.a() && !ClearWater.a()) {
          if (duelsenjoyer$off) {
             duelsenjoyer$off = false;
             fogEnabled = duelsenjoyer$was;

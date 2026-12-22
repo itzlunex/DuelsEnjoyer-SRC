@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.g.C_ag;
+import com.duelsenjoyer.client.util.RotationUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
@@ -19,9 +19,9 @@ public abstract class RotationRenderMixin {
    )
    private void duelsenjoyer$serverRotation(LivingEntity var1, LivingEntityRenderState var2, float var3, CallbackInfo var4) {
       Minecraft var5 = Minecraft.getInstance();
-      if (var1 == var5.player && C_ag.u() && !var2.isUpsideDown && !var1.isSleeping()) {
+      if (var1 == var5.player && RotationUtil.u() && !var2.isUpsideDown && !var1.isSleeping()) {
          if (var5.gui.screen() == null || var3 != 1.0F) {
-            float[] var6 = C_ag.d(var3);
+            float[] var6 = RotationUtil.d(var3);
             var2.bodyRot = var6[2];
             var2.yRot = Mth.wrapDegrees(var6[0] - var6[2]);
             var2.xRot = var6[1];

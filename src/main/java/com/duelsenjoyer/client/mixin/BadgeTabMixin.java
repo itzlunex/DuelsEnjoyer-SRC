@@ -1,8 +1,8 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_z;
-import com.duelsenjoyer.client.g.C_ah;
-import com.duelsenjoyer.client.g.C_c;
+import com.duelsenjoyer.client.module.render.NickHider;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
+import com.duelsenjoyer.client.util.BadgeManager;
 import net.minecraft.client.gui.components.PlayerTabOverlay;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.network.chat.Component;
@@ -17,12 +17,12 @@ public abstract class BadgeTabMixin {
    private void duelsenjoyer$badge(PlayerInfo var1, CallbackInfoReturnable<Component> var2) {
       try {
          Component var3 = (Component)var2.getReturnValue();
-         Component var4 = C_c.a(C_z.a(var3, var1.getProfile().name(), false), var1.getProfile().name());
+         Component var4 = BadgeManager.a(NickHider.a(var3, var1.getProfile().name(), false), var1.getProfile().name());
          if (var4 != var3) {
             var2.setReturnValue(var4);
          }
       } catch (Throwable var5) {
-         C_ah.a("BadgeTab", var5);
+         ErrorLogUtil.a("BadgeTab", var5);
       }
    }
 }

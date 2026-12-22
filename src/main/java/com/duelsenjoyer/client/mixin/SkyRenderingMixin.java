@@ -1,8 +1,8 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_am;
-import com.duelsenjoyer.client.d.f.C_as;
-import com.duelsenjoyer.client.g.C_ah;
+import com.duelsenjoyer.client.module.render.SkyPainter;
+import com.duelsenjoyer.client.module.render.Spotify;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -47,21 +47,21 @@ public abstract class SkyRenderingMixin {
 
    @Inject(method = "renderSun", at = @At("HEAD"), cancellable = true)
    private void duelsenjoyer$sun(CallbackInfo var1) {
-      if (C_am.a()) {
+      if (SkyPainter.a()) {
          var1.cancel();
       }
    }
 
    @Inject(method = "renderMoon", at = @At("HEAD"), cancellable = true)
    private void duelsenjoyer$moon(CallbackInfo var1) {
-      if (C_am.b()) {
+      if (SkyPainter.b()) {
          var1.cancel();
       }
    }
 
    @Inject(method = "renderStars", at = @At("HEAD"), cancellable = true)
    private void duelsenjoyer$stars(CallbackInfo var1) {
-      if (C_am.c()) {
+      if (SkyPainter.c()) {
          var1.cancel();
       }
    }
@@ -95,9 +95,9 @@ public abstract class SkyRenderingMixin {
          }
 
          try {
-            C_am.a(var2.rainBrightness, var2.starBrightness);
+            SkyPainter.a(var2.rainBrightness, var2.starBrightness);
          } catch (Throwable var13) {
-            C_ah.a("SkyPainter.renderSkyBack", var13);
+            ErrorLogUtil.a("SkyPainter.renderSkyBack", var13);
          }
 
          RenderSystem.setShaderFog(var1);
@@ -123,15 +123,15 @@ public abstract class SkyRenderingMixin {
          }
 
          try {
-            C_am.d();
+            SkyPainter.d();
          } catch (Throwable var12) {
-            C_ah.a("SkyPainter.renderSkyFront", var12);
+            ErrorLogUtil.a("SkyPainter.renderSkyFront", var12);
          }
 
          try {
-            C_as.a();
+            Spotify.a();
          } catch (Throwable var11) {
-            C_ah.a("Spotify.renderSky", var11);
+            ErrorLogUtil.a("Spotify.renderSky", var11);
          }
 
          if (var2.shouldRenderDarkDisc) {

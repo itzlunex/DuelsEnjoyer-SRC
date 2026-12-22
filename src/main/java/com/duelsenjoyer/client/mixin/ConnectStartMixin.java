@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.c.C_t;
+import com.duelsenjoyer.client.module.social.Rejoin;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -18,6 +18,6 @@ public abstract class ConnectStartMixin {
    private static void duelsenjoyer$connecting(
       Screen var0, Minecraft var1, ServerAddress var2, ServerData var3, boolean var4, TransferState var5, CallbackInfo var6
    ) {
-      C_t.a(var3);
+      Rejoin.a(var3);
    }
 }

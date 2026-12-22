@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.g.o.C_b;
+import com.duelsenjoyer.client.util.streamproof.StreamProofB;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.DeltaTracker;
@@ -15,12 +15,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class StreamProofGameRendererMixin {
    @Inject(method = "extract(Lnet/minecraft/client/DeltaTracker;Z)V", at = @At("HEAD"))
    private void duelsenjoyer$streamProofBegin(DeltaTracker var1, boolean var2, CallbackInfo var3) {
-      C_b.a();
+      StreamProofB.a();
    }
 
    @WrapOperation(method = "render()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/render/GuiRenderer;render()V"))
    private void duelsenjoyer$streamProofGui(GuiRenderer var1, Operation<Void> var2) {
       var2.call(new Object[]{var1});
-      C_b.a(var1, ((GameRenderer)(Object)this).gameRenderState().guiRenderState);
+      StreamProofB.a(var1, ((GameRenderer)(Object)this).gameRenderState().guiRenderState);
    }
 }

@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_aj;
+import com.duelsenjoyer.client.module.render.SkinProtect;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.world.entity.player.PlayerSkin;
@@ -19,7 +19,7 @@ public abstract class SkinProtectListMixin {
    private void duelsenjoyer$skinProtect(CallbackInfoReturnable<PlayerSkin> var1) {
       try {
          PlayerSkin var2 = (PlayerSkin)var1.getReturnValue();
-         PlayerSkin var3 = C_aj.a(this.getProfile().id(), var2);
+         PlayerSkin var3 = SkinProtect.a(this.getProfile().id(), var2);
          if (var3 != var2) {
             var1.setReturnValue(var3);
          }

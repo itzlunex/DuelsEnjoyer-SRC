@@ -1,7 +1,7 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.b.C_r;
-import com.duelsenjoyer.client.g.C_ah;
+import com.duelsenjoyer.client.module.utility.Tabout;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.Minecraft;
@@ -16,11 +16,11 @@ public abstract class TaboutMixin {
    @Inject(method = "pauseGame", at = @At("HEAD"), cancellable = true)
    private void duelsenjoyer$taboutNoPause(boolean var1, CallbackInfo var2) {
       try {
-         if (C_r.a() && !((Minecraft)(Object)this).isWindowActive()) {
+         if (Tabout.a() && !((Minecraft)(Object)this).isWindowActive()) {
             var2.cancel();
          }
       } catch (Throwable var4) {
-         C_ah.a("Tabout.openGameMenu", var4);
+         ErrorLogUtil.a("Tabout.openGameMenu", var4);
       }
    }
 
@@ -31,9 +31,9 @@ public abstract class TaboutMixin {
       }
 
       try {
-         return C_r.c();
+         return Tabout.c();
       } catch (Throwable var4) {
-         C_ah.a("Tabout.isCursorLocked", var4);
+         ErrorLogUtil.a("Tabout.isCursorLocked", var4);
          return false;
       }
    }

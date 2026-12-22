@@ -1,7 +1,7 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.a.C_ac;
-import com.duelsenjoyer.client.g.C_ah;
+import com.duelsenjoyer.client.module.combat.OffhandUse;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.player.LocalPlayer;
@@ -32,15 +32,15 @@ public abstract class OffhandUseMixin {
    @Inject(method = "handleKeybinds", at = @At("HEAD"))
    private void duelsenjoyer$offhandUseAttack(CallbackInfo var1) {
       try {
-         if (this.player == null || !C_ac.a(this.player)) {
+         if (this.player == null || !OffhandUse.a(this.player)) {
             return;
          }
 
-         while (C_ac.a(this.hitResult) && this.options.keyAttack.consumeClick()) {
+         while (OffhandUse.a(this.hitResult) && this.options.keyAttack.consumeClick()) {
             this.startAttack();
          }
       } catch (Throwable var3) {
-         C_ah.a("OffhandUse.attack", var3);
+         ErrorLogUtil.a("OffhandUse.attack", var3);
       }
    }
 }

@@ -1,7 +1,7 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_q;
-import com.duelsenjoyer.client.g.C_ah;
+import com.duelsenjoyer.client.module.render.HandAnimations;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -23,9 +23,9 @@ public abstract class HandBobMixin {
       boolean var5 = false;
 
       try {
-         var5 = C_q.v();
+         var5 = HandAnimations.v();
       } catch (Throwable var7) {
-         C_ah.a("HandAnimations.noBob", var7);
+         ErrorLogUtil.a("HandAnimations.noBob", var7);
       }
 
       if (!var5) {

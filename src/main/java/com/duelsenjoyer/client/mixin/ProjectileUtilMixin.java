@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.a.C_u;
+import com.duelsenjoyer.client.module.combat.Hitboxes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.phys.AABB;
@@ -16,7 +16,7 @@ public abstract class ProjectileUtilMixin {
    )
    private static AABB ismet$crystalBox(Entity var0) {
       AABB var1 = var0.getBoundingBox();
-      float var2 = C_u.b(var0);
+      float var2 = Hitboxes.b(var0);
       return var2 > 0.0F ? var1.inflate(var2) : var1;
    }
 }

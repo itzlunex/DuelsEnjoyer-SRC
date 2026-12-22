@@ -1,8 +1,8 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_z;
-import com.duelsenjoyer.client.g.C_ah;
-import com.duelsenjoyer.client.g.C_c;
+import com.duelsenjoyer.client.module.render.NickHider;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
+import com.duelsenjoyer.client.util.BadgeManager;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -19,12 +19,12 @@ public abstract class BadgeNameMixin {
       if (var1 instanceof Player var3) {
          try {
             Component var4 = (Component)var2.getReturnValue();
-            Component var5 = C_c.a(C_z.a(var4, var3.getGameProfile().name(), true), var3.getGameProfile().name());
+            Component var5 = BadgeManager.a(NickHider.a(var4, var3.getGameProfile().name(), true), var3.getGameProfile().name());
             if (var5 != var4) {
                var2.setReturnValue(var5);
             }
          } catch (Throwable var6) {
-            C_ah.a("BadgeName", var6);
+            ErrorLogUtil.a("BadgeName", var6);
          }
       }
    }

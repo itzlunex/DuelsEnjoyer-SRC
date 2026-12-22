@@ -1,7 +1,7 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_ab;
-import com.duelsenjoyer.client.d.f.C_n;
+import com.duelsenjoyer.client.module.render.Optimization;
+import com.duelsenjoyer.client.module.render.Freecam;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GameRendererMixin {
    @Inject(method = "renderItemInHand", at = @At("HEAD"), cancellable = true)
    private void ismet$onRenderHand(CallbackInfo var1) {
-      if (C_n.a()) {
+      if (Freecam.a()) {
          var1.cancel();
       }
    }
@@ -25,7 +25,7 @@ public abstract class GameRendererMixin {
       cancellable = true
    )
    private void ismet$onHurtTilt(CameraRenderState var1, PoseStack var2, CallbackInfo var3) {
-      if (C_ab.a(var0 -> var0.f_u)) {
+      if (Optimization.a(var0 -> var0.f_u)) {
          var3.cancel();
       }
    }

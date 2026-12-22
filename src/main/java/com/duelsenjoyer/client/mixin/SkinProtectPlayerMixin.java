@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_aj;
+import com.duelsenjoyer.client.module.render.SkinProtect;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.player.PlayerSkin;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,7 +14,7 @@ public abstract class SkinProtectPlayerMixin {
    private void duelsenjoyer$skinProtect(CallbackInfoReturnable<PlayerSkin> var1) {
       try {
          PlayerSkin var2 = (PlayerSkin)var1.getReturnValue();
-         PlayerSkin var3 = C_aj.a(this, var2);
+         PlayerSkin var3 = SkinProtect.a(this, var2);
          if (var3 != var2) {
             var1.setReturnValue(var3);
          }

@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_d;
+import com.duelsenjoyer.client.module.render.CapeDesigner;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.world.entity.Avatar;
@@ -17,7 +17,7 @@ public abstract class CapeRenderStateMixin {
    )
    private void duelsenjoyer$cape(Avatar var1, AvatarRenderState var2, float var3, CallbackInfo var4) {
       try {
-         C_d.a(var1, var2);
+         CapeDesigner.a(var1, var2);
       } catch (Throwable var6) {
       }
    }

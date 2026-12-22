@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.e.C_n;
+import com.duelsenjoyer.client.module.player.NoRotate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
@@ -15,28 +15,28 @@ public abstract class ServerRotationMixin {
    @Inject(method = "handleMovePlayer", at = @At("HEAD"))
    private void duelsenjoyer$beforeTeleport(ClientboundPlayerPositionPacket var1, CallbackInfo var2) {
       if (Minecraft.getInstance().isSameThread()) {
-         C_n.a(false);
+         NoRotate.a(false);
       }
    }
 
    @Inject(method = "handleMovePlayer", at = @At("RETURN"))
    private void duelsenjoyer$afterTeleport(ClientboundPlayerPositionPacket var1, CallbackInfo var2) {
       if (Minecraft.getInstance().isSameThread()) {
-         C_n.a();
+         NoRotate.a();
       }
    }
 
    @Inject(method = "handleRotatePlayer", at = @At("HEAD"))
    private void duelsenjoyer$beforeRotation(ClientboundPlayerRotationPacket var1, CallbackInfo var2) {
       if (Minecraft.getInstance().isSameThread()) {
-         C_n.a(true);
+         NoRotate.a(true);
       }
    }
 
    @Inject(method = "handleRotatePlayer", at = @At("RETURN"))
    private void duelsenjoyer$afterRotation(ClientboundPlayerRotationPacket var1, CallbackInfo var2) {
       if (Minecraft.getInstance().isSameThread()) {
-         C_n.a();
+         NoRotate.a();
       }
    }
 }

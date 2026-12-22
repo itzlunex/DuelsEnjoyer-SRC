@@ -1,8 +1,8 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.a.C_d;
-import com.duelsenjoyer.client.a.C_g;
-import com.duelsenjoyer.client.d.C_c;
+import com.duelsenjoyer.client.event.EventBus;
+import com.duelsenjoyer.client.event.MouseButtonEvent;
+import com.duelsenjoyer.client.module.ModuleManager;
 import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.KeyEvent;
@@ -16,11 +16,11 @@ public abstract class KeyboardMixin {
    @Inject(method = "keyPress", at = @At("HEAD"), cancellable = true)
    private void ismet$onKey(long var1, int var3, KeyEvent var4, CallbackInfo var5) {
       if (var1 == Minecraft.getInstance().getWindow().handle() && var4.key() != -1) {
-         C_g var6 = C_d.c(new C_g(true, var4.key(), var4.modifiers(), var3));
+         MouseButtonEvent var6 = EventBus.c(new MouseButtonEvent(true, var4.key(), var4.modifiers(), var3));
          if (var6.b()) {
             var5.cancel();
          } else {
-            C_c.a().a(var6);
+            ModuleManager.a().a(var6);
          }
       }
    }

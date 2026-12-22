@@ -1,18 +1,18 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.a.C_a;
-import com.duelsenjoyer.client.d.a.C_ab;
-import com.duelsenjoyer.client.d.a.C_ak;
-import com.duelsenjoyer.client.d.a.C_ao;
-import com.duelsenjoyer.client.d.a.C_aq;
-import com.duelsenjoyer.client.d.a.C_h;
-import com.duelsenjoyer.client.d.a.C_s;
-import com.duelsenjoyer.client.d.b.C_c;
-import com.duelsenjoyer.client.d.b.C_e;
-import com.duelsenjoyer.client.d.e.C_m;
-import com.duelsenjoyer.client.g.C_ah;
-import com.duelsenjoyer.client.g.C_ap;
-import com.duelsenjoyer.client.g.C_v;
+import com.duelsenjoyer.client.module.combat.AnchorMacro;
+import com.duelsenjoyer.client.module.combat.NoHitDelay;
+import com.duelsenjoyer.client.module.combat.CrystalHelper;
+import com.duelsenjoyer.client.module.combat.WallHits;
+import com.duelsenjoyer.client.module.combat.WebHit;
+import com.duelsenjoyer.client.module.combat.AutoLever;
+import com.duelsenjoyer.client.module.combat.ExtendedReach;
+import com.duelsenjoyer.client.module.utility.AntiArmorstand;
+import com.duelsenjoyer.client.module.utility.AutoMace;
+import com.duelsenjoyer.client.module.player.NoEntityInteract;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
+import com.duelsenjoyer.client.util.TimerUtil;
+import com.duelsenjoyer.client.util.InventoryUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
@@ -62,35 +62,35 @@ public abstract class MinecraftClientOffenseMixin {
 
    @Inject(method = "startAttack", at = @At("HEAD"), cancellable = true)
    private void duelsenjoyer$spearClick(CallbackInfoReturnable<Boolean> var1) {
-      C_v.f();
+      InventoryUtil.f();
 
       try {
-         boolean var2 = C_aq.a(this.hitResult) != null && C_ap.a(Minecraft.getInstance().player) < 0;
-         if (!var2 && C_ao.a(this.hitResult) || this.missTime <= 0 && C_s.a(this.hitResult)) {
+         boolean var2 = WebHit.a(this.hitResult) != null && TimerUtil.a(Minecraft.getInstance().player) < 0;
+         if (!var2 && WallHits.a(this.hitResult) || this.missTime <= 0 && ExtendedReach.a(this.hitResult)) {
             var1.setReturnValue(true);
          }
       } catch (Throwable var3) {
-         C_ah.a("SpearClick", var3);
+         ErrorLogUtil.a("SpearClick", var3);
       }
    }
 
    @Inject(method = "startAttack", at = @At("HEAD"))
    private void duelsenjoyer$offenseAttackHead(CallbackInfoReturnable<Boolean> var1) {
       this.duelsenjoyer$wallSwapped = false;
-      C_ak.a(true);
+      CrystalHelper.a(true);
 
       try {
-         if (C_ab.a()) {
+         if (NoHitDelay.a()) {
             this.missTime = 0;
          }
 
-         EntityHitResult var2 = C_aq.a(this.hitResult);
+         EntityHitResult var2 = WebHit.a(this.hitResult);
          if (var2 == null) {
-            var2 = C_ao.b(this.hitResult);
+            var2 = WallHits.b(this.hitResult);
          }
 
          if (var2 == null) {
-            var2 = C_e.a(this.hitResult);
+            var2 = AutoMace.a(this.hitResult);
          }
 
          if (var2 != null) {
@@ -101,13 +101,13 @@ public abstract class MinecraftClientOffenseMixin {
             this.crosshairPickEntity = var2.getEntity();
          }
       } catch (Throwable var3) {
-         C_ah.a("WallHits.redirect", var3);
+         ErrorLogUtil.a("WallHits.redirect", var3);
       }
    }
 
    @Inject(method = "startAttack", at = @At("RETURN"))
    private void duelsenjoyer$offenseAttackReturn(CallbackInfoReturnable<Boolean> var1) {
-      C_ak.a(false);
+      CrystalHelper.a(false);
       if (this.duelsenjoyer$wallSwapped) {
          this.duelsenjoyer$wallSwapped = false;
          this.hitResult = this.duelsenjoyer$wallSavedTarget;
@@ -119,7 +119,7 @@ public abstract class MinecraftClientOffenseMixin {
 
    @Redirect(method = "startAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;resetAttackStrengthTicker()V"))
    private void duelsenjoyer$missChargeReset(LocalPlayer var1) {
-      this.duelsenjoyer$keepCharge = C_ab.b();
+      this.duelsenjoyer$keepCharge = NoHitDelay.b();
       if (!this.duelsenjoyer$keepCharge) {
          var1.resetAttackStrengthTicker();
       }
@@ -142,14 +142,14 @@ public abstract class MinecraftClientOffenseMixin {
       this.duelsenjoyer$useSwapped = false;
 
       try {
-         C_v.f();
-         C_e.c();
+         InventoryUtil.f();
+         AutoMace.c();
       } catch (Throwable var5) {
-         C_ah.a("giveBack", var5);
+         ErrorLogUtil.a("giveBack", var5);
       }
 
       try {
-         BlockHitResult var2 = C_m.a(this.hitResult);
+         BlockHitResult var2 = NoEntityInteract.a(this.hitResult);
          if (var2 != null) {
             this.duelsenjoyer$useSavedTarget = this.hitResult;
             this.duelsenjoyer$useSavedEntity = this.crosshairPickEntity;
@@ -158,26 +158,26 @@ public abstract class MinecraftClientOffenseMixin {
             this.crosshairPickEntity = null;
          }
       } catch (Throwable var4) {
-         C_ah.a("NoEntityInteract.useRedirect", var4);
+         ErrorLogUtil.a("NoEntityInteract.useRedirect", var4);
       }
 
       try {
-         if (C_c.a(this.hitResult) || C_a.a(this.hitResult) || com.duelsenjoyer.client.d.a.C_e.a(this.hitResult)) {
+         if (AntiArmorstand.a(this.hitResult) || AnchorMacro.a(this.hitResult) || com.duelsenjoyer.client.module.combat.AutoCrystal.a(this.hitResult)) {
             this.duelsenjoyer$restoreUseTarget();
             var1.cancel();
             return;
          }
       } catch (Throwable var6) {
-         C_ah.a("doItemUse takeover", var6);
+         ErrorLogUtil.a("doItemUse takeover", var6);
       }
 
       try {
-         if (C_h.a(this.hitResult)) {
+         if (AutoLever.a(this.hitResult)) {
             this.duelsenjoyer$restoreUseTarget();
             var1.cancel();
          }
       } catch (Throwable var3) {
-         C_ah.a("AutoLever.onItemUse", var3);
+         ErrorLogUtil.a("AutoLever.onItemUse", var3);
       }
    }
 
@@ -200,23 +200,23 @@ public abstract class MinecraftClientOffenseMixin {
    @Inject(method = "continueAttack", at = @At("HEAD"), cancellable = true)
    private void duelsenjoyer$wallHitsNoMining(boolean var1, CallbackInfo var2) {
       try {
-         if (com.duelsenjoyer.client.g.b.C_a.c()) {
+         if (com.duelsenjoyer.client.util.pathing.PathingA.c()) {
             var2.cancel();
             return;
          }
       } catch (Throwable var5) {
-         C_ah.a("BotInput.consumeBreaking", var5);
+         ErrorLogUtil.a("BotInput.consumeBreaking", var5);
       }
 
-      if (C_ab.a() && this.missTime > 0) {
+      if (NoHitDelay.a() && this.missTime > 0) {
          this.missTime = 0;
       }
 
       boolean var3;
       try {
-         var3 = var1 && (C_ao.c(this.hitResult) || C_aq.c(this.hitResult) || C_e.d(this.hitResult) || C_s.b(this.hitResult));
+         var3 = var1 && (WallHits.c(this.hitResult) || WebHit.c(this.hitResult) || AutoMace.d(this.hitResult) || ExtendedReach.b(this.hitResult));
       } catch (Throwable var6) {
-         C_ah.a("WallHits.blocksMining", var6);
+         ErrorLogUtil.a("WallHits.blocksMining", var6);
          return;
       }
 

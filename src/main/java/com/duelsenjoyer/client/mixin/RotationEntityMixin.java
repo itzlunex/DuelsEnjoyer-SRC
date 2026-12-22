@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.g.C_ag;
+import com.duelsenjoyer.client.util.RotationUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
@@ -18,9 +18,9 @@ public abstract class RotationEntityMixin {
    @Inject(method = "moveRelative", at = @At("HEAD"))
    private void duelsenjoyer$fixYawPre(float var1, Vec3 var2, CallbackInfo var3) {
       Entity var4 = (Entity)(Object)this;
-      if (var4 == Minecraft.getInstance().player && C_ag.p()) {
+      if (var4 == Minecraft.getInstance().player && RotationUtil.p()) {
          this.duelsenjoyer$fixSavedYaw = var4.getYRot();
-         var4.setYRot(C_ag.t());
+         var4.setYRot(RotationUtil.t());
       }
    }
 

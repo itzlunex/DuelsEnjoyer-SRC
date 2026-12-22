@@ -1,7 +1,7 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.a.C_t;
-import com.duelsenjoyer.client.g.C_ah;
+import com.duelsenjoyer.client.module.combat.GuiDoubleHand;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,9 +13,9 @@ public abstract class HandledScreenCloseMixin {
    @Inject(method = "onClose", at = @At("HEAD"))
    private void duelsenjoyer$beforeClose(CallbackInfo var1) {
       try {
-         C_t.c();
+         GuiDoubleHand.c();
       } catch (Throwable var3) {
-         C_ah.a("GuiDoubleHand.beforeClose", var3);
+         ErrorLogUtil.a("GuiDoubleHand.beforeClose", var3);
       }
    }
 }

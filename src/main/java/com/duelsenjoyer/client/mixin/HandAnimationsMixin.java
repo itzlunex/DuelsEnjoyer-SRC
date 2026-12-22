@@ -1,7 +1,7 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_q;
-import com.duelsenjoyer.client.g.C_ah;
+import com.duelsenjoyer.client.module.render.HandAnimations;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -38,9 +38,9 @@ public abstract class HandAnimationsMixin {
       CallbackInfo var12
    ) {
       try {
-         C_q.a(var5, var9, false);
+         HandAnimations.a(var5, var9, false);
       } catch (Throwable var14) {
-         C_ah.a("HandAnimations.item", var14);
+         ErrorLogUtil.a("HandAnimations.item", var14);
       }
    }
 
@@ -66,9 +66,9 @@ public abstract class HandAnimationsMixin {
       CallbackInfo var12
    ) {
       try {
-         C_q.a(var5, var9, true);
+         HandAnimations.a(var5, var9, true);
       } catch (Throwable var14) {
-         C_ah.a("HandAnimations.arm", var14);
+         ErrorLogUtil.a("HandAnimations.arm", var14);
       }
    }
 }

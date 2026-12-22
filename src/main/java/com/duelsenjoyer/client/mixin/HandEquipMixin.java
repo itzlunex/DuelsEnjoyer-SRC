@@ -1,7 +1,7 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_q;
-import com.duelsenjoyer.client.g.C_ah;
+import com.duelsenjoyer.client.module.render.HandAnimations;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
 import net.minecraft.client.player.FirstPersonHandsAndItems;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -29,7 +29,7 @@ public abstract class HandEquipMixin {
    @Inject(method = "tick", at = @At("TAIL"))
    private void duelsenjoyer$noEquip(LocalPlayer var1, CallbackInfo var2) {
       try {
-         if (!C_q.u() || var1 == null) {
+         if (!HandAnimations.u() || var1 == null) {
             return;
          }
 
@@ -40,7 +40,7 @@ public abstract class HandEquipMixin {
          this.offHandHeight = 1.0F;
          this.oOffHandHeight = 1.0F;
       } catch (Throwable var4) {
-         C_ah.a("HandAnimations.noEquip", var4);
+         ErrorLogUtil.a("HandAnimations.noEquip", var4);
       }
    }
 }

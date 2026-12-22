@@ -1,7 +1,7 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.g.C_ah;
-import com.duelsenjoyer.client.g.m.C_a;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
+import com.duelsenjoyer.client.util.sound.SoundA;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -21,18 +21,18 @@ public abstract class ShaderHandsMixin {
    @Inject(method = "submitHandsWithItems", at = @At("HEAD"))
    private void duelsenjoyer$shaderHandsBegin(CallbackInfo var1) {
       try {
-         C_a.a();
+         SoundA.a();
       } catch (Throwable var3) {
-         C_ah.a("ShaderHands.begin", var3);
+         ErrorLogUtil.a("ShaderHands.begin", var3);
       }
    }
 
    @Inject(method = "submitHandsWithItems", at = @At("RETURN"))
    private void duelsenjoyer$shaderHandsEnd(CallbackInfo var1) {
       try {
-         C_a.b();
+         SoundA.b();
       } catch (Throwable var3) {
-         C_ah.a("ShaderHands.end", var3);
+         ErrorLogUtil.a("ShaderHands.end", var3);
       }
    }
 
@@ -61,9 +61,9 @@ public abstract class ShaderHandsMixin {
       SubmitNodeCollector var14 = var11;
 
       try {
-         var14 = C_a.a(var6, var11);
+         var14 = SoundA.a(var6, var11);
       } catch (Throwable var16) {
-         C_ah.a("ShaderHands.beginHand", var16);
+         ErrorLogUtil.a("ShaderHands.beginHand", var16);
       }
 
       var13.call(new Object[]{var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var14, var12});

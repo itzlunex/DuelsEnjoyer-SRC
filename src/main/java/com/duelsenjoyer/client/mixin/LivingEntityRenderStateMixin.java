@@ -1,12 +1,12 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.g.C_an;
+import com.duelsenjoyer.client.util.TextureUtil;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(LivingEntityRenderState.class)
-public abstract class LivingEntityRenderStateMixin implements C_an {
+public abstract class LivingEntityRenderStateMixin implements TextureUtil {
    @Unique
    private int ismet$tint;
 

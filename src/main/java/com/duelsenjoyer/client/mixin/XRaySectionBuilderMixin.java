@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_ax;
+import com.duelsenjoyer.client.module.render.XRay;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import net.minecraft.client.renderer.SectionBufferBuilderPack;
 import net.minecraft.client.renderer.chunk.RenderSectionRegion;
@@ -18,13 +18,13 @@ public abstract class XRaySectionBuilderMixin {
    private void duelsenjoyer$xrayBegin(
       SectionPos var1, RenderSectionRegion var2, VertexSorting var3, SectionBufferBuilderPack var4, CallbackInfoReturnable<Results> var5
    ) {
-      C_ax.a();
+      XRay.a();
    }
 
    @Inject(method = "compile", at = @At("RETURN"))
    private void duelsenjoyer$xrayEnd(
       SectionPos var1, RenderSectionRegion var2, VertexSorting var3, SectionBufferBuilderPack var4, CallbackInfoReturnable<Results> var5
    ) {
-      C_ax.b();
+      XRay.b();
    }
 }

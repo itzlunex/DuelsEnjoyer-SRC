@@ -1,7 +1,7 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.e.C_l;
-import com.duelsenjoyer.client.g.C_ah;
+import com.duelsenjoyer.client.module.player.ItemLock;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.player.LocalPlayer;
@@ -17,11 +17,11 @@ public abstract class ItemLockDropMixin {
    )
    private void duelsenjoyer$itemLockDrop(MultiPlayerGameMode var1, LocalPlayer var2, boolean var3) {
       try {
-         if (C_l.a()) {
+         if (ItemLock.a()) {
             return;
          }
       } catch (Throwable var5) {
-         C_ah.a("ItemLock.drop", var5);
+         ErrorLogUtil.a("ItemLock.drop", var5);
       }
 
       var1.dropItem(var2, var3);

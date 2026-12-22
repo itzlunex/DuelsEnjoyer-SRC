@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.g.C_ag;
+import com.duelsenjoyer.client.util.RotationUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,9 +17,9 @@ public abstract class RotationLivingEntityMixin {
    @Inject(method = "jumpFromGround", at = @At("HEAD"))
    private void duelsenjoyer$jumpYawPre(CallbackInfo var1) {
       LivingEntity var2 = (LivingEntity)(Object)this;
-      if (var2 == Minecraft.getInstance().player && C_ag.p()) {
+      if (var2 == Minecraft.getInstance().player && RotationUtil.p()) {
          this.duelsenjoyer$jumpSavedYaw = var2.getYRot();
-         var2.setYRot(C_ag.t());
+         var2.setYRot(RotationUtil.t());
       }
    }
 

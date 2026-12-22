@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_ax;
+import com.duelsenjoyer.client.module.render.XRay;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.FluidRenderer;
 import net.minecraft.client.renderer.block.FluidRenderer.Output;
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class XRayFluidMixin {
    @Inject(method = "tesselate", at = @At("HEAD"), cancellable = true)
    private void duelsenjoyer$xrayFluid(BlockAndTintGetter var1, BlockPos var2, Output var3, BlockState var4, FluidState var5, CallbackInfo var6) {
-      if (C_ax.a(var4, var5)) {
+      if (XRay.a(var4, var5)) {
          var6.cancel();
       }
    }

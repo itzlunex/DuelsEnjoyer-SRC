@@ -1,9 +1,9 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.a.C_d;
-import com.duelsenjoyer.client.a.C_o;
-import com.duelsenjoyer.client.g.C_ag;
-import com.duelsenjoyer.client.g.C_ah;
+import com.duelsenjoyer.client.event.EventBus;
+import com.duelsenjoyer.client.event.TickEvent;
+import com.duelsenjoyer.client.util.RotationUtil;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.ClientInput;
 import net.minecraft.client.player.LocalPlayer;
@@ -30,10 +30,10 @@ public abstract class RotationPlayerMixin {
    private void duelsenjoyer$rotTickStart(CallbackInfo var1) {
       if (this.duelsenjoyer$isLocal()) {
          try {
-            C_d.c(C_o.I_b.f_a);
-            C_ag.j();
+            EventBus.c(TickEvent.I_b.f_a);
+            RotationUtil.j();
          } catch (Throwable var3) {
-            C_ah.a("Rotations.onTickStart", var3);
+            ErrorLogUtil.a("Rotations.onTickStart", var3);
          }
       }
    }
@@ -42,9 +42,9 @@ public abstract class RotationPlayerMixin {
    private void duelsenjoyer$rotTickEnd(CallbackInfo var1) {
       if (this.duelsenjoyer$isLocal()) {
          try {
-            C_ag.m();
+            RotationUtil.m();
          } catch (Throwable var3) {
-            C_ah.a("Rotations.onTickEnd", var3);
+            ErrorLogUtil.a("Rotations.onTickEnd", var3);
          }
       }
    }
@@ -53,9 +53,9 @@ public abstract class RotationPlayerMixin {
    private void duelsenjoyer$rotPreMovement(CallbackInfo var1) {
       if (this.duelsenjoyer$isLocal()) {
          try {
-            C_ag.k();
+            RotationUtil.k();
          } catch (Throwable var3) {
-            C_ah.a("Rotations.onPreMovement", var3);
+            ErrorLogUtil.a("Rotations.onPreMovement", var3);
          }
       }
    }
@@ -64,9 +64,9 @@ public abstract class RotationPlayerMixin {
    private void duelsenjoyer$rotPostMovement(CallbackInfo var1) {
       if (this.duelsenjoyer$isLocal()) {
          try {
-            C_ag.l();
+            RotationUtil.l();
          } catch (Throwable var3) {
-            C_ah.a("Rotations.onPostMovement", var3);
+            ErrorLogUtil.a("Rotations.onPostMovement", var3);
          }
       }
    }
@@ -75,9 +75,9 @@ public abstract class RotationPlayerMixin {
    private void duelsenjoyer$rotChangesSent(CallbackInfo var1) {
       if (this.duelsenjoyer$isLocal()) {
          try {
-            C_ag.n();
+            RotationUtil.n();
          } catch (Throwable var3) {
-            C_ah.a("Rotations.onChangesSent", var3);
+            ErrorLogUtil.a("Rotations.onChangesSent", var3);
          }
       }
    }
@@ -88,7 +88,7 @@ public abstract class RotationPlayerMixin {
       index = 0
    )
    private float duelsenjoyer$vehicleYaw(float var1) {
-      return this.duelsenjoyer$isLocal() ? C_ag.b(var1) : var1;
+      return this.duelsenjoyer$isLocal() ? RotationUtil.b(var1) : var1;
    }
 
    @ModifyArg(
@@ -97,16 +97,16 @@ public abstract class RotationPlayerMixin {
       index = 1
    )
    private float duelsenjoyer$vehiclePitch(float var1) {
-      return this.duelsenjoyer$isLocal() ? C_ag.c(var1) : var1;
+      return this.duelsenjoyer$isLocal() ? RotationUtil.c(var1) : var1;
    }
 
    @Inject(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/ClientInput;tick()V", shift = Shift.AFTER))
    private void duelsenjoyer$moveFix(CallbackInfo var1) {
       if (this.duelsenjoyer$isLocal()) {
          try {
-            C_ag.a(this.input);
+            RotationUtil.a(this.input);
          } catch (Throwable var3) {
-            C_ah.a("Rotations.applyMoveFix", var3);
+            ErrorLogUtil.a("Rotations.applyMoveFix", var3);
          }
       }
    }

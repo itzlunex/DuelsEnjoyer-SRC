@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.d.C_h;
+import com.duelsenjoyer.client.module.movement.RubberBand;
 import net.minecraft.client.Camera;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,7 +19,7 @@ public abstract class RubberBandCameraMixin {
 
    @Inject(method = "alignWithEntity(F)V", at = @At("TAIL"))
    private void duelsenjoyer$rbSmooth(float var1, CallbackInfo var2) {
-      Vec3 var3 = C_h.c();
+      Vec3 var3 = RubberBand.c();
       if (var3 != null) {
          this.setPosition(this.position().add(var3));
       }

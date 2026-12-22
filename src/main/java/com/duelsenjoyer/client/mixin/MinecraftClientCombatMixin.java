@@ -1,8 +1,8 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.a.C_ag;
-import com.duelsenjoyer.client.d.a.C_ak;
-import com.duelsenjoyer.client.g.C_ah;
+import com.duelsenjoyer.client.module.combat.SilentAim;
+import com.duelsenjoyer.client.module.combat.CrystalHelper;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.HitResult;
@@ -30,17 +30,17 @@ public abstract class MinecraftClientCombatMixin {
    private void duelsenjoyer$redirectAttack(CallbackInfoReturnable<Boolean> var1) {
       this.duelsenjoyer$swapped = false;
 
-      C_ag.I_d var2;
+      SilentAim.I_d var2;
       try {
-         var2 = C_ag.a(this.hitResult);
+         var2 = SilentAim.a(this.hitResult);
       } catch (Throwable var4) {
-         C_ah.a("SilentAim.redirect", var4);
+         ErrorLogUtil.a("SilentAim.redirect", var4);
          return;
       }
 
       if (var2 != null) {
          if (var2.b()) {
-            C_ak.a(false);
+            CrystalHelper.a(false);
             var1.setReturnValue(false);
          } else if (var2.a() != null) {
             this.duelsenjoyer$savedTarget = this.hitResult;

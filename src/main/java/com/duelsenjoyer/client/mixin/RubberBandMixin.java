@@ -1,7 +1,7 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.d.C_h;
-import com.duelsenjoyer.client.g.C_ah;
+import com.duelsenjoyer.client.module.movement.RubberBand;
+import com.duelsenjoyer.client.util.ErrorLogUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
@@ -16,9 +16,9 @@ public abstract class RubberBandMixin {
    private void duelsenjoyer$rbBefore(ClientboundPlayerPositionPacket var1, CallbackInfo var2) {
       if (Minecraft.getInstance().isSameThread()) {
          try {
-            C_h.a();
+            RubberBand.a();
          } catch (Throwable var4) {
-            C_ah.a("RubberBand.beforeTeleport", var4);
+            ErrorLogUtil.a("RubberBand.beforeTeleport", var4);
          }
       }
    }
@@ -27,9 +27,9 @@ public abstract class RubberBandMixin {
    private void duelsenjoyer$rbAfter(ClientboundPlayerPositionPacket var1, CallbackInfo var2) {
       if (Minecraft.getInstance().isSameThread()) {
          try {
-            C_h.b();
+            RubberBand.b();
          } catch (Throwable var4) {
-            C_ah.a("RubberBand.afterTeleport", var4);
+            ErrorLogUtil.a("RubberBand.afterTeleport", var4);
          }
       }
    }

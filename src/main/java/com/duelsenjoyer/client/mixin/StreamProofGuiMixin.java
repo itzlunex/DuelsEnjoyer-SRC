@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.g.o.C_b;
+import com.duelsenjoyer.client.util.streamproof.StreamProofB;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.platform.Window;
@@ -20,7 +20,7 @@ public abstract class StreamProofGuiMixin {
       )
    )
    private void duelsenjoyer$streamProofScreen(Screen var1, GuiGraphicsExtractor var2, int var3, int var4, float var5, Operation<Void> var6) {
-      if (!C_b.a(var1, var3, var4, var5)) {
+      if (!StreamProofB.a(var1, var3, var4, var5)) {
          var6.call(new Object[]{var1, var2, var3, var4, var5});
       }
    }
@@ -30,6 +30,6 @@ public abstract class StreamProofGuiMixin {
       at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;applyCursor(Lcom/mojang/blaze3d/platform/Window;)V")
    )
    private void duelsenjoyer$streamProofCursor(GuiGraphicsExtractor var1, Window var2, Operation<Void> var3) {
-      var3.call(new Object[]{C_b.a(var1), var2});
+      var3.call(new Object[]{StreamProofB.a(var1), var2});
    }
 }

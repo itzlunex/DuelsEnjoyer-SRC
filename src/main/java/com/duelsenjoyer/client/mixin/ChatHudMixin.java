@@ -1,7 +1,7 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.a.C_d;
-import com.duelsenjoyer.client.a.C_l;
+import com.duelsenjoyer.client.event.EventBus;
+import com.duelsenjoyer.client.event.ActionEvent;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.multiplayer.chat.GuiMessageSource;
 import net.minecraft.client.multiplayer.chat.GuiMessageTag;
@@ -20,7 +20,7 @@ public abstract class ChatHudMixin {
       cancellable = true
    )
    private void ismet$onAddMessage(Component var1, MessageSignature var2, GuiMessageSource var3, GuiMessageTag var4, CallbackInfo var5) {
-      if (C_d.c(new C_l(var1)).b()) {
+      if (EventBus.c(new ActionEvent(var1)).b()) {
          var5.cancel();
       }
    }

@@ -1,8 +1,8 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_ab;
-import com.duelsenjoyer.client.d.f.C_av;
-import com.duelsenjoyer.client.d.f.C_i;
+import com.duelsenjoyer.client.module.render.Optimization;
+import com.duelsenjoyer.client.module.render.StreamerMode;
+import com.duelsenjoyer.client.module.render.Crosshair;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -21,7 +21,7 @@ public abstract class InGameHudMixin {
       cancellable = true
    )
    private void ismet$overlay(GuiGraphicsExtractor var1, Identifier var2, float var3, CallbackInfo var4) {
-      if (C_ab.a(var0 -> var0.f_p)) {
+      if (Optimization.a(var0 -> var0.f_p)) {
          var4.cancel();
       }
    }
@@ -32,28 +32,28 @@ public abstract class InGameHudMixin {
       cancellable = true
    )
    private void ismet$vignette(GuiGraphicsExtractor var1, Entity var2, CallbackInfo var3) {
-      if (C_ab.a(var0 -> var0.f_t)) {
+      if (Optimization.a(var0 -> var0.f_t)) {
          var3.cancel();
       }
    }
 
    @Inject(method = "extractPortalOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;F)V", at = @At("HEAD"), cancellable = true)
    private void ismet$portal(GuiGraphicsExtractor var1, float var2, CallbackInfo var3) {
-      if (C_ab.a(var0 -> var0.f_q)) {
+      if (Optimization.a(var0 -> var0.f_q)) {
          var3.cancel();
       }
    }
 
    @Inject(method = "extractConfusionOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;F)V", at = @At("HEAD"), cancellable = true)
    private void ismet$nausea(GuiGraphicsExtractor var1, float var2, CallbackInfo var3) {
-      if (C_ab.a(var0 -> var0.f_r)) {
+      if (Optimization.a(var0 -> var0.f_r)) {
          var3.cancel();
       }
    }
 
    @Inject(method = "extractSpyglassOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;F)V", at = @At("HEAD"), cancellable = true)
    private void ismet$spyglass(GuiGraphicsExtractor var1, float var2, CallbackInfo var3) {
-      if (C_ab.a(var0 -> var0.f_s)) {
+      if (Optimization.a(var0 -> var0.f_s)) {
          var3.cancel();
       }
    }
@@ -64,7 +64,7 @@ public abstract class InGameHudMixin {
       cancellable = true
    )
    private void ismet$bossBar(GuiGraphicsExtractor var1, DeltaTracker var2, CallbackInfo var3) {
-      if (C_ab.a(var0 -> var0.f_w)) {
+      if (Optimization.a(var0 -> var0.f_w)) {
          var3.cancel();
       }
    }
@@ -75,7 +75,7 @@ public abstract class InGameHudMixin {
       cancellable = true
    )
    private void ismet$scoreboard(GuiGraphicsExtractor var1, DeltaTracker var2, CallbackInfo var3) {
-      if (C_ab.a(var0 -> var0.f_x) || C_av.c()) {
+      if (Optimization.a(var0 -> var0.f_x) || StreamerMode.c()) {
          var3.cancel();
       }
    }
@@ -86,7 +86,7 @@ public abstract class InGameHudMixin {
       cancellable = true
    )
    private void ismet$crosshair(GuiGraphicsExtractor var1, DeltaTracker var2, CallbackInfo var3) {
-      if (C_i.a()) {
+      if (Crosshair.a()) {
          var3.cancel();
       }
    }

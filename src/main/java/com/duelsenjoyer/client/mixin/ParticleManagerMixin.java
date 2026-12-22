@@ -1,6 +1,6 @@
 package com.duelsenjoyer.client.mixin;
 
-import com.duelsenjoyer.client.d.f.C_ab;
+import com.duelsenjoyer.client.module.render.Optimization;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.core.particles.ParticleOptions;
@@ -22,7 +22,7 @@ public abstract class ParticleManagerMixin {
       ParticleOptions var1, double var2, double var4, double var6, double var8, double var10, double var12, CallbackInfoReturnable<Particle> var14
    ) {
       ParticleType var15 = var1.getType();
-      if ((var15 == ParticleTypes.EXPLOSION || var15 == ParticleTypes.EXPLOSION_EMITTER) && C_ab.a(var0 -> var0.f_z)) {
+      if ((var15 == ParticleTypes.EXPLOSION || var15 == ParticleTypes.EXPLOSION_EMITTER) && Optimization.a(var0 -> var0.f_z)) {
          var14.setReturnValue(null);
       }
    }
