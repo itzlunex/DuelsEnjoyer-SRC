@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "duelsenjoyer:font/badge.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [
+        ""
+      ]
+    }
+  ]
+}

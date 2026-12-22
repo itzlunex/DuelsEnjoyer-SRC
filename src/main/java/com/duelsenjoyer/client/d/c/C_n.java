@@ -1,0 +1,97 @@
+package com.duelsenjoyer.client.d.c;
+
+import java.lang.reflect.Field;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.LevelLoadTracker;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
+
+public final class C_n extends com.duelsenjoyer.client.d.C_b {
+   private static C_n f_m;
+   private static Field f_n;
+   private final com.duelsenjoyer.client.e.C_o<Boolean> f_o = this.f_f
+      .a()
+      .a(
+         new com.duelsenjoyer.client.e.C_c.I_a()
+            .b("skip-chunk-wait")
+            .c("Skip Chunk Wait")
+            .d(
+               "Does not wait until the chunk you stand in is built: the screen closes as soon as the chunks around you have arrived. Off = only the extra close delay is skipped."
+            )
+            .a(true)
+            .a()
+      );
+   private static Object f_p;
+   private static long f_q;
+
+   public C_n() {
+      super(
+         com.duelsenjoyer.client.d.C_a.f_g,
+         "no-loading-screen",
+         "No Loading Screen",
+         "Skips the loading screen on join, respawn and dimension change as far as possible, so you are in the world as fast as possible."
+      );
+      f_m = this;
+   }
+
+   public static boolean a(LevelLoadTracker var0) {
+      C_n var1 = f_m;
+      if (var1 != null && var1.i()) {
+         Object var2;
+         try {
+            Field var3 = f_n;
+            if (var3 == null) {
+               var3 = LevelLoadTracker.class.getDeclaredField("clientState");
+               var3.setAccessible(true);
+               f_n = var3;
+            }
+
+            var2 = var3.get(var0);
+         } catch (ReflectiveOperationException var4) {
+            return false;
+         }
+
+         if (var2 == null) {
+            return false;
+         }
+
+         String var5 = var2.getClass().getSimpleName();
+         return var5.equals("ClientLevelReady") || var1.f_o.get() && var5.equals("WaitingForPlayerChunk") && a();
+      } else {
+         return false;
+      }
+   }
+
+   public static boolean a(Object var0) {
+      if (a()) {
+         return false;
+      }
+
+      long var1 = System.nanoTime();
+      if (f_p != var0) {
+         f_p = var0;
+         f_q = var1;
+      }
+
+      return var1 - f_q < 5000000000L;
+   }
+
+   private static boolean a() {
+      Minecraft var0 = Minecraft.getInstance();
+      if (var0.player != null && var0.level != null) {
+         int var1 = var0.player.getBlockX() >> 4;
+         int var2 = var0.player.getBlockZ() >> 4;
+
+         for (int var3 = var1 - 1; var3 <= var1 + 1; var3++) {
+            for (int var4 = var2 - 1; var4 <= var2 + 1; var4++) {
+               if (var0.level.getChunkSource().getChunk(var3, var4, ChunkStatus.FULL, false) == null) {
+                  return false;
+               }
+            }
+         }
+
+         return true;
+      } else {
+         return false;
+      }
+   }
+}

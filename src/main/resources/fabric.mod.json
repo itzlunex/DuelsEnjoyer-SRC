@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "duelsenjoyer",
+  "version": "1.5.4",
+  "name": "DuelsEnjoyer Client",
+  "description": "DuelsEnjoyer Client v26.3 - anarchy combat client for 6b6t.",
+  "authors": [
+    "Izmit"
+  ],
+  "icon": "assets/duelsenjoyer/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.duelsenjoyer.client.DuelsenjoyerClient"
+    ]
+  },
+  "mixins": [
+    "duelsenjoyer.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "java": ">=25",
+    "minecraft": "~26.3",
+    "fabric-api": "*"
+  }
+}

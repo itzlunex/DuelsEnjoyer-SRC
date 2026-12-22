@@ -1,0 +1,1 @@
+{"providers":[{"type":"ttf","file":"duelsenjoyer:uibold.ttf","size":8.5,"oversample":3.375,"shift":[0,0.5926],"skip":""},{"type":"reference","id":"minecraft:include/default"},{"type":"reference","id":"minecraft:include/unifont"}]}

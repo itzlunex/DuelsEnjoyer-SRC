@@ -1,0 +1,91 @@
+plugins {
+    id 'java'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://maven.fabricmc.net/' }
+    maven { url 'https://libraries.minecraft.net/' }
+}
+
+def modrinthMeta = file("${System.getenv('APPDATA')}/ModrinthApp/meta")
+def mcJar = file("${modrinthMeta}/versions/26.3-0.20.1/26.3-0.20.1.jar")
+def mcLibs = fileTree(dir: "${modrinthMeta}/libraries", include: '**/*.jar', exclude: [
+    '**/authlib-*.jar',
+    '**/asm-all-*.jar', '**/asm-5.*.jar', '**/asm-7.*.jar', '**/asm-8.*.jar',
+    '**/org/lwjgl/**/3.3.*/*.jar', '**/org/lwjgl/**/3.4.1/*.jar',
+    '**/org/lwjgl/lwjgl/lwjgl/*.jar', '**/org/lwjgl/lwjgl/lwjgl_util/*.jar'
+])
+def modrinthMods = fileTree(dir: "${System.getenv('APPDATA')}/ModrinthApp/profiles/hantaradidi/mods", include: '*.jar', exclude: 'DuelsEnjoyer*.jar')
+
+dependencies {
+    compileOnly files(mcJar)
+    compileOnly files("${modrinthMeta}/libraries/com/mojang/authlib/10.0.77/authlib-10.0.77.jar")
+    compileOnly mcLibs
+    compileOnly modrinthMods
+    compileOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    compileOnly "io.github.llamalad7:mixinextras-fabric:0.5.5"
+    compileOnly "org.jetbrains:annotations:24.1.0"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.compilerArgs += ['-proc:none', '-Xmaxerrs', '100000', '-nowarn']
+    it.options.encoding = 'UTF-8'
+    options.compilerArgs << '-XDignore.symbol.file'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.withType(Jar).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'fabric'
+    description = 'Runs the Minecraft client with DuelsEnjoyer'
+    dependsOn tasks.named('jar')
+    def gameDir = file("${projectDir}/run")
+    def modsDir = file("${projectDir}/run/mods")
+    def versionJson = new groovy.json.JsonSlurper().parse(file("${modrinthMeta}/versions/26.3-0.20.1/26.3-0.20.1.json"))
+    def exactLibs = versionJson.libraries.collect { lib ->
+        if (lib.downloads?.artifact?.path) {
+            return file("${modrinthMeta}/libraries/${lib.downloads.artifact.path}")
+        }
+        def parts = lib.name.split(':')
+        def groupPath = parts[0].replace('.', '/')
+        def name = parts[1]
+        def ver = parts[2]
+        return file("${modrinthMeta}/libraries/${groupPath}/${name}/${ver}/${name}-${ver}.jar")
+    }.findAll { it.exists() }
+    doFirst {
+        gameDir.mkdirs()
+        modsDir.mkdirs()
+        copy {
+            from tasks.named('jar').get().archiveFile
+            from "${System.getenv('APPDATA')}/ModrinthApp/profiles/hantaradidi/mods/fabric-api-0.170.0+26.3.jar"
+            into modsDir
+        }
+    }
+    workingDir = gameDir
+    mainClass = 'net.fabricmc.loader.impl.launch.knot.KnotClient'
+    classpath = files(mcJar, exactLibs)
+    jvmArgs "--enable-native-access=ALL-UNNAMED",
+            "--add-exports=java.base/jdk.internal.misc=ALL-UNNAMED",
+            "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
+            "-Djava.library.path=${modrinthMeta}/natives/26.3-0.20.1",
+            "-DFabricMcEmu=net.minecraft.client.main.Main",
+            "-Dfabric.gameJarPath=${mcJar.absolutePath}"
+    args '--version', '26.3', '--gameDir', gameDir.absolutePath, '--assetsDir', "${modrinthMeta}/assets", '--assetIndex', '34'
+}

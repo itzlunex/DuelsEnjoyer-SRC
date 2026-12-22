@@ -1,0 +1,321 @@
+package com.duelsenjoyer.client.d.f;
+
+import com.mojang.blaze3d.platform.NativeImage;
+import java.util.Locale;
+import java.util.UUID;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.core.ClientAsset.ResourceTexture;
+import net.minecraft.core.ClientAsset.Texture;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.PlayerModelType;
+import net.minecraft.world.entity.player.PlayerSkin;
+
+public final class C_aj extends com.duelsenjoyer.client.d.C_b {
+   public static final Identifier f_m = Identifier.fromNamespaceAndPath("duelsenjoyer", "skin/protect");
+   private static final Texture f_n = new ResourceTexture(f_m, f_m);
+   private static final Texture f_o = new ResourceTexture(Identifier.withDefaultNamespace("entity/player/wide/steve"));
+   private static final Texture f_p = new ResourceTexture(Identifier.withDefaultNamespace("entity/player/slim/steve"));
+   private static C_aj f_q;
+   private final com.duelsenjoyer.client.e.C_o<C_aj.I_a> f_r;
+   private final com.duelsenjoyer.client.e.C_o<C_aj.I_b> f_s;
+   private com.duelsenjoyer.client.e.C_o<Boolean> f_t;
+   private final com.duelsenjoyer.client.e.C_o<String> f_u;
+   private com.duelsenjoyer.client.e.C_o<Boolean> f_v;
+   private static int[] f_w;
+   private static boolean f_x;
+   private static int f_y;
+   private static int f_z;
+   private static DynamicTexture f_A;
+   private static NativeImage f_B;
+   private static String f_C;
+   private static String f_D;
+   private static long f_E;
+   private PlayerSkin f_F;
+   private PlayerSkin f_G;
+   private int f_H = -1;
+
+   public C_aj() {
+      super(
+         com.duelsenjoyer.client.d.C_a.f_e,
+         "skin-protect",
+         "Skin Protect",
+         "Hides your real skin: you see Steve, a built-in DuelsEnjoyer skin, a PNG of your choice or another player's skin instead (hand, third person, tab list, inventory). Purely local: other players still see your real skin."
+      );
+      f_q = this;
+      com.duelsenjoyer.client.e.C_q var1 = this.f_f.a();
+      this.f_r = var1.a(
+         ((com.duelsenjoyer.client.e.C_h.I_a)((com.duelsenjoyer.client.e.C_h.I_a)((com.duelsenjoyer.client.e.C_h.I_a)((com.duelsenjoyer.client.e.C_h.I_a)((com.duelsenjoyer.client.e.C_h.I_a)new com.duelsenjoyer.client.e.C_h.I_a()
+                           .b("mode"))
+                        .c("Skin"))
+                     .d("Steve = the default skin. Custom = built-in DuelsEnjoyer skin. File = a PNG you upload. Name = the skin of a Minecraft account."))
+                  .a(C_aj.I_a.Steve))
+               .a(var1x -> this.b()))
+            .a()
+      );
+      this.f_s = var1.a(
+         ((com.duelsenjoyer.client.e.C_h.I_a)((com.duelsenjoyer.client.e.C_h.I_a)((com.duelsenjoyer.client.e.C_h.I_a)((com.duelsenjoyer.client.e.C_h.I_a)((com.duelsenjoyer.client.e.C_h.I_a)new com.duelsenjoyer.client.e.C_h.I_a()
+                           .b("model"))
+                        .c("Arm model"))
+                     .d("Wide (Steve, 4 px arms) or Slim (Alex, 3 px arms). Auto = Wide, for Name the account's own model."))
+                  .a(C_aj.I_b.Auto))
+               .a(var1x -> this.b()))
+            .a()
+      );
+      this.f_t = var1.a(
+         new com.duelsenjoyer.client.e.C_c.I_a()
+            .b("choose-file")
+            .c("Choose PNG…")
+            .d("Pick a skin PNG (64x64 or 64x32). It is copied to duelsenjoyer/skins/file.png.")
+            .a(false)
+            .a(() -> this.f_r.get() == C_aj.I_a.File)
+            .a(var1x -> {
+               if (var1x) {
+                  this.f_a.execute(() -> {
+                     this.f_t.e(false);
+                     this.e();
+                  });
+               }
+            })
+            .a()
+      );
+      this.f_u = var1.a(
+         new com.duelsenjoyer.client.e.C_t.I_a()
+            .b("player-name")
+            .c("Player name")
+            .d("Minecraft name whose skin you want to wear (downloaded from Mojang, cached in duelsenjoyer/skins/name/).")
+            .a("")
+            .a(() -> this.f_r.get() == C_aj.I_a.Name)
+            .a(var1x -> {
+               f_E = System.currentTimeMillis();
+               this.b();
+            })
+            .c()
+      );
+      this.f_v = var1.a(
+         new com.duelsenjoyer.client.e.C_c.I_a()
+            .b("refresh-skin")
+            .c("Download again")
+            .d("Fetches the skin of this name again (after the player changed it).")
+            .a(false)
+            .a(() -> this.f_r.get() == C_aj.I_a.Name)
+            .a(var1x -> {
+               if (var1x) {
+                  this.f_a.execute(() -> {
+                     this.f_v.e(false);
+                     this.a(true);
+                  });
+               }
+            })
+            .a()
+      );
+      this.f_j = false;
+   }
+
+   public static C_aj a() {
+      return f_q;
+   }
+
+   private void b() {
+      f_C = null;
+      f_D = null;
+      this.f_G = null;
+   }
+
+   private String c() {
+      return switch ((C_aj.I_a)this.f_r.get()) {
+         case Steve -> "steve";
+         case Custom -> "custom:" + (this.f_s.get() == C_aj.I_b.Slim ? "slim" : "wide");
+         case File -> "file";
+         case Name -> "name:" + this.f_u.get().trim().toLowerCase(Locale.ROOT);
+      };
+   }
+
+   private void d() {
+      String var1 = this.c();
+      if (!var1.equals(f_C) && !var1.equals(f_D) && !var1.equals("steve")) {
+         switch ((C_aj.I_a)this.f_r.get()) {
+            case Custom:
+               a(var1, com.duelsenjoyer.client.g.n.C_a.a(this.f_s.get() == C_aj.I_b.Slim), false);
+               break;
+            case File:
+               f_D = var1;
+               com.duelsenjoyer.client.g.n.C_b.a(var2 -> {
+                  if (var1.equals(f_D)) {
+                     f_D = null;
+                     if (var2.a() != null) {
+                        a(var1, var2.a(), false);
+                     } else {
+                        f_C = var1;
+                        f_w = null;
+                        if (var2.c() != null) {
+                           this.a(var2.c());
+                        }
+                     }
+                  }
+               });
+               break;
+            case Name:
+               if (System.currentTimeMillis() - f_E > 900L) {
+                  this.a(false);
+               }
+         }
+      }
+   }
+
+   private void a(boolean var1) {
+      String var2 = this.f_u.get().trim();
+      String var3 = "name:" + var2.toLowerCase(Locale.ROOT);
+      if (!com.duelsenjoyer.client.g.n.C_b.a(var2)) {
+         f_C = var3;
+         f_w = null;
+         if (!var2.isEmpty()) {
+            this.a(com.duelsenjoyer.client.C_e.a("That is not a valid Minecraft name."));
+         }
+      } else {
+         f_D = var3;
+         com.duelsenjoyer.client.g.n.C_b.a(var2, var1, var4 -> {
+            if (var3.equals(f_D)) {
+               f_D = null;
+               if (var4.a() != null) {
+                  a(var3, var4.a(), var4.b());
+                  if (var1) {
+                     this.a(com.duelsenjoyer.client.C_e.a("Skin of %s downloaded.", var2));
+                  }
+               } else {
+                  f_C = var3;
+                  f_w = null;
+                  this.a(var4.c());
+               }
+            }
+         });
+      }
+   }
+
+   private void e() {
+      com.duelsenjoyer.client.g.n.C_b.b(var1 -> {
+         if (var1.a() != null) {
+            if (this.f_r.get() == C_aj.I_a.File) {
+               a("file", var1.a(), false);
+            }
+
+            this.a(com.duelsenjoyer.client.C_e.a("Skin loaded."));
+         } else if (var1.c() != null) {
+            this.a(var1.c());
+         }
+      });
+   }
+
+   private static void a(String var0, int[] var1, boolean var2) {
+      f_w = var1;
+      f_x = var2;
+      f_C = var0;
+      f_y++;
+      if (f_q != null) {
+         f_q.f_G = null;
+      }
+   }
+
+   private void a(String var1) {
+      if (var1 != null) {
+         com.duelsenjoyer.client.d.c.C_v.a(com.duelsenjoyer.client.C_e.a(this.f_d), var1, com.duelsenjoyer.client.f.C_a.k());
+      }
+   }
+
+   private static void t() {
+      if (f_w != null && (f_z != f_y || f_A == null)) {
+         try {
+            if (f_A == null) {
+               f_B = new NativeImage(64, 64, false);
+               f_A = new DynamicTexture(() -> "duelsenjoyer skin protect", f_B);
+               Minecraft.getInstance().getTextureManager().register(f_m, f_A);
+            }
+
+            for (int var0 = 0; var0 < 64; var0++) {
+               for (int var1 = 0; var1 < 64; var1++) {
+                  f_B.setPixel(var1, var0, f_w[var0 * 64 + var1]);
+               }
+            }
+
+            f_A.upload();
+            f_z = f_y;
+         } catch (Throwable var2) {
+            f_A = null;
+            f_B = null;
+         }
+      }
+   }
+
+   @Override
+   public void g() {
+      this.b();
+      this.d();
+      t();
+   }
+
+   @com.duelsenjoyer.client.a.C_e
+   private void a(com.duelsenjoyer.client.a.C_o.I_c var1) {
+      this.d();
+      t();
+   }
+
+   private static UUID u() {
+      Minecraft var0 = Minecraft.getInstance();
+      if (var0.player != null) {
+         return var0.player.getUUID();
+      } else {
+         return var0.getUser() == null ? null : var0.getUser().getProfileId();
+      }
+   }
+
+   public static PlayerSkin a(UUID var0, PlayerSkin var1) {
+      C_aj var2 = f_q;
+      return var2 != null && var2.i() && var1 != null && var0 != null && var0.equals(u()) ? var2.a(var1) : var1;
+   }
+
+   public static PlayerSkin a(Object var0, PlayerSkin var1) {
+      C_aj var2 = f_q;
+      return var2 != null && var2.i() && var1 != null && var0 == Minecraft.getInstance().player ? var2.a(var1) : var1;
+   }
+
+   private PlayerSkin a(PlayerSkin var1) {
+      if (var1 == this.f_G) {
+         return var1;
+      }
+
+      Minecraft var2 = Minecraft.getInstance();
+      if (var2.isSameThread()) {
+         t();
+      }
+
+      boolean var3 = this.f_r.get() != C_aj.I_a.Steve && f_w != null && f_A != null && f_z == f_y && this.c().equals(f_C);
+
+      boolean var4 = switch ((C_aj.I_b)this.f_s.get()) {
+         case Auto -> var3 && f_x;
+         case Wide -> false;
+         case Slim -> true;
+      };
+      int var5 = (var3 ? 1 : 0) | (var4 ? 2 : 0) | f_y << 2;
+      if (var1 != this.f_F || var5 != this.f_H || this.f_G == null) {
+         Texture var6 = var3 ? f_n : (var4 ? f_p : f_o);
+         this.f_G = new PlayerSkin(var6, var1.cape(), var1.elytra(), var4 ? PlayerModelType.SLIM : PlayerModelType.WIDE, var1.secure());
+         this.f_F = var1;
+         this.f_H = var5;
+      }
+
+      return this.f_G;
+   }
+
+   public enum I_a {
+      Steve,
+      Custom,
+      File,
+      Name;
+   }
+
+   public enum I_b {
+      Auto,
+      Wide,
+      Slim;
+   }
+}

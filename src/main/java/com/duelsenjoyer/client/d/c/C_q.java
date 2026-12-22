@@ -1,0 +1,394 @@
+package com.duelsenjoyer.client.d.c;
+
+import com.duelsenjoyer.client.g.C_ae;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix3x2fStack;
+
+public final class C_q extends com.duelsenjoyer.client.d.C_b {
+   static final byte f_m = 35;
+   static final byte f_n = 3;
+   private static C_q f_o;
+   private final com.duelsenjoyer.client.e.C_q f_p = this.f_f.a();
+   private final com.duelsenjoyer.client.e.C_o<Boolean> f_q = this.f_p
+      .a(new com.duelsenjoyer.client.e.C_c.I_a().b("announce-pops").d("Chat line every time someone pops a totem.").a(true).a());
+   private final com.duelsenjoyer.client.e.C_o<Boolean> f_r = this.f_p
+      .a(new com.duelsenjoyer.client.e.C_c.I_a().b("announce-deaths").d("Chat line when a player dies, with how many totems they popped.").a(true).a());
+   private final com.duelsenjoyer.client.e.C_o<Boolean> f_s = this.f_p
+      .a(new com.duelsenjoyer.client.e.C_c.I_a().b("count-self").d("Also counts your own pops.").a(true).a());
+   private final com.duelsenjoyer.client.e.C_o<Boolean> f_t = this.f_p
+      .a(new com.duelsenjoyer.client.e.C_c.I_a().b("ignore-friends").d("Does not report pops of your friends.").a(false).a());
+   private final com.duelsenjoyer.client.e.C_o<Boolean> f_u = this.f_p
+      .a(new com.duelsenjoyer.client.e.C_c.I_a().b("pop-sound").d("Soft sound when an enemy pops (menu sound pack).").a(false).a());
+   private final com.duelsenjoyer.client.e.C_q f_v = this.f_f.a("Badge");
+   private final com.duelsenjoyer.client.e.C_o<Boolean> f_w = this.f_v
+      .a(new com.duelsenjoyer.client.e.C_c.I_a().b("badge").d("A small totem counter floats next to every player who popped.").a(true).a());
+   private final com.duelsenjoyer.client.e.C_o<C_q.I_a> f_x = this.f_v
+      .a(
+         ((com.duelsenjoyer.client.e.C_h.I_a)((com.duelsenjoyer.client.e.C_h.I_a)((com.duelsenjoyer.client.e.C_h.I_a)((com.duelsenjoyer.client.e.C_h.I_a)new com.duelsenjoyer.client.e.C_h.I_a()
+                        .b("anchor"))
+                     .d("Where the counter sits around the player. Offsets below move it further (blocks, relative to your view)."))
+                  .a(C_q.I_a.Right))
+               .a(() -> this.f_w.get()))
+            .a()
+      );
+   private final com.duelsenjoyer.client.e.C_o<Double> f_y = this.f_v
+      .a(
+         new com.duelsenjoyer.client.e.C_e.I_a()
+            .b("offset-x")
+            .d("Sideways offset in blocks (+ = to the right on your screen).")
+            .a(Double.valueOf(0.0))
+            .a(-3.0, 3.0)
+            .b(-2.0, 2.0)
+            .a(2)
+            .a(() -> this.f_w.get())
+            .c()
+      );
+   private final com.duelsenjoyer.client.e.C_o<Double> f_z = this.f_v
+      .a(
+         new com.duelsenjoyer.client.e.C_e.I_a()
+            .b("offset-y")
+            .d("Height offset in blocks.")
+            .a(Double.valueOf(0.0))
+            .a(-3.0, 3.0)
+            .b(-2.0, 2.0)
+            .a(2)
+            .a(() -> this.f_w.get())
+            .c()
+      );
+   private final com.duelsenjoyer.client.e.C_o<Double> f_A = this.f_v
+      .a(
+         new com.duelsenjoyer.client.e.C_e.I_a()
+            .b("offset-z")
+            .d("Depth offset in blocks (+ = towards you).")
+            .a(Double.valueOf(0.0))
+            .a(-3.0, 3.0)
+            .b(-2.0, 2.0)
+            .a(2)
+            .a(() -> this.f_w.get())
+            .c()
+      );
+   private final com.duelsenjoyer.client.e.C_o<Double> f_B = this.f_v
+      .a(
+         new com.duelsenjoyer.client.e.C_e.I_a()
+            .b("badge-scale")
+            .d("Size of the counter.")
+            .a(Double.valueOf(1.0))
+            .a(0.4, 2.5)
+            .b(0.5, 2.0)
+            .a(2)
+            .a(() -> this.f_w.get())
+            .c()
+      );
+   private final com.duelsenjoyer.client.e.C_o<Integer> f_C = this.f_v
+      .a(
+         new com.duelsenjoyer.client.e.C_i.I_a()
+            .b("badge-range")
+            .d("Players farther away get no counter.")
+            .a(Integer.valueOf(64))
+            .a(4, 256)
+            .b(8, 160)
+            .a(() -> this.f_w.get())
+            .a()
+      );
+   private final com.duelsenjoyer.client.e.C_o<Boolean> f_D = this.f_v
+      .a(new com.duelsenjoyer.client.e.C_c.I_a().b("badge-self").d("Also shows your own counter in third person.").a(false).a(() -> this.f_w.get()).a());
+   private static final Map<UUID, Integer> f_E = new HashMap<>();
+   private static ClientLevel f_F;
+   private static int f_G;
+   private static final Object f_H = new Object() {
+      @com.duelsenjoyer.client.a.C_e
+      private void a(com.duelsenjoyer.client.a.C_k.I_a var1) {
+         if (var1.f_a instanceof ClientboundEntityEventPacket var2 && (var2.getEventId() == 35 || var2.getEventId() == 3)) {
+            Minecraft.getInstance().execute(() -> C_q.a(var2));
+         }
+      }
+
+      @com.duelsenjoyer.client.a.C_e
+      private void a(com.duelsenjoyer.client.a.C_o.I_c var1) {
+         Minecraft var2 = Minecraft.getInstance();
+         if (var2.level != C_q.f_F) {
+            C_q.f_E.clear();
+            C_q.f_F = var2.level;
+         }
+
+         if (++C_q.f_G >= 20 && !C_q.f_E.isEmpty()) {
+            C_q.f_G = 0;
+            ClientPacketListener var3 = var2.getConnection();
+            ClientLevel var4 = var2.level;
+            if (var3 != null && var4 != null) {
+               C_q.f_E.keySet().removeIf(var2x -> var3.getPlayerInfo(var2x) == null && var4.getEntity(var2x) == null);
+            }
+         }
+      }
+   };
+   private final Map<UUID, C_q.I_b> f_I = new HashMap<>();
+   private long f_J;
+   private long f_K;
+   private static ItemStack f_L;
+
+   public C_q() {
+      super(
+         com.duelsenjoyer.client.d.C_a.f_g,
+         "pop-counter",
+         "Counts totem pops per player: a smooth counter floats next to them (place it anywhere around the player) and chat lines only you see."
+      );
+      this.f_j = false;
+      f_o = this;
+   }
+
+   public static int a(UUID var0) {
+      Integer var1 = f_E.get(var0);
+      return var1 == null ? 0 : var1;
+   }
+
+   private static void a(ClientboundEntityEventPacket var0) {
+      ClientLevel var1 = Minecraft.getInstance().level;
+      if (var1 != null) {
+         Entity var2 = var0.getEntity(var1);
+         if (var2 instanceof LivingEntity) {
+            UUID var3 = var2.getUUID();
+            int var4;
+            if (var0.getEventId() == 35) {
+               var4 = f_E.merge(var3, 1, Integer::sum);
+            } else {
+               Integer var5 = f_E.remove(var3);
+               var4 = var5 == null ? 0 : var5;
+            }
+
+            C_q var7 = f_o;
+            if (var7 != null && var7.i() && var2 instanceof Player var6) {
+               var7.a(var6, var0.getEventId(), var4);
+            }
+         }
+      }
+   }
+
+   private void a(Player var1, byte var2, int var3) {
+      boolean var4 = var1 == this.f_a.player;
+      if (!var4 || this.f_s.get()) {
+         String var5 = var1.getName().getString();
+         boolean var6 = !var4 && com.duelsenjoyer.client.g.C_o.a().a(var5);
+         if (!var6 || !this.f_t.get()) {
+            if (var2 == 35) {
+               if (this.f_q.get()) {
+                  String var7 = var4
+                     ? com.duelsenjoyer.client.C_e.a(var3 == 1 ? "You popped %d totem" : "You popped %d totems", var3)
+                     : com.duelsenjoyer.client.C_e.a(var3 == 1 ? "%s popped %d totem" : "%s popped %d totems", var5, var3);
+                  C_m.a(this.f_d, this.a(var7, var5, var4, var6));
+               }
+
+               if (this.f_u.get() && !var4 && !var6) {
+                  C_m.a("tab", 0.85F + 0.06F * Math.min(8, var3), 0.7F);
+               }
+            } else if (this.f_r.get() && var3 > 0) {
+               String var8 = var4
+                  ? com.duelsenjoyer.client.C_e.a(var3 == 1 ? "You died after popping %d totem" : "You died after popping %d totems", var3)
+                  : com.duelsenjoyer.client.C_e.a(var3 == 1 ? "%s died after popping %d totem" : "%s died after popping %d totems", var5, var3);
+               C_m.a(this.f_d, this.a(var8, var5, var4, var6));
+            }
+         }
+      }
+   }
+
+   private MutableComponent a(String var1, String var2, boolean var3, boolean var4) {
+      int var5 = var3 ? 16765517 : (var4 ? 6094730 : 16739179);
+      int var6 = var3 ? -1 : var1.indexOf(var2);
+      return var6 < 0
+         ? C_m.a(var1, 12566463)
+         : C_m.a(var1.substring(0, var6), 12566463).append(C_m.a(var2, var5)).append(C_m.a(var1.substring(var6 + var2.length()), 12566463));
+   }
+
+   @Override
+   public void h() {
+      this.f_I.clear();
+   }
+
+   @com.duelsenjoyer.client.a.C_e
+   private void a(com.duelsenjoyer.client.a.C_m var1) {
+      if (this.f_w.get() && this.f_a.level != null && this.f_a.player != null && !this.f_a.gui.hud.isHidden()) {
+         if (!f_E.isEmpty() || !this.f_I.isEmpty()) {
+            long var2 = System.nanoTime();
+            float var4 = this.f_K == 0L ? 0.016F : Math.min(0.1F, (float)(var2 - this.f_K) / 1.0E9F);
+            this.f_K = var2;
+            this.f_J++;
+            double var5 = (double)this.f_C.get().intValue() * this.f_C.get().intValue();
+            boolean var7 = this.f_a.options.getCameraType().isFirstPerson();
+            GuiGraphicsExtractor var8 = var1.f_a;
+            Camera var9 = this.f_a.gameRenderer.mainCamera();
+            double var10 = Math.toRadians(var9.yRot());
+            double var12 = -Math.cos(var10);
+            double var14 = -Math.sin(var10);
+
+            for (Player var17 : this.f_a.level.players()) {
+               int var18 = a(var17.getUUID());
+               C_q.I_b var19 = this.f_I.get(var17.getUUID());
+               if (var18 > 0 || var19 != null) {
+                  boolean var20 = var17 == this.f_a.player;
+                  boolean var21 = var18 > 0
+                     && var17.isAlive()
+                     && (!var20 || this.f_D.get() && !var7)
+                     && (var20 || this.f_a.player.distanceToSqr(var17) <= var5);
+                  if (var19 == null) {
+                     var19 = new C_q.I_b();
+                     var19.f_a = var18;
+                     var19.f_b = var18;
+                     var19.f_c = var2;
+                     this.f_I.put(var17.getUUID(), var19);
+                  } else if (var18 != var19.f_a) {
+                     var19.f_b = var19.f_a;
+                     var19.f_a = var18;
+                     var19.f_c = var2;
+                  }
+
+                  var19.f_e = this.f_J;
+                  var19.f_d = C_ae.a(var19.f_d, var21 ? 1.0F : 0.0F, var21 ? 10.0F : 8.0F, var4);
+                  if (!(var19.f_d < 0.01F) && (var19.f_a > 0 || var21)) {
+                     Vec3 var22 = var17.getPosition(var1.f_b);
+                     double var23 = var17.getBbHeight();
+                     double var25 = var17.getBbWidth();
+                     double var27;
+                     double var29;
+                     switch ((C_q.I_a)this.f_x.get()) {
+                        case Above:
+                           var27 = 0.0;
+                           var29 = var23 + 0.55;
+                           break;
+                        case Below:
+                           var27 = 0.0;
+                           var29 = -0.25;
+                           break;
+                        case Left:
+                           var27 = -(var25 * 0.5 + 0.45);
+                           var29 = var23 * 0.62;
+                           break;
+                        case Right:
+                           var27 = var25 * 0.5 + 0.45;
+                           var29 = var23 * 0.62;
+                           break;
+                        default:
+                           var27 = 0.0;
+                           var29 = var23 * 0.5;
+                     }
+
+                     var27 += this.f_y.get();
+                     var29 += this.f_z.get();
+                     Vec3 var31 = var9.position();
+                     double var32 = var31.x - var22.x;
+                     double var34 = var31.z - var22.z;
+                     double var36 = Math.max(1.0E-4, Math.hypot(var32, var34));
+                     double var38 = this.f_A.get();
+                     Vec3 var40 = new Vec3(var22.x + var12 * var27 + var32 / var36 * var38, var22.y + var29, var22.z + var14 * var27 + var34 / var36 * var38);
+                     double[] var41 = C_ae.a(var40);
+                     if (var41 != null) {
+                        float var42 = (float)var41[2];
+                        float var43 = this.f_B.get().floatValue() * Math.max(0.55F, Math.min(1.25F, (float)Math.sqrt(8.0 / Math.max(1.0, var42))));
+                        this.a(var8, var19, (float)var41[0], (float)var41[1], var43, var2, com.duelsenjoyer.client.g.C_o.a().b(var17));
+                     }
+                  }
+               }
+            }
+
+            if (this.f_J % 40L == 0L) {
+               this.f_I.values().removeIf(var1x -> this.f_J - var1x.f_e > 40L);
+            }
+         }
+      }
+   }
+
+   private void a(GuiGraphicsExtractor var1, C_q.I_b var2, float var3, float var4, float var5, long var6, boolean var8) {
+      float var9 = (float)(var6 - var2.f_c) / 1.0E9F;
+      float var10 = var9 < 0.45F ? 1.0F + 0.35F * (1.0F - C_ae.b(var9 / 0.45F)) : 1.0F;
+      float var11 = Math.max(0.0F, 1.0F - var9 / 0.9F);
+      float var12 = C_ae.c(Math.min(1.0F, var9 / 0.35F));
+      float var13 = var2.f_d;
+      short var14 = -15043;
+      int var15 = var8 && com.duelsenjoyer.client.g.C_o.c() ? com.duelsenjoyer.client.g.C_o.b() | 0xFF000000 : var14;
+      String var16 = "×" + var2.f_a;
+      String var17 = "×" + var2.f_b;
+      float var18 = Math.max(C_ae.a(var16), C_ae.a(var17));
+      float var19 = 10.0F;
+      float var20 = 4.0F + var19 + 3.0F + var18 + 6.0F;
+      float var21 = 13.0F;
+      Matrix3x2fStack var22 = var1.pose();
+      var22.pushMatrix();
+      var22.translate(var3, var4);
+      float var23 = var5 * var10 * (0.85F + 0.15F * var13);
+      var22.scale(var23, var23);
+      float var24 = -var20 / 2.0F;
+      float var25 = -var21 / 2.0F;
+      float var26 = var20 / 2.0F;
+      float var27 = var21 / 2.0F;
+      if (var11 > 0.01F) {
+         C_ae.b(var1, 0.0F, 0.0F, var20 * 0.9F, C_ae.a(var14, 0.45F * var11 * var13));
+      }
+
+      C_ae.b(var1, var24, var25, var26, var27, var21 / 2.0F, var15, var13);
+      if (f_L == null) {
+         f_L = new ItemStack(Items.TOTEM_OF_UNDYING);
+      }
+
+      var22.pushMatrix();
+      var22.translate(var24 + 4.0F, -var19 / 2.0F);
+      var22.scale(var19 / 16.0F, var19 / 16.0F);
+      if (var13 > 0.3F) {
+         var1.item(f_L, 0, 0);
+      }
+
+      var22.popMatrix();
+      float var28 = var24 + 4.0F + var19 + 3.0F;
+      float var29 = -4.0F;
+      if (var12 < 1.0F && var2.f_b != var2.f_a && var2.f_b > 0) {
+         C_ae.b(var1, var17, var28, var29 - 6.0F * var12, 1.0F, C_ae.a(-6232, var13 * (1.0F - var12)));
+      }
+
+      int var30 = C_ae.a(-6232, -1, var11);
+      C_ae.b(var1, var16, var28, var29 + 6.0F * (1.0F - Math.min(1.0F, var12)), 1.0F, C_ae.a(var30, var13 * Math.min(1.0F, var12 * 1.5F)));
+      var22.popMatrix();
+   }
+
+   static {
+      com.duelsenjoyer.client.a.C_d.a(f_H);
+   }
+
+   public enum I_a {
+      Above("Above head"),
+      Below("Below feet"),
+      Left("Left"),
+      Right("Right"),
+      Custom("Custom (offsets only)");
+
+      private final String display;
+
+      I_a(String var3) {
+         this.display = var3;
+      }
+
+      @Override
+      public String toString() {
+         return this.display;
+      }
+   }
+
+   private static final class I_b {
+      int f_a;
+      int f_b;
+      long f_c;
+      float f_d;
+      long f_e;
+   }
+}
